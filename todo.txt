@@ -19,3 +19,9 @@ We need to learn from our mistakes from the last time. In the multiplayer states
 I would like to draw all these things, the text and player sprites and pngs. Then, when one player presses confirm, proceed to BATTLE_END. For singleplayer, this is already correctly handled, updating save data. For LAN/online multiplayer, we want to add a state or something that allows the players to play again.​‌
 
 I know that's a lot. It's going in my todo.txt. Let's get started
+
+We made functionality where you could hold up/down to cycle through pokemon in the teambuilder. We'll want to add that to the music selection submenu.​‌
+
+The text scrolls! That's awesome. I forgot we did that. A tiny thing-- instead of saying "Z CONTINUE" we'll want to draw the cursor sprite and make it flash visible and invisible. The music correctly starts.​‌
+
+Once the user presses confirm, we'll enter a new state. The player back sprite animates and moves left until it's off screen. At the same time, the opposing player front sprite moves right until it's off screen. The player's pokeball sprite spins and moves in such a way that it looks like it was thrown until it disappears behind the battle frame. The opposing player's pokeball just appears at the desired location. Then, when the moment comes that the player's pokeball can't be seen and the opponent pokeball is ready, do something fancy. The player pokemon back sprite rises from the bottom to its desired location, animating or not depending on the setting. The opponent pokeball turns into a different sprite where it opens. The opponent pokemon front sprite appears and starts animating (or not). Maybe you could even add some fancy effect so it doesn't look like it just appear​‌

@@ -66,6 +66,180 @@ def update():
 
         update_SPECIES_EDIT()
 
+    elif app.state == OPTIONS_MUSIC:
+
+        update_OPTIONS_MUSIC()
+
+def get_options_music_hold_direction():
+
+    keys = (
+        pygame.key.get_pressed()
+    )
+
+    if keys[
+        pygame.K_UP
+    ]:
+
+        return -1
+
+    if keys[
+        pygame.K_DOWN
+    ]:
+
+        return 1
+
+    if (
+        pygame.joystick.get_count()
+        == 0
+    ):
+
+        return 0
+
+    joystick = (
+        pygame.joystick.Joystick(
+            0
+        )
+    )
+
+    if not joystick.get_init():
+
+        joystick.init()
+
+    if (
+        joystick.get_numaxes()
+        > CONTROLLER_LEFT_STICK_Y_AXIS
+    ):
+
+        vertical_axis = (
+            joystick.get_axis(
+                CONTROLLER_LEFT_STICK_Y_AXIS
+            )
+        )
+
+        if (
+            vertical_axis
+            < -STICK_PRESS_THRESHOLD
+        ):
+
+            return -1
+
+        if (
+            vertical_axis
+            > STICK_PRESS_THRESHOLD
+        ):
+
+            return 1
+
+    if (
+        IS_LINUX
+        and
+        joystick.get_numhats()
+        > 0
+    ):
+
+        hat_x, hat_y = (
+            joystick.get_hat(
+                0
+            )
+        )
+
+        if hat_y > 0:
+
+            return -1
+
+        if hat_y < 0:
+
+            return 1
+
+    if IS_WINDOWS:
+
+        if (
+            joystick.get_numbuttons()
+            > CONTROLLER_DPAD_UP
+            and
+            joystick.get_button(
+                CONTROLLER_DPAD_UP
+            )
+        ):
+
+            return -1
+
+        if (
+            joystick.get_numbuttons()
+            > CONTROLLER_DPAD_DOWN
+            and
+            joystick.get_button(
+                CONTROLLER_DPAD_DOWN
+            )
+        ):
+
+            return 1
+
+    return 0
+
+def update_OPTIONS_MUSIC():
+
+    direction = (
+        get_options_music_hold_direction()
+    )
+
+    if direction == 0:
+
+        reset_options_music_hold()
+
+        return
+
+    current_time = (
+        pygame.time.get_ticks()
+    )
+
+    if (
+        direction
+        != app.OPTIONS_MUSIC_hold_direction
+    ):
+
+        app.OPTIONS_MUSIC_hold_direction = (
+            direction
+        )
+
+        app.OPTIONS_MUSIC_hold_start_time = (
+            current_time
+        )
+
+        app.OPTIONS_MUSIC_repeat_time = (
+            current_time
+        )
+
+        return
+
+    held_time = (
+        current_time
+        - app.OPTIONS_MUSIC_hold_start_time
+    )
+
+    since_last_repeat = (
+        current_time
+        - app.OPTIONS_MUSIC_repeat_time
+    )
+
+    if (
+        held_time
+        < MENU_HOLD_INITIAL_DELAY
+        or
+        since_last_repeat
+        < MENU_HOLD_REPEAT_DELAY
+    ):
+
+        return
+
+    move_options_music_selection(
+        direction
+    )
+
+    app.OPTIONS_MUSIC_repeat_time = (
+        current_time
+    )
+
 
 def update_battle_text():
 

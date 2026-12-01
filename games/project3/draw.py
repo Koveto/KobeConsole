@@ -99,6 +99,13 @@ def init_draw():
         )
     )
 
+def should_draw_flashing_cursor():
+
+    return (
+        pygame.time.get_ticks()
+        // 300
+    ) % 2 == 0
+
 def get_battle_background(
     background_index
 ):
@@ -3719,8 +3726,8 @@ def draw_BATTLE_START():
     app.screen.blit(
         opponent_sprite,
         (
-            164,
-            28
+            144,
+            4
         )
     )
 
@@ -3755,21 +3762,18 @@ def draw_BATTLE_START():
 
     if (
         app.BATTLE_text_complete
+        and
+        should_draw_flashing_cursor()
     ):
 
-        confirm_hint = (
-            get_input_hint(
-                INPUT_CONFIRM,
-                "CONTINUE"
+        app.screen.blit(
+            cursor,
+            (
+                227,
+                143
             )
         )
-
-        app.font0.draw_text(
-            app.screen,
-            confirm_hint,
-            158,
-            145
-        )
+        
 
 def draw_bar(x,y,value,max_value):
     width = int(value / max_value * 80)

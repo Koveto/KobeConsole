@@ -142,6 +142,91 @@ def handle_event(
             event
         )
 
+def reset_options_music_hold():
+
+    app.OPTIONS_MUSIC_hold_direction = None
+    app.OPTIONS_MUSIC_hold_start_time = 0
+    app.OPTIONS_MUSIC_repeat_time = 0
+
+
+def move_options_music_selection(
+    direction
+):
+
+    filenames = sorted(
+        app.music_data.keys()
+    )
+
+    if len(
+        filenames
+    ) == 0:
+
+        app.OPTIONS_MUSIC_index = 0
+        app.OPTIONS_MUSIC_scroll = 0
+
+        return False
+
+    old_index = (
+        app.OPTIONS_MUSIC_index
+    )
+
+    app.OPTIONS_MUSIC_index = max(
+        0,
+        min(
+            len(
+                filenames
+            ) - 1,
+            app.OPTIONS_MUSIC_index
+            + direction
+        )
+    )
+
+    visible_count = 8
+
+    if (
+        app.OPTIONS_MUSIC_index
+        < app.OPTIONS_MUSIC_scroll
+    ):
+
+        app.OPTIONS_MUSIC_scroll = (
+            app.OPTIONS_MUSIC_index
+        )
+
+    elif (
+        app.OPTIONS_MUSIC_index
+        >= (
+            app.OPTIONS_MUSIC_scroll
+            + visible_count
+        )
+    ):
+
+        app.OPTIONS_MUSIC_scroll = (
+            app.OPTIONS_MUSIC_index
+            - visible_count
+            + 1
+        )
+
+    max_scroll = max(
+        0,
+        len(
+            filenames
+        )
+        - visible_count
+    )
+
+    app.OPTIONS_MUSIC_scroll = max(
+        0,
+        min(
+            max_scroll,
+            app.OPTIONS_MUSIC_scroll
+        )
+    )
+
+    return (
+        app.OPTIONS_MUSIC_index
+        != old_index
+    )
+
 def handle_event_ONLINE_MENU(
     event
 ):
@@ -4048,42 +4133,89 @@ def clamp_keyboard_cursor():
         )
     )
 
-def handle_event_OPTIONS_MUSIC(event):
+def handle_event_OPTIONS_MUSIC(
+    event
+):
+
     filenames = sorted(
         app.music_data.keys()
     )
-    if is_up(event):
-        app.OPTIONS_MUSIC_index = max(
-            0,
-            app.OPTIONS_MUSIC_index - 1
-        )
-        if (
-            app.OPTIONS_MUSIC_index
-            <
-            app.OPTIONS_MUSIC_scroll
+
+    if len(
+        filenames
+    ) == 0:
+
+        if is_cancel(
+            event
         ):
-            app.OPTIONS_MUSIC_scroll -= 1
-    elif is_down(event):
-        app.OPTIONS_MUSIC_index = min(
-            len(filenames) - 1,
-            app.OPTIONS_MUSIC_index + 1
+
+            reset_options_music_hold()
+
+            change_state(
+                OPTIONS
+            )
+
+        return
+
+    if is_up(
+        event
+    ):
+
+        move_options_music_selection(
+            -1
         )
+
+    elif is_down(
+        event
+    ):
+
+        move_options_music_selection(
+            1
+        )
+
+    elif is_confirm(
+        event
+    ):
+
+        filename = (
+            filenames[
+                app.OPTIONS_MUSIC_index
+            ]
+        )
+
         if (
-            app.OPTIONS_MUSIC_index
-            >=
-            app.OPTIONS_MUSIC_scroll + 8
+            app.current_music
+            == filename
         ):
-            app.OPTIONS_MUSIC_scroll += 1
-    elif is_confirm(event):
-        filename = filenames[app.OPTIONS_MUSIC_index]
-        if app.current_music == filename:
+
             stop_music()
+
         else:
-            play_music(filename)
-    elif is_cancel(event):
-        change_state(OPTIONS)
-    elif is_cx(event):
-        filename = filenames[app.OPTIONS_MUSIC_index]
+
+            play_music(
+                filename
+            )
+
+    elif is_cancel(
+        event
+    ):
+
+        reset_options_music_hold()
+
+        change_state(
+            OPTIONS
+        )
+
+    elif is_cx(
+        event
+    ):
+
+        filename = (
+            filenames[
+                app.OPTIONS_MUSIC_index
+            ]
+        )
+
         app.music_data[
             filename
         ]["menu"] = (
@@ -4092,11 +4224,21 @@ def handle_event_OPTIONS_MUSIC(event):
                 filename
             ]["menu"]
         )
-        save_music_data(app.music_data)
-    elif is_vy(event):
-        filename = filenames[
-            app.OPTIONS_MUSIC_index
-        ]
+
+        save_music_data(
+            app.music_data
+        )
+
+    elif is_vy(
+        event
+    ):
+
+        filename = (
+            filenames[
+                app.OPTIONS_MUSIC_index
+            ]
+        )
+
         app.music_data[
             filename
         ]["battle"] = (
@@ -4105,7 +4247,10 @@ def handle_event_OPTIONS_MUSIC(event):
                 filename
             ]["battle"]
         )
-        save_music_data(app.music_data)
+
+        save_music_data(
+            app.music_data
+        )
 
 def handle_event_KEYBOARD(
     event

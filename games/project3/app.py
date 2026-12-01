@@ -119,6 +119,9 @@ class App:
 
         self.OPTIONS_MUSIC_index = 0
         self.OPTIONS_MUSIC_scroll = 0
+        self.OPTIONS_MUSIC_hold_direction = None
+        self.OPTIONS_MUSIC_hold_start_time = 0
+        self.OPTIONS_MUSIC_repeat_time = 0
 
         self.SINGLE_MENU_index = 0
         self.SINGLE_MENU_options = (

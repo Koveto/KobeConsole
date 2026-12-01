@@ -1044,6 +1044,10 @@ def initialize_options_music():
     app.OPTIONS_MUSIC_index = 0
     app.OPTIONS_MUSIC_scroll = 0
 
+    app.OPTIONS_MUSIC_hold_direction = None
+    app.OPTIONS_MUSIC_hold_start_time = 0
+    app.OPTIONS_MUSIC_repeat_time = 0
+
     app.music_data = (
         load_music_data()
     )
