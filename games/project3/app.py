@@ -238,5 +238,10 @@ class App:
         self.BATTLE_INTRO_player_ball_start_y = 0
         self.BATTLE_INTRO_player_ball_throw_start_time = 0
         self.BATTLE_INTRO_player_ball_rotation = 0
+        self.BATTLE_INTRO_player_pokemon_y = 0
+        self.BATTLE_INTRO_pokemon_appear_start_time = 0
+        self.BATTLE_INTRO_opponent_ball_row = 0
+        self.BATTLE_INTRO_opponent_pokemon_alpha = 0
+        self.BATTLE_INTRO_opponent_ball_visible = True
 
 app = App()

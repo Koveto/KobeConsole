@@ -8,7 +8,7 @@ bracket = None
 battle_background_sheet = None
 battle_frame = None
 trainer_back_sheet = None
-pokeball = None
+pokeball_sheet = None
 
 def init_draw():
 
@@ -17,7 +17,7 @@ def init_draw():
     global battle_background_sheet
     global battle_frame
     global trainer_back_sheet
-    global pokeball
+    global pokeball_sheet
 
     cursor_filepath = (
         os.path.join(
@@ -105,18 +105,71 @@ def init_draw():
         os.path.join(
             TEXT_ROOT,
             "sprites",
-            "pokeball.png"
+            "pokeballs.png"
         )
     )
 
-    pokeball = (
+    pokeball_sheet = (
         pygame.image.load(
             pokeball_filepath
         ).convert()
     )
 
-    pokeball.set_colorkey(
+    pokeball_sheet.set_colorkey(
         COLOR_ALPHA_0
+    )
+
+def get_pokeball_sprite(
+    row,
+    column=NUM_POKEBALL_NORMAL_COLUMN
+):
+
+    if (
+        pokeball_sheet
+        is None
+    ):
+
+        return None
+
+    if not (
+        0
+        <= row
+        < NUM_POKEBALL_ROWS
+    ):
+
+        return None
+
+    if not (
+        0
+        <= column
+        < NUM_POKEBALL_COLUMNS
+    ):
+
+        return None
+
+    x = (
+        column
+        * NUM_POKEBALL_CELL_SIZE
+    )
+
+    y = (
+        row
+        * NUM_POKEBALL_CELL_SIZE
+    )
+
+    sprite_rect = (
+        pygame.Rect(
+            x,
+            y,
+            NUM_POKEBALL_SPRITE_SIZE,
+            NUM_POKEBALL_SPRITE_SIZE
+        )
+    )
+
+    return (
+        pokeball_sheet.subsurface(
+            sprite_rect
+        )
     )
 
 def should_draw_flashing_cursor():
@@ -337,6 +390,35 @@ def draw():
 
         draw_BATTLE_START()
 
+    elif (
+        app.state
+        == BATTLE_INTRO_PLAYERS_EXIT
+    ):
+
+        draw_BATTLE_INTRO_PLAYERS_EXIT()
+
+    elif (
+        app.state
+        == BATTLE_INTRO_POKEBALL_THROW
+    ):
+
+        draw_BATTLE_INTRO_POKEBALL_THROW()
+
+    elif (
+        app.state
+        == BATTLE_INTRO_POKEMON_APPEAR
+    ):
+
+        draw_BATTLE_INTRO_POKEMON_APPEAR()
+
+    elif app.state == BATTLE_PRE_TURN:
+
+        draw_BATTLE_PRE_TURN()
+
+    elif app.state == BATTLE_COMMAND:
+
+        draw_BATTLE_COMMAND()
+
     elif app.state == TEAM_SELECT:
 
         draw_TEAM_SELECT()
@@ -385,26 +467,167 @@ def draw():
 
         draw_SPECIES_EDIT()
 
-    elif app.state == BATTLE_INTRO_PLAYERS_EXIT:
+def draw_BATTLE_INTRO_POKEMON_APPEAR():
 
-        draw_BATTLE_INTRO_PLAYERS_EXIT()
+    draw_battle_background()
 
-    elif (
-        app.state
-        == BATTLE_INTRO_POKEBALL_THROW
+    player_pokemon = None
+
+    if (
+        app.player_team is not None
+        and
+        app.player_lead is not None
+        and
+        0
+        <= app.player_lead
+        < len(
+            app.player_team
+        )
     ):
 
-        draw_BATTLE_INTRO_POKEBALL_THROW()
+        player_pokemon = (
+            app.player_team[
+                app.player_lead
+            ]
+        )
+
+    if player_pokemon is not None:
+
+        app.screen.blit(
+            player_pokemon.back_sprite,
+            (
+                X_BATTLE_INTRO_PLAYER_POKEMON,
+                int(
+                    app.BATTLE_INTRO_player_pokemon_y
+                )
+            )
+        )
+
+    opponent_pokemon = None
+
+    opponent_team = (
+        app.opponent_team
+        or []
+    )
+
+    if len(
+        opponent_team
+    ) > 0:
+
+        opponent_lead = (
+            app.opponent_lead
+        )
+
+        if opponent_lead is None:
+
+            opponent_lead = 0
+
+        opponent_lead = max(
+            0,
+            min(
+                len(
+                    opponent_team
+                ) - 1,
+                opponent_lead
+            )
+        )
+
+        opponent_pokemon = (
+            opponent_team[
+                opponent_lead
+            ]
+        )
+
+    if (
+        app.BATTLE_INTRO_opponent_ball_visible
+    ):
+
+        opponent_pokeball = (
+            get_pokeball_sprite(
+                app.BATTLE_INTRO_opponent_ball_row
+            )
+        )
+
+        if opponent_pokeball is not None:
+
+            app.screen.blit(
+                opponent_pokeball,
+                (
+                    X_BATTLE_INTRO_OPPONENT_BALL,
+                    Y_BATTLE_INTRO_OPPONENT_BALL
+                )
+            )
+
+    if (
+        opponent_pokemon is not None
+        and
+        app.BATTLE_INTRO_opponent_pokemon_alpha
+        > 0
+    ):
+
+        if app.option_pkmn_animation:
+
+            opponent_sprite = (
+                opponent_pokemon.front_sprite_anim
+            )
+
+        else:
+
+            opponent_sprite = (
+                opponent_pokemon.front_sprite
+            )
+
+        opponent_sprite_with_alpha = (
+            opponent_sprite.copy()
+        )
+
+        opponent_sprite_with_alpha.set_alpha(
+            app.BATTLE_INTRO_opponent_pokemon_alpha
+        )
+
+        app.screen.blit(
+            opponent_sprite_with_alpha,
+            (
+                X_BATTLE_INTRO_OPPONENT_POKEMON,
+                Y_BATTLE_INTRO_OPPONENT_POKEMON
+            )
+        )
+
+    if battle_frame is not None:
+
+        app.screen.blit(
+            battle_frame,
+            (
+                0,
+                H_SCREEN_LOGICAL
+                - H_BATTLE_FRAME
+            )
+        )
+
+def draw_BATTLE_PRE_TURN():
+
+    draw_BATTLE_INTRO_POKEMON_APPEAR()
+
+
+def draw_BATTLE_COMMAND():
+
+    draw_BATTLE_INTRO_POKEMON_APPEAR()
 
 def draw_BATTLE_INTRO_POKEBALL_THROW():
 
     draw_battle_background()
 
-    if pokeball is not None:
+    player_pokeball = (
+        get_pokeball_sprite(
+            NUM_POKEBALL_CLOSED_ROW
+        )
+    )
+
+    if player_pokeball is not None:
 
         rotated_pokeball = (
             pygame.transform.rotate(
-                pokeball,
+                player_pokeball,
                 -app.BATTLE_INTRO_player_ball_rotation
             )
         )
@@ -414,12 +637,12 @@ def draw_BATTLE_INTRO_POKEBALL_THROW():
                 center=(
                     int(
                         app.BATTLE_INTRO_player_ball_x
-                        + pokeball.get_width()
+                        + player_pokeball.get_width()
                         / 2
                     ),
                     int(
                         app.BATTLE_INTRO_player_ball_y
-                        + pokeball.get_height()
+                        + player_pokeball.get_height()
                         / 2
                     )
                 )
@@ -430,11 +653,17 @@ def draw_BATTLE_INTRO_POKEBALL_THROW():
             rotated_pokeball,
             rotated_rect
         )
-    
-    if pokeball is not None:
+
+    opponent_pokeball = (
+        get_pokeball_sprite(
+            NUM_POKEBALL_CLOSED_ROW
+        )
+    )
+
+    if opponent_pokeball is not None:
 
         app.screen.blit(
-            pokeball,
+            opponent_pokeball,
             (
                 X_BATTLE_INTRO_OPPONENT_BALL,
                 Y_BATTLE_INTRO_OPPONENT_BALL
@@ -3924,15 +4153,21 @@ def draw_BATTLE_INTRO_PLAYERS_EXIT():
             )
         )
 
+    player_pokeball = (
+        get_pokeball_sprite(
+            NUM_POKEBALL_CLOSED_ROW
+        )
+    )
+
     if (
-        pokeball is not None
+        player_pokeball is not None
         and
         app.BATTLE_INTRO_player_ball_released
     ):
 
         rotated_pokeball = (
             pygame.transform.rotate(
-                pokeball,
+                player_pokeball,
                 -app.BATTLE_INTRO_player_ball_rotation
             )
         )
@@ -3942,12 +4177,12 @@ def draw_BATTLE_INTRO_PLAYERS_EXIT():
                 center=(
                     int(
                         app.BATTLE_INTRO_player_ball_x
-                        + pokeball.get_width()
+                        + player_pokeball.get_width()
                         / 2
                     ),
                     int(
                         app.BATTLE_INTRO_player_ball_y
-                        + pokeball.get_height()
+                        + player_pokeball.get_height()
                         / 2
                     )
                 )
@@ -3959,10 +4194,16 @@ def draw_BATTLE_INTRO_PLAYERS_EXIT():
             rotated_rect
         )
 
-    if pokeball is not None:
+    opponent_pokeball = (
+        get_pokeball_sprite(
+            NUM_POKEBALL_CLOSED_ROW
+        )
+    )
+
+    if opponent_pokeball is not None:
 
         app.screen.blit(
-            pokeball,
+            opponent_pokeball,
             (
                 X_BATTLE_INTRO_OPPONENT_BALL,
                 Y_BATTLE_INTRO_OPPONENT_BALL
@@ -3979,7 +4220,6 @@ def draw_BATTLE_INTRO_PLAYERS_EXIT():
                 - H_BATTLE_FRAME
             )
         )
-        
 
 def draw_bar(x,y,value,max_value):
     width = int(value / max_value * 80)

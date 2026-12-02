@@ -50,6 +50,31 @@ def update():
 
         update_BATTLE_START()
 
+    elif (
+        app.state
+        == BATTLE_INTRO_PLAYERS_EXIT
+    ):
+
+        update_BATTLE_INTRO_PLAYERS_EXIT()
+
+    elif (
+        app.state
+        == BATTLE_INTRO_POKEBALL_THROW
+    ):
+
+        update_BATTLE_INTRO_POKEBALL_THROW()
+
+    elif (
+        app.state
+        == BATTLE_INTRO_POKEMON_APPEAR
+    ):
+
+        update_BATTLE_INTRO_POKEMON_APPEAR()
+
+    elif app.state == BATTLE_PRE_TURN:
+
+        update_BATTLE_PRE_TURN()
+
     elif app.state == TEAM_SELECT:
 
         update_TEAM_SELECT()
@@ -69,20 +94,6 @@ def update():
     elif app.state == OPTIONS_MUSIC:
 
         update_OPTIONS_MUSIC()
-
-    elif (
-        app.state
-        == BATTLE_INTRO_PLAYERS_EXIT
-    ):
-
-        update_BATTLE_INTRO_PLAYERS_EXIT()
-
-    elif (
-        app.state
-        == BATTLE_INTRO_POKEBALL_THROW
-    ):
-
-        update_BATTLE_INTRO_POKEBALL_THROW()
 
 def update_battle_intro_player_ball():
 
@@ -212,7 +223,188 @@ def update_BATTLE_INTRO_POKEBALL_THROW():
 
                 return
 
-    update_battle_intro_player_ball()
+    throw_complete = (
+        update_battle_intro_player_ball()
+    )
+
+    if not throw_complete:
+
+        return
+
+    app.BATTLE_INTRO_player_pokemon_y = (
+        Y_BATTLE_INTRO_PLAYER_POKEMON_START
+    )
+
+    app.BATTLE_INTRO_pokemon_appear_start_time = (
+        pygame.time.get_ticks()
+    )
+
+    change_state(
+        BATTLE_INTRO_POKEMON_APPEAR
+    )
+
+def update_BATTLE_INTRO_POKEMON_APPEAR():
+
+    if (
+        is_multiplayer_battle()
+        and
+        app.connection_socket
+        is None
+    ):
+
+        handle_multiplayer_disconnect()
+
+        return
+
+    if is_multiplayer_battle():
+
+        for packet in recv_packets():
+
+            packet_type = (
+                packet.get(
+                    "type"
+                )
+            )
+
+            if (
+                packet_type
+                == "DISCONNECT"
+            ):
+
+                handle_multiplayer_disconnect()
+
+                return
+
+    current_time = (
+        pygame.time.get_ticks()
+    )
+
+    elapsed_time = (
+        current_time
+        - app.BATTLE_INTRO_pokemon_appear_start_time
+    )
+
+    progress = min(
+        1.0,
+        elapsed_time
+        / NUM_BATTLE_INTRO_PLAYER_POKEMON_RISE_DURATION
+    )
+
+    app.BATTLE_INTRO_player_pokemon_y = (
+        Y_BATTLE_INTRO_PLAYER_POKEMON_START
+        +
+        (
+            Y_BATTLE_INTRO_PLAYER_POKEMON_END
+            - Y_BATTLE_INTRO_PLAYER_POKEMON_START
+        )
+        * progress
+    )
+
+    if (
+        progress
+        < NUM_BATTLE_INTRO_OPPONENT_BALL_PARTIAL_PROGRESS
+    ):
+
+        app.BATTLE_INTRO_opponent_ball_row = (
+            NUM_POKEBALL_CLOSED_ROW
+        )
+
+    elif (
+        progress
+        < NUM_BATTLE_INTRO_OPPONENT_BALL_OPEN_PROGRESS
+    ):
+
+        app.BATTLE_INTRO_opponent_ball_row = (
+            NUM_POKEBALL_PARTIAL_ROW
+        )
+
+    else:
+
+        app.BATTLE_INTRO_opponent_ball_row = (
+            NUM_POKEBALL_OPEN_ROW
+        )
+
+    reveal_progress = max(
+        0.0,
+        min(
+            1.0,
+            (
+                progress
+                - NUM_BATTLE_INTRO_OPPONENT_BALL_OPEN_PROGRESS
+            )
+            /
+            (
+                1.0
+                - NUM_BATTLE_INTRO_OPPONENT_BALL_OPEN_PROGRESS
+            )
+        )
+    )
+
+    app.BATTLE_INTRO_opponent_pokemon_alpha = int(
+        255
+        * reveal_progress
+    )
+
+    app.BATTLE_INTRO_opponent_ball_visible = (
+        progress
+        < 1.0
+    )
+
+    if progress < 1.0:
+
+        return
+
+    app.BATTLE_INTRO_player_pokemon_y = (
+        Y_BATTLE_INTRO_PLAYER_POKEMON_END
+    )
+
+    app.BATTLE_INTRO_opponent_ball_row = (
+        NUM_POKEBALL_OPEN_ROW
+    )
+
+    app.BATTLE_INTRO_opponent_pokemon_alpha = 255
+
+    app.BATTLE_INTRO_opponent_ball_visible = False
+
+    change_state(
+        BATTLE_PRE_TURN
+    )
+
+def update_BATTLE_PRE_TURN():
+
+    if (
+        is_multiplayer_battle()
+        and
+        app.connection_socket
+        is None
+    ):
+
+        handle_multiplayer_disconnect()
+
+        return
+
+    if is_multiplayer_battle():
+
+        for packet in recv_packets():
+
+            packet_type = (
+                packet.get(
+                    "type"
+                )
+            )
+
+            if (
+                packet_type
+                == "DISCONNECT"
+            ):
+
+                handle_multiplayer_disconnect()
+
+                return
+
+    change_state(
+        BATTLE_COMMAND
+    )
 
 def update_BATTLE_INTRO_PLAYERS_EXIT():
 
