@@ -120,29 +120,29 @@ def get_battle_background(
     if not (
         0
         <= background_index
-        < BATTLE_BACKGROUND_COUNT
+        < NUM_BATTLE_BACKGROUND_COUNT
     ):
 
         return None
 
     column = (
         background_index
-        % BATTLE_BACKGROUND_COLUMNS
+        % NUM_BATTLE_BACKGROUND_COLUMNS
     )
 
     row = (
         background_index
-        // BATTLE_BACKGROUND_COLUMNS
+        // NUM_BATTLE_BACKGROUND_COLUMNS
     )
 
     background_rect = (
         pygame.Rect(
             column
-            * BATTLE_BACKGROUND_WIDTH,
+            * W_BATTLE_BACKGROUND,
             row
-            * BATTLE_BACKGROUND_HEIGHT,
-            BATTLE_BACKGROUND_WIDTH,
-            BATTLE_BACKGROUND_HEIGHT
+            * H_BATTLE_BACKGROUND,
+            W_BATTLE_BACKGROUND,
+            H_BATTLE_BACKGROUND
         )
     )
 
@@ -167,29 +167,29 @@ def get_trainer_back_sprite(
     if not (
         0
         <= player_sprite
-        < TRAINER_BACK_ROWS
+        < NUM_TRAINER_BACK_ROWS
     ):
 
         return None
 
     x = (
-        TRAINER_BACK_DISPLAY_COLUMN
-        * TRAINER_BACK_CELL_SIZE
-        + TRAINER_BACK_BORDER_SIZE
+        NUM_TRAINER_BACK_DISPLAY_COLUMN
+        * NUM_TRAINER_BACK_CELL_SIZE
+        + NUM_TRAINER_BACK_BORDER_SIZE
     )
 
     y = (
         player_sprite
-        * TRAINER_BACK_CELL_SIZE
-        + TRAINER_BACK_BORDER_SIZE
+        * NUM_TRAINER_BACK_CELL_SIZE
+        + NUM_TRAINER_BACK_BORDER_SIZE
     )
 
     sprite_rect = (
         pygame.Rect(
             x,
             y,
-            TRAINER_BACK_SPRITE_SIZE,
-            TRAINER_BACK_SPRITE_SIZE
+            NUM_TRAINER_BACK_SPRITE_SIZE,
+            NUM_TRAINER_BACK_SPRITE_SIZE
         )
     )
 
@@ -225,11 +225,11 @@ def draw_battle_text():
         app.font0.draw_text(
             app.screen,
             line,
-            BATTLE_TEXT_X,
+            X_BATTLE_TEXT,
             (
-                BATTLE_TEXT_Y
+                Y_BATTLE_TEXT
                 + line_index
-                * BATTLE_TEXT_LINE_HEIGHT
+                * H_BATTLE_TEXT_LINE
             )
         )
 
@@ -353,6 +353,28 @@ def draw():
     elif app.state == SPECIES_EDIT:
 
         draw_SPECIES_EDIT()
+
+    elif app.state == BATTLE_INTRO_PLAYERS_EXIT:
+
+        draw_BATTLE_INTRO_PLAYERS_EXIT()
+
+    elif (
+        app.state
+        == BATTLE_INTRO_POKEBALL_THROW
+    ):
+
+        draw_battle_background()
+
+        if battle_frame is not None:
+
+            app.screen.blit(
+                battle_frame,
+                (
+                    0,
+                    H_SCREEN_LOGICAL
+                    - H_BATTLE_FRAME
+                )
+            )
 
 
 def draw_ONLINE_MENU():
@@ -3665,11 +3687,42 @@ def draw_TEAM_SELECT():
                 y
             )
 
-def draw_BATTLE_START():
+def draw_battle_background():
 
     app.screen.fill(
         COLOR_BLACK
     )
+
+    background_index = (
+        app.BATTLE_background_index
+    )
+
+    background = (
+        get_battle_background(
+            background_index
+        )
+    )
+
+    if background is None:
+
+        return
+
+    background_x = (
+        W_SCREEN_LOGICAL
+        - W_BATTLE_BACKGROUND
+    )
+
+    app.screen.blit(
+        background,
+        (
+            background_x,
+            0
+        )
+    )
+
+def draw_BATTLE_START():
+
+    draw_battle_background()
 
     if not (
         app.BATTLE_initialized
@@ -3683,31 +3736,6 @@ def draw_BATTLE_START():
         )
 
         return
-
-    background_index = (
-        app.BATTLE_background_index
-    )
-
-    background = (
-        get_battle_background(
-            background_index
-        )
-    )
-
-    if background is not None:
-
-        background_x = (
-            W_SCREEN_LOGICAL
-            - BATTLE_BACKGROUND_WIDTH
-        )
-
-        app.screen.blit(
-            background,
-            (
-                background_x,
-                0
-            )
-        )
 
     opponent_sprite_number = (
         app.opponent_sprite
@@ -3754,7 +3782,7 @@ def draw_BATTLE_START():
             (
                 0,
                 H_SCREEN_LOGICAL
-                - BATTLE_FRAME_HEIGHT
+                - H_BATTLE_FRAME
             )
         )
 
@@ -3771,6 +3799,63 @@ def draw_BATTLE_START():
             (
                 227,
                 143
+            )
+        )
+
+def draw_BATTLE_INTRO_PLAYERS_EXIT():
+
+    draw_battle_background()
+
+    opponent_sprite_number = (
+        app.opponent_sprite
+    )
+
+    if opponent_sprite_number is None:
+
+        opponent_sprite_number = 0
+
+    opponent_sprite = (
+        get_trainer_sprite(
+            opponent_sprite_number
+        )
+    )
+
+    app.screen.blit(
+        opponent_sprite,
+        (
+            int(
+                app.BATTLE_INTRO_opponent_x
+            ),
+            Y_BATTLE_INTRO_OPPONENT_START
+        )
+    )
+
+    player_back_sprite = (
+        get_trainer_back_sprite(
+            app.player_sprite
+        )
+    )
+
+    if player_back_sprite is not None:
+
+        app.screen.blit(
+            player_back_sprite,
+            (
+                int(
+                    app.BATTLE_INTRO_player_x
+                ),
+                Y_BATTLE_INTRO_PLAYER_START
+            )
+        )
+
+    if battle_frame is not None:
+
+        app.screen.blit(
+            battle_frame,
+            (
+                0,
+                H_SCREEN_LOGICAL
+                - H_BATTLE_FRAME
             )
         )
         

@@ -225,5 +225,8 @@ class App:
         self.BATTLE_text_last_time = 0
         self.BATTLE_text_complete = False
         self.BATTLE_advance_requested = False
+        self.BATTLE_INTRO_start_time = 0
+        self.BATTLE_INTRO_player_x = 0
+        self.BATTLE_INTRO_opponent_x = 0
 
 app = App()

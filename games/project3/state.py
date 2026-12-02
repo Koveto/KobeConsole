@@ -5,9 +5,10 @@ from save import *
 
 BATTLE_MUSIC_STATES = (
     BATTLE_START,
+    BATTLE_INTRO_PLAYERS_EXIT,
+    BATTLE_INTRO_POKEBALL_THROW,
     BATTLE_END
 )
-
 
 MENU_MUSIC_STATES = (
     LAUNCHER_MENU,
@@ -133,7 +134,7 @@ def initialize_battle_start(
 
         app.BATTLE_background_index = (
             random.randrange(
-                BATTLE_BACKGROUND_COUNT
+                NUM_BATTLE_BACKGROUND_COUNT
             )
         )
 
@@ -1053,6 +1054,23 @@ def initialize_options_music():
     )
 
 
+def initialize_battle_intro_players_exit():
+    
+    app.BATTLE_INTRO_start_time = (
+        pygame.time.get_ticks()
+    )
+
+    app.BATTLE_INTRO_player_x = (
+        X_BATTLE_INTRO_PLAYER_START
+    )
+
+    app.BATTLE_INTRO_opponent_x = (
+        X_BATTLE_INTRO_OPPONENT_START
+    )
+
+    app.BATTLE_advance_requested = False
+
+
 def initialize_single_menu():
 
     app.SINGLE_MENU_index = 0
@@ -1293,6 +1311,11 @@ def change_state(
     elif new_state == SINGLE_MENU_TRAINER:
 
         initialize_single_menu_trainer()
+
+    elif new_state == BATTLE_INTRO_PLAYERS_EXIT:
+
+        initialize_battle_intro_players_exit()
+
 
     update_music_for_state_change(
         old_state,

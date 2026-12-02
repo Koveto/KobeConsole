@@ -5307,7 +5307,7 @@ def handle_event_BATTLE_START(
     ):
 
         change_state(
-            BATTLE_END
+            BATTLE_INTRO_PLAYERS_EXIT
         )
 
         return
@@ -5331,7 +5331,7 @@ def handle_event_BATTLE_START(
         )
 
         change_state(
-            BATTLE_END
+            BATTLE_INTRO_PLAYERS_EXIT
         )
 
     else:

@@ -1083,7 +1083,7 @@ class Pokemon:
             ),
             status=data.get(
                 "status",
-                STATUS_NONE
+                TEXT_STATUS_NONE
             )
         )
 

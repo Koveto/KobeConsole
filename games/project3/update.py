@@ -70,6 +70,96 @@ def update():
 
         update_OPTIONS_MUSIC()
 
+    elif (
+        app.state
+        == BATTLE_INTRO_PLAYERS_EXIT
+    ):
+
+        update_BATTLE_INTRO_PLAYERS_EXIT()
+
+def update_BATTLE_INTRO_PLAYERS_EXIT():
+
+    if (
+        is_multiplayer_battle()
+        and
+        app.connection_socket
+        is None
+    ):
+
+        handle_multiplayer_disconnect()
+
+        return
+
+    if is_multiplayer_battle():
+
+        for packet in recv_packets():
+
+            packet_type = (
+                packet.get(
+                    "type"
+                )
+            )
+
+            if (
+                packet_type
+                == "DISCONNECT"
+            ):
+
+                handle_multiplayer_disconnect()
+
+                return
+
+    current_time = (
+        pygame.time.get_ticks()
+    )
+
+    elapsed_time = (
+        current_time
+        - app.BATTLE_INTRO_start_time
+    )
+
+    progress = min(
+        1.0,
+        elapsed_time
+        / NUM_BATTLE_INTRO_PLAYERS_EXIT_DURATION
+    )
+
+    app.BATTLE_INTRO_player_x = (
+        X_BATTLE_INTRO_PLAYER_START
+        +
+        (
+            X_BATTLE_INTRO_PLAYER_END
+            - X_BATTLE_INTRO_PLAYER_START
+        )
+        * progress
+    )
+
+    app.BATTLE_INTRO_opponent_x = (
+        X_BATTLE_INTRO_OPPONENT_START
+        +
+        (
+            X_BATTLE_INTRO_OPPONENT_END
+            - X_BATTLE_INTRO_OPPONENT_START
+        )
+        * progress
+    )
+
+    if progress < 1.0:
+
+        return
+
+    app.BATTLE_INTRO_player_x = (
+        X_BATTLE_INTRO_PLAYER_END
+    )
+
+    app.BATTLE_INTRO_opponent_x = (
+        X_BATTLE_INTRO_OPPONENT_END
+    )
+
+    change_state(
+        BATTLE_INTRO_POKEBALL_THROW
+    )
+
 def get_options_music_hold_direction():
 
     keys = (
@@ -224,10 +314,10 @@ def update_OPTIONS_MUSIC():
 
     if (
         held_time
-        < MENU_HOLD_INITIAL_DELAY
+        < NUM_MENU_HOLD_INITIAL_DELAY
         or
         since_last_repeat
-        < MENU_HOLD_REPEAT_DELAY
+        < NUM_MENU_HOLD_REPEAT_DELAY
     ):
 
         return
@@ -260,7 +350,7 @@ def update_battle_text():
 
     if (
         elapsed_time
-        < BATTLE_TEXT_CHARACTER_DELAY
+        < NUM_BATTLE_TEXT_CHARACTER_DELAY
     ):
 
         return
@@ -268,7 +358,7 @@ def update_battle_text():
     character_count = max(
         1,
         elapsed_time
-        // BATTLE_TEXT_CHARACTER_DELAY
+        // NUM_BATTLE_TEXT_CHARACTER_DELAY
     )
 
     app.BATTLE_text_visible_characters = min(
@@ -308,7 +398,7 @@ def initialize_received_battle(
     background_index = max(
         0,
         min(
-            BATTLE_BACKGROUND_COUNT - 1,
+            NUM_BATTLE_BACKGROUND_COUNT - 1,
             background_index
         )
     )
@@ -1599,7 +1689,7 @@ def update_BATTLE_START():
 
         background_index = (
             random.randrange(
-                BATTLE_BACKGROUND_COUNT
+                NUM_BATTLE_BACKGROUND_COUNT
             )
         )
 
@@ -1673,7 +1763,7 @@ def update_BATTLE_START():
             )
 
             change_state(
-                BATTLE_END
+                BATTLE_INTRO_PLAYERS_EXIT
             )
 
             return
@@ -1684,7 +1774,7 @@ def update_BATTLE_START():
         ):
 
             change_state(
-                BATTLE_END
+                BATTLE_INTRO_PLAYERS_EXIT
             )
 
             return

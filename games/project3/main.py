@@ -14,7 +14,7 @@ def main():
     pygame.mixer.init()
 
     pygame.mixer.music.set_endevent(
-        MUSIC_END_EVENT
+        NUM_MUSIC_END_EVENT
     )
 
     display_info = (
@@ -238,7 +238,7 @@ def main():
 
             if (
                 event.type
-                == MUSIC_END_EVENT
+                == NUM_MUSIC_END_EVENT
             ):
 
                 if (
