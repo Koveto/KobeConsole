@@ -228,5 +228,15 @@ class App:
         self.BATTLE_INTRO_start_time = 0
         self.BATTLE_INTRO_player_x = 0
         self.BATTLE_INTRO_opponent_x = 0
+        self.BATTLE_INTRO_player_frame = 0
+        self.BATTLE_INTRO_player_ball_x = 0
+        self.BATTLE_INTRO_player_ball_y = 0
+        self.BATTLE_INTRO_player_ball_released = False
+        self.BATTLE_INTRO_player_ball_release_x = 0
+        self.BATTLE_INTRO_player_ball_release_y = 0
+        self.BATTLE_INTRO_player_ball_start_x = 0
+        self.BATTLE_INTRO_player_ball_start_y = 0
+        self.BATTLE_INTRO_player_ball_throw_start_time = 0
+        self.BATTLE_INTRO_player_ball_rotation = 0
 
 app = App()

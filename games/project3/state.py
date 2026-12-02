@@ -1068,8 +1068,36 @@ def initialize_battle_intro_players_exit():
         X_BATTLE_INTRO_OPPONENT_START
     )
 
+    app.BATTLE_INTRO_player_ball_x = (
+        X_BATTLE_INTRO_PLAYER_START
+        + 45
+    )
+
+    app.BATTLE_INTRO_player_ball_y = (
+        Y_BATTLE_INTRO_PLAYER_START
+        + 17
+    )
+
+    app.BATTLE_INTRO_player_ball_released = False
+
+    app.BATTLE_INTRO_player_frame = 0
+
     app.BATTLE_advance_requested = False
 
+    app.BATTLE_INTRO_player_ball_release_x = (
+        app.BATTLE_INTRO_player_ball_x
+    )
+
+    app.BATTLE_INTRO_player_ball_release_y = (
+        app.BATTLE_INTRO_player_ball_y
+    )
+
+    app.BATTLE_INTRO_player_ball_throw_start_time = 0
+    app.BATTLE_INTRO_player_ball_rotation = 0
+
+def initialize_battle_intro_pokeball_throw():
+
+    pass
 
 def initialize_single_menu():
 
@@ -1315,6 +1343,13 @@ def change_state(
     elif new_state == BATTLE_INTRO_PLAYERS_EXIT:
 
         initialize_battle_intro_players_exit()
+
+    elif (
+        new_state
+        == BATTLE_INTRO_POKEBALL_THROW
+    ):
+
+        initialize_battle_intro_pokeball_throw()
 
 
     update_music_for_state_change(

@@ -77,6 +77,143 @@ def update():
 
         update_BATTLE_INTRO_PLAYERS_EXIT()
 
+    elif (
+        app.state
+        == BATTLE_INTRO_POKEBALL_THROW
+    ):
+
+        update_BATTLE_INTRO_POKEBALL_THROW()
+
+def update_battle_intro_player_ball():
+
+    if not (
+        app.BATTLE_INTRO_player_ball_released
+    ):
+
+        return False
+
+    current_time = (
+        pygame.time.get_ticks()
+    )
+
+    elapsed_time = (
+        current_time
+        - app.BATTLE_INTRO_player_ball_throw_start_time
+    )
+
+    progress = min(
+        1.0,
+        elapsed_time
+        / NUM_BATTLE_INTRO_POKEBALL_THROW_DURATION
+    )
+
+    inverse_progress = (
+        1.0
+        - progress
+    )
+
+    start_x = (
+        app.BATTLE_INTRO_player_ball_start_x
+    )
+
+    start_y = (
+        app.BATTLE_INTRO_player_ball_start_y
+    )
+
+    end_x = (
+        X_BATTLE_INTRO_PLAYER_BALL_END
+    )
+
+    end_y = (
+        Y_BATTLE_INTRO_PLAYER_BALL_END
+    )
+
+    control_x = (
+        (
+            start_x
+            + end_x
+        )
+        / 2
+    )
+
+    control_y = (
+        Y_BATTLE_INTRO_PLAYER_BALL_CONTROL
+    )
+
+    app.BATTLE_INTRO_player_ball_x = (
+        inverse_progress
+        * inverse_progress
+        * start_x
+        +
+        2
+        * inverse_progress
+        * progress
+        * control_x
+        +
+        progress
+        * progress
+        * end_x
+    )
+
+    app.BATTLE_INTRO_player_ball_y = (
+        inverse_progress
+        * inverse_progress
+        * start_y
+        +
+        2
+        * inverse_progress
+        * progress
+        * control_y
+        +
+        progress
+        * progress
+        * end_y
+    )
+
+    app.BATTLE_INTRO_player_ball_rotation = (
+        720
+        * progress
+    )
+
+    return (
+        progress
+        >= 1.0
+    )
+
+def update_BATTLE_INTRO_POKEBALL_THROW():
+
+    if (
+        is_multiplayer_battle()
+        and
+        app.connection_socket
+        is None
+    ):
+
+        handle_multiplayer_disconnect()
+
+        return
+
+    if is_multiplayer_battle():
+
+        for packet in recv_packets():
+
+            packet_type = (
+                packet.get(
+                    "type"
+                )
+            )
+
+            if (
+                packet_type
+                == "DISCONNECT"
+            ):
+
+                handle_multiplayer_disconnect()
+
+                return
+
+    update_battle_intro_player_ball()
+
 def update_BATTLE_INTRO_PLAYERS_EXIT():
 
     if (
@@ -133,6 +270,64 @@ def update_BATTLE_INTRO_PLAYERS_EXIT():
         )
         * progress
     )
+
+    if progress < 0.30:
+
+        app.BATTLE_INTRO_player_frame = 0
+
+    elif progress < 0.60:
+
+        app.BATTLE_INTRO_player_frame = 1
+
+    else:
+
+        app.BATTLE_INTRO_player_frame = 2
+
+    if (
+        not app.BATTLE_INTRO_player_ball_released
+    ):
+
+        app.BATTLE_INTRO_player_ball_x = (
+            app.BATTLE_INTRO_player_x
+            + 45
+        )
+
+        app.BATTLE_INTRO_player_ball_y = (
+            Y_BATTLE_INTRO_PLAYER_START
+            + 17
+        )
+
+        if (
+            app.BATTLE_INTRO_player_frame
+            == 2
+        ):
+
+            app.BATTLE_INTRO_player_ball_release_x = (
+                app.BATTLE_INTRO_player_ball_x
+            )
+
+            app.BATTLE_INTRO_player_ball_release_y = (
+                app.BATTLE_INTRO_player_ball_y
+            )
+
+            app.BATTLE_INTRO_player_ball_start_x = (
+                app.BATTLE_INTRO_player_ball_x
+            )
+
+            app.BATTLE_INTRO_player_ball_start_y = (
+                app.BATTLE_INTRO_player_ball_y
+            )
+
+            app.BATTLE_INTRO_player_ball_throw_start_time = (
+                current_time
+            )
+
+
+            app.BATTLE_INTRO_player_ball_released = (
+                True
+            )
+
+    update_battle_intro_player_ball()
 
     app.BATTLE_INTRO_opponent_x = (
         X_BATTLE_INTRO_OPPONENT_START
