@@ -352,6 +352,7 @@ def get_display_sprite(
         pokemon.front_sprite
     )
 
+
 def draw():
 
     if app.state == LAUNCHER_MENU:
@@ -418,6 +419,10 @@ def draw():
     elif app.state == BATTLE_COMMAND:
 
         draw_BATTLE_COMMAND()
+
+    elif app.state == BATTLE_MOVE_SELECT:
+
+        draw_BATTLE_MOVE_SELECT()
 
     elif app.state == TEAM_SELECT:
 
@@ -612,6 +617,122 @@ def draw_BATTLE_PRE_TURN():
 def draw_BATTLE_COMMAND():
 
     draw_BATTLE_INTRO_POKEMON_APPEAR()
+
+    player_pokemon = None
+
+    if (
+        app.player_team is not None
+        and
+        app.player_lead is not None
+        and
+        0
+        <= app.player_lead
+        < len(
+            app.player_team
+        )
+    ):
+
+        player_pokemon = (
+            app.player_team[
+                app.player_lead
+            ]
+        )
+
+    if player_pokemon is None:
+
+        pokemon_name = (
+            "POKEMON"
+        )
+
+    else:
+
+        pokemon_name = (
+            player_pokemon.nickname
+        )
+
+    app.font0.draw_text(
+        app.screen,
+        "WHAT WILL",
+        8,
+        119
+    )
+
+    app.font0.draw_text(
+        app.screen,
+        (
+            f"{pokemon_name} DO?"
+        ),
+        8,
+        133
+    )
+
+    command_positions = (
+        (
+            (
+                "FIGHT",
+                142,
+                119
+            ),
+            (
+                "PKMN",
+                196,
+                119
+            )
+        ),
+        (
+            (
+                "INFO",
+                142,
+                139
+            ),
+            (
+                "CALC",
+                196,
+                139
+            )
+        )
+    )
+
+    selected_command = (
+        command_positions[
+            app.BATTLE_COMMAND_row
+        ][
+            app.BATTLE_COMMAND_column
+        ]
+    )
+
+    selected_x = (
+        selected_command[1]
+    )
+
+    selected_y = (
+        selected_command[2]
+    )
+
+    app.screen.blit(
+        cursor,
+        (
+            selected_x - 11,
+            selected_y
+        )
+    )
+
+    for command_row in (
+        command_positions
+    ):
+
+        for (
+            command_text,
+            command_x,
+            command_y
+        ) in command_row:
+
+            app.font0.draw_text(
+                app.screen,
+                command_text,
+                command_x,
+                command_y
+            )
 
 def draw_BATTLE_INTRO_POKEBALL_THROW():
 
@@ -1106,6 +1227,17 @@ def draw_SPECIES_EDIT():
             )
         )
 
+        pygame.draw.rect(
+            app.screen,
+            COLOR_WHITE,
+            (
+                x + 1,
+                y + 46,
+                73,
+                15
+            )
+        )
+
         app.font0.draw_text(
             app.screen,
             species.name,
@@ -1154,6 +1286,7 @@ def draw_SPECIES_EDIT():
         )
 
     if not app.SPECIES_EDIT_dex_mode:
+
         return
 
     pygame.draw.rect(
@@ -3182,6 +3315,267 @@ def draw_SINGLE_BRACKET():
             text,
             x,
             y
+        )
+
+
+def draw_BATTLE_MOVE_SELECT():
+
+    draw_BATTLE_INTRO_POKEMON_APPEAR()
+
+    player_pokemon = None
+
+    if (
+        app.player_team is not None
+        and
+        app.player_lead is not None
+        and
+        0
+        <= app.player_lead
+        < len(
+            app.player_team
+        )
+    ):
+
+        player_pokemon = (
+            app.player_team[
+                app.player_lead
+            ]
+        )
+
+    if player_pokemon is None:
+
+        app.font0.draw_text(
+            app.screen,
+            "NO ACTIVE POKEMON",
+            8,
+            126
+        )
+
+        return
+
+    moves = (
+        player_pokemon.moves
+    )
+
+    if len(
+        moves
+    ) == 0:
+
+        app.font0.draw_text(
+            app.screen,
+            "NO MOVES",
+            8,
+            126
+        )
+
+        return
+
+    app.BATTLE_MOVE_SELECT_index = max(
+        0,
+        min(
+            len(
+                moves
+            ) - 1,
+            app.BATTLE_MOVE_SELECT_index
+        )
+    )
+
+    selected_move = (
+        moves[
+            app.BATTLE_MOVE_SELECT_index
+        ]
+    )
+
+    if (
+        app.BATTLE_MOVE_SELECT_show_info
+    ):
+
+        app.font0.draw_text(
+            app.screen,
+            selected_move.name.upper(),
+            8,
+            118
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            selected_move.category.upper(),
+            8,
+            130
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            (
+                f"PWR "
+                f"{selected_move.power}"
+            ),
+            72,
+            130
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            (
+                f"ACC "
+                f"{selected_move.accuracy}"
+            ),
+            124,
+            130
+        )
+
+        if (
+            selected_move.type
+            in TYPE_POSITIONS
+        ):
+
+            app.screen.blit(
+                get_type_icon(
+                    selected_move.type
+                ),
+                (
+                    198,
+                    127
+                )
+            )
+
+        opponent_pokemon = None
+
+        opponent_team = (
+            app.opponent_team
+            or []
+        )
+
+        if len(
+            opponent_team
+        ) > 0:
+
+            opponent_lead = (
+                app.opponent_lead
+            )
+
+            if opponent_lead is None:
+
+                opponent_lead = 0
+
+            opponent_lead = max(
+                0,
+                min(
+                    len(
+                        opponent_team
+                    ) - 1,
+                    opponent_lead
+                )
+            )
+
+            opponent_pokemon = (
+                opponent_team[
+                    opponent_lead
+                ]
+            )
+
+        if (
+            app.option_omniscient
+            and
+            opponent_pokemon is not None
+        ):
+
+            (
+                min_percent,
+                max_percent
+            ) = (
+                calculate_damage_percent_range(
+                    player_pokemon,
+                    opponent_pokemon,
+                    selected_move
+                )
+            )
+
+            app.font0.draw_text(
+                app.screen,
+                (
+                    f"MIN "
+                    f"{min_percent:.1f}%"
+                ),
+                8,
+                143
+            )
+
+            app.font0.draw_text(
+                app.screen,
+                (
+                    f"MAX "
+                    f"{max_percent:.1f}%"
+                ),
+                102,
+                143
+            )
+
+        else:
+
+            app.font0.draw_text(
+                app.screen,
+                "MIN ???",
+                8,
+                143
+            )
+
+            app.font0.draw_text(
+                app.screen,
+                "MAX ???",
+                102,
+                143
+            )
+
+        return
+
+    move_positions = (
+        (
+            18,
+            119
+        ),
+        (
+            138,
+            119
+        ),
+        (
+            18,
+            139
+        ),
+        (
+            138,
+            139
+        )
+    )
+
+    for move_index, move in enumerate(
+        moves[:4]
+    ):
+
+        move_x, move_y = (
+            move_positions[
+                move_index
+            ]
+        )
+
+        if (
+            move_index
+            == app.BATTLE_MOVE_SELECT_index
+        ):
+
+            app.screen.blit(
+                cursor,
+                (
+                    move_x - 11,
+                    move_y
+                )
+            )
+
+        app.font0.draw_text(
+            app.screen,
+            move.name.upper(),
+            move_x,
+            move_y
         )
 
 def draw_BATTLE_END():

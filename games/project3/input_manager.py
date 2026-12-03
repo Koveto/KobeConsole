@@ -65,6 +65,10 @@ KEYBOARD_CANCEL = pygame.K_x
 KEYBOARD_BUTTON_X = pygame.K_c
 KEYBOARD_BUTTON_Y = pygame.K_v
 
+KEYBOARD_WINDOW_TOGGLE = (
+    pygame.K_BACKQUOTE
+)
+
 KEYBOARD_LEFT_SHOULDER_FRONT = (
     pygame.K_a
 )
@@ -554,6 +558,15 @@ def is_keyboard(
         )
 
     return pressed
+
+def is_window_toggle(
+    event
+):
+
+    return is_keyboard(
+        event,
+        KEYBOARD_WINDOW_TOGGLE
+    )
 
 def is_controller_button(
     event,

@@ -225,6 +225,7 @@ class App:
         self.BATTLE_text_last_time = 0
         self.BATTLE_text_complete = False
         self.BATTLE_advance_requested = False
+
         self.BATTLE_INTRO_start_time = 0
         self.BATTLE_INTRO_player_x = 0
         self.BATTLE_INTRO_opponent_x = 0
@@ -243,5 +244,11 @@ class App:
         self.BATTLE_INTRO_opponent_ball_row = 0
         self.BATTLE_INTRO_opponent_pokemon_alpha = 0
         self.BATTLE_INTRO_opponent_ball_visible = True
+        
+        self.BATTLE_COMMAND_row = 0
+        self.BATTLE_COMMAND_column = 0
+
+        self.BATTLE_MOVE_SELECT_index = 0
+        self.BATTLE_MOVE_SELECT_show_info = False
 
 app = App()

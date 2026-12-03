@@ -402,6 +402,9 @@ def update_BATTLE_PRE_TURN():
 
                 return
 
+    app.BATTLE_COMMAND_row = 0
+    app.BATTLE_COMMAND_column = 0
+
     change_state(
         BATTLE_COMMAND
     )

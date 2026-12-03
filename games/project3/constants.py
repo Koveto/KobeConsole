@@ -105,6 +105,7 @@ BATTLE_INTRO_POKEBALL_THROW         = 25
 BATTLE_INTRO_POKEMON_APPEAR         = 26
 BATTLE_PRE_TURN                     = 27
 BATTLE_COMMAND                      = 28
+BATTLE_MOVE_SELECT                  = 29
 
 COLOR_BLACK = (0, 0, 0)
 COLOR_BLUE = (0, 0, 255)

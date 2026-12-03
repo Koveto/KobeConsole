@@ -803,31 +803,42 @@ def recv_packets():
 
 SPECIES = {}
 def load_species():
+
     global SPECIES
+
     if SPECIES:
+
         return
+
     filepath = os.path.join(
         TEXT_ROOT,
         "data",
         "pkmn_stats.json"
     )
+
     with open(
         filepath,
         "r",
         encoding="utf-8"
     ) as infile:
-        data = json.load(infile)
+
+        data = json.load(
+            infile
+        )
+
     for species_data in data["pokemon"]:
 
         species = PokemonSpecies(
             no=species_data["no"],
-            name=species_data["name"],
+            name=species_data["name"].upper(),
             types=species_data["types"],
             stats=species_data["stats"],
             moves=species_data["moves"]
         )
 
-        SPECIES[species.no] = species
+        SPECIES[
+            species.no
+        ] = species
 def get_species(pokedex_number):
     load_species()
     return SPECIES.get(pokedex_number)

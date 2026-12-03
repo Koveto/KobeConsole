@@ -21,12 +21,42 @@ def main():
         pygame.display.Info()
     )
 
-    screen_width = (
+    desktop_width = (
         display_info.current_w
     )
 
-    screen_height = (
+    desktop_height = (
         display_info.current_h
+    )
+
+    windowed_width = (
+        W_SCREEN_LOGICAL
+        * 3
+    )
+
+    windowed_height = (
+        H_SCREEN_LOGICAL
+        * 3
+    )
+
+    windowed = False
+
+    screen_width = (
+        desktop_width
+    )
+
+    screen_height = (
+        desktop_height
+    )
+
+    screen = (
+        pygame.display.set_mode(
+            (
+                screen_width,
+                screen_height
+            ),
+            pygame.NOFRAME
+        )
     )
 
     game_scale = min(
@@ -36,12 +66,12 @@ def main():
         / H_SCREEN_LOGICAL
     )
 
-    game_width = (
+    game_width = int(
         W_SCREEN_LOGICAL
         * game_scale
     )
 
-    game_height = (
+    game_height = int(
         H_SCREEN_LOGICAL
         * game_scale
     )
@@ -55,16 +85,6 @@ def main():
         screen_height
         - game_height
     ) // 2
-
-    screen = (
-        pygame.display.set_mode(
-            (
-                screen_width,
-                screen_height
-            ),
-            pygame.NOFRAME
-        )
-    )
 
     app.screen = (
         pygame.Surface(
@@ -233,6 +253,82 @@ def main():
                 disconnect()
 
                 running = False
+
+                continue
+
+            if is_window_toggle(
+                event
+            ):
+
+                windowed = (
+                    not windowed
+                )
+
+                if windowed:
+
+                    screen_width = (
+                        windowed_width
+                    )
+
+                    screen_height = (
+                        windowed_height
+                    )
+
+                    screen = (
+                        pygame.display.set_mode(
+                            (
+                                screen_width,
+                                screen_height
+                            )
+                        )
+                    )
+
+                else:
+
+                    screen_width = (
+                        desktop_width
+                    )
+
+                    screen_height = (
+                        desktop_height
+                    )
+
+                    screen = (
+                        pygame.display.set_mode(
+                            (
+                                screen_width,
+                                screen_height
+                            ),
+                            pygame.NOFRAME
+                        )
+                    )
+
+                game_scale = min(
+                    screen_width
+                    / W_SCREEN_LOGICAL,
+                    screen_height
+                    / H_SCREEN_LOGICAL
+                )
+
+                game_width = int(
+                    W_SCREEN_LOGICAL
+                    * game_scale
+                )
+
+                game_height = int(
+                    H_SCREEN_LOGICAL
+                    * game_scale
+                )
+
+                offset_x = (
+                    screen_width
+                    - game_width
+                ) // 2
+
+                offset_y = (
+                    screen_height
+                    - game_height
+                ) // 2
 
                 continue
 

@@ -59,6 +59,18 @@ def handle_event(
             event
         )
 
+    elif app.state == BATTLE_COMMAND:
+
+        handle_event_BATTLE_COMMAND(
+            event
+        )
+
+    elif app.state == BATTLE_MOVE_SELECT:
+
+        handle_event_BATTLE_MOVE_SELECT(
+            event
+        )
+
     elif app.state == TEAM_SELECT:
 
         if (
@@ -5277,6 +5289,266 @@ def handle_event_TEAM_SELECT(event):
             )
             change_state(
                 TEAM_PREVIEW
+            )
+
+def handle_event_BATTLE_MOVE_SELECT(
+    event
+):
+
+    player_pokemon = None
+
+    if (
+        app.player_team is not None
+        and
+        app.player_lead is not None
+        and
+        0
+        <= app.player_lead
+        < len(
+            app.player_team
+        )
+    ):
+
+        player_pokemon = (
+            app.player_team[
+                app.player_lead
+            ]
+        )
+
+    if player_pokemon is None:
+
+        if is_cancel(
+            event
+        ):
+
+            if (
+                app.BATTLE_MOVE_SELECT_show_info
+            ):
+
+                app.BATTLE_MOVE_SELECT_show_info = (
+                    False
+                )
+
+            else:
+
+                change_state(
+                    BATTLE_COMMAND
+                )
+
+        return
+
+    move_count = len(
+        player_pokemon.moves
+    )
+
+    if move_count == 0:
+
+        app.BATTLE_MOVE_SELECT_index = 0
+
+        if is_cancel(
+            event
+        ):
+
+            if (
+                app.BATTLE_MOVE_SELECT_show_info
+            ):
+
+                app.BATTLE_MOVE_SELECT_show_info = (
+                    False
+                )
+
+            else:
+
+                change_state(
+                    BATTLE_COMMAND
+                )
+
+        return
+
+    app.BATTLE_MOVE_SELECT_index = max(
+        0,
+        min(
+            move_count - 1,
+            app.BATTLE_MOVE_SELECT_index
+        )
+    )
+
+    if is_cvxy(
+        event
+    ):
+
+        app.BATTLE_MOVE_SELECT_show_info = (
+            not
+            app.BATTLE_MOVE_SELECT_show_info
+        )
+
+        return
+
+    if is_cancel(
+        event
+    ):
+
+        if (
+            app.BATTLE_MOVE_SELECT_show_info
+        ):
+
+            app.BATTLE_MOVE_SELECT_show_info = (
+                False
+            )
+
+        else:
+
+            change_state(
+                BATTLE_COMMAND
+            )
+
+        return
+
+    if (
+        app.BATTLE_MOVE_SELECT_show_info
+    ):
+
+        return
+
+    current_index = (
+        app.BATTLE_MOVE_SELECT_index
+    )
+
+    current_row = (
+        current_index
+        // 2
+    )
+
+    current_column = (
+        current_index
+        % 2
+    )
+
+    if is_left(
+        event
+    ):
+
+        if current_column == 1:
+
+            app.BATTLE_MOVE_SELECT_index = (
+                current_index - 1
+            )
+
+    elif is_right(
+        event
+    ):
+
+        target_index = (
+            current_index + 1
+        )
+
+        if (
+            current_column == 0
+            and
+            target_index < move_count
+        ):
+
+            app.BATTLE_MOVE_SELECT_index = (
+                target_index
+            )
+
+    elif is_up(
+        event
+    ):
+
+        target_index = (
+            current_index - 2
+        )
+
+        if target_index >= 0:
+
+            app.BATTLE_MOVE_SELECT_index = (
+                target_index
+            )
+
+    elif is_down(
+        event
+    ):
+
+        target_index = (
+            current_index + 2
+        )
+
+        if target_index < move_count:
+
+            app.BATTLE_MOVE_SELECT_index = (
+                target_index
+            )
+
+        elif current_row == 0:
+
+            final_row_start = 2
+
+            if (
+                final_row_start
+                < move_count
+            ):
+
+                app.BATTLE_MOVE_SELECT_index = min(
+                    move_count - 1,
+                    final_row_start
+                    + current_column
+                )
+
+    elif is_confirm(
+        event
+    ):
+
+        return
+
+def handle_event_BATTLE_COMMAND(
+    event
+):
+
+    if is_up(
+        event
+    ):
+
+        app.BATTLE_COMMAND_row = 0
+
+    elif is_down(
+        event
+    ):
+
+        app.BATTLE_COMMAND_row = 1
+
+    elif is_left(
+        event
+    ):
+
+        app.BATTLE_COMMAND_column = 0
+
+    elif is_right(
+        event
+    ):
+
+        app.BATTLE_COMMAND_column = 1
+
+    elif is_confirm(
+        event
+    ):
+
+        selected_index = (
+            app.BATTLE_COMMAND_row
+            * 2
+            + app.BATTLE_COMMAND_column
+        )
+
+        if selected_index == 0:
+
+            app.BATTLE_MOVE_SELECT_index = 0
+
+            app.BATTLE_MOVE_SELECT_show_info = (
+                False
+            )
+
+            change_state(
+                BATTLE_MOVE_SELECT
             )
 
 

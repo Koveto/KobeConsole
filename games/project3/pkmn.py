@@ -1049,12 +1049,31 @@ class Pokemon:
             )
         )
 
-        return cls(
-            species=species,
-            nickname=data.get(
+        nickname = (
+            data.get(
                 "nickname",
                 species.name
-            ),
+            )
+        )
+
+        if isinstance(
+            nickname,
+            str
+        ):
+
+            nickname = (
+                nickname.upper()
+            )
+
+        else:
+
+            nickname = (
+                species.name
+            )
+
+        return cls(
+            species=species,
+            nickname=nickname,
             level=data.get(
                 "level",
                 cls.MAX_LEVEL
