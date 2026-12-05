@@ -75,6 +75,62 @@ def update():
 
         update_BATTLE_PRE_TURN()
 
+    elif (
+        app.state
+        == BATTLE_AI_SELECT_ACTION
+    ):
+
+        update_BATTLE_AI_SELECT_ACTION()
+
+    elif (
+        app.state
+        == BATTLE_RESOLVE_TURN
+    ):
+
+        update_BATTLE_RESOLVE_TURN()
+
+    elif (
+        app.state
+        == BATTLE_PRESENT_NEXT_EVENT
+    ):
+
+        update_BATTLE_PRESENT_NEXT_EVENT()
+
+    elif app.state == BATTLE_SWITCH:
+
+        update_BATTLE_SWITCH()
+
+    elif app.state == BATTLE_MOVE_TEXT:
+
+        update_BATTLE_MOVE_TEXT()
+
+    elif app.state == BATTLE_MOVE_ANIMATION:
+
+        update_BATTLE_MOVE_ANIMATION()
+
+    elif app.state == BATTLE_DAMAGE:
+
+        update_BATTLE_DAMAGE()
+
+    elif app.state == BATTLE_FAINT:
+
+        update_BATTLE_FAINT()
+
+    elif app.state == BATTLE_FORCE_SWITCH:
+
+        update_BATTLE_FORCE_SWITCH()
+
+    elif app.state == BATTLE_AI_FORCE_SWITCH:
+
+        update_BATTLE_AI_FORCE_SWITCH()
+
+    elif (
+        app.state
+        == BATTLE_WAITING_FOR_OPPONENT
+    ):
+
+        update_BATTLE_WAITING_FOR_OPPONENT()
+
     elif app.state == TEAM_SELECT:
 
         update_TEAM_SELECT()
@@ -94,6 +150,2005 @@ def update():
     elif app.state == OPTIONS_MUSIC:
 
         update_OPTIONS_MUSIC()
+
+    elif app.state == BATTLE_RESULT_TEXT:
+
+        update_BATTLE_RESULT_TEXT()
+
+    elif app.state == BATTLE_OUTCOME_TEXT:
+
+        update_BATTLE_OUTCOME_TEXT()
+
+def update_BATTLE_AI_SELECT_ACTION():
+
+    if (
+        is_multiplayer_battle()
+    ):
+
+        return
+
+    if (
+        app.BATTLE_player_pending_action
+        is None
+    ):
+
+        change_state(
+            BATTLE_COMMAND
+        )
+
+        return
+
+    if (
+        app.BATTLE_opponent_pending_action
+        is None
+    ):
+
+        app.BATTLE_opponent_pending_action = (
+            choose_ai_battle_action()
+        )
+
+    if (
+        app.BATTLE_opponent_pending_action
+        is None
+    ):
+
+        return
+
+    turn_resolution = (
+        build_battle_turn_resolution(
+            app.BATTLE_player_pending_action,
+            app.BATTLE_opponent_pending_action
+        )
+    )
+
+    if turn_resolution is None:
+
+        app.BATTLE_player_pending_action = None
+        app.BATTLE_opponent_pending_action = None
+
+        change_state(
+            BATTLE_COMMAND
+        )
+
+        return
+
+    app.BATTLE_turn_resolution = (
+        turn_resolution
+    )
+
+    app.BATTLE_turn_actions = (
+        turn_resolution[
+            "ordered_actions"
+        ]
+    )
+
+    change_state(
+        BATTLE_RESOLVE_TURN
+    )
+
+def get_battle_side_team(
+    side
+):
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        return (
+            app.player_team
+            or []
+        )
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        return (
+            app.opponent_team
+            or []
+        )
+
+    return []
+
+
+def get_opposing_battle_side(
+    side
+):
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        return (
+            TEXT_BATTLE_SIDE_1
+        )
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        return (
+            TEXT_BATTLE_SIDE_0
+        )
+
+    return None
+
+def roll_battle_move_damage(
+    attacker,
+    defender,
+    move
+):
+
+    accuracy = (
+        move.accuracy
+    )
+
+    try:
+
+        accuracy = int(
+            accuracy
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        accuracy = 100
+
+    accuracy = max(
+        0,
+        min(
+            100,
+            accuracy
+        )
+    )
+
+    accuracy_roll = (
+        random.randint(
+            1,
+            100
+        )
+    )
+
+    if accuracy_roll > accuracy:
+
+        return {
+            "hit": False,
+            "accuracy": accuracy,
+            "accuracy_roll": accuracy_roll,
+            "damage_roll": None,
+            "damage": 0
+        }
+
+    damage_roll_percent = (
+        random.randint(
+            85,
+            100
+        )
+    )
+
+    random_multiplier = (
+        damage_roll_percent
+        / 100
+    )
+
+    damage = (
+        calculate_damage(
+            attacker,
+            defender,
+            move,
+            random_multiplier
+        )
+    )
+
+    return {
+        "hit": True,
+        "accuracy": accuracy,
+        "accuracy_roll": accuracy_roll,
+        "damage_roll": damage_roll_percent,
+        "damage": damage
+    }
+
+def get_battle_move_animation(
+    move
+):
+
+    if (
+        move.category
+        == "Physical"
+    ):
+
+        return (
+            "PHYSICAL_LUNGE"
+        )
+
+    return (
+        "SPECIAL_FLASH"
+    )
+
+def resolve_battle_turn(
+    turn_resolution
+):
+
+    if not isinstance(
+        turn_resolution,
+        dict
+    ):
+
+        return None
+
+    ordered_actions = (
+        turn_resolution.get(
+            "ordered_actions"
+        )
+    )
+
+    if not isinstance(
+        ordered_actions,
+        list
+    ):
+
+        return None
+
+    side_0_team = (
+        get_battle_side_team(
+            TEXT_BATTLE_SIDE_0
+        )
+    )
+
+    side_1_team = (
+        get_battle_side_team(
+            TEXT_BATTLE_SIDE_1
+        )
+    )
+
+    side_0_lead = (
+        app.player_lead
+    )
+
+    if side_0_lead is None:
+
+        side_0_lead = 0
+
+    side_1_lead = (
+        app.opponent_lead
+    )
+
+    if side_1_lead is None:
+
+        side_1_lead = 0
+
+    current_leads = {
+        TEXT_BATTLE_SIDE_0: (
+            side_0_lead
+        ),
+        TEXT_BATTLE_SIDE_1: (
+            side_1_lead
+        )
+    }
+
+    simulated_hp = {
+        TEXT_BATTLE_SIDE_0: [
+            pokemon.hp_current
+            for pokemon
+            in side_0_team
+        ],
+        TEXT_BATTLE_SIDE_1: [
+            pokemon.hp_current
+            for pokemon
+            in side_1_team
+        ]
+    }
+
+    unable_to_act_sides = set()
+
+    events = []
+
+    for ordered_entry in ordered_actions:
+
+        if not isinstance(
+            ordered_entry,
+            dict
+        ):
+
+            continue
+
+        side = (
+            ordered_entry.get(
+                "side"
+            )
+        )
+
+        action = (
+            ordered_entry.get(
+                "action"
+            )
+        )
+
+        if (
+            side
+            not in (
+                TEXT_BATTLE_SIDE_0,
+                TEXT_BATTLE_SIDE_1
+            )
+            or
+            not isinstance(
+                action,
+                dict
+            )
+        ):
+
+            continue
+
+        action_type = (
+            action.get(
+                "type"
+            )
+        )
+
+        team = (
+            get_battle_side_team(
+                side
+            )
+        )
+
+        opposing_side = (
+            get_opposing_battle_side(
+                side
+            )
+        )
+
+        opposing_team = (
+            get_battle_side_team(
+                opposing_side
+            )
+        )
+
+        if action_type == "SWITCH":
+
+            try:
+
+                new_index = int(
+                    action.get(
+                        "pokemon_index"
+                    )
+                )
+
+            except (
+                TypeError,
+                ValueError
+            ):
+
+                continue
+
+            if not (
+                0
+                <= new_index
+                < len(
+                    team
+                )
+            ):
+
+                continue
+
+            old_index = (
+                current_leads[
+                    side
+                ]
+            )
+
+            if (
+                new_index
+                == old_index
+                or
+                simulated_hp[
+                    side
+                ][
+                    new_index
+                ]
+                <= 0
+            ):
+
+                continue
+
+            events.append(
+                {
+                    "type": "SWITCH",
+                    "side": side,
+                    "from_index": old_index,
+                    "to_index": new_index,
+                    "pokemon_name": (
+                        team[
+                            new_index
+                        ].nickname
+                    )
+                }
+            )
+
+            current_leads[
+                side
+            ] = (
+                new_index
+            )
+
+            unable_to_act_sides.discard(
+                side
+            )
+
+            continue
+
+        if action_type != "MOVE":
+
+            continue
+
+        attacker_index = (
+            current_leads[
+                side
+            ]
+        )
+
+        defender_index = (
+            current_leads[
+                opposing_side
+            ]
+        )
+
+        if (
+            side
+            in unable_to_act_sides
+        ):
+
+            events.append(
+                {
+                    "type": "ACTION_SKIPPED",
+                    "side": side,
+                    "reason": "FAINTED",
+                    "pokemon_index": (
+                        attacker_index
+                    )
+                }
+            )
+
+            continue
+
+        if not (
+            0
+            <= attacker_index
+            < len(
+                team
+            )
+            and
+            0
+            <= defender_index
+            < len(
+                opposing_team
+            )
+        ):
+
+            continue
+
+        if (
+            simulated_hp[
+                side
+            ][
+                attacker_index
+            ]
+            <= 0
+        ):
+
+            unable_to_act_sides.add(
+                side
+            )
+
+            events.append(
+                {
+                    "type": "ACTION_SKIPPED",
+                    "side": side,
+                    "reason": "FAINTED",
+                    "pokemon_index": (
+                        attacker_index
+                    )
+                }
+            )
+
+            continue
+
+        try:
+
+            move_index = int(
+                action.get(
+                    "move_index"
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            continue
+
+        attacker = (
+            team[
+                attacker_index
+            ]
+        )
+
+        defender = (
+            opposing_team[
+                defender_index
+            ]
+        )
+
+        if not (
+            0
+            <= move_index
+            < len(
+                attacker.moves
+            )
+        ):
+
+            continue
+
+        move_events = (
+            resolve_battle_move_events(
+                side=side,
+                opposing_side=(
+                    opposing_side
+                ),
+                attacker_index=(
+                    attacker_index
+                ),
+                defender_index=(
+                    defender_index
+                ),
+                move_index=(
+                    move_index
+                ),
+                attacker=attacker,
+                defender=defender,
+                simulated_hp=(
+                    simulated_hp
+                ),
+                unable_to_act_sides=(
+                    unable_to_act_sides
+                )
+            )
+        )
+
+        events.extend(
+            move_events
+        )
+
+    side_0_hp = (
+        simulated_hp[
+            TEXT_BATTLE_SIDE_0
+        ]
+    )
+
+    side_1_hp = (
+        simulated_hp[
+            TEXT_BATTLE_SIDE_1
+        ]
+    )
+
+    side_0_all_fainted = (
+        len(
+            side_0_hp
+        )
+        == 0
+        or
+        all(
+            hp <= 0
+            for hp
+            in side_0_hp
+        )
+    )
+
+    side_1_all_fainted = (
+        len(
+            side_1_hp
+        )
+        == 0
+        or
+        all(
+            hp <= 0
+            for hp
+            in side_1_hp
+        )
+    )
+
+    battle_result = None
+
+    if (
+        side_0_all_fainted
+        and
+        side_1_all_fainted
+    ):
+
+        battle_result = (
+            "DRAW"
+        )
+
+    elif side_0_all_fainted:
+
+        battle_result = (
+            TEXT_BATTLE_SIDE_1
+        )
+
+    elif side_1_all_fainted:
+
+        battle_result = (
+            TEXT_BATTLE_SIDE_0
+        )
+
+    events.append(
+        {
+            "type": "TURN_COMPLETE"
+        }
+    )
+
+    return {
+        "version": (
+            turn_resolution.get(
+                "version",
+                1
+            )
+        ),
+        "actions": (
+            turn_resolution.get(
+                "actions",
+                {}
+            )
+        ),
+        "ordered_actions": (
+            ordered_actions
+        ),
+        "events": events,
+        "state_after": {
+            "leads": {
+                TEXT_BATTLE_SIDE_0: (
+                    current_leads[
+                        TEXT_BATTLE_SIDE_0
+                    ]
+                ),
+                TEXT_BATTLE_SIDE_1: (
+                    current_leads[
+                        TEXT_BATTLE_SIDE_1
+                    ]
+                )
+            },
+            "hp": {
+                TEXT_BATTLE_SIDE_0: (
+                    simulated_hp[
+                        TEXT_BATTLE_SIDE_0
+                    ]
+                ),
+                TEXT_BATTLE_SIDE_1: (
+                    simulated_hp[
+                        TEXT_BATTLE_SIDE_1
+                    ]
+                )
+            }
+        },
+        "battle_result": (
+            battle_result
+        ),
+        "complete": True
+    }
+
+def update_BATTLE_RESOLVE_TURN():
+
+    if (
+        not app.BATTLE_resolution_ready
+    ):
+
+        if (
+            not is_battle_authority()
+        ):
+
+            return
+
+        if (
+            app.BATTLE_turn_resolution
+            is None
+        ):
+
+            return
+
+        resolved_turn = (
+            resolve_battle_turn(
+                app.BATTLE_turn_resolution
+            )
+        )
+
+        if resolved_turn is None:
+
+            app.BATTLE_player_pending_action = None
+            app.BATTLE_opponent_pending_action = None
+
+            app.BATTLE_turn_resolution = None
+            app.BATTLE_turn_actions = []
+            app.BATTLE_turn_events = []
+
+            change_state(
+                BATTLE_COMMAND
+            )
+
+            return
+
+        app.BATTLE_turn_resolution = (
+            resolved_turn
+        )
+
+        app.BATTLE_turn_actions = (
+            resolved_turn[
+                "ordered_actions"
+            ]
+        )
+
+        app.BATTLE_turn_events = (
+            resolved_turn[
+                "events"
+            ]
+        )
+
+        app.BATTLE_turn_event_index = 0
+
+        app.BATTLE_resolution_ready = True
+
+    change_state(
+        BATTLE_PRESENT_NEXT_EVENT
+    )
+
+
+def update_BATTLE_PRESENT_NEXT_EVENT():
+
+    event = (
+        get_current_battle_turn_event()
+    )
+
+    if event is None:
+
+        app.BATTLE_player_pending_action = None
+        app.BATTLE_opponent_pending_action = None
+
+        app.BATTLE_turn_resolution = None
+        app.BATTLE_turn_actions = []
+        app.BATTLE_turn_events = []
+
+        app.BATTLE_turn_event_index = 0
+        app.BATTLE_resolution_ready = False
+        app.BATTLE_current_event = None
+
+        app.BATTLE_animation_phase = None
+
+        app.BATTLE_player_offset_x = 0
+        app.BATTLE_player_offset_y = 0
+
+        app.BATTLE_opponent_offset_x = 0
+        app.BATTLE_opponent_offset_y = 0
+
+        app.BATTLE_flash_alpha = 0
+
+        change_state(
+            BATTLE_PRE_TURN
+        )
+
+        return
+
+    event_type = (
+        event.get(
+            "type"
+        )
+    )
+
+    if event_type == "ACTION_SKIPPED":
+
+        advance_battle_turn_event()
+
+        return
+
+    if event_type == "MOVE_TEXT":
+
+        side = (
+            event.get(
+                "side"
+            )
+        )
+
+        if (
+            side
+            == TEXT_BATTLE_SIDE_1
+        ):
+
+            reveal_battle_opponent_move(
+                event.get(
+                    "pokemon_index"
+                ),
+                event.get(
+                    "move_index"
+                )
+            )
+
+        change_state(
+            BATTLE_MOVE_TEXT
+        )
+
+        return
+
+    if event_type == "MOVE_ANIMATION":
+
+        app.BATTLE_current_event = (
+            event
+        )
+
+        app.BATTLE_event_start_time = 0
+        app.BATTLE_animation_phase = None
+
+        app.BATTLE_player_offset_x = 0
+        app.BATTLE_player_offset_y = 0
+
+        app.BATTLE_opponent_offset_x = 0
+        app.BATTLE_opponent_offset_y = 0
+
+        app.BATTLE_flash_alpha = 0
+
+        change_state(
+            BATTLE_MOVE_ANIMATION
+        )
+
+        return
+
+    if event_type == "DAMAGE":
+
+        app.BATTLE_current_event = (
+            event
+        )
+
+        change_state(
+            BATTLE_DAMAGE
+        )
+
+        return
+
+    if event_type == "SWITCH":
+
+        side = (
+            event.get(
+                "side"
+            )
+        )
+
+        if (
+            side
+            == TEXT_BATTLE_SIDE_1
+        ):
+
+            reveal_battle_opponent_pokemon(
+                event.get(
+                    "to_index"
+                )
+            )
+
+        app.BATTLE_current_event = (
+            event
+        )
+
+        app.BATTLE_event_start_time = 0
+
+        change_state(
+            BATTLE_SWITCH
+        )
+
+        return
+
+    if event_type == "FAINT":
+
+        app.BATTLE_current_event = (
+            event
+        )
+
+        change_state(
+            BATTLE_FAINT
+        )
+
+        return
+
+    if (
+        event_type
+        in (
+            "MISS",
+            "EFFECTIVENESS"
+        )
+    ):
+
+        change_state(
+            BATTLE_RESULT_TEXT
+        )
+
+        return
+
+    if event_type == "TURN_COMPLETE":
+
+        resolution = (
+            app.BATTLE_turn_resolution
+        )
+
+        battle_result = None
+
+        if isinstance(
+            resolution,
+            dict
+        ):
+
+            battle_result = (
+                resolution.get(
+                    "battle_result"
+                )
+            )
+
+        if battle_result is not None:
+
+            change_state(
+                BATTLE_OUTCOME_TEXT
+            )
+
+            return
+
+        advance_battle_turn_event()
+
+        return
+
+    advance_battle_turn_event()
+
+def update_BATTLE_OUTCOME_TEXT():
+
+    update_battle_text()
+
+def update_BATTLE_RESULT_TEXT():
+
+    update_battle_text()
+
+
+def update_BATTLE_MOVE_TEXT():
+
+    update_battle_text()
+
+def resolve_battle_move_events(
+    side,
+    opposing_side,
+    attacker_index,
+    defender_index,
+    move_index,
+    attacker,
+    defender,
+    simulated_hp,
+    unable_to_act_sides
+):
+
+    move = (
+        attacker.moves[
+            move_index
+        ]
+    )
+
+    events = [
+        {
+            "type": "MOVE_TEXT",
+            "side": side,
+            "pokemon_index": attacker_index,
+            "pokemon_name": attacker.nickname,
+            "move_index": move_index,
+            "move_name": move.name
+        }
+    ]
+
+    roll_result = (
+        roll_battle_move_damage(
+            attacker,
+            defender,
+            move
+        )
+    )
+
+    #
+    # A missed move gets only its declaration followed by
+    # the miss dialogue. It does not play an attack animation,
+    # flash the target, animate HP, or show effectiveness.
+    #
+
+    if not roll_result["hit"]:
+
+        events.append(
+            {
+                "type": "MISS",
+                "side": side,
+                "target_side": opposing_side,
+                "pokemon_index": attacker_index,
+                "target_index": defender_index,
+                "move_index": move_index,
+                "move_name": move.name,
+                "accuracy": (
+                    roll_result[
+                        "accuracy"
+                    ]
+                ),
+                "accuracy_roll": (
+                    roll_result[
+                        "accuracy_roll"
+                    ]
+                )
+            }
+        )
+
+        return events
+
+    effectiveness = (
+        combined_effectiveness(
+            move.type,
+            defender.species.types
+        )
+    )
+
+    #
+    # The generic physical or special animation is added only
+    # after the authority has established that the move hit.
+    #
+
+    events.append(
+        {
+            "type": "MOVE_ANIMATION",
+            "side": side,
+            "pokemon_index": attacker_index,
+            "move_index": move_index,
+            "move_name": move.name,
+            "move_type": move.type,
+            "category": move.category,
+            "animation": (
+                get_battle_move_animation(
+                    move
+                )
+            )
+        }
+    )
+
+    hp_before = (
+        simulated_hp[
+            opposing_side
+        ][
+            defender_index
+        ]
+    )
+
+    damage = min(
+        hp_before,
+        roll_result[
+            "damage"
+        ]
+    )
+
+    hp_after = max(
+        0,
+        hp_before
+        - damage
+    )
+
+    simulated_hp[
+        opposing_side
+    ][
+        defender_index
+    ] = hp_after
+
+    #
+    # A type immunity does not animate HP or make the target
+    # flash because no damage was dealt. The effectiveness
+    # dialogue still explains the result.
+    #
+
+    if effectiveness != 0.0:
+
+        events.append(
+            {
+                "type": "DAMAGE",
+                "side": opposing_side,
+                "source_side": side,
+                "pokemon_index": defender_index,
+                "source_index": attacker_index,
+                "move_index": move_index,
+                "move_name": move.name,
+                "amount": damage,
+                "hp_before": hp_before,
+                "hp_after": hp_after,
+                "effectiveness": effectiveness,
+                "damage_roll": (
+                    roll_result[
+                        "damage_roll"
+                    ]
+                ),
+                "accuracy_roll": (
+                    roll_result[
+                        "accuracy_roll"
+                    ]
+                )
+            }
+        )
+
+    if effectiveness != 1.0:
+
+        events.append(
+            {
+                "type": "EFFECTIVENESS",
+                "side": side,
+                "target_side": opposing_side,
+                "pokemon_index": attacker_index,
+                "target_index": defender_index,
+                "move_index": move_index,
+                "move_name": move.name,
+                "effectiveness": effectiveness
+            }
+        )
+
+    if hp_after <= 0:
+
+        unable_to_act_sides.add(
+            opposing_side
+        )
+
+        events.append(
+            {
+                "type": "FAINT",
+                "side": opposing_side,
+                "pokemon_index": defender_index,
+                "pokemon_name": defender.nickname
+            }
+        )
+
+    return events
+
+def update_BATTLE_SWITCH():
+
+    update_battle_text()
+
+    side = (
+        app.BATTLE_switch_side
+    )
+
+    phase = (
+        app.BATTLE_switch_phase
+    )
+
+    if (
+        side
+        not in (
+            TEXT_BATTLE_SIDE_0,
+            TEXT_BATTLE_SIDE_1
+        )
+    ):
+
+        advance_battle_turn_event()
+
+        return
+
+    if phase == "READY":
+
+        return
+
+    current_time = (
+        pygame.time.get_ticks()
+    )
+
+    elapsed_time = (
+        current_time
+        - app.BATTLE_switch_phase_start_time
+    )
+
+    if phase == "PLAYER_OUT":
+
+        progress = min(
+            1.0,
+            elapsed_time
+            / NUM_BATTLE_SWITCH_OUT_DURATION
+        )
+
+        app.BATTLE_player_offset_y = int(
+            64
+            * progress
+        )
+
+        if progress < 1.0:
+
+            return
+
+        team = (
+            get_battle_side_team(
+                side
+            )
+        )
+
+        to_index = (
+            app.BATTLE_switch_to_index
+        )
+
+        if not (
+            0
+            <= to_index
+            < len(
+                team
+            )
+        ):
+
+            advance_battle_turn_event()
+
+            return
+
+        incoming_pokemon = (
+            team[
+                to_index
+            ]
+        )
+
+        app.player_lead = (
+            to_index
+        )
+
+        app.BATTLE_displayed_player_hp = (
+            incoming_pokemon.hp_current
+        )
+
+        app.BATTLE_player_offset_y = 64
+
+        app.BATTLE_switch_phase = (
+            "PLAYER_IN"
+        )
+
+        app.BATTLE_switch_phase_start_time = (
+            current_time
+        )
+
+        return
+
+    if phase == "PLAYER_IN":
+
+        progress = min(
+            1.0,
+            elapsed_time
+            / NUM_BATTLE_SWITCH_IN_DURATION
+        )
+
+        app.BATTLE_player_offset_y = int(
+            64
+            * (
+                1.0
+                - progress
+            )
+        )
+
+        if progress < 1.0:
+
+            return
+
+        app.BATTLE_player_offset_y = 0
+
+        app.BATTLE_switch_phase = (
+            "READY"
+        )
+
+        return
+
+    if phase == "OPPONENT_RECALL_OPEN":
+
+        progress = min(
+            1.0,
+            elapsed_time
+            / NUM_BATTLE_SWITCH_OPPONENT_RECALL_OPEN_DURATION
+        )
+
+        if progress < 0.5:
+
+            app.BATTLE_switch_opponent_ball_row = (
+                NUM_POKEBALL_PARTIAL_ROW
+            )
+
+        else:
+
+            app.BATTLE_switch_opponent_ball_row = (
+                NUM_POKEBALL_OPEN_ROW
+            )
+
+        if progress < 1.0:
+
+            return
+
+        app.BATTLE_switch_phase = (
+            "OPPONENT_RECALL"
+        )
+
+        app.BATTLE_switch_phase_start_time = (
+            current_time
+        )
+
+        return
+
+    if phase == "OPPONENT_RECALL":
+
+        progress = min(
+            1.0,
+            elapsed_time
+            / NUM_BATTLE_SWITCH_OPPONENT_RECALL_DURATION
+        )
+
+        app.BATTLE_switch_opponent_pokemon_alpha = int(
+            255
+            * (
+                1.0
+                - progress
+            )
+        )
+
+        app.BATTLE_switch_opponent_pokemon_scale = max(
+            0.05,
+            1.0
+            - progress
+        )
+
+        if progress < 1.0:
+
+            return
+
+        app.BATTLE_switch_opponent_pokemon_alpha = 0
+        app.BATTLE_switch_opponent_pokemon_scale = 0.05
+
+        app.BATTLE_switch_opponent_ball_visible = False
+
+        team = (
+            get_battle_side_team(
+                side
+            )
+        )
+
+        to_index = (
+            app.BATTLE_switch_to_index
+        )
+
+        if not (
+            0
+            <= to_index
+            < len(
+                team
+            )
+        ):
+
+            advance_battle_turn_event()
+
+            return
+
+        incoming_pokemon = (
+            team[
+                to_index
+            ]
+        )
+
+        app.opponent_lead = (
+            to_index
+        )
+
+        app.BATTLE_displayed_opponent_hp = (
+            incoming_pokemon.hp_current
+        )
+
+        app.BATTLE_switch_opponent_ball_row = (
+            NUM_POKEBALL_CLOSED_ROW
+        )
+
+        app.BATTLE_switch_opponent_ball_y = (
+            Y_BATTLE_SWITCH_OPPONENT_NEW_BALL_START
+        )
+
+        app.BATTLE_switch_opponent_pokemon_alpha = 0
+        app.BATTLE_switch_opponent_pokemon_scale = 0.05
+
+        app.BATTLE_switch_opponent_ball_visible = True
+
+        app.BATTLE_switch_phase = (
+            "OPPONENT_BALL_DROP"
+        )
+
+        app.BATTLE_switch_phase_start_time = (
+            current_time
+        )
+
+        return
+
+    if phase == "OPPONENT_BALL_DROP":
+
+        progress = min(
+            1.0,
+            elapsed_time
+            / NUM_BATTLE_SWITCH_OPPONENT_BALL_DROP_DURATION
+        )
+
+        app.BATTLE_switch_opponent_ball_y = (
+            Y_BATTLE_SWITCH_OPPONENT_NEW_BALL_START
+            +
+            (
+                Y_BATTLE_SWITCH_OPPONENT_NEW_BALL_END
+                - Y_BATTLE_SWITCH_OPPONENT_NEW_BALL_START
+            )
+            * progress
+        )
+
+        if progress < 1.0:
+
+            return
+
+        app.BATTLE_switch_opponent_ball_y = (
+            Y_BATTLE_SWITCH_OPPONENT_NEW_BALL_END
+        )
+
+        app.BATTLE_switch_phase = (
+            "OPPONENT_REVEAL"
+        )
+
+        app.BATTLE_switch_phase_start_time = (
+            current_time
+        )
+
+        return
+
+    if phase == "OPPONENT_REVEAL":
+
+        progress = min(
+            1.0,
+            elapsed_time
+            / NUM_BATTLE_SWITCH_OPPONENT_REVEAL_DURATION
+        )
+
+        if progress < 0.25:
+
+            app.BATTLE_switch_opponent_ball_row = (
+                NUM_POKEBALL_PARTIAL_ROW
+            )
+
+        else:
+
+            app.BATTLE_switch_opponent_ball_row = (
+                NUM_POKEBALL_OPEN_ROW
+            )
+
+        app.BATTLE_switch_opponent_pokemon_alpha = int(
+            255
+            * progress
+        )
+
+        app.BATTLE_switch_opponent_pokemon_scale = max(
+            0.05,
+            progress
+        )
+
+        if progress < 1.0:
+
+            return
+
+        app.BATTLE_switch_opponent_pokemon_alpha = 255
+        app.BATTLE_switch_opponent_pokemon_scale = 1.0
+
+        app.BATTLE_switch_opponent_ball_visible = False
+
+        app.BATTLE_switch_phase = (
+            "READY"
+        )
+
+        return
+
+    advance_battle_turn_event()
+
+def update_BATTLE_MOVE_ANIMATION():
+
+    event = (
+        app.BATTLE_current_event
+    )
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        advance_battle_turn_event()
+
+        return
+
+    current_time = (
+        pygame.time.get_ticks()
+    )
+
+    animation_name = (
+        event.get(
+            "animation"
+        )
+    )
+
+    if (
+        app.BATTLE_event_start_time
+        == 0
+    ):
+
+        app.BATTLE_event_start_time = (
+            current_time
+        )
+
+        if (
+            animation_name
+            == "PHYSICAL_LUNGE"
+        ):
+
+            app.BATTLE_animation_phase = (
+                "LUNGE"
+            )
+
+        elif (
+            animation_name
+            == "SPECIAL_FLASH"
+        ):
+
+            app.BATTLE_animation_phase = (
+                "FLASH"
+            )
+
+            move_type = (
+                event.get(
+                    "move_type",
+                    "Normal"
+                )
+            )
+
+            app.BATTLE_flash_color = (
+                TYPE_COLORS.get(
+                    move_type,
+                    COLOR_WHITE
+                )
+            )
+
+            app.BATTLE_flash_alpha = 180
+
+        else:
+
+            advance_battle_turn_event()
+
+        return
+
+    elapsed_time = (
+        current_time
+        - app.BATTLE_event_start_time
+    )
+
+    if (
+        animation_name
+        == "PHYSICAL_LUNGE"
+    ):
+
+        side = (
+            event.get(
+                "side"
+            )
+        )
+
+        if (
+            app.BATTLE_animation_phase
+            == "LUNGE"
+        ):
+
+            progress = min(
+                1.0,
+                elapsed_time
+                / NUM_BATTLE_PHYSICAL_LUNGE_DURATION
+            )
+
+            if (
+                side
+                == TEXT_BATTLE_SIDE_0
+            ):
+
+                app.BATTLE_player_offset_x = int(
+                    96
+                    * progress
+                )
+
+                app.BATTLE_player_offset_y = int(
+                    -48
+                    * progress
+                )
+
+            elif (
+                side
+                == TEXT_BATTLE_SIDE_1
+            ):
+
+                app.BATTLE_opponent_offset_x = int(
+                    -96
+                    * progress
+                )
+
+                app.BATTLE_opponent_offset_y = int(
+                    48
+                    * progress
+                )
+
+            if progress < 1.0:
+
+                return
+
+            app.BATTLE_animation_phase = (
+                "RETURN"
+            )
+
+            app.BATTLE_event_start_time = (
+                current_time
+            )
+
+            return
+
+        if (
+            app.BATTLE_animation_phase
+            == "RETURN"
+        ):
+
+            progress = min(
+                1.0,
+                elapsed_time
+                / NUM_BATTLE_PHYSICAL_RETURN_DURATION
+            )
+
+            if (
+                side
+                == TEXT_BATTLE_SIDE_0
+            ):
+
+                app.BATTLE_player_offset_x = int(
+                    96
+                    * (
+                        1.0
+                        - progress
+                    )
+                )
+
+                app.BATTLE_player_offset_y = int(
+                    -48
+                    * (
+                        1.0
+                        - progress
+                    )
+                )
+
+            elif (
+                side
+                == TEXT_BATTLE_SIDE_1
+            ):
+
+                app.BATTLE_opponent_offset_x = int(
+                    -96
+                    * (
+                        1.0
+                        - progress
+                    )
+                )
+
+                app.BATTLE_opponent_offset_y = int(
+                    48
+                    * (
+                        1.0
+                        - progress
+                    )
+                )
+
+            if progress < 1.0:
+
+                return
+
+            app.BATTLE_player_offset_x = 0
+            app.BATTLE_player_offset_y = 0
+
+            app.BATTLE_opponent_offset_x = 0
+            app.BATTLE_opponent_offset_y = 0
+
+            app.BATTLE_animation_phase = None
+            app.BATTLE_event_start_time = 0
+
+            advance_battle_turn_event()
+
+            return
+
+        app.BATTLE_player_offset_x = 0
+        app.BATTLE_player_offset_y = 0
+
+        app.BATTLE_opponent_offset_x = 0
+        app.BATTLE_opponent_offset_y = 0
+
+        advance_battle_turn_event()
+
+        return
+
+    if (
+        animation_name
+        == "SPECIAL_FLASH"
+    ):
+
+        progress = min(
+            1.0,
+            elapsed_time
+            / NUM_BATTLE_SPECIAL_FLASH_DURATION
+        )
+
+        app.BATTLE_flash_alpha = int(
+            180
+            * (
+                1.0
+                - progress
+            )
+        )
+
+        if progress < 1.0:
+
+            return
+
+        app.BATTLE_flash_alpha = 0
+        app.BATTLE_animation_phase = None
+        app.BATTLE_event_start_time = 0
+
+        advance_battle_turn_event()
+
+        return
+
+    advance_battle_turn_event()
+
+
+def update_BATTLE_DAMAGE():
+
+    event = (
+        app.BATTLE_current_event
+    )
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        advance_battle_turn_event()
+
+        return
+
+    target_side = (
+        app.BATTLE_damage_target_side
+    )
+
+    if (
+        target_side
+        not in (
+            TEXT_BATTLE_SIDE_0,
+            TEXT_BATTLE_SIDE_1
+        )
+    ):
+
+        advance_battle_turn_event()
+
+        return
+
+    current_time = (
+        pygame.time.get_ticks()
+    )
+
+    elapsed_time = (
+        current_time
+        - app.BATTLE_event_start_time
+    )
+
+    blink_index = (
+        elapsed_time
+        // NUM_BATTLE_DAMAGE_BLINK_INTERVAL
+    )
+
+    app.BATTLE_damage_blink_visible = (
+        blink_index
+        % 2
+        == 0
+    )
+
+    drain_progress = min(
+        1.0,
+        elapsed_time
+        / NUM_BATTLE_DAMAGE_DRAIN_DURATION
+    )
+
+    hp_before = (
+        app.BATTLE_damage_hp_before
+    )
+
+    hp_after = (
+        app.BATTLE_damage_hp_after
+    )
+
+    displayed_hp = round(
+        hp_before
+        +
+        (
+            hp_after
+            - hp_before
+        )
+        * drain_progress
+    )
+
+    displayed_hp = max(
+        hp_after,
+        min(
+            hp_before,
+            displayed_hp
+        )
+    )
+
+    if (
+        target_side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        app.BATTLE_displayed_player_hp = (
+            displayed_hp
+        )
+
+    else:
+
+        app.BATTLE_displayed_opponent_hp = (
+            displayed_hp
+        )
+
+    if drain_progress < 1.0:
+
+        return
+
+    app.BATTLE_damage_blink_visible = True
+
+    if (
+        target_side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        app.BATTLE_displayed_player_hp = (
+            hp_after
+        )
+
+    else:
+
+        app.BATTLE_displayed_opponent_hp = (
+            hp_after
+        )
+
+    if (
+        app.BATTLE_damage_end_hold_start_time
+        == 0
+    ):
+
+        app.BATTLE_damage_end_hold_start_time = (
+            current_time
+        )
+
+        return
+
+    hold_elapsed_time = (
+        current_time
+        - app.BATTLE_damage_end_hold_start_time
+    )
+
+    if (
+        hold_elapsed_time
+        < NUM_BATTLE_DAMAGE_END_HOLD_DURATION
+    ):
+
+        return
+
+    advance_battle_turn_event()
+
+def update_BATTLE_FAINT():
+
+    update_battle_text()
+
+def update_BATTLE_FORCE_SWITCH():
+
+    return
+
+
+def update_BATTLE_AI_FORCE_SWITCH():
+
+    fainted_side = (
+        app.BATTLE_force_switch_side
+    )
+
+    fainted_index = (
+        app.BATTLE_force_switch_fainted_index
+    )
+
+    if (
+        fainted_side
+        != TEXT_BATTLE_SIDE_1
+    ):
+
+        advance_battle_turn_event()
+
+        return
+
+    if is_multiplayer_battle():
+
+        app.BATTLE_waiting_reason = (
+            "FORCED_SWITCH"
+        )
+
+        change_state(
+            BATTLE_WAITING_FOR_OPPONENT
+        )
+
+        return
+
+    replacement_index = (
+        choose_ai_forced_replacement()
+    )
+
+    if replacement_index is None:
+
+        advance_battle_turn_event()
+
+        return
+
+    inserted = (
+        insert_forced_switch_event(
+            side=TEXT_BATTLE_SIDE_1,
+            from_index=fainted_index,
+            to_index=replacement_index
+        )
+    )
+
+    if not inserted:
+
+        advance_battle_turn_event()
+
+        return
+
+    advance_battle_turn_event()
+
+def update_BATTLE_WAITING_FOR_OPPONENT():
+
+    if not is_multiplayer_battle():
+
+        change_state(
+            BATTLE_PRESENT_NEXT_EVENT
+        )
+
+        return
+
+    if (
+        app.connection_socket
+        is None
+    ):
+
+        handle_multiplayer_disconnect()
+
+        return
+
+    for packet in recv_packets():
+
+        packet_type = (
+            packet.get(
+                "type"
+            )
+        )
+
+        if packet_type == "DISCONNECT":
+
+            handle_multiplayer_disconnect()
+
+            return
 
 def update_battle_intro_player_ball():
 
@@ -1505,15 +3560,40 @@ def update_PKMN_INFO():
     )
 
 def update_BATTLE_END():
+
     if is_multiplayer_battle():
+
         return
+
+    battle_outcome = (
+        app.BATTLE_outcome
+    )
+
+    player_won = (
+        battle_outcome
+        == TEXT_BATTLE_SIDE_0
+    )
+
+    player_lost = (
+        battle_outcome
+        == TEXT_BATTLE_SIDE_1
+    )
+
+    battle_was_draw = (
+        battle_outcome
+        == "DRAW"
+    )
+
+    app.battle_result = (
+        battle_outcome
+    )
+
     if (
         app.game_mode
         == "ENDLESS"
     ):
-        if random.choice(
-            [True, False]
-        ):
+
+        if player_won:
 
             app.endless_wins += 1
 
@@ -1524,6 +3604,7 @@ def update_BATTLE_END():
             start_next_endless_battle()
 
             app.player_lead = None
+            app.opponent_lead = None
 
             change_state(
                 TEAM_PREVIEW
@@ -1532,8 +3613,10 @@ def update_BATTLE_END():
         else:
 
             app.endless_active = False
-
             app.endless_wins = 0
+
+            app.player_lead = None
+            app.opponent_lead = None
 
             change_state(
                 SINGLE_MENU
@@ -1546,83 +3629,106 @@ def update_BATTLE_END():
         == "TOURNAMENT"
     ):
 
-        if random.choice(
-            [True, False]
+        if not player_won:
+
+            app.tournament_active = False
+
+            app.player_lead = None
+            app.opponent_lead = None
+
+            change_state(
+                SINGLE_MENU
+            )
+
+            return
+
+        app.tournament_round += 1
+
+        app.player_lead = None
+        app.opponent_lead = None
+
+        if (
+            app.tournament_round
+            == 1
         ):
 
-            app.tournament_round += 1
-            app.player_lead = None
+            app.tournament_semifinals = [
 
-            if (
-                app.tournament_round
-                == 1
-            ):
+                "PLAYER",
 
-                app.tournament_semifinals = [
-
-                    "PLAYER",
-
-                    random.choice(
-                        [
-                            app.tournament_quarterfinals[2],
-                            app.tournament_quarterfinals[3]
+                random.choice(
+                    [
+                        app.tournament_quarterfinals[
+                            2
+                        ],
+                        app.tournament_quarterfinals[
+                            3
                         ]
-                    ),
+                    ]
+                ),
 
-                    random.choice(
-                        [
-                            app.tournament_quarterfinals[4],
-                            app.tournament_quarterfinals[5]
+                random.choice(
+                    [
+                        app.tournament_quarterfinals[
+                            4
+                        ],
+                        app.tournament_quarterfinals[
+                            5
                         ]
-                    ),
+                    ]
+                ),
 
-                    random.choice(
-                        [
-                            app.tournament_quarterfinals[6],
-                            app.tournament_quarterfinals[7]
+                random.choice(
+                    [
+                        app.tournament_quarterfinals[
+                            6
+                        ],
+                        app.tournament_quarterfinals[
+                            7
                         ]
-                    )
-
-                ]
-
-            elif (
-                app.tournament_round
-                == 2
-            ):
-
-                app.tournament_finals = [
-
-                    "PLAYER",
-
-                    random.choice(
-                        [
-                            app.tournament_semifinals[2],
-                            app.tournament_semifinals[3]
-                        ]
-                    )
-
-                ]
-
-            elif (
-                app.tournament_round
-                >= 3
-            ):
-
-                    save_title()
-
-                    app.tournament_active = False
-
-                    change_state(
-                        SINGLE_MENU
-                    )
-
-                    return
+                    ]
+                )
+            ]
 
             change_state(
                 SINGLE_BRACKET
             )
 
-        else:
+            return
+
+        if (
+            app.tournament_round
+            == 2
+        ):
+
+            app.tournament_finals = [
+
+                "PLAYER",
+
+                random.choice(
+                    [
+                        app.tournament_semifinals[
+                            2
+                        ],
+                        app.tournament_semifinals[
+                            3
+                        ]
+                    ]
+                )
+            ]
+
+            change_state(
+                SINGLE_BRACKET
+            )
+
+            return
+
+        if (
+            app.tournament_round
+            >= 3
+        ):
+
+            save_title()
 
             app.tournament_active = False
 
@@ -1630,16 +3736,14 @@ def update_BATTLE_END():
                 SINGLE_MENU
             )
 
-        return
+            return
 
     if (
         app.game_mode
         == "DEFEND_GYM"
     ):
 
-        if random.choice(
-            [True, False]
-        ):
+        if player_won:
 
             gym_progress = (
                 ensure_gym_progress()
@@ -1656,6 +3760,7 @@ def update_BATTLE_END():
             )
 
         app.player_lead = None
+        app.opponent_lead = None
 
         change_state(
             SINGLE_DEFEND_GYM
@@ -1669,21 +3774,31 @@ def update_BATTLE_END():
         and
         app.selected_trainer_data
         is not None
+        and
+        player_won
     ):
+
         trainer_name = (
             app.selected_trainer_data[
                 "name"
             ]
         )
+
         if (
             trainer_name
             not in
             get_trainer_defeats()
         ):
+
             save_trainer_defeat(
                 trainer_name
             )
+
+    app.player_lead = None
+    app.opponent_lead = None
+
     app.restore_single_menu_trainer = True
+
     change_state(
         SINGLE_MENU_TRAINER
     )

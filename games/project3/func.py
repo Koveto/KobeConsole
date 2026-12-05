@@ -2,6 +2,1703 @@ from constants import *
 from pkmn_species import *
 from pkmn_move import *
 
+def choose_ai_forced_replacement():
+
+    opponent_team = (
+        app.opponent_team
+        or []
+    )
+
+    player_pokemon = (
+        get_active_player_pokemon()
+    )
+
+    if player_pokemon is None:
+
+        return None
+
+    replacement_choices = []
+
+    for pokemon_index, candidate in enumerate(
+        opponent_team
+    ):
+
+        if candidate.is_fainted():
+
+            continue
+
+        replacement_choices.append(
+            {
+                "index": pokemon_index,
+                "weight": (
+                    evaluate_ai_switch_candidate(
+                        candidate,
+                        player_pokemon
+                    )
+                )
+            }
+        )
+
+    if len(
+        replacement_choices
+    ) == 0:
+
+        return None
+
+    selected_index = (
+        choose_weighted_ai_index(
+            replacement_choices
+        )
+    )
+
+    if selected_index is None:
+
+        selected_index = (
+            replacement_choices[
+                0
+            ][
+                "index"
+            ]
+        )
+
+    return selected_index
+
+def insert_forced_switch_event(
+    side,
+    from_index,
+    to_index
+):
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    if not (
+        0
+        <= from_index
+        < len(
+            team
+        )
+        and
+        0
+        <= to_index
+        < len(
+            team
+        )
+    ):
+
+        return False
+
+    switch_event = {
+        "type": "SWITCH",
+        "side": side,
+        "from_index": from_index,
+        "to_index": to_index,
+        "pokemon_name": (
+            team[
+                to_index
+            ].nickname
+        ),
+        "forced": True
+    }
+
+    insert_index = (
+        app.BATTLE_turn_event_index
+        + 1
+    )
+
+    app.BATTLE_turn_events.insert(
+        insert_index,
+        switch_event
+    )
+
+    if (
+        isinstance(
+            app.BATTLE_turn_resolution,
+            dict
+        )
+    ):
+
+        app.BATTLE_turn_resolution[
+            "events"
+        ] = (
+            app.BATTLE_turn_events
+        )
+
+    return True
+
+def choose_ai_battle_action():
+
+    opponent_team = (
+        app.opponent_team
+        or []
+    )
+
+    player_team = (
+        app.player_team
+        or []
+    )
+
+    opponent_lead = (
+        app.opponent_lead
+    )
+
+    if opponent_lead is None:
+
+        opponent_lead = 0
+
+    player_lead = (
+        app.player_lead
+    )
+
+    if player_lead is None:
+
+        player_lead = 0
+
+    if not (
+        0
+        <= opponent_lead
+        < len(
+            opponent_team
+        )
+    ):
+
+        return None
+
+    if not (
+        0
+        <= player_lead
+        < len(
+            player_team
+        )
+    ):
+
+        return None
+
+    opponent_pokemon = (
+        opponent_team[
+            opponent_lead
+        ]
+    )
+
+    player_pokemon = (
+        player_team[
+            player_lead
+        ]
+    )
+
+    moves = (
+        opponent_pokemon.moves[
+            :4
+        ]
+    )
+
+    if len(
+        moves
+    ) == 0:
+
+        return None
+
+    move_choices = []
+
+    for move_index, move in enumerate(
+        moves
+    ):
+
+        evaluation = (
+            get_ai_move_evaluation(
+                opponent_pokemon,
+                player_pokemon,
+                move
+            )
+        )
+
+        move_choices.append(
+            {
+                "index": move_index,
+                "weight": (
+                    evaluation[
+                        "weight"
+                    ]
+                ),
+                "evaluation": evaluation
+            }
+        )
+
+    best_move_choice = max(
+        move_choices,
+        key=lambda choice: (
+            choice[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+    )
+
+    best_move_evaluation = (
+        best_move_choice[
+            "evaluation"
+        ]
+    )
+
+    player_threat = (
+        get_ai_best_damage_evaluation(
+            player_pokemon,
+            opponent_pokemon
+        )
+    )
+
+    if player_threat is None:
+
+        player_threat_evaluation = {
+            "expected_percent": 0.0,
+            "possible_ko": False,
+            "guaranteed_ko": False
+        }
+
+    else:
+
+        player_threat_evaluation = (
+            player_threat[
+                "evaluation"
+            ]
+        )
+
+    switch_candidates = []
+
+    for pokemon_index, candidate in enumerate(
+        opponent_team
+    ):
+
+        if (
+            pokemon_index
+            == opponent_lead
+            or
+            candidate.is_fainted()
+        ):
+
+            continue
+
+        candidate_evaluation = (
+            get_ai_switch_candidate_evaluation(
+                candidate,
+                player_pokemon
+            )
+        )
+
+        switch_candidates.append(
+            {
+                "index": pokemon_index,
+                "weight": (
+                    candidate_evaluation[
+                        "weight"
+                    ]
+                ),
+                "possible_ko": (
+                    candidate_evaluation[
+                        "possible_ko"
+                    ]
+                ),
+                "guaranteed_ko": (
+                    candidate_evaluation[
+                        "guaranteed_ko"
+                    ]
+                ),
+                "expected_hp_after": (
+                    candidate_evaluation[
+                        "expected_hp_after"
+                    ]
+                ),
+                "expected_incoming_percent": (
+                    candidate_evaluation[
+                        "expected_incoming_percent"
+                    ]
+                ),
+                "expected_damage_percent": (
+                    candidate_evaluation[
+                        "expected_damage_percent"
+                    ]
+                )
+            }
+        )
+
+    #
+    # If at least one candidate is not guaranteed to faint from
+    # the anticipated incoming attack, exclude guaranteed losses.
+    #
+
+    non_losing_candidates = [
+        candidate
+        for candidate
+        in switch_candidates
+        if not candidate[
+            "guaranteed_ko"
+        ]
+    ]
+
+    if len(
+        non_losing_candidates
+    ) > 0:
+
+        switch_candidates = (
+            non_losing_candidates
+        )
+
+    #
+    # If at least one candidate is expected to survive on average,
+    # exclude candidates whose expected remaining HP is zero or less.
+    #
+
+    expected_survivors = [
+        candidate
+        for candidate
+        in switch_candidates
+        if (
+            candidate[
+                "expected_hp_after"
+            ]
+            > 0.0
+        )
+    ]
+
+    if len(
+        expected_survivors
+    ) > 0:
+
+        switch_candidates = (
+            expected_survivors
+        )
+
+    if opponent_pokemon.hp_max <= 0:
+
+        opponent_hp_percent = 0.0
+
+    else:
+
+        opponent_hp_percent = (
+            opponent_pokemon.hp_current
+            / opponent_pokemon.hp_max
+            * 100
+        )
+
+    switch_probability = 0.03
+
+    if (
+        best_move_evaluation[
+            "expected_percent"
+        ]
+        < 15.0
+    ):
+
+        switch_probability += 0.18
+
+    if (
+        best_move_evaluation[
+            "expected_percent"
+        ]
+        < 8.0
+    ):
+
+        switch_probability += 0.12
+
+    if (
+        opponent_pokemon.speed
+        <
+        player_pokemon.speed
+    ):
+
+        switch_probability += 0.08
+
+    #
+    # A healthy Pokemon threatened with a knockout may preserve
+    # itself by switching. At critically low HP, however, switching
+    # is discouraged because allowing the active Pokemon to faint
+    # can give the trainer a free replacement without exposing a
+    # healthy teammate to switch-in damage.
+    #
+
+    if opponent_hp_percent > 50.0:
+
+        if (
+            player_threat_evaluation[
+                "possible_ko"
+            ]
+        ):
+
+            switch_probability += 0.20
+
+        if (
+            player_threat_evaluation[
+                "guaranteed_ko"
+            ]
+        ):
+
+            switch_probability += 0.15
+
+    elif opponent_hp_percent > 25.0:
+
+        if (
+            player_threat_evaluation[
+                "possible_ko"
+            ]
+        ):
+
+            switch_probability += 0.10
+
+        if (
+            player_threat_evaluation[
+                "guaranteed_ko"
+            ]
+        ):
+
+            switch_probability += 0.08
+
+    else:
+
+        switch_probability *= 0.45
+
+        if (
+            player_threat_evaluation[
+                "possible_ko"
+            ]
+        ):
+
+            switch_probability *= 0.45
+
+        if (
+            player_threat_evaluation[
+                "guaranteed_ko"
+            ]
+        ):
+
+            switch_probability *= 0.35
+
+    if opponent_hp_percent <= 10.0:
+
+        switch_probability *= 0.35
+
+    #
+    # If the AI can knock out the player, attacking is usually
+    # preferable to switching.
+    #
+
+    if (
+        best_move_evaluation[
+            "guaranteed_ko"
+        ]
+    ):
+
+        switch_probability *= 0.15
+
+    elif (
+        best_move_evaluation[
+            "possible_ko"
+        ]
+    ):
+
+        switch_probability *= 0.50
+
+    if len(
+        switch_candidates
+    ) == 0:
+
+        switch_probability = 0.0
+
+    switch_probability = max(
+        0.0,
+        min(
+            0.60,
+            switch_probability
+        )
+    )
+
+    if (
+        switch_probability > 0.0
+        and
+        random.random()
+        < switch_probability
+    ):
+
+        switch_index = (
+            choose_weighted_ai_index(
+                switch_candidates
+            )
+        )
+
+        if switch_index is not None:
+
+            return {
+                "type": "SWITCH",
+                "pokemon_index": switch_index
+            }
+
+    selected_move_index = (
+        choose_weighted_ai_index(
+            move_choices
+        )
+    )
+
+    if selected_move_index is None:
+
+        selected_move_index = (
+            best_move_choice[
+                "index"
+            ]
+        )
+
+    return {
+        "type": "MOVE",
+        "pokemon_index": opponent_lead,
+        "move_index": selected_move_index
+    }
+
+def get_ai_move_evaluation(
+    attacker,
+    defender,
+    move,
+    defender_hp=None
+):
+
+    if (
+        attacker is None
+        or
+        defender is None
+        or
+        move is None
+    ):
+
+        return {
+            "min_percent": 0.0,
+            "max_percent": 0.0,
+            "average_percent": 0.0,
+            "expected_percent": 0.0,
+            "accuracy": 0,
+            "possible_ko": False,
+            "guaranteed_ko": False,
+            "weight": 0.0
+        }
+
+    try:
+
+        (
+            min_percent,
+            max_percent
+        ) = (
+            calculate_damage_percent_range(
+                attacker,
+                defender,
+                move
+            )
+        )
+
+    except Exception:
+
+        min_percent = 0.0
+        max_percent = 0.0
+
+    try:
+
+        accuracy = int(
+            move.accuracy
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        accuracy = 100
+
+    accuracy = max(
+        0,
+        min(
+            100,
+            accuracy
+        )
+    )
+
+    accuracy_multiplier = (
+        accuracy
+        / 100
+    )
+
+    average_percent = (
+        (
+            min_percent
+            + max_percent
+        )
+        / 2
+    )
+
+    expected_percent = (
+        average_percent
+        * accuracy_multiplier
+    )
+
+    if defender_hp is None:
+
+        defender_hp = (
+            defender.hp_current
+        )
+
+    if defender.hp_max <= 0:
+
+        remaining_hp_percent = 0.0
+
+    else:
+
+        remaining_hp_percent = (
+            defender_hp
+            / defender.hp_max
+            * 100
+        )
+
+    possible_ko = (
+        max_percent
+        >= remaining_hp_percent
+    )
+
+    guaranteed_ko = (
+        min_percent
+        >= remaining_hp_percent
+    )
+
+    weight = max(
+        0.1,
+        expected_percent
+    )
+
+    if possible_ko:
+
+        weight *= 1.5
+
+    if guaranteed_ko:
+
+        weight *= 1.75
+
+    if accuracy >= 100:
+
+        weight *= 1.05
+
+    return {
+        "min_percent": min_percent,
+        "max_percent": max_percent,
+        "average_percent": average_percent,
+        "expected_percent": expected_percent,
+        "accuracy": accuracy,
+        "possible_ko": possible_ko,
+        "guaranteed_ko": guaranteed_ko,
+        "weight": weight
+    }
+
+def get_ai_best_damage_evaluation(
+    attacker,
+    defender
+):
+
+    if (
+        attacker is None
+        or
+        defender is None
+    ):
+
+        return None
+
+    moves = (
+        attacker.moves[
+            :4
+        ]
+    )
+
+    if len(
+        moves
+    ) == 0:
+
+        return None
+
+    best_evaluation = None
+    best_move_index = None
+
+    for move_index, move in enumerate(
+        moves
+    ):
+
+        evaluation = (
+            get_ai_move_evaluation(
+                attacker,
+                defender,
+                move
+            )
+        )
+
+        if (
+            best_evaluation is None
+            or
+            evaluation[
+                "expected_percent"
+            ]
+            >
+            best_evaluation[
+                "expected_percent"
+            ]
+        ):
+
+            best_evaluation = (
+                evaluation
+            )
+
+            best_move_index = (
+                move_index
+            )
+
+    if best_evaluation is None:
+
+        return None
+
+    return {
+        "move_index": best_move_index,
+        "evaluation": best_evaluation
+    }
+
+def choose_weighted_ai_index(
+    weighted_items
+):
+
+    if len(
+        weighted_items
+    ) == 0:
+
+        return None
+
+    total_weight = sum(
+        max(
+            0.0,
+            item[
+                "weight"
+            ]
+        )
+        for item
+        in weighted_items
+    )
+
+    if total_weight <= 0:
+
+        return random.choice(
+            weighted_items
+        )[
+            "index"
+        ]
+
+    roll = (
+        random.random()
+        * total_weight
+    )
+
+    running_weight = 0.0
+
+    for item in weighted_items:
+
+        running_weight += max(
+            0.0,
+            item[
+                "weight"
+            ]
+        )
+
+        if roll <= running_weight:
+
+            return (
+                item[
+                    "index"
+                ]
+            )
+
+    return (
+        weighted_items[
+            -1
+        ][
+            "index"
+        ]
+    )
+
+def heal_battle_team(
+    team
+):
+
+    if team is None:
+
+        return
+
+    for pokemon in team:
+
+        if pokemon is None:
+
+            continue
+
+        pokemon.hp_current = (
+            pokemon.hp_max
+        )
+
+def reset_battle_revealed_information():
+
+    app.BATTLE_revealed_opponent_indices = (
+        set()
+    )
+
+    app.BATTLE_revealed_opponent_moves = {}
+
+
+def reveal_battle_opponent_pokemon(
+    pokemon_index
+):
+
+    opponent_team = (
+        app.opponent_team
+        or []
+    )
+
+    try:
+
+        pokemon_index = int(
+            pokemon_index
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return False
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            opponent_team
+        )
+    ):
+
+        return False
+
+    app.BATTLE_revealed_opponent_indices.add(
+        pokemon_index
+    )
+
+    if (
+        pokemon_index
+        not in app.BATTLE_revealed_opponent_moves
+    ):
+
+        app.BATTLE_revealed_opponent_moves[
+            pokemon_index
+        ] = set()
+
+    return True
+
+
+def reveal_battle_opponent_move(
+    pokemon_index,
+    move_index
+):
+
+    opponent_team = (
+        app.opponent_team
+        or []
+    )
+
+    try:
+
+        pokemon_index = int(
+            pokemon_index
+        )
+
+        move_index = int(
+            move_index
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return False
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            opponent_team
+        )
+    ):
+
+        return False
+
+    pokemon = (
+        opponent_team[
+            pokemon_index
+        ]
+    )
+
+    if not (
+        0
+        <= move_index
+        < len(
+            pokemon.moves
+        )
+    ):
+
+        return False
+
+    reveal_battle_opponent_pokemon(
+        pokemon_index
+    )
+
+    app.BATTLE_revealed_opponent_moves[
+        pokemon_index
+    ].add(
+        move_index
+    )
+
+    return True
+
+
+def is_battle_opponent_pokemon_revealed(
+    pokemon_index
+):
+
+    if app.option_omniscient:
+
+        return True
+
+    try:
+
+        pokemon_index = int(
+            pokemon_index
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return False
+
+    return (
+        pokemon_index
+        in app.BATTLE_revealed_opponent_indices
+    )
+
+
+def get_revealed_battle_opponent_copy(
+    pokemon_index
+):
+
+    opponent_team = (
+        app.opponent_team
+        or []
+    )
+
+    try:
+
+        pokemon_index = int(
+            pokemon_index
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return None
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            opponent_team
+        )
+    ):
+
+        return None
+
+    if not (
+        is_battle_opponent_pokemon_revealed(
+            pokemon_index
+        )
+    ):
+
+        return None
+
+    source_pokemon = (
+        opponent_team[
+            pokemon_index
+        ]
+    )
+
+    try:
+
+        pokemon_data = (
+            source_pokemon.to_dict()
+        )
+
+        pokemon_copy = (
+            source_pokemon.__class__.from_dict(
+                pokemon_data
+            )
+        )
+
+    except (
+        AttributeError,
+        KeyError,
+        TypeError,
+        ValueError
+    ):
+
+        return None
+
+    if app.option_omniscient:
+
+        return pokemon_copy
+
+    revealed_move_indices = (
+        app.BATTLE_revealed_opponent_moves.get(
+            pokemon_index,
+            set()
+        )
+    )
+
+    pokemon_copy.moves = [
+        move
+        for move_index, move
+        in enumerate(
+            pokemon_copy.moves
+        )
+        if (
+            move_index
+            in revealed_move_indices
+        )
+    ]
+
+    return pokemon_copy
+
+def evaluate_ai_switch_candidate(
+    candidate,
+    player_pokemon
+):
+
+    candidate_attack = (
+        get_ai_best_damage_evaluation(
+            candidate,
+            player_pokemon
+        )
+    )
+
+    player_attack = (
+        get_ai_best_damage_evaluation(
+            player_pokemon,
+            candidate
+        )
+    )
+
+    if candidate_attack is None:
+
+        candidate_damage = 0.0
+
+    else:
+
+        candidate_damage = (
+            candidate_attack[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+    if player_attack is None:
+
+        incoming_damage = 0.0
+
+    else:
+
+        incoming_damage = (
+            player_attack[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+    if candidate.hp_max <= 0:
+
+        remaining_hp_percent = 0.0
+
+    else:
+
+        remaining_hp_percent = (
+            candidate.hp_current
+            / candidate.hp_max
+            * 100
+        )
+
+    survival_margin = max(
+        0.0,
+        remaining_hp_percent
+        - incoming_damage
+    )
+
+    speed_bonus = 0.0
+
+    if (
+        candidate.speed
+        >
+        player_pokemon.speed
+    ):
+
+        speed_bonus = 12.0
+
+    score = (
+        candidate_damage
+        + survival_margin
+        * 0.45
+        + remaining_hp_percent
+        * 0.15
+        + speed_bonus
+    )
+
+    if (
+        player_attack is not None
+        and
+        player_attack[
+            "evaluation"
+        ][
+            "guaranteed_ko"
+        ]
+    ):
+
+        score *= 0.35
+
+    elif (
+        player_attack is not None
+        and
+        player_attack[
+            "evaluation"
+        ][
+            "possible_ko"
+        ]
+    ):
+
+        score *= 0.65
+
+    return max(
+        0.1,
+        score
+    )
+
+def get_battle_replacement_indices(
+    side
+):
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    replacement_indices = []
+
+    for pokemon_index, pokemon in enumerate(
+        team
+    ):
+
+        if pokemon.is_fainted():
+
+            continue
+
+        replacement_indices.append(
+            pokemon_index
+        )
+
+    return replacement_indices
+
+def get_battle_side_active_pokemon(
+    side
+):
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        team = (
+            app.player_team
+            or []
+        )
+
+        lead_index = (
+            app.player_lead
+        )
+
+    elif (
+        side
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        team = (
+            app.opponent_team
+            or []
+        )
+
+        lead_index = (
+            app.opponent_lead
+        )
+
+    else:
+
+        return None
+
+    if lead_index is None:
+
+        lead_index = 0
+
+    if not (
+        0
+        <= lead_index
+        < len(
+            team
+        )
+    ):
+
+        return None
+
+    return (
+        team[
+            lead_index
+        ]
+    )
+
+def normalize_battle_action(
+    side,
+    action
+):
+
+    if not isinstance(
+        action,
+        dict
+    ):
+
+        return None
+
+    action_type = (
+        action.get(
+            "type"
+        )
+    )
+
+    if action_type == "MOVE":
+
+        try:
+
+            pokemon_index = int(
+                action.get(
+                    "pokemon_index"
+                )
+            )
+
+            move_index = int(
+                action.get(
+                    "move_index"
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            return None
+
+        if (
+            side
+            == TEXT_BATTLE_SIDE_0
+        ):
+
+            team = (
+                app.player_team
+                or []
+            )
+
+        else:
+
+            team = (
+                app.opponent_team
+                or []
+            )
+
+        if not (
+            0
+            <= pokemon_index
+            < len(
+                team
+            )
+        ):
+
+            return None
+
+        pokemon = (
+            team[
+                pokemon_index
+            ]
+        )
+
+        if not (
+            0
+            <= move_index
+            < len(
+                pokemon.moves
+            )
+        ):
+
+            return None
+
+        return {
+            "type": "MOVE",
+            "pokemon_index": pokemon_index,
+            "move_index": move_index
+        }
+
+    if action_type == "SWITCH":
+
+        try:
+
+            pokemon_index = int(
+                action.get(
+                    "pokemon_index"
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            return None
+
+        if (
+            side
+            == TEXT_BATTLE_SIDE_0
+        ):
+
+            team = (
+                app.player_team
+                or []
+            )
+
+            active_index = (
+                app.player_lead
+            )
+
+        else:
+
+            team = (
+                app.opponent_team
+                or []
+            )
+
+            active_index = (
+                app.opponent_lead
+            )
+
+        if not (
+            0
+            <= pokemon_index
+            < len(
+                team
+            )
+        ):
+
+            return None
+
+        selected_pokemon = (
+            team[
+                pokemon_index
+            ]
+        )
+
+        if (
+            pokemon_index
+            == active_index
+            or
+            selected_pokemon.is_fainted()
+        ):
+
+            return None
+
+        return {
+            "type": "SWITCH",
+            "pokemon_index": pokemon_index
+        }
+
+    return None
+
+def get_battle_action_order_speed(
+    side
+):
+
+    pokemon = (
+        get_battle_side_active_pokemon(
+            side
+        )
+    )
+
+    if pokemon is None:
+
+        return 0
+
+    return (
+        pokemon.speed
+    )
+
+def order_battle_turn_actions(
+    side_0_action,
+    side_1_action
+):
+
+    actions = [
+        {
+            "side": TEXT_BATTLE_SIDE_0,
+            "action": side_0_action
+        },
+        {
+            "side": TEXT_BATTLE_SIDE_1,
+            "action": side_1_action
+        }
+    ]
+
+    side_0_is_switch = (
+        side_0_action["type"]
+        == "SWITCH"
+    )
+
+    side_1_is_switch = (
+        side_1_action["type"]
+        == "SWITCH"
+    )
+
+    if (
+        side_0_is_switch
+        and
+        not side_1_is_switch
+    ):
+
+        return [
+            actions[0],
+            actions[1]
+        ]
+
+    if (
+        side_1_is_switch
+        and
+        not side_0_is_switch
+    ):
+
+        return [
+            actions[1],
+            actions[0]
+        ]
+
+    side_0_speed = (
+        get_battle_action_order_speed(
+            TEXT_BATTLE_SIDE_0
+        )
+    )
+
+    side_1_speed = (
+        get_battle_action_order_speed(
+            TEXT_BATTLE_SIDE_1
+        )
+    )
+
+    if side_0_speed > side_1_speed:
+
+        return [
+            actions[0],
+            actions[1]
+        ]
+
+    if side_1_speed > side_0_speed:
+
+        return [
+            actions[1],
+            actions[0]
+        ]
+
+    random.shuffle(
+        actions
+    )
+
+    return actions
+
+def build_battle_turn_resolution(
+    side_0_action,
+    side_1_action
+):
+
+    normalized_side_0_action = (
+        normalize_battle_action(
+            TEXT_BATTLE_SIDE_0,
+            side_0_action
+        )
+    )
+
+    normalized_side_1_action = (
+        normalize_battle_action(
+            TEXT_BATTLE_SIDE_1,
+            side_1_action
+        )
+    )
+
+    if (
+        normalized_side_0_action
+        is None
+        or
+        normalized_side_1_action
+        is None
+    ):
+
+        return None
+
+    ordered_actions = (
+        order_battle_turn_actions(
+            normalized_side_0_action,
+            normalized_side_1_action
+        )
+    )
+
+    return {
+        "version": 1,
+        "actions": {
+            TEXT_BATTLE_SIDE_0: (
+                normalized_side_0_action
+            ),
+            TEXT_BATTLE_SIDE_1: (
+                normalized_side_1_action
+            )
+        },
+        "ordered_actions": (
+            ordered_actions
+        ),
+        "events": [],
+        "battle_result": None,
+        "complete": False
+    }
+
+def get_active_player_pokemon():
+
+    player_team = (
+        app.player_team
+        or []
+    )
+
+    player_lead = (
+        app.player_lead
+    )
+
+    if player_lead is None:
+
+        player_lead = 0
+
+    if not (
+        0
+        <= player_lead
+        < len(
+            player_team
+        )
+    ):
+
+        return None
+
+    return (
+        player_team[
+            player_lead
+        ]
+    )
+
+def get_active_opponent_pokemon():
+
+    opponent_team = (
+        app.opponent_team
+        or []
+    )
+
+    opponent_lead = (
+        app.opponent_lead
+    )
+
+    if opponent_lead is None:
+
+        opponent_lead = 0
+
+    if not (
+        0
+        <= opponent_lead
+        < len(
+            opponent_team
+        )
+    ):
+
+        return None
+
+    return (
+        opponent_team[
+            opponent_lead
+        ]
+    )
+
+def battle_side_has_available_pokemon(
+    side
+):
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    return any(
+        not pokemon.is_fainted()
+        for pokemon
+        in team
+    )
+
+def get_battle_side_team(
+    side
+):
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        return (
+            app.player_team
+            or []
+        )
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        return (
+            app.opponent_team
+            or []
+        )
+
+    return []
+
 def get_selected_battle_trainer():
 
     trainer = (
@@ -374,6 +2071,144 @@ def get_affinities(pokemon):
             attacking_type
         ] = multiplier
     return affinities
+
+def get_ai_switch_candidate_evaluation(
+    candidate,
+    player_pokemon
+):
+
+    candidate_attack = (
+        get_ai_best_damage_evaluation(
+            candidate,
+            player_pokemon
+        )
+    )
+
+    player_attack = (
+        get_ai_best_damage_evaluation(
+            player_pokemon,
+            candidate
+        )
+    )
+
+    if candidate_attack is None:
+
+        candidate_damage = 0.0
+
+    else:
+
+        candidate_damage = (
+            candidate_attack[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+    if player_attack is None:
+
+        incoming_expected_percent = 0.0
+        incoming_possible_ko = False
+        incoming_guaranteed_ko = False
+
+    else:
+
+        incoming_evaluation = (
+            player_attack[
+                "evaluation"
+            ]
+        )
+
+        incoming_expected_percent = (
+            incoming_evaluation[
+                "expected_percent"
+            ]
+        )
+
+        incoming_possible_ko = (
+            incoming_evaluation[
+                "possible_ko"
+            ]
+        )
+
+        incoming_guaranteed_ko = (
+            incoming_evaluation[
+                "guaranteed_ko"
+            ]
+        )
+
+    if candidate.hp_max <= 0:
+
+        remaining_hp_percent = 0.0
+
+    else:
+
+        remaining_hp_percent = (
+            candidate.hp_current
+            / candidate.hp_max
+            * 100
+        )
+
+    expected_hp_after = (
+        remaining_hp_percent
+        - incoming_expected_percent
+    )
+
+    survival_margin = max(
+        0.0,
+        expected_hp_after
+    )
+
+    if (
+        candidate.speed
+        >
+        player_pokemon.speed
+    ):
+
+        speed_bonus = 12.0
+
+    else:
+
+        speed_bonus = 0.0
+
+    score = (
+        candidate_damage
+        + survival_margin
+        * 0.75
+        + remaining_hp_percent
+        * 0.10
+        + speed_bonus
+    )
+
+    if incoming_guaranteed_ko:
+
+        score *= 0.05
+
+    elif incoming_possible_ko:
+
+        score *= 0.35
+
+    return {
+        "weight": max(
+            0.01,
+            score
+        ),
+        "possible_ko": (
+            incoming_possible_ko
+        ),
+        "guaranteed_ko": (
+            incoming_guaranteed_ko
+        ),
+        "expected_incoming_percent": (
+            incoming_expected_percent
+        ),
+        "expected_hp_after": (
+            expected_hp_after
+        ),
+        "expected_damage_percent": (
+            candidate_damage
+        )
+    }
 
 def disconnect():
 

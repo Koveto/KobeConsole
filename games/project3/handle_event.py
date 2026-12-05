@@ -53,9 +53,21 @@ def handle_event(
             event
         )
 
+    elif app.state == BATTLE_FAINT:
+
+        handle_event_BATTLE_FAINT(
+            event
+        )
+
     elif app.state == BATTLE_START:
 
         handle_event_BATTLE_START(
+            event
+        )
+
+    elif app.state == BATTLE_FORCE_SWITCH:
+
+        handle_event_BATTLE_FORCE_SWITCH(
             event
         )
 
@@ -171,6 +183,201 @@ def handle_event(
         handle_event_BATTLE_CALCULATOR_SELECT(
             event
         )
+
+    elif app.state == BATTLE_SWITCH:
+
+        handle_event_BATTLE_SWITCH(
+            event
+        )
+
+    elif app.state == BATTLE_MOVE_TEXT:
+
+        handle_event_BATTLE_MOVE_TEXT(
+            event
+        )
+
+    elif app.state == BATTLE_RESULT_TEXT:
+
+        handle_event_BATTLE_RESULT_TEXT(
+            event
+        )
+
+    elif app.state == BATTLE_OUTCOME_TEXT:
+
+        handle_event_BATTLE_OUTCOME_TEXT(
+            event
+        )
+
+def handle_event_BATTLE_OUTCOME_TEXT(
+    event
+):
+
+    if (
+        skip_current_battle_text(
+            event
+        )
+    ):
+
+        return
+
+    if not (
+        app.BATTLE_text_complete
+    ):
+
+        return
+
+    if not (
+        is_confirm(
+            event
+        )
+    ):
+
+        return
+
+    if not is_multiplayer_battle():
+
+        change_state(
+            BATTLE_END
+        )
+
+        return
+
+    change_state(
+        BATTLE_END
+    )
+
+def handle_event_BATTLE_RESULT_TEXT(
+    event
+):
+
+    if (
+        skip_current_battle_text(
+            event
+        )
+    ):
+
+        return
+
+    if not (
+        app.BATTLE_text_complete
+    ):
+
+        return
+
+    if not (
+        is_confirm(
+            event
+        )
+    ):
+
+        return
+
+    advance_battle_turn_event()
+
+def handle_event_BATTLE_FORCE_SWITCH(
+    event
+):
+
+    replacement_indices = (
+        get_battle_replacement_indices(
+            TEXT_BATTLE_SIDE_0
+        )
+    )
+
+    if len(
+        replacement_indices
+    ) == 0:
+
+        advance_battle_turn_event()
+
+        return
+
+    current_index = (
+        app.BATTLE_FORCE_SWITCH_index
+    )
+
+    if (
+        current_index
+        not in replacement_indices
+    ):
+
+        current_index = (
+            replacement_indices[
+                0
+            ]
+        )
+
+        app.BATTLE_FORCE_SWITCH_index = (
+            current_index
+        )
+
+    current_position = (
+        replacement_indices.index(
+            current_index
+        )
+    )
+
+    if is_up(
+        event
+    ):
+
+        current_position = max(
+            0,
+            current_position - 1
+        )
+
+        app.BATTLE_FORCE_SWITCH_index = (
+            replacement_indices[
+                current_position
+            ]
+        )
+
+    elif is_down(
+        event
+    ):
+
+        current_position = min(
+            len(
+                replacement_indices
+            ) - 1,
+            current_position + 1
+        )
+
+        app.BATTLE_FORCE_SWITCH_index = (
+            replacement_indices[
+                current_position
+            ]
+        )
+
+    elif is_confirm(
+        event
+    ):
+
+        replacement_index = (
+            app.BATTLE_FORCE_SWITCH_index
+        )
+
+        inserted = (
+            insert_forced_switch_event(
+                side=TEXT_BATTLE_SIDE_0,
+                from_index=(
+                    app.BATTLE_force_switch_fainted_index
+                ),
+                to_index=replacement_index
+            )
+        )
+
+        if not inserted:
+
+            app.BATTLE_FORCE_SWITCH_error = (
+                "CANNOT SWITCH"
+            )
+
+            return
+
+        app.BATTLE_FORCE_SWITCH_error = None
+
+        advance_battle_turn_event()
 
 def reset_options_music_hold():
 
@@ -5631,6 +5838,35 @@ def handle_event_TEAM_SELECT(event):
                 TEAM_PREVIEW
             )
 
+def handle_event_BATTLE_MOVE_TEXT(
+    event
+):
+
+    if (
+        skip_current_battle_text(
+            event
+        )
+    ):
+
+        return
+
+    if not (
+        app.BATTLE_text_complete
+    ):
+
+        return
+
+    if not (
+        is_confirm(
+            event
+        )
+    ):
+
+        return
+
+    advance_battle_turn_event()
+
+
 def handle_event_BATTLE_MOVE_SELECT(
     event
 ):
@@ -5906,7 +6142,8 @@ def handle_event_BATTLE_CALCULATOR_SELECT(
         )
 
         team_index = (
-            row * 3
+            row
+            * 3
         )
 
         selected_pokemon = None
@@ -5922,14 +6159,20 @@ def handle_event_BATTLE_CALCULATOR_SELECT(
                 or []
             )
 
-            if team_index < len(
-                player_team
+            if (
+                0
+                <= team_index
+                < len(
+                    player_team
+                )
             ):
 
                 selected_pokemon = (
-                    player_team[
-                        team_index
-                    ]
+                    Pokemon.from_pokemon(
+                        player_team[
+                            team_index
+                        ]
+                    )
                 )
 
         else:
@@ -5938,34 +6181,15 @@ def handle_event_BATTLE_CALCULATOR_SELECT(
                 column - 3
             )
 
-            opponent_team = (
-                app.opponent_team
-                or []
+            selected_pokemon = (
+                get_revealed_battle_opponent_copy(
+                    team_index
+                )
             )
-
-            if (
-                app.option_omniscient
-                and
-                team_index < len(
-                    opponent_team
-                )
-            ):
-
-                selected_pokemon = (
-                    opponent_team[
-                        team_index
-                    ]
-                )
 
         if selected_pokemon is None:
 
             return
-
-        pokemon_copy = (
-            Pokemon.from_pokemon(
-                selected_pokemon
-            )
-        )
 
         if (
             app.BATTLE_CALCULATOR_SELECT_target
@@ -5973,7 +6197,7 @@ def handle_event_BATTLE_CALCULATOR_SELECT(
         ):
 
             app.DAMAGE_CALCULATOR_attacker = (
-                pokemon_copy
+                selected_pokemon
             )
 
         elif (
@@ -5982,7 +6206,7 @@ def handle_event_BATTLE_CALCULATOR_SELECT(
         ):
 
             app.DAMAGE_CALCULATOR_defender = (
-                pokemon_copy
+                selected_pokemon
             )
 
         else:
@@ -6224,15 +6448,15 @@ def handle_event_BATTLE_INFO_SELECT(
 
             return
 
-        if not app.option_omniscient:
+        selected_pokemon = (
+            get_revealed_battle_opponent_copy(
+                team_index
+            )
+        )
+
+        if selected_pokemon is None:
 
             return
-
-        selected_pokemon = (
-            opponent_team[
-                team_index
-            ]
-        )
 
         open_pokemon_details(
             pokemon=selected_pokemon,
@@ -6393,18 +6617,51 @@ def handle_event_BATTLE_POKEMON_SELECT(
             BATTLE_COMMAND
         )
 
-def handle_event_BATTLE_START(
+def skip_current_battle_text(
     event
 ):
 
     if not (
-        app.BATTLE_initialized
+        is_cancel(
+            event
+        )
+    ):
+
+        return False
+
+    if (
+        app.BATTLE_text_complete
+    ):
+
+        return False
+
+    app.BATTLE_text_visible_characters = len(
+        app.BATTLE_text
+    )
+
+    app.BATTLE_text_complete = True
+
+    app.BATTLE_text_last_time = (
+        pygame.time.get_ticks()
+    )
+
+    return True
+
+def handle_event_BATTLE_SWITCH(
+    event
+):
+
+    if (
+        skip_current_battle_text(
+            event
+        )
     ):
 
         return
 
-    if not is_confirm(
-        event
+    if (
+        app.BATTLE_switch_phase
+        != "READY"
     ):
 
         return
@@ -6415,55 +6672,183 @@ def handle_event_BATTLE_START(
 
         return
 
-    if (
-        not is_multiplayer_battle()
-    ):
-
-        change_state(
-            BATTLE_INTRO_PLAYERS_EXIT
+    if not (
+        is_confirm(
+            event
         )
-
-        return
-
-    if (
-        app.BATTLE_advance_requested
     ):
 
         return
 
-    app.BATTLE_advance_requested = (
-        True
+    app.BATTLE_switch_side = None
+    app.BATTLE_switch_from_index = None
+    app.BATTLE_switch_to_index = None
+
+    app.BATTLE_switch_phase = None
+    app.BATTLE_switch_phase_start_time = 0
+
+    app.BATTLE_player_offset_x = 0
+    app.BATTLE_player_offset_y = 0
+
+    app.BATTLE_opponent_offset_x = 0
+    app.BATTLE_opponent_offset_y = 0
+
+    app.BATTLE_switch_opponent_ball_visible = False
+
+    app.BATTLE_switch_opponent_ball_row = (
+        NUM_POKEBALL_CLOSED_ROW
     )
 
-    if is_battle_authority():
+    app.BATTLE_switch_opponent_pokemon_alpha = 255
+    app.BATTLE_switch_opponent_pokemon_scale = 1.0
 
-        send_packet(
-            {
-                "type": "BATTLE_ADVANCE"
-            }
+    advance_battle_turn_event()
+
+def handle_event_BATTLE_FAINT(
+    event
+):
+
+    if (
+        skip_current_battle_text(
+            event
         )
+    ):
+
+        return
+
+    if not (
+        app.BATTLE_text_complete
+    ):
+
+        return
+
+    if not (
+        is_confirm(
+            event
+        )
+    ):
+
+        return
+
+    faint_event = (
+        app.BATTLE_current_event
+    )
+
+    if not isinstance(
+        faint_event,
+        dict
+    ):
+
+        advance_battle_turn_event()
+
+        return
+
+    fainted_side = (
+        faint_event.get(
+            "side"
+        )
+    )
+
+    try:
+
+        fainted_index = int(
+            faint_event.get(
+                "pokemon_index"
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        advance_battle_turn_event()
+
+        return
+
+    replacement_indices = (
+        get_battle_replacement_indices(
+            fainted_side
+        )
+    )
+
+    if len(
+        replacement_indices
+    ) == 0:
+
+        advance_battle_turn_event()
+
+        return
+
+    app.BATTLE_force_switch_side = (
+        fainted_side
+    )
+
+    app.BATTLE_force_switch_fainted_index = (
+        fainted_index
+    )
+
+    if fainted_side == TEXT_BATTLE_SIDE_0:
+
+        app.BATTLE_FORCE_SWITCH_index = (
+            replacement_indices[
+                0
+            ]
+        )
+
+        app.BATTLE_FORCE_SWITCH_error = None
 
         change_state(
-            BATTLE_INTRO_PLAYERS_EXIT
+            BATTLE_FORCE_SWITCH
         )
 
-    else:
+        return
 
-        sent = (
-            send_packet(
-                {
-                    "type": (
-                        "BATTLE_ADVANCE_REQUEST"
-                    )
-                }
-            )
+    if fainted_side == TEXT_BATTLE_SIDE_1:
+
+        change_state(
+            BATTLE_AI_FORCE_SWITCH
         )
 
-        if not sent:
+        return
 
-            app.BATTLE_advance_requested = (
-                False
-            )
+    advance_battle_turn_event()
+
+def handle_event_BATTLE_START(
+    event
+):
+
+    if not (
+        app.BATTLE_initialized
+    ):
+
+        return
+
+    if (
+        skip_current_battle_text(
+            event
+        )
+    ):
+
+        return
+
+    if not (
+        app.BATTLE_text_complete
+    ):
+
+        return
+
+    if not (
+        is_confirm(
+            event
+        )
+    ):
+
+        return
+
+    change_state(
+        BATTLE_INTRO_PLAYERS_EXIT
+    )
 
 def handle_event_TEAM_PREVIEW(
     event

@@ -206,68 +206,6 @@ def load_battle_hud():
             )
         )
 
-def get_active_player_pokemon():
-
-    player_team = (
-        app.player_team
-        or []
-    )
-
-    player_lead = (
-        app.player_lead
-    )
-
-    if player_lead is None:
-
-        player_lead = 0
-
-    if not (
-        0
-        <= player_lead
-        < len(
-            player_team
-        )
-    ):
-
-        return None
-
-    return (
-        player_team[
-            player_lead
-        ]
-    )
-
-
-def get_active_opponent_pokemon():
-
-    opponent_team = (
-        app.opponent_team
-        or []
-    )
-
-    opponent_lead = (
-        app.opponent_lead
-    )
-
-    if opponent_lead is None:
-
-        opponent_lead = 0
-
-    if not (
-        0
-        <= opponent_lead
-        < len(
-            opponent_team
-        )
-    ):
-
-        return None
-
-    return (
-        opponent_team[
-            opponent_lead
-        ]
-    )
 
 def get_pokeball_sprite(
     row,
@@ -509,6 +447,10 @@ def draw():
 
         draw_LAUNCHER_MENU()
 
+    elif app.state == BATTLE_OUTCOME_TEXT:
+
+        draw_BATTLE_OUTCOME_TEXT()
+
     elif app.state == LAN_HOST_JOIN:
 
         draw_LAN_HOST_JOIN()
@@ -582,9 +524,59 @@ def draw():
 
         draw_BATTLE_INFO_SELECT()
 
+    elif app.state == BATTLE_CALCULATOR_SELECT:
+
+        draw_BATTLE_CALCULATOR_SELECT()
+
     elif app.state == BATTLE_AI_SELECT_ACTION:
 
         draw_BATTLE_AI_SELECT_ACTION()
+
+    elif app.state == BATTLE_RESOLVE_TURN:
+
+        draw_BATTLE_RESOLVE_TURN()
+
+    elif (
+        app.state
+        == BATTLE_PRESENT_NEXT_EVENT
+    ):
+
+        draw_resolved_battlefield()
+
+    elif app.state == BATTLE_SWITCH:
+
+        draw_BATTLE_SWITCH()
+
+    elif app.state == BATTLE_MOVE_TEXT:
+
+        draw_BATTLE_MOVE_TEXT()
+
+    elif app.state == BATTLE_MOVE_ANIMATION:
+
+        draw_BATTLE_MOVE_ANIMATION()
+
+    elif app.state == BATTLE_DAMAGE:
+
+        draw_BATTLE_DAMAGE()
+
+    elif app.state == BATTLE_FAINT:
+
+        draw_BATTLE_FAINT()
+
+    elif app.state == BATTLE_FORCE_SWITCH:
+
+        draw_BATTLE_FORCE_SWITCH()
+
+    elif app.state == BATTLE_AI_FORCE_SWITCH:
+
+        draw_BATTLE_AI_FORCE_SWITCH()
+
+    elif (
+        app.state
+        == BATTLE_WAITING_FOR_OPPONENT
+    ):
+
+        draw_BATTLE_WAITING_FOR_OPPONENT()
 
     elif app.state == TEAM_SELECT:
 
@@ -634,9 +626,718 @@ def draw():
 
         draw_SPECIES_EDIT()
 
-    elif app.state == BATTLE_CALCULATOR_SELECT:
+    elif app.state == BATTLE_RESULT_TEXT:
 
-        draw_BATTLE_CALCULATOR_SELECT()
+        draw_BATTLE_RESULT_TEXT()
+
+def draw_BATTLE_RESULT_TEXT():
+
+    draw_resolved_battlefield()
+
+    draw_battle_text()
+
+    if (
+        app.BATTLE_text_complete
+        and
+        should_draw_flashing_cursor()
+    ):
+
+        app.screen.blit(
+            cursor,
+            (
+                227,
+                143
+            )
+        )
+
+def draw_resolved_battlefield():
+
+    draw_battle_background()
+
+    player_pokemon = (
+        get_active_player_pokemon()
+    )
+
+    opponent_pokemon = (
+        get_active_opponent_pokemon()
+    )
+
+    player_visible = True
+    opponent_visible = True
+
+    if (
+        app.state
+        == BATTLE_DAMAGE
+    ):
+
+        target_side = (
+            app.BATTLE_damage_target_side
+        )
+
+        if (
+            target_side
+            == TEXT_BATTLE_SIDE_0
+        ):
+
+            player_visible = (
+                app.BATTLE_damage_blink_visible
+            )
+
+        elif (
+            target_side
+            == TEXT_BATTLE_SIDE_1
+        ):
+
+            opponent_visible = (
+                app.BATTLE_damage_blink_visible
+            )
+
+    if (
+        player_pokemon is not None
+        and
+        player_visible
+    ):
+
+        app.screen.blit(
+            player_pokemon.back_sprite,
+            (
+                X_BATTLE_INTRO_PLAYER_POKEMON
+                + app.BATTLE_player_offset_x,
+                Y_BATTLE_INTRO_PLAYER_POKEMON_END
+                + app.BATTLE_player_offset_y
+            )
+        )
+
+    if (
+        opponent_pokemon is not None
+        and
+        opponent_visible
+    ):
+
+        if app.option_pkmn_animation:
+
+            opponent_sprite = (
+                opponent_pokemon.front_sprite_anim
+            )
+
+        else:
+
+            opponent_sprite = (
+                opponent_pokemon.front_sprite
+            )
+
+        app.screen.blit(
+            opponent_sprite,
+            (
+                X_BATTLE_INTRO_OPPONENT_POKEMON
+                + app.BATTLE_opponent_offset_x,
+                Y_BATTLE_INTRO_OPPONENT_POKEMON
+                + app.BATTLE_opponent_offset_y
+            )
+        )
+
+    draw_battle_hud()
+
+    if battle_frame is not None:
+
+        app.screen.blit(
+            battle_frame,
+            (
+                0,
+                H_SCREEN_LOGICAL
+                - H_BATTLE_FRAME
+            )
+        )
+
+    if (
+        app.BATTLE_flash_alpha
+        > 0
+    ):
+
+        flash_surface = (
+            pygame.Surface(
+                (
+                    W_SCREEN_LOGICAL,
+                    H_SCREEN_LOGICAL
+                )
+            )
+        )
+
+        flash_surface.fill(
+            app.BATTLE_flash_color
+        )
+
+        flash_surface.set_alpha(
+            app.BATTLE_flash_alpha
+        )
+
+        app.screen.blit(
+            flash_surface,
+            (
+                0,
+                0
+            )
+        )
+
+def draw_battle_switch_opponent_pokemon():
+
+    opponent_pokemon = (
+        get_active_opponent_pokemon()
+    )
+
+    if opponent_pokemon is None:
+
+        return
+
+    if app.option_pkmn_animation:
+
+        opponent_sprite = (
+            opponent_pokemon.front_sprite_anim
+        )
+
+    else:
+
+        opponent_sprite = (
+            opponent_pokemon.front_sprite
+        )
+
+    phase = (
+        app.BATTLE_switch_phase
+    )
+
+    scale = max(
+        0.05,
+        min(
+            1.0,
+            app.BATTLE_switch_opponent_pokemon_scale
+        )
+    )
+
+    scaled_size = max(
+        1,
+        int(
+            64
+            * scale
+        )
+    )
+
+    scaled_sprite = (
+        pygame.transform.scale(
+            opponent_sprite,
+            (
+                scaled_size,
+                scaled_size
+            )
+        )
+    )
+
+    scaled_sprite.set_alpha(
+        app.BATTLE_switch_opponent_pokemon_alpha
+    )
+
+    ball_center_x = (
+        X_BATTLE_SWITCH_OPPONENT_BALL
+        + NUM_POKEBALL_SPRITE_SIZE
+        / 2
+    )
+
+    ball_center_y = (
+        app.BATTLE_switch_opponent_ball_y
+        + NUM_POKEBALL_SPRITE_SIZE
+        / 2
+    )
+
+    final_center_x = (
+        X_BATTLE_INTRO_OPPONENT_POKEMON
+        + 32
+    )
+
+    final_center_y = (
+        Y_BATTLE_INTRO_OPPONENT_POKEMON
+        + 32
+    )
+
+    if (
+        phase
+        == "OPPONENT_RECALL_OPEN"
+    ):
+
+        pokemon_center_x = (
+            final_center_x
+        )
+
+        pokemon_center_y = (
+            final_center_y
+        )
+
+    elif (
+        phase
+        == "OPPONENT_RECALL"
+    ):
+
+        recall_progress = (
+            1.0
+            - scale
+        )
+
+        pokemon_center_x = (
+            final_center_x
+            +
+            (
+                ball_center_x
+                - final_center_x
+            )
+            * recall_progress
+        )
+
+        pokemon_center_y = (
+            final_center_y
+            +
+            (
+                ball_center_y
+                - final_center_y
+            )
+            * recall_progress
+        )
+
+    elif (
+        phase
+        == "OPPONENT_REVEAL"
+    ):
+
+        reveal_progress = (
+            scale
+        )
+
+        pokemon_center_x = (
+            ball_center_x
+            +
+            (
+                final_center_x
+                - ball_center_x
+            )
+            * reveal_progress
+        )
+
+        pokemon_center_y = (
+            ball_center_y
+            +
+            (
+                final_center_y
+                - ball_center_y
+            )
+            * reveal_progress
+        )
+
+    else:
+
+        pokemon_center_x = (
+            final_center_x
+        )
+
+        pokemon_center_y = (
+            final_center_y
+        )
+
+    sprite_x = int(
+        pokemon_center_x
+        - scaled_size
+        / 2
+    )
+
+    sprite_y = int(
+        pokemon_center_y
+        - scaled_size
+        / 2
+    )
+
+    app.screen.blit(
+        scaled_sprite,
+        (
+            sprite_x,
+            sprite_y
+        )
+    )
+
+def draw_BATTLE_SWITCH():
+
+    draw_battle_background()
+
+    player_pokemon = (
+        get_active_player_pokemon()
+    )
+
+    opponent_pokemon = (
+        get_active_opponent_pokemon()
+    )
+
+    if player_pokemon is not None:
+
+        app.screen.blit(
+            player_pokemon.back_sprite,
+            (
+                X_BATTLE_INTRO_PLAYER_POKEMON
+                + app.BATTLE_player_offset_x,
+                Y_BATTLE_INTRO_PLAYER_POKEMON_END
+                + app.BATTLE_player_offset_y
+            )
+        )
+
+    opponent_switching = (
+        app.BATTLE_switch_side
+        == TEXT_BATTLE_SIDE_1
+    )
+
+    if opponent_switching:
+
+        draw_battle_switch_opponent_pokemon()
+
+    elif opponent_pokemon is not None:
+
+        if app.option_pkmn_animation:
+
+            opponent_sprite = (
+                opponent_pokemon.front_sprite_anim
+            )
+
+        else:
+
+            opponent_sprite = (
+                opponent_pokemon.front_sprite
+            )
+
+        app.screen.blit(
+            opponent_sprite,
+            (
+                X_BATTLE_INTRO_OPPONENT_POKEMON,
+                Y_BATTLE_INTRO_OPPONENT_POKEMON
+            )
+        )
+
+    if (
+        opponent_switching
+        and
+        app.BATTLE_switch_opponent_ball_visible
+    ):
+
+        opponent_pokeball = (
+            get_pokeball_sprite(
+                app.BATTLE_switch_opponent_ball_row
+            )
+        )
+
+        if opponent_pokeball is not None:
+
+            app.screen.blit(
+                opponent_pokeball,
+                (
+                    X_BATTLE_SWITCH_OPPONENT_BALL,
+                    int(
+                        app.BATTLE_switch_opponent_ball_y
+                    )
+                )
+            )
+
+    draw_battle_hud()
+
+    if battle_frame is not None:
+
+        app.screen.blit(
+            battle_frame,
+            (
+                0,
+                H_SCREEN_LOGICAL
+                - H_BATTLE_FRAME
+            )
+        )
+
+    draw_battle_text()
+
+    if (
+        app.BATTLE_switch_phase
+        == "READY"
+        and
+        app.BATTLE_text_complete
+        and
+        should_draw_flashing_cursor()
+    ):
+
+        app.screen.blit(
+            cursor,
+            (
+                227,
+                143
+            )
+        )
+
+def draw_BATTLE_MOVE_TEXT():
+
+    draw_resolved_battlefield()
+
+    draw_battle_text()
+
+    if (
+        app.BATTLE_text_complete
+        and
+        should_draw_flashing_cursor()
+    ):
+
+        app.screen.blit(
+            cursor,
+            (
+                227,
+                143
+            )
+        )
+
+
+def draw_BATTLE_MOVE_ANIMATION():
+
+    draw_resolved_battlefield()
+
+    draw_battle_text()
+
+
+def draw_BATTLE_DAMAGE():
+
+    draw_resolved_battlefield()
+
+    draw_battle_text()
+
+
+def draw_BATTLE_FAINT():
+
+    draw_resolved_battlefield()
+
+    draw_battle_text()
+
+    if (
+        app.BATTLE_text_complete
+        and
+        should_draw_flashing_cursor()
+    ):
+
+        app.screen.blit(
+            cursor,
+            (
+                227,
+                143
+            )
+        )
+
+def draw_BATTLE_FORCE_SWITCH():
+
+    draw_resolved_battlefield()
+
+    player_team = (
+        app.player_team
+        or []
+    )
+
+    popup_x = 8
+    popup_y = 8
+    popup_width = 224
+    popup_height = 104
+
+    pygame.draw.rect(
+        app.screen,
+        COLOR_WHITE,
+        (
+            popup_x,
+            popup_y,
+            popup_width,
+            popup_height
+        )
+    )
+
+    pygame.draw.rect(
+        app.screen,
+        COLOR_BLACK,
+        (
+            popup_x,
+            popup_y,
+            popup_width,
+            popup_height
+        ),
+        1
+    )
+
+    app.font0.draw_text(
+        app.screen,
+        "SELECT POKEMON",
+        16,
+        14
+    )
+
+    replacement_indices = (
+        get_battle_replacement_indices(
+            TEXT_BATTLE_SIDE_0
+        )
+    )
+
+    if len(
+        replacement_indices
+    ) == 0:
+
+        app.font0.draw_text(
+            app.screen,
+            "NO POKEMON",
+            16,
+            38
+        )
+
+        return
+
+    if (
+        app.BATTLE_FORCE_SWITCH_index
+        not in replacement_indices
+    ):
+
+        app.BATTLE_FORCE_SWITCH_index = (
+            replacement_indices[
+                0
+            ]
+        )
+
+    for display_row, pokemon_index in enumerate(
+        replacement_indices
+    ):
+
+        pokemon = (
+            player_team[
+                pokemon_index
+            ]
+        )
+
+        pokemon_y = (
+            31
+            + display_row
+            * 13
+        )
+
+        if (
+            pokemon_index
+            == app.BATTLE_FORCE_SWITCH_index
+        ):
+
+            app.screen.blit(
+                cursor,
+                (
+                    12,
+                    pokemon_y
+                )
+            )
+
+        app.font0.draw_text(
+            app.screen,
+            pokemon.nickname,
+            25,
+            pokemon_y
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            (
+                f"{pokemon.hp_current}"
+                f"/{pokemon.hp_max}"
+            ),
+            100,
+            pokemon_y
+        )
+
+    selected_pokemon = (
+        player_team[
+            app.BATTLE_FORCE_SWITCH_index
+        ]
+    )
+
+    if app.option_pkmn_animation:
+
+        selected_sprite = (
+            selected_pokemon.front_sprite_anim
+        )
+
+    else:
+
+        selected_sprite = (
+            selected_pokemon.front_sprite
+        )
+
+    app.screen.blit(
+        selected_sprite,
+        (
+            164,
+            24
+        )
+    )
+
+    if (
+        app.BATTLE_FORCE_SWITCH_error
+        is not None
+    ):
+
+        error_text = (
+            app.BATTLE_FORCE_SWITCH_error
+        )
+
+        error_width = (
+            len(
+                error_text
+            )
+            * app.font0.spacing
+            + 6
+        )
+
+        error_x = max(
+            popup_x + 1,
+            popup_x
+            + popup_width
+            - error_width
+            - 3
+        )
+
+        pygame.draw.rect(
+            app.screen,
+            COLOR_WHITE,
+            (
+                error_x,
+                95,
+                error_width,
+                15
+            )
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            error_text,
+            error_x + 3,
+            97
+        )
+
+def draw_BATTLE_WAITING_FOR_OPPONENT():
+
+    draw_resolved_battlefield()
+
+    app.font0.draw_text(
+        app.screen,
+        "WAITING FOR",
+        X_BATTLE_TEXT,
+        Y_BATTLE_TEXT
+    )
+
+    app.font0.draw_text(
+        app.screen,
+        "OPPONENT...",
+        X_BATTLE_TEXT,
+        (
+            Y_BATTLE_TEXT
+            + H_BATTLE_TEXT_LINE
+        )
+    )
+
+def draw_BATTLE_AI_FORCE_SWITCH():
+
+    draw_resolved_battlefield()
 
 def draw_BATTLE_CALCULATOR_SELECT():
 
@@ -707,6 +1408,7 @@ def draw_BATTLE_CALCULATOR_SELECT():
 
 def draw_battle_hp_fill(
     pokemon,
+    displayed_hp,
     x,
     y
 ):
@@ -726,7 +1428,7 @@ def draw_battle_hp_fill(
     else:
 
         hp_ratio = (
-            pokemon.hp_current
+            displayed_hp
             / pokemon.hp_max
         )
 
@@ -742,6 +1444,17 @@ def draw_battle_hp_fill(
         48
         * hp_ratio
     )
+
+    if displayed_hp > 0:
+
+        fill_width = max(
+            1,
+            fill_width
+        )
+
+    else:
+
+        fill_width = 0
 
     if fill_width <= 0:
 
@@ -765,6 +1478,26 @@ def draw_battle_hp_fill(
         )
     )
 
+def draw_BATTLE_OUTCOME_TEXT():
+
+    draw_resolved_battlefield()
+
+    draw_battle_text()
+
+    if (
+        app.BATTLE_text_complete
+        and
+        should_draw_flashing_cursor()
+    ):
+
+        app.screen.blit(
+            cursor,
+            (
+                227,
+                143
+            )
+        )
+
 def draw_battle_hud():
 
     load_battle_hud()
@@ -776,6 +1509,34 @@ def draw_battle_hud():
     opponent_pokemon = (
         get_active_opponent_pokemon()
     )
+
+    if player_pokemon is not None:
+
+        if (
+            app.BATTLE_displayed_player_hp
+            < 0
+            or
+            app.BATTLE_displayed_player_hp
+            > player_pokemon.hp_max
+        ):
+
+            app.BATTLE_displayed_player_hp = (
+                player_pokemon.hp_current
+            )
+
+    if opponent_pokemon is not None:
+
+        if (
+            app.BATTLE_displayed_opponent_hp
+            < 0
+            or
+            app.BATTLE_displayed_opponent_hp
+            > opponent_pokemon.hp_max
+        ):
+
+            app.BATTLE_displayed_opponent_hp = (
+                opponent_pokemon.hp_current
+            )
 
     if (
         player_pokemon is not None
@@ -814,7 +1575,7 @@ def draw_battle_hud():
         )
 
         hp_text = (
-            f"{player_pokemon.hp_current}"
+            f"{app.BATTLE_displayed_player_hp}"
             f"/"
             f"{player_pokemon.hp_max}"
         )
@@ -835,6 +1596,9 @@ def draw_battle_hud():
 
         draw_battle_hp_fill(
             pokemon=player_pokemon,
+            displayed_hp=(
+                app.BATTLE_displayed_player_hp
+            ),
             x=174,
             y=91
         )
@@ -877,10 +1641,12 @@ def draw_battle_hud():
 
         draw_battle_hp_fill(
             pokemon=opponent_pokemon,
+            displayed_hp=(
+                app.BATTLE_displayed_opponent_hp
+            ),
             x=52,
             y=33
         )
-
 
 
 def draw_SPECIES_EDIT_preview(
@@ -1412,7 +2178,9 @@ def draw_BATTLE_INFO_SELECT():
                         row
                     ]
                 ),
-                "selected": player_selected,
+                "selected": (
+                    player_selected
+                ),
                 "active": (
                     team_index
                     == player_lead
@@ -1429,10 +2197,9 @@ def draw_BATTLE_INFO_SELECT():
         ):
 
             opponent_is_visible = (
-                app.option_omniscient
-                or
-                team_index
-                == opponent_lead
+                is_battle_opponent_pokemon_revealed(
+                    team_index
+                )
             )
 
             if opponent_is_visible:
@@ -1457,7 +2224,9 @@ def draw_BATTLE_INFO_SELECT():
 
         slots_to_draw.append(
             {
-                "pokemon": opponent_pokemon,
+                "pokemon": (
+                    opponent_pokemon
+                ),
                 "x": (
                     opponent_x_positions[
                         column
@@ -1468,7 +2237,9 @@ def draw_BATTLE_INFO_SELECT():
                         row
                     ]
                 ),
-                "selected": opponent_selected,
+                "selected": (
+                    opponent_selected
+                ),
                 "active": (
                     team_index
                     == opponent_lead
@@ -1546,7 +2317,8 @@ def draw_BATTLE_INFO_SELECT():
     else:
 
         selected_team_index += (
-            selected_column - 3
+            selected_column
+            - 3
         )
 
         if selected_team_index < len(
@@ -1554,10 +2326,9 @@ def draw_BATTLE_INFO_SELECT():
         ):
 
             if (
-                app.option_omniscient
-                or
-                selected_team_index
-                == opponent_lead
+                is_battle_opponent_pokemon_revealed(
+                    selected_team_index
+                )
             ):
 
                 selected_pokemon = (
@@ -1609,13 +2380,25 @@ def draw_BATTLE_INFO_SELECT():
             135
         )
 
-        app.font0.draw_text(
-            app.screen,
-            (
+        if selected_column < 3:
+
+            hp_text = (
                 f"HP "
                 f"{selected_pokemon.hp_current}"
                 f"/{selected_pokemon.hp_max}"
-            ),
+            )
+
+        else:
+
+            hp_text = (
+                f"HP "
+                f"{selected_pokemon.hp_current}"
+                f"/{selected_pokemon.hp_max}"
+            )
+
+        app.font0.draw_text(
+            app.screen,
+            hp_text,
             112,
             135
         )
@@ -1734,6 +2517,10 @@ def draw_BATTLE_INTRO_POKEMON_APPEAR():
                 - H_BATTLE_FRAME
             )
         )
+
+def draw_BATTLE_RESOLVE_TURN():
+
+    draw_BATTLE_INTRO_POKEMON_APPEAR()
 
 def draw_BATTLE_PRE_TURN():
 

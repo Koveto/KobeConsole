@@ -15,8 +15,21 @@ BATTLE_MUSIC_STATES = (
     BATTLE_INFO_SELECT,
     BATTLE_CALCULATOR_SELECT,
     BATTLE_AI_SELECT_ACTION,
+    BATTLE_RESOLVE_TURN,
+    BATTLE_PRESENT_NEXT_EVENT,
+    BATTLE_SWITCH,
+    BATTLE_MOVE_TEXT,
+    BATTLE_MOVE_ANIMATION,
+    BATTLE_DAMAGE,
+    BATTLE_FAINT,
+    BATTLE_FORCE_SWITCH,
+    BATTLE_AI_FORCE_SWITCH,
+    BATTLE_WAITING_FOR_OPPONENT,
+    BATTLE_RESULT_TEXT,
+    BATTLE_OUTCOME_TEXT,
     BATTLE_END
 )
+
 
 MENU_MUSIC_STATES = (
     LAUNCHER_MENU,
@@ -39,6 +52,356 @@ MENU_MUSIC_STATES = (
     ONLINE_HOST,
     ONLINE_JOIN
 )
+
+def initialize_battle_result_text():
+
+    event = (
+        get_current_battle_turn_event()
+    )
+
+    app.BATTLE_current_event = (
+        event
+    )
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        start_battle_text(
+            ""
+        )
+
+        return
+
+    event_type = (
+        event.get(
+            "type"
+        )
+    )
+
+    if event_type == "MISS":
+
+        start_battle_text(
+            "BUT IT MISSED!"
+        )
+
+        return
+
+    if event_type == "EFFECTIVENESS":
+
+        try:
+
+            effectiveness = float(
+                event.get(
+                    "effectiveness",
+                    1.0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effectiveness = 1.0
+
+        if effectiveness == 0.0:
+
+            start_battle_text(
+                "IT HAD NO EFFECT."
+            )
+
+            return
+
+        if effectiveness > 1.0:
+
+            start_battle_text(
+                "IT IS SUPER EFFECTIVE!"
+            )
+
+            return
+
+        if effectiveness < 1.0:
+
+            start_battle_text(
+                "IT IS NOT VERY EFFECTIVE..."
+            )
+
+            return
+
+    start_battle_text(
+        ""
+    )
+
+def initialize_battle_faint():
+
+    event = (
+        get_current_battle_turn_event()
+    )
+
+    app.BATTLE_current_event = (
+        event
+    )
+
+    app.BATTLE_event_start_time = (
+        pygame.time.get_ticks()
+    )
+
+    app.BATTLE_faint_text_hold_start_time = 0
+
+    app.BATTLE_force_switch_side = None
+    app.BATTLE_force_switch_fainted_index = None
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        start_battle_text(
+            ""
+        )
+
+        return
+
+    pokemon_name = str(
+        event.get(
+            "pokemon_name",
+            "POKEMON"
+        )
+    ).upper()
+
+    start_battle_text(
+        (
+            f"{pokemon_name}\n"
+            "FAINTED!"
+        )
+    )
+
+def initialize_battle_damage():
+
+    event = (
+        get_current_battle_turn_event()
+    )
+
+    app.BATTLE_current_event = (
+        event
+    )
+
+    app.BATTLE_event_start_time = (
+        pygame.time.get_ticks()
+    )
+
+    app.BATTLE_damage_target_side = None
+    app.BATTLE_damage_hp_before = 0
+    app.BATTLE_damage_hp_after = 0
+
+    app.BATTLE_damage_blink_visible = True
+    app.BATTLE_damage_drain_start_time = 0
+    app.BATTLE_damage_end_hold_start_time = 0
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        return
+
+    target_side = (
+        event.get(
+            "side"
+        )
+    )
+
+    try:
+
+        pokemon_index = int(
+            event.get(
+                "pokemon_index"
+            )
+        )
+
+        hp_before = int(
+            event.get(
+                "hp_before"
+            )
+        )
+
+        hp_after = int(
+            event.get(
+                "hp_after"
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return
+
+    team = (
+        get_battle_side_team(
+            target_side
+        )
+    )
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            team
+        )
+    ):
+
+        return
+
+    pokemon = (
+        team[
+            pokemon_index
+        ]
+    )
+
+    hp_before = max(
+        0,
+        min(
+            pokemon.hp_max,
+            hp_before
+        )
+    )
+
+    hp_after = max(
+        0,
+        min(
+            hp_before,
+            hp_after
+        )
+    )
+
+    app.BATTLE_damage_target_side = (
+        target_side
+    )
+
+    app.BATTLE_damage_hp_before = (
+        hp_before
+    )
+
+    app.BATTLE_damage_hp_after = (
+        hp_after
+    )
+
+    if (
+        target_side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        app.BATTLE_displayed_player_hp = (
+            hp_before
+        )
+
+    elif (
+        target_side
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        app.BATTLE_displayed_opponent_hp = (
+            hp_before
+        )
+
+    pokemon.hp_current = (
+        hp_after
+    )
+
+def get_current_battle_turn_event():
+
+    events = (
+        app.BATTLE_turn_events
+        or []
+    )
+
+    event_index = (
+        app.BATTLE_turn_event_index
+    )
+
+    if not (
+        0
+        <= event_index
+        < len(
+            events
+        )
+    ):
+
+        return None
+
+    event = (
+        events[
+            event_index
+        ]
+    )
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        return None
+
+    return event
+
+def advance_battle_turn_event():
+
+    app.BATTLE_turn_event_index += 1
+
+    app.BATTLE_current_event = None
+
+    change_state(
+        BATTLE_PRESENT_NEXT_EVENT
+    )
+
+def initialize_battle_move_text():
+
+    event = (
+        get_current_battle_turn_event()
+    )
+
+    app.BATTLE_current_event = (
+        event
+    )
+
+    app.BATTLE_event_start_time = (
+        pygame.time.get_ticks()
+    )
+
+    app.BATTLE_move_text_hold_start_time = 0
+
+    if event is None:
+
+        start_battle_text(
+            ""
+        )
+
+        return
+
+    pokemon_name = str(
+        event.get(
+            "pokemon_name",
+            "POKEMON"
+        )
+    ).upper()
+
+    move_name = str(
+        event.get(
+            "move_name",
+            "MOVE"
+        )
+    ).upper()
+
+    start_battle_text(
+        (
+            f"{pokemon_name}\n"
+            f"USED {move_name}!"
+        )
+    )
 
 
 def update_music_for_state_change(
@@ -257,10 +620,13 @@ def start_battle_text(
         == 0
     )
 
-
 def initialize_battle_start(
     old_state
 ):
+
+    #
+    # Core battle initialization.
+    #
 
     app.BATTLE_initialized = False
     app.BATTLE_init_sent = False
@@ -269,13 +635,219 @@ def initialize_battle_start(
 
     app.BATTLE_advance_requested = False
 
+    #
+    # Every battle begins with fully healed teams.
+    #
+
+    heal_battle_team(
+        app.player_team
+    )
+
+    heal_battle_team(
+        app.opponent_team
+    )
+
+    #
+    # Battle text.
+    #
+
     app.BATTLE_text = ""
     app.BATTLE_text_visible_characters = 0
     app.BATTLE_text_last_time = 0
     app.BATTLE_text_complete = False
 
+    app.BATTLE_move_text_hold_start_time = 0
+    app.BATTLE_faint_text_hold_start_time = 0
+
+    #
+    # Pending actions and resolved-turn data.
+    #
+
     app.BATTLE_player_pending_action = None
     app.BATTLE_opponent_pending_action = None
+
+    app.BATTLE_turn_resolution = None
+    app.BATTLE_turn_actions = []
+
+    app.BATTLE_turn_events = []
+    app.BATTLE_turn_event_index = 0
+    app.BATTLE_resolution_ready = False
+
+    app.BATTLE_current_event = None
+    app.BATTLE_event_start_time = 0
+
+    #
+    # Move presentation.
+    #
+
+    app.BATTLE_animation_phase = None
+
+    app.BATTLE_player_offset_x = 0
+    app.BATTLE_player_offset_y = 0
+
+    app.BATTLE_opponent_offset_x = 0
+    app.BATTLE_opponent_offset_y = 0
+
+    app.BATTLE_flash_alpha = 0
+    app.BATTLE_flash_color = (
+        255,
+        255,
+        255
+    )
+
+    #
+    # Damage presentation.
+    #
+
+    app.BATTLE_damage_target_side = None
+    app.BATTLE_damage_hp_before = 0
+    app.BATTLE_damage_hp_after = 0
+
+    app.BATTLE_damage_blink_visible = True
+    app.BATTLE_damage_drain_start_time = 0
+    app.BATTLE_damage_end_hold_start_time = 0
+
+    #
+    # Normal switch presentation.
+    #
+
+    app.BATTLE_switch_side = None
+    app.BATTLE_switch_from_index = None
+    app.BATTLE_switch_to_index = None
+
+    app.BATTLE_switch_phase = None
+    app.BATTLE_switch_phase_start_time = 0
+
+    app.BATTLE_switch_opponent_ball_visible = False
+
+    app.BATTLE_switch_opponent_ball_row = (
+        NUM_POKEBALL_CLOSED_ROW
+    )
+
+    app.BATTLE_switch_opponent_ball_y = (
+        Y_BATTLE_SWITCH_OPPONENT_RECALL_BALL
+    )
+
+    app.BATTLE_switch_opponent_pokemon_alpha = 255
+    app.BATTLE_switch_opponent_pokemon_scale = 1.0
+
+    #
+    # Forced replacement.
+    #
+
+    app.BATTLE_force_switch_side = None
+    app.BATTLE_force_switch_fainted_index = None
+
+    app.BATTLE_FORCE_SWITCH_index = 0
+    app.BATTLE_FORCE_SWITCH_error = None
+
+    #
+    # Waiting and outcome state.
+    #
+
+    app.BATTLE_waiting_reason = None
+    app.BATTLE_outcome = None
+
+    #
+    # Battle intro presentation.
+    #
+
+    app.BATTLE_INTRO_start_time = 0
+
+    app.BATTLE_INTRO_player_x = (
+        X_BATTLE_INTRO_PLAYER_START
+    )
+
+    app.BATTLE_INTRO_opponent_x = (
+        X_BATTLE_INTRO_OPPONENT_START
+    )
+
+    app.BATTLE_INTRO_player_frame = 0
+
+    app.BATTLE_INTRO_player_ball_x = 0
+    app.BATTLE_INTRO_player_ball_y = 0
+
+    app.BATTLE_INTRO_player_ball_released = False
+
+    app.BATTLE_INTRO_player_ball_release_x = 0
+    app.BATTLE_INTRO_player_ball_release_y = 0
+
+    app.BATTLE_INTRO_player_ball_start_x = 0
+    app.BATTLE_INTRO_player_ball_start_y = 0
+
+    app.BATTLE_INTRO_player_ball_throw_start_time = 0
+    app.BATTLE_INTRO_player_ball_rotation = 0
+
+    app.BATTLE_INTRO_player_pokemon_y = (
+        Y_BATTLE_INTRO_PLAYER_POKEMON_START
+    )
+
+    app.BATTLE_INTRO_pokemon_appear_start_time = 0
+
+    app.BATTLE_INTRO_opponent_ball_row = (
+        NUM_POKEBALL_CLOSED_ROW
+    )
+
+    app.BATTLE_INTRO_opponent_pokemon_alpha = 0
+    app.BATTLE_INTRO_opponent_ball_visible = True
+
+    #
+    # Battle-command selections.
+    #
+
+    app.BATTLE_COMMAND_row = 0
+    app.BATTLE_COMMAND_column = 0
+
+    app.BATTLE_MOVE_SELECT_index = 0
+    app.BATTLE_MOVE_SELECT_show_info = False
+
+    app.BATTLE_POKEMON_SELECT_index = 0
+    app.BATTLE_POKEMON_SELECT_error = None
+
+    app.BATTLE_INFO_SELECT_row = 0
+    app.BATTLE_INFO_SELECT_column = 0
+
+    #
+    # Battle calculator.
+    #
+
+    app.DAMAGE_CALCULATOR_battle_mode = False
+    app.DAMAGE_CALCULATOR_return_state = None
+
+    app.BATTLE_CALCULATOR_SELECT_row = 0
+    app.BATTLE_CALCULATOR_SELECT_column = 0
+    app.BATTLE_CALCULATOR_SELECT_target = None
+
+    #
+    # Initialize displayed HP after healing.
+    #
+
+    app.BATTLE_displayed_player_hp = 0
+    app.BATTLE_displayed_opponent_hp = 0
+
+    player_pokemon = (
+        get_active_player_pokemon()
+    )
+
+    opponent_pokemon = (
+        get_active_opponent_pokemon()
+    )
+
+    if player_pokemon is not None:
+
+        app.BATTLE_displayed_player_hp = (
+            player_pokemon.hp_current
+        )
+
+    if opponent_pokemon is not None:
+
+        app.BATTLE_displayed_opponent_hp = (
+            opponent_pokemon.hp_current
+        )
+
+    #
+    # Initialize trainer presentation.
+    #
 
     opponent_name, opponent_sprite = (
         get_battle_opponent_profile()
@@ -288,6 +860,10 @@ def initialize_battle_start(
     app.opponent_sprite = (
         opponent_sprite
     )
+
+    #
+    # Single-player is its own authority.
+    #
 
     if (
         not is_multiplayer_battle()
@@ -304,9 +880,25 @@ def initialize_battle_start(
         start_battle_text(
             (
                 f"{opponent_name}\n"
-                "challenges you!"
+                "CHALLENGES YOU!"
             )
         )
+
+def initialize_battle_revealed_information():
+
+    reset_battle_revealed_information()
+
+    opponent_lead = (
+        app.opponent_lead
+    )
+
+    if opponent_lead is None:
+
+        opponent_lead = 0
+
+    reveal_battle_opponent_pokemon(
+        opponent_lead
+    )
 
 def initialize_online_menu():
 
@@ -1393,6 +1985,291 @@ def initialize_lan_host(
     app.LAN_HOST_client_socket = None
     app.LAN_HOST_connected = False
 
+def initialize_battle_switch():
+
+    event = (
+        get_current_battle_turn_event()
+    )
+
+    app.BATTLE_current_event = (
+        event
+    )
+
+    app.BATTLE_switch_side = None
+    app.BATTLE_switch_from_index = None
+    app.BATTLE_switch_to_index = None
+
+    app.BATTLE_switch_phase = None
+
+    app.BATTLE_switch_phase_start_time = (
+        pygame.time.get_ticks()
+    )
+
+    app.BATTLE_player_offset_x = 0
+    app.BATTLE_player_offset_y = 0
+
+    app.BATTLE_opponent_offset_x = 0
+    app.BATTLE_opponent_offset_y = 0
+
+    app.BATTLE_switch_opponent_ball_visible = False
+
+    app.BATTLE_switch_opponent_ball_row = (
+        NUM_POKEBALL_CLOSED_ROW
+    )
+
+    app.BATTLE_switch_opponent_ball_y = (
+        Y_BATTLE_SWITCH_OPPONENT_RECALL_BALL
+    )
+
+    app.BATTLE_switch_opponent_pokemon_alpha = 255
+    app.BATTLE_switch_opponent_pokemon_scale = 1.0
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        start_battle_text(
+            ""
+        )
+
+        return
+
+    side = (
+        event.get(
+            "side"
+        )
+    )
+
+    forced_switch = bool(
+        event.get(
+            "forced",
+            False
+        )
+    )
+
+    try:
+
+        from_index = int(
+            event.get(
+                "from_index"
+            )
+        )
+
+        to_index = int(
+            event.get(
+                "to_index"
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        start_battle_text(
+            ""
+        )
+
+        return
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    if not (
+        0
+        <= from_index
+        < len(
+            team
+        )
+        and
+        0
+        <= to_index
+        < len(
+            team
+        )
+    ):
+
+        start_battle_text(
+            ""
+        )
+
+        return
+
+    outgoing_pokemon = (
+        team[
+            from_index
+        ]
+    )
+
+    incoming_pokemon = (
+        team[
+            to_index
+        ]
+    )
+
+    app.BATTLE_switch_side = (
+        side
+    )
+
+    app.BATTLE_switch_from_index = (
+        from_index
+    )
+
+    app.BATTLE_switch_to_index = (
+        to_index
+    )
+
+    outgoing_name = str(
+        outgoing_pokemon.nickname
+    ).upper()
+
+    incoming_name = str(
+        incoming_pokemon.nickname
+    ).upper()
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        app.BATTLE_switch_phase = (
+            "PLAYER_OUT"
+        )
+
+        if forced_switch:
+
+            start_battle_text(
+                (
+                    f"GO! {incoming_name}!"
+                )
+            )
+
+        else:
+
+            start_battle_text(
+                (
+                    f"COME BACK {outgoing_name}!\n"
+                    f"GO! {incoming_name}!"
+                )
+            )
+
+        return
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        app.BATTLE_switch_phase = (
+            "OPPONENT_RECALL_OPEN"
+        )
+
+        app.BATTLE_switch_opponent_ball_visible = (
+            True
+        )
+
+        if forced_switch:
+
+            start_battle_text(
+                (
+                    f"GO! {incoming_name}!"
+                )
+            )
+
+        else:
+
+            trainer_name = str(
+                app.opponent_name
+                or
+                "TRAINER"
+            ).upper()
+
+            start_battle_text(
+                (
+                    f"{trainer_name} WITHDRAWS "
+                    f"{outgoing_name}!\n"
+                    f"GO! {incoming_name}!"
+                )
+            )
+
+        return
+
+    start_battle_text(
+        ""
+    )
+
+def initialize_battle_outcome_text():
+
+    resolution = (
+        app.BATTLE_turn_resolution
+    )
+
+    if not isinstance(
+        resolution,
+        dict
+    ):
+
+        app.BATTLE_outcome = None
+
+        start_battle_text(
+            "BATTLE OVER!"
+        )
+
+        return
+
+    battle_result = (
+        resolution.get(
+            "battle_result"
+        )
+    )
+
+    app.BATTLE_outcome = (
+        battle_result
+    )
+
+    if (
+        battle_result
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        start_battle_text(
+            "YOU WON!"
+        )
+
+        return
+
+    if (
+        battle_result
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        start_battle_text(
+            (
+                "YOU HAVE NO MORE\n"
+                "POKEMON THAT CAN FIGHT!"
+            )
+        )
+
+        return
+
+    if battle_result == "DRAW":
+
+        start_battle_text(
+            (
+                "THE BATTLE ENDED\n"
+                "IN A DRAW!"
+            )
+        )
+
+        return
+
+    start_battle_text(
+        "BATTLE OVER!"
+    )
 
 def initialize_lan_join(
     old_state
@@ -1467,9 +2344,46 @@ def change_state(
 
     elif new_state == BATTLE_START:
 
+        initialize_battle_revealed_information()
+
         initialize_battle_start(
             old_state
         )
+
+    elif (
+        new_state
+        == BATTLE_INTRO_PLAYERS_EXIT
+    ):
+
+        initialize_battle_intro_players_exit()
+
+    elif (
+        new_state
+        == BATTLE_INTRO_POKEBALL_THROW
+    ):
+
+        initialize_battle_intro_pokeball_throw()
+
+    elif (
+        new_state
+        == BATTLE_MOVE_TEXT
+    ):
+
+        initialize_battle_move_text()
+
+    elif (
+        new_state
+        == BATTLE_DAMAGE
+    ):
+
+        initialize_battle_damage()
+
+    elif (
+        new_state
+        == BATTLE_FAINT
+    ):
+
+        initialize_battle_faint()
 
     elif new_state == PKMN_INFO:
 
@@ -1501,17 +2415,23 @@ def change_state(
 
         initialize_single_menu_trainer()
 
-    elif new_state == BATTLE_INTRO_PLAYERS_EXIT:
+    elif new_state == BATTLE_SWITCH:
 
-        initialize_battle_intro_players_exit()
+        initialize_battle_switch()
 
     elif (
         new_state
-        == BATTLE_INTRO_POKEBALL_THROW
+        == BATTLE_RESULT_TEXT
     ):
 
-        initialize_battle_intro_pokeball_throw()
+        initialize_battle_result_text()
 
+    elif (
+        new_state
+        == BATTLE_OUTCOME_TEXT
+    ):
+
+        initialize_battle_outcome_text()
 
     update_music_for_state_change(
         old_state,

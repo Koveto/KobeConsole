@@ -88,7 +88,6 @@ class App:
         self.TEAM_SELECT_team_sent = False
         self.TEAM_SELECT_opponent_team = None
         self.TEAM_SELECT_error = None
-        self.TEAM_SELECT_return_state = None
         self.TEAM_SELECT_index = 0
         self.TEAM_SELECT_scroll = 0
         self.TEAM_SELECT_preview_team = []
@@ -217,50 +216,179 @@ class App:
         self.ONLINE_JOIN_entering_code = False
         self.ONLINE_JOIN_connect_requested = False
 
+        #
+        # Battle initialization and text
+        #
+
         self.BATTLE_background_index = None
         self.BATTLE_initialized = False
         self.BATTLE_init_sent = False
+
         self.BATTLE_text = ""
         self.BATTLE_text_visible_characters = 0
         self.BATTLE_text_last_time = 0
         self.BATTLE_text_complete = False
+
         self.BATTLE_advance_requested = False
+
+        #
+        # Pending actions and turn resolution
+        #
+
         self.BATTLE_player_pending_action = None
         self.BATTLE_opponent_pending_action = None
 
+        self.BATTLE_turn_resolution = None
+        self.BATTLE_turn_actions = []
+
+        self.BATTLE_turn_events = []
+        self.BATTLE_turn_event_index = 0
+        self.BATTLE_resolution_ready = False
+
+        self.BATTLE_current_event = None
+        self.BATTLE_event_start_time = 0
+
+        self.BATTLE_revealed_opponent_indices = set()
+        self.BATTLE_revealed_opponent_moves = {}
+
+        #
+        # Battle text presentation
+        #
+
+        self.BATTLE_move_text_hold_start_time = 0
+        self.BATTLE_faint_text_hold_start_time = 0
+
+        #
+        # Move animation
+        #
+
+        self.BATTLE_animation_phase = None
+
+        self.BATTLE_player_offset_x = 0
+        self.BATTLE_player_offset_y = 0
+
+        self.BATTLE_opponent_offset_x = 0
+        self.BATTLE_opponent_offset_y = 0
+
+        self.BATTLE_flash_alpha = 0
+        self.BATTLE_flash_color = (
+            255,
+            255,
+            255
+        )
+
+        #
+        # Displayed HP and damage animation
+        #
+
+        self.BATTLE_displayed_player_hp = 0
+        self.BATTLE_displayed_opponent_hp = 0
+
+        self.BATTLE_damage_target_side = None
+        self.BATTLE_damage_hp_before = 0
+        self.BATTLE_damage_hp_after = 0
+
+        self.BATTLE_damage_blink_visible = True
+        self.BATTLE_damage_drain_start_time = 0
+        self.BATTLE_damage_end_hold_start_time = 0
+
+        #
+        # Normal and forced switching
+        #
+
+        self.BATTLE_force_switch_side = None
+        self.BATTLE_force_switch_fainted_index = None
+
+        self.BATTLE_FORCE_SWITCH_index = 0
+        self.BATTLE_FORCE_SWITCH_error = None
+
+        self.BATTLE_switch_side = None
+        self.BATTLE_switch_from_index = None
+        self.BATTLE_switch_to_index = None
+
+        self.BATTLE_switch_phase = None
+        self.BATTLE_switch_phase_start_time = 0
+
+        self.BATTLE_switch_opponent_ball_visible = False
+        self.BATTLE_switch_opponent_ball_row = 0
+        self.BATTLE_switch_opponent_ball_y = 54
+
+        self.BATTLE_switch_opponent_pokemon_alpha = 255
+        self.BATTLE_switch_opponent_pokemon_scale = 1.0
+
+        #
+        # Multiplayer waiting and battle outcome
+        #
+
+        self.BATTLE_waiting_reason = None
+        self.BATTLE_outcome = None
+
+        #
+        # Battle intro
+        #
+
         self.BATTLE_INTRO_start_time = 0
+
         self.BATTLE_INTRO_player_x = 0
         self.BATTLE_INTRO_opponent_x = 0
         self.BATTLE_INTRO_player_frame = 0
+
         self.BATTLE_INTRO_player_ball_x = 0
         self.BATTLE_INTRO_player_ball_y = 0
+
         self.BATTLE_INTRO_player_ball_released = False
+
         self.BATTLE_INTRO_player_ball_release_x = 0
         self.BATTLE_INTRO_player_ball_release_y = 0
+
         self.BATTLE_INTRO_player_ball_start_x = 0
         self.BATTLE_INTRO_player_ball_start_y = 0
+
         self.BATTLE_INTRO_player_ball_throw_start_time = 0
         self.BATTLE_INTRO_player_ball_rotation = 0
+
         self.BATTLE_INTRO_player_pokemon_y = 0
         self.BATTLE_INTRO_pokemon_appear_start_time = 0
+
         self.BATTLE_INTRO_opponent_ball_row = 0
         self.BATTLE_INTRO_opponent_pokemon_alpha = 0
         self.BATTLE_INTRO_opponent_ball_visible = True
-        
+
+        #
+        # Battle command menu
+        #
+
         self.BATTLE_COMMAND_row = 0
         self.BATTLE_COMMAND_column = 0
+
+        #
+        # Battle move menu
+        #
 
         self.BATTLE_MOVE_SELECT_index = 0
         self.BATTLE_MOVE_SELECT_show_info = False
 
+        #
+        # Battle party menu
+        #
+
         self.BATTLE_POKEMON_SELECT_index = 0
         self.BATTLE_POKEMON_SELECT_error = None
+
+        #
+        # Battle information overview
+        #
 
         self.BATTLE_INFO_SELECT_row = 0
         self.BATTLE_INFO_SELECT_column = 0
 
+        #
+        # Battle damage calculator
+        #
+
         self.DAMAGE_CALCULATOR_battle_mode = False
         self.DAMAGE_CALCULATOR_return_state = None
+
         self.BATTLE_CALCULATOR_SELECT_row = 0
         self.BATTLE_CALCULATOR_SELECT_column = 0
         self.BATTLE_CALCULATOR_SELECT_target = None
