@@ -225,6 +225,8 @@ class App:
         self.BATTLE_text_last_time = 0
         self.BATTLE_text_complete = False
         self.BATTLE_advance_requested = False
+        self.BATTLE_player_pending_action = None
+        self.BATTLE_opponent_pending_action = None
 
         self.BATTLE_INTRO_start_time = 0
         self.BATTLE_INTRO_player_x = 0
@@ -250,5 +252,19 @@ class App:
 
         self.BATTLE_MOVE_SELECT_index = 0
         self.BATTLE_MOVE_SELECT_show_info = False
+
+        self.BATTLE_POKEMON_SELECT_index = 0
+        self.BATTLE_POKEMON_SELECT_error = None
+
+        self.BATTLE_INFO_SELECT_row = 0
+        self.BATTLE_INFO_SELECT_column = 0
+
+        self.DAMAGE_CALCULATOR_battle_mode = False
+        self.DAMAGE_CALCULATOR_return_state = None
+        self.BATTLE_CALCULATOR_SELECT_row = 0
+        self.BATTLE_CALCULATOR_SELECT_column = 0
+        self.BATTLE_CALCULATOR_SELECT_target = None
+
+
 
 app = App()

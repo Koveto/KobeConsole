@@ -11,6 +11,10 @@ BATTLE_MUSIC_STATES = (
     BATTLE_PRE_TURN,
     BATTLE_COMMAND,
     BATTLE_MOVE_SELECT,
+    BATTLE_POKEMON_SELECT,
+    BATTLE_INFO_SELECT,
+    BATTLE_CALCULATOR_SELECT,
+    BATTLE_AI_SELECT_ACTION,
     BATTLE_END
 )
 
@@ -52,6 +56,76 @@ def update_music_for_state_change(
         in BATTLE_MUSIC_STATES
     )
 
+    battle_info_transition = (
+        (
+            old_state
+            == BATTLE_INFO_SELECT
+            and
+            new_state
+            == PKMN_INFO
+        )
+        or
+        (
+            old_state
+            == PKMN_INFO
+            and
+            new_state
+            == BATTLE_INFO_SELECT
+        )
+    )
+
+    battle_calculator_transition = (
+        app.DAMAGE_CALCULATOR_battle_mode
+        and
+        (
+            (
+                old_state
+                in (
+                    BATTLE_COMMAND,
+                    BATTLE_CALCULATOR_SELECT
+                )
+                and
+                new_state
+                == DAMAGE_CALCULATOR
+            )
+            or
+            (
+                old_state
+                == DAMAGE_CALCULATOR
+                and
+                new_state
+                in (
+                    BATTLE_COMMAND,
+                    BATTLE_CALCULATOR_SELECT
+                )
+            )
+            or
+            (
+                old_state
+                == DAMAGE_CALCULATOR
+                and
+                new_state
+                == PKMN_INFO
+            )
+            or
+            (
+                old_state
+                == PKMN_INFO
+                and
+                new_state
+                == DAMAGE_CALCULATOR
+            )
+        )
+    )
+
+    if (
+        battle_info_transition
+        or
+        battle_calculator_transition
+    ):
+
+        return
+
     if (
         new_state
         == BATTLE_START
@@ -73,6 +147,86 @@ def update_music_for_state_change(
     ):
 
         play_random_menu_music()
+
+
+def open_battle_damage_calculator():
+
+    player_team = (
+        app.player_team
+        or []
+    )
+
+    opponent_team = (
+        app.opponent_team
+        or []
+    )
+
+    player_lead = (
+        app.player_lead
+    )
+
+    if player_lead is None:
+
+        player_lead = 0
+
+    opponent_lead = (
+        app.opponent_lead
+    )
+
+    if opponent_lead is None:
+
+        opponent_lead = 0
+
+    if not (
+        0
+        <= player_lead
+        < len(
+            player_team
+        )
+    ):
+
+        return False
+
+    if not (
+        0
+        <= opponent_lead
+        < len(
+            opponent_team
+        )
+    ):
+
+        return False
+
+    app.DAMAGE_CALCULATOR_attacker = (
+        Pokemon.from_pokemon(
+            player_team[
+                player_lead
+            ]
+        )
+    )
+
+    app.DAMAGE_CALCULATOR_defender = (
+        Pokemon.from_pokemon(
+            opponent_team[
+                opponent_lead
+            ]
+        )
+    )
+
+    app.DAMAGE_CALCULATOR_index = 0
+    app.DAMAGE_CALCULATOR_column = 1
+
+    app.DAMAGE_CALCULATOR_battle_mode = True
+
+    app.DAMAGE_CALCULATOR_return_state = (
+        BATTLE_COMMAND
+    )
+
+    change_state(
+        DAMAGE_CALCULATOR
+    )
+
+    return True
 
 def handle_multiplayer_disconnect():
 
@@ -119,6 +273,9 @@ def initialize_battle_start(
     app.BATTLE_text_visible_characters = 0
     app.BATTLE_text_last_time = 0
     app.BATTLE_text_complete = False
+
+    app.BATTLE_player_pending_action = None
+    app.BATTLE_opponent_pending_action = None
 
     opponent_name, opponent_sprite = (
         get_battle_opponent_profile()

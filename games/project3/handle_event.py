@@ -71,6 +71,18 @@ def handle_event(
             event
         )
 
+    elif app.state == BATTLE_POKEMON_SELECT:
+
+        handle_event_BATTLE_POKEMON_SELECT(
+            event
+        )
+
+    elif app.state == BATTLE_INFO_SELECT:
+
+        handle_event_BATTLE_INFO_SELECT(
+            event
+        )
+
     elif app.state == TEAM_SELECT:
 
         if (
@@ -138,7 +150,7 @@ def handle_event(
 
     elif app.state == DAMAGE_CALCULATOR:
 
-        handle_event_DAMAGE_CALCULATOR(
+        handle_event_current_damage_calculator(
             event
         )
 
@@ -151,6 +163,12 @@ def handle_event(
     elif app.state == SPECIES_EDIT:
 
         handle_event_SPECIES_EDIT(
+            event
+        )
+
+    elif app.state == BATTLE_CALCULATOR_SELECT:
+
+        handle_event_BATTLE_CALCULATOR_SELECT(
             event
         )
 
@@ -1408,6 +1426,112 @@ def load_pkmn_info_pokemon(
 
     return True
 
+def navigate_pkmn_info_battle_team(
+    direction
+):
+
+    source = (
+        app.PKMN_INFO_source
+    )
+
+    if (
+        source
+        == "BATTLE_INFO_PLAYER"
+    ):
+
+        team = (
+            app.player_team
+            or []
+        )
+
+        selection_column_offset = 0
+
+    elif (
+        source
+        == "BATTLE_INFO_OPPONENT"
+    ):
+
+        if not app.option_omniscient:
+
+            return False
+
+        team = (
+            app.opponent_team
+            or []
+        )
+
+        selection_column_offset = 3
+
+    else:
+
+        return False
+
+    if len(
+        team
+    ) == 0:
+
+        return False
+
+    current_index = (
+        app.PKMN_INFO_pokemon_index
+    )
+
+    if current_index is None:
+
+        current_index = 0
+
+    current_index = max(
+        0,
+        min(
+            len(
+                team
+            ) - 1,
+            current_index
+        )
+    )
+
+    new_index = max(
+        0,
+        min(
+            len(
+                team
+            ) - 1,
+            current_index
+            + direction
+        )
+    )
+
+    if (
+        new_index
+        == current_index
+    ):
+
+        return False
+
+    app.PKMN_INFO_pokemon_index = (
+        new_index
+    )
+
+    app.BATTLE_INFO_SELECT_row = (
+        new_index
+        // 3
+    )
+
+    app.BATTLE_INFO_SELECT_column = (
+        selection_column_offset
+        + new_index
+        % 3
+    )
+
+    app.PKMN_INFO_species = False
+    app.PKMN_INFO_editable = False
+
+    return load_pkmn_info_pokemon(
+        team[
+            new_index
+        ]
+    )
+
 def navigate_pkmn_info_team(
     direction
 ):
@@ -1824,6 +1948,18 @@ def navigate_pkmn_info_source(
     if (
         app.PKMN_INFO_source
         in (
+            "BATTLE_INFO_PLAYER",
+            "BATTLE_INFO_OPPONENT"
+        )
+    ):
+
+        return navigate_pkmn_info_battle_team(
+            direction
+        )
+
+    if (
+        app.PKMN_INFO_source
+        in (
             "DAMAGE_CALCULATOR_ATTACKER",
             "DAMAGE_CALCULATOR_DEFENDER"
         )
@@ -1832,6 +1968,210 @@ def navigate_pkmn_info_source(
         return switch_pkmn_info_calculator_side()
 
     return False
+
+
+def handle_event_DAMAGE_CALCULATOR_battle(
+    event
+):
+
+    attacker = (
+        app.DAMAGE_CALCULATOR_attacker
+    )
+
+    defender = (
+        app.DAMAGE_CALCULATOR_defender
+    )
+
+    side_option_count = 2
+
+    if is_left(
+        event
+    ):
+
+        app.DAMAGE_CALCULATOR_column = max(
+            0,
+            app.DAMAGE_CALCULATOR_column
+            - 1
+        )
+
+        app.DAMAGE_CALCULATOR_index = 0
+
+    elif is_right(
+        event
+    ):
+
+        app.DAMAGE_CALCULATOR_column = min(
+            2,
+            app.DAMAGE_CALCULATOR_column
+            + 1
+        )
+
+        app.DAMAGE_CALCULATOR_index = 0
+
+    elif is_up(
+        event
+    ):
+
+        app.DAMAGE_CALCULATOR_index = max(
+            0,
+            app.DAMAGE_CALCULATOR_index
+            - 1
+        )
+
+    elif is_down(
+        event
+    ):
+
+        if (
+            app.DAMAGE_CALCULATOR_column
+            == 1
+        ):
+
+            move_count = 0
+
+            if attacker is not None:
+
+                move_count = len(
+                    attacker.moves
+                )
+
+            if move_count > 0:
+
+                app.DAMAGE_CALCULATOR_index = min(
+                    move_count - 1,
+                    app.DAMAGE_CALCULATOR_index
+                    + 1
+                )
+
+        else:
+
+            app.DAMAGE_CALCULATOR_index = min(
+                side_option_count - 1,
+                app.DAMAGE_CALCULATOR_index
+                + 1
+            )
+
+    elif is_confirm(
+        event
+    ):
+
+        if (
+            app.DAMAGE_CALCULATOR_column
+            == 0
+        ):
+
+            if (
+                app.DAMAGE_CALCULATOR_index
+                == 0
+            ):
+
+                app.BATTLE_CALCULATOR_SELECT_target = (
+                    "ATTACKER"
+                )
+
+                app.BATTLE_CALCULATOR_SELECT_row = 0
+                app.BATTLE_CALCULATOR_SELECT_column = 0
+
+                change_state(
+                    BATTLE_CALCULATOR_SELECT
+                )
+
+                return
+
+            if (
+                app.DAMAGE_CALCULATOR_index
+                == 1
+                and
+                attacker is not None
+            ):
+
+                open_pokemon_details(
+                    pokemon=attacker,
+                    editable=True,
+                    return_state=DAMAGE_CALCULATOR,
+                    source=(
+                        "DAMAGE_CALCULATOR_ATTACKER"
+                    )
+                )
+
+        elif (
+            app.DAMAGE_CALCULATOR_column
+            == 2
+        ):
+
+            if (
+                app.DAMAGE_CALCULATOR_index
+                == 0
+            ):
+
+                app.BATTLE_CALCULATOR_SELECT_target = (
+                    "DEFENDER"
+                )
+
+                app.BATTLE_CALCULATOR_SELECT_row = 0
+                app.BATTLE_CALCULATOR_SELECT_column = 3
+
+                change_state(
+                    BATTLE_CALCULATOR_SELECT
+                )
+
+                return
+
+            if (
+                app.DAMAGE_CALCULATOR_index
+                == 1
+                and
+                defender is not None
+            ):
+
+                open_pokemon_details(
+                    pokemon=defender,
+                    editable=True,
+                    return_state=DAMAGE_CALCULATOR,
+                    source=(
+                        "DAMAGE_CALCULATOR_DEFENDER"
+                    )
+                )
+
+    elif is_cancel(
+        event
+    ):
+
+        return_state = (
+            app.DAMAGE_CALCULATOR_return_state
+        )
+
+        app.DAMAGE_CALCULATOR_battle_mode = False
+        app.DAMAGE_CALCULATOR_return_state = None
+
+        if return_state is None:
+
+            return_state = (
+                BATTLE_COMMAND
+            )
+
+        change_state(
+            return_state
+        )
+
+
+def handle_event_current_damage_calculator(
+    event
+):
+
+    if (
+        app.DAMAGE_CALCULATOR_battle_mode
+    ):
+
+        handle_event_DAMAGE_CALCULATOR_battle(
+            event
+        )
+
+    else:
+
+        handle_event_DAMAGE_CALCULATOR(
+            event
+        )
 
 def handle_event_PKMN_INFO_stats(
     event
@@ -5499,7 +5839,174 @@ def handle_event_BATTLE_MOVE_SELECT(
         event
     ):
 
-        return
+        app.BATTLE_player_pending_action = {
+            "type": "MOVE",
+            "pokemon_index": (
+                app.player_lead
+            ),
+            "move_index": (
+                app.BATTLE_MOVE_SELECT_index
+            )
+        }
+
+        if is_multiplayer_battle():
+
+            return
+
+        change_state(
+            BATTLE_AI_SELECT_ACTION
+        )
+
+def handle_event_BATTLE_CALCULATOR_SELECT(
+    event
+):
+
+    if is_left(
+        event
+    ):
+
+        app.BATTLE_CALCULATOR_SELECT_column = max(
+            0,
+            app.BATTLE_CALCULATOR_SELECT_column
+            - 1
+        )
+
+    elif is_right(
+        event
+    ):
+
+        app.BATTLE_CALCULATOR_SELECT_column = min(
+            5,
+            app.BATTLE_CALCULATOR_SELECT_column
+            + 1
+        )
+
+    elif is_up(
+        event
+    ):
+
+        app.BATTLE_CALCULATOR_SELECT_row = 0
+
+    elif is_down(
+        event
+    ):
+
+        app.BATTLE_CALCULATOR_SELECT_row = 1
+
+    elif is_confirm(
+        event
+    ):
+
+        row = (
+            app.BATTLE_CALCULATOR_SELECT_row
+        )
+
+        column = (
+            app.BATTLE_CALCULATOR_SELECT_column
+        )
+
+        team_index = (
+            row * 3
+        )
+
+        selected_pokemon = None
+
+        if column < 3:
+
+            team_index += (
+                column
+            )
+
+            player_team = (
+                app.player_team
+                or []
+            )
+
+            if team_index < len(
+                player_team
+            ):
+
+                selected_pokemon = (
+                    player_team[
+                        team_index
+                    ]
+                )
+
+        else:
+
+            team_index += (
+                column - 3
+            )
+
+            opponent_team = (
+                app.opponent_team
+                or []
+            )
+
+            if (
+                app.option_omniscient
+                and
+                team_index < len(
+                    opponent_team
+                )
+            ):
+
+                selected_pokemon = (
+                    opponent_team[
+                        team_index
+                    ]
+                )
+
+        if selected_pokemon is None:
+
+            return
+
+        pokemon_copy = (
+            Pokemon.from_pokemon(
+                selected_pokemon
+            )
+        )
+
+        if (
+            app.BATTLE_CALCULATOR_SELECT_target
+            == "ATTACKER"
+        ):
+
+            app.DAMAGE_CALCULATOR_attacker = (
+                pokemon_copy
+            )
+
+        elif (
+            app.BATTLE_CALCULATOR_SELECT_target
+            == "DEFENDER"
+        ):
+
+            app.DAMAGE_CALCULATOR_defender = (
+                pokemon_copy
+            )
+
+        else:
+
+            return
+
+        app.BATTLE_CALCULATOR_SELECT_target = None
+
+        app.DAMAGE_CALCULATOR_column = 1
+        app.DAMAGE_CALCULATOR_index = 0
+
+        change_state(
+            DAMAGE_CALCULATOR
+        )
+
+    elif is_cancel(
+        event
+    ):
+
+        app.BATTLE_CALCULATOR_SELECT_target = None
+
+        change_state(
+            DAMAGE_CALCULATOR
+        )
 
 def handle_event_BATTLE_COMMAND(
     event
@@ -5551,6 +6058,340 @@ def handle_event_BATTLE_COMMAND(
                 BATTLE_MOVE_SELECT
             )
 
+        elif selected_index == 1:
+
+            if (
+                app.player_lead
+                is None
+            ):
+
+                app.BATTLE_POKEMON_SELECT_index = 0
+
+            else:
+
+                app.BATTLE_POKEMON_SELECT_index = (
+                    app.player_lead
+                )
+
+            app.BATTLE_POKEMON_SELECT_error = None
+
+            change_state(
+                BATTLE_POKEMON_SELECT
+            )
+
+        elif selected_index == 2:
+
+            if (
+                app.player_lead
+                is None
+            ):
+
+                player_lead = 0
+
+            else:
+
+                player_lead = (
+                    app.player_lead
+                )
+
+            app.BATTLE_INFO_SELECT_row = (
+                player_lead
+                // 3
+            )
+
+            app.BATTLE_INFO_SELECT_column = (
+                player_lead
+                % 3
+            )
+
+            change_state(
+                BATTLE_INFO_SELECT
+            )
+
+        elif selected_index == 3:
+
+            open_battle_damage_calculator()
+
+def handle_event_BATTLE_INFO_SELECT(
+    event
+):
+
+    if is_left(
+        event
+    ):
+
+        app.BATTLE_INFO_SELECT_column = max(
+            0,
+            app.BATTLE_INFO_SELECT_column
+            - 1
+        )
+
+    elif is_right(
+        event
+    ):
+
+        app.BATTLE_INFO_SELECT_column = min(
+            5,
+            app.BATTLE_INFO_SELECT_column
+            + 1
+        )
+
+    elif is_up(
+        event
+    ):
+
+        app.BATTLE_INFO_SELECT_row = 0
+
+    elif is_down(
+        event
+    ):
+
+        app.BATTLE_INFO_SELECT_row = 1
+
+    elif is_confirm(
+        event
+    ):
+
+        selected_row = (
+            app.BATTLE_INFO_SELECT_row
+        )
+
+        selected_column = (
+            app.BATTLE_INFO_SELECT_column
+        )
+
+        team_index = (
+            selected_row
+            * 3
+        )
+
+        if selected_column < 3:
+
+            team_index += (
+                selected_column
+            )
+
+            player_team = (
+                app.player_team
+                or []
+            )
+
+            if not (
+                0
+                <= team_index
+                < len(
+                    player_team
+                )
+            ):
+
+                return
+
+            selected_pokemon = (
+                player_team[
+                    team_index
+                ]
+            )
+
+            open_pokemon_details(
+                pokemon=selected_pokemon,
+                editable=False,
+                return_state=BATTLE_INFO_SELECT,
+                source="BATTLE_INFO_PLAYER",
+                team_index=0,
+                pokemon_index=team_index,
+                species=False
+            )
+
+            return
+
+        team_index += (
+            selected_column
+            - 3
+        )
+
+        opponent_team = (
+            app.opponent_team
+            or []
+        )
+
+        if not (
+            0
+            <= team_index
+            < len(
+                opponent_team
+            )
+        ):
+
+            return
+
+        if not app.option_omniscient:
+
+            return
+
+        selected_pokemon = (
+            opponent_team[
+                team_index
+            ]
+        )
+
+        open_pokemon_details(
+            pokemon=selected_pokemon,
+            editable=False,
+            return_state=BATTLE_INFO_SELECT,
+            source="BATTLE_INFO_OPPONENT",
+            team_index=1,
+            pokemon_index=team_index,
+            species=False
+        )
+
+    elif is_cancel(
+        event
+    ):
+
+        change_state(
+            BATTLE_COMMAND
+        )
+
+def handle_event_BATTLE_POKEMON_SELECT(
+    event
+):
+
+    player_team = (
+        app.player_team
+        or []
+    )
+
+    if len(
+        player_team
+    ) == 0:
+
+        app.BATTLE_POKEMON_SELECT_index = 0
+
+        if is_cancel(
+            event
+        ):
+
+            app.BATTLE_POKEMON_SELECT_error = None
+
+            change_state(
+                BATTLE_COMMAND
+            )
+
+        return
+
+    app.BATTLE_POKEMON_SELECT_index = max(
+        0,
+        min(
+            len(
+                player_team
+            ) - 1,
+            app.BATTLE_POKEMON_SELECT_index
+        )
+    )
+
+    if is_up(
+        event
+    ):
+
+        old_index = (
+            app.BATTLE_POKEMON_SELECT_index
+        )
+
+        app.BATTLE_POKEMON_SELECT_index = max(
+            0,
+            app.BATTLE_POKEMON_SELECT_index
+            - 1
+        )
+
+        if (
+            app.BATTLE_POKEMON_SELECT_index
+            != old_index
+        ):
+
+            app.BATTLE_POKEMON_SELECT_error = None
+
+    elif is_down(
+        event
+    ):
+
+        old_index = (
+            app.BATTLE_POKEMON_SELECT_index
+        )
+
+        app.BATTLE_POKEMON_SELECT_index = min(
+            len(
+                player_team
+            ) - 1,
+            app.BATTLE_POKEMON_SELECT_index
+            + 1
+        )
+
+        if (
+            app.BATTLE_POKEMON_SELECT_index
+            != old_index
+        ):
+
+            app.BATTLE_POKEMON_SELECT_error = None
+
+    elif is_confirm(
+        event
+    ):
+
+        selected_index = (
+            app.BATTLE_POKEMON_SELECT_index
+        )
+
+        selected_pokemon = (
+            player_team[
+                selected_index
+            ]
+        )
+
+        if (
+            selected_index
+            == app.player_lead
+        ):
+
+            app.BATTLE_POKEMON_SELECT_error = (
+                "ALREADY ACTIVE"
+            )
+
+            return
+
+        if selected_pokemon.is_fainted():
+
+            app.BATTLE_POKEMON_SELECT_error = (
+                "POKEMON FAINTED"
+            )
+
+            return
+
+        app.BATTLE_POKEMON_SELECT_error = None
+
+        app.BATTLE_player_pending_action = {
+            "type": "SWITCH",
+            "pokemon_index": (
+                selected_index
+            )
+        }
+
+        if is_multiplayer_battle():
+
+            return
+
+        change_state(
+            BATTLE_AI_SELECT_ACTION
+        )
+
+    elif is_cancel(
+        event
+    ):
+
+        app.BATTLE_POKEMON_SELECT_error = None
+
+        change_state(
+            BATTLE_COMMAND
+        )
 
 def handle_event_BATTLE_START(
     event
