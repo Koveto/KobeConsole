@@ -2153,6 +2153,11 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
 
     if not is_multiplayer_battle():
 
+        print(
+            "WAITING FAILED: BATTLE IS NOT MULTIPLAYER",
+            flush=True
+        )
+
         change_state(
             BATTLE_PRESENT_NEXT_EVENT
         )
@@ -2164,11 +2169,29 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
         is None
     ):
 
+        print(
+            "WAITING FAILED: CONNECTION LOST",
+            flush=True
+        )
+
         handle_multiplayer_disconnect()
 
         return
 
-    for packet in recv_packets():
+    received_packets = (
+        recv_packets()
+    )
+
+    for packet in received_packets:
+
+        print(
+            (
+                "BATTLE WAITING RECEIVED "
+                f"HOST={app.connection_is_host} "
+                f"PACKET={packet}"
+            ),
+            flush=True
+        )
 
         packet_type = (
             packet.get(
@@ -2194,14 +2217,32 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
         if (
             packet_type
             == "BATTLE_ACTION"
-            and
-            is_battle_authority()
         ):
+
+            if not is_battle_authority():
+
+                print(
+                    (
+                        "JOINER IGNORED BATTLE_ACTION "
+                        "BECAUSE JOINER IS NOT AUTHORITY"
+                    ),
+                    flush=True
+                )
+
+                continue
 
             remote_action = (
                 packet.get(
                     "action"
                 )
+            )
+
+            print(
+                (
+                    "HOST RECEIVED REMOTE ACTION "
+                    f"{remote_action}"
+                ),
+                flush=True
             )
 
             normalized_action = (
@@ -2211,7 +2252,25 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
                 )
             )
 
+            print(
+                (
+                    "HOST NORMALIZED REMOTE ACTION "
+                    f"{normalized_action}"
+                ),
+                flush=True
+            )
+
             if normalized_action is None:
+
+                print(
+                    (
+                        "HOST REJECTED REMOTE ACTION "
+                        f"OPPONENT_LEAD={app.opponent_lead} "
+                        f"OPPONENT_TEAM_SIZE="
+                        f"{len(app.opponent_team or [])}"
+                    ),
+                    flush=True
+                )
 
                 continue
 
@@ -2224,9 +2283,19 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
         if (
             packet_type
             == "BATTLE_TURN_RESOLUTION"
-            and
-            not is_battle_authority()
         ):
+
+            if is_battle_authority():
+
+                print(
+                    (
+                        "HOST IGNORED RECEIVED RESOLUTION "
+                        "BECAUSE HOST IS AUTHORITY"
+                    ),
+                    flush=True
+                )
+
+                continue
 
             resolution = (
                 packet.get(
@@ -2238,6 +2307,11 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
                 resolution,
                 dict
             ):
+
+                print(
+                    "JOINER REJECTED INVALID RESOLUTION",
+                    flush=True
+                )
 
                 continue
 
@@ -2252,7 +2326,20 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
                 list
             ):
 
+                print(
+                    "JOINER REJECTED RESOLUTION WITHOUT EVENTS",
+                    flush=True
+                )
+
                 continue
+
+            print(
+                (
+                    "JOINER ACCEPTED RESOLUTION "
+                    f"EVENT_COUNT={len(turn_events)}"
+                ),
+                flush=True
+            )
 
             app.BATTLE_turn_resolution = (
                 resolution
@@ -2295,11 +2382,28 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
 
         return
 
+    print(
+        (
+            "HOST HAS BOTH ACTIONS "
+            f"LOCAL={app.BATTLE_player_pending_action} "
+            f"REMOTE={app.BATTLE_opponent_pending_action}"
+        ),
+        flush=True
+    )
+
     turn_resolution = (
         build_battle_turn_resolution(
             app.BATTLE_player_pending_action,
             app.BATTLE_opponent_pending_action
         )
+    )
+
+    print(
+        (
+            "HOST BUILT TURN RESOLUTION "
+            f"SUCCESS={turn_resolution is not None}"
+        ),
+        flush=True
     )
 
     if turn_resolution is None:
