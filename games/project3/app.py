@@ -132,6 +132,9 @@ class App:
             "Defend Gym",
             "Tournament"
         )
+        self.SINGLE_MENU_reset_hold_start_time = 0
+        self.SINGLE_MENU_reset_confirmation = False
+        self.SINGLE_MENU_reset_complete = False
 
         self.SINGLE_MENU_TRAINER_index = 0
         self.SINGLE_MENU_TRAINER_options = (

@@ -2098,23 +2098,9 @@ def handle_event_PKMN_INFO_species(
 
         return
 
-    if is_left_shoulder_back(
+    if handle_pkmn_info_source_navigation(
         event
     ):
-
-        navigate_pkmn_info_source(
-            -1
-        )
-
-        return
-
-    if is_right_shoulder_back(
-        event
-    ):
-
-        navigate_pkmn_info_source(
-            1
-        )
 
         return
 
@@ -2207,6 +2193,99 @@ def handle_event_PKMN_INFO_species(
         change_state(
             app.PKMN_INFO_return_state
         )
+
+def cycle_pkmn_info_info_mode_direction(
+    direction
+):
+
+    info_modes = (
+        "ACTUAL",
+        "BASE",
+        "EVS"
+    )
+
+    current_mode = (
+        app.PKMN_INFO_info_mode
+    )
+
+    if current_mode not in info_modes:
+
+        current_mode = (
+            "ACTUAL"
+        )
+
+    current_index = (
+        info_modes.index(
+            current_mode
+        )
+    )
+
+    new_index = (
+        current_index
+        + direction
+    ) % len(
+        info_modes
+    )
+
+    app.PKMN_INFO_info_mode = (
+        info_modes[
+            new_index
+        ]
+    )
+
+
+def handle_pkmn_info_cycle_input(
+    event
+):
+
+    if is_cx(
+        event
+    ):
+
+        cycle_pkmn_info_info_mode_direction(
+            1
+        )
+
+        return True
+
+    if is_vy(
+        event
+    ):
+
+        cycle_pkmn_info_info_mode_direction(
+            -1
+        )
+
+        return True
+
+    return False
+
+
+def handle_pkmn_info_source_navigation(
+    event
+):
+
+    if is_previous_pokemon(
+        event
+    ):
+
+        navigate_pkmn_info_source(
+            -1
+        )
+
+        return True
+
+    if is_next_pokemon(
+        event
+    ):
+
+        navigate_pkmn_info_source(
+            1
+        )
+
+        return True
+
+    return False
 
 
 def switch_pkmn_info_calculator_side():
@@ -2514,9 +2593,15 @@ def handle_event_PKMN_INFO_stats(
     event
 ):
 
-    if is_cx(event):
+    if handle_pkmn_info_source_navigation(
+        event
+    ):
 
-        cycle_pkmn_info_info_mode()
+        return
+
+    if handle_pkmn_info_cycle_input(
+        event
+    ):
 
         return
 
@@ -2685,6 +2770,17 @@ def handle_event_PKMN_INFO_moves(
         )
 
         return
+
+    if (
+        not app.PKMN_INFO_selecting_move
+        and
+        handle_pkmn_info_source_navigation(
+            event
+        )
+    ):
+
+        return
+
 
     if (
         app.PKMN_INFO_selecting_move
@@ -2880,7 +2976,9 @@ def handle_event_PKMN_INFO_main(
 
     if pokemon is None:
 
-        if is_cancel(event):
+        if is_cancel(
+            event
+        ):
 
             change_state(
                 app.PKMN_INFO_return_state
@@ -2888,29 +2986,15 @@ def handle_event_PKMN_INFO_main(
 
         return
 
-    if is_left_shoulder_back(
+    if handle_pkmn_info_source_navigation(
         event
     ):
 
-        navigate_pkmn_info_source(
-            -1
-        )
-
         return
 
-    if is_right_shoulder_back(
+    if handle_pkmn_info_cycle_input(
         event
     ):
-
-        navigate_pkmn_info_source(
-            1
-        )
-
-        return
-
-    if is_cx(event):
-
-        cycle_pkmn_info_info_mode()
 
         return
 
@@ -4831,6 +4915,35 @@ def handle_event_SINGLE_MENU(
     event
 ):
 
+    if app.SINGLE_MENU_reset_confirmation:
+
+        if is_confirm(
+            event
+        ):
+
+            reset_save()
+            generate_test_teams()
+
+            app.SINGLE_MENU_reset_confirmation = False
+            app.SINGLE_MENU_reset_hold_start_time = 0
+            app.SINGLE_MENU_reset_complete = True
+
+            initialize_single_menu()
+
+            return
+
+        if is_cancel(
+            event
+        ):
+
+            app.SINGLE_MENU_reset_confirmation = False
+            app.SINGLE_MENU_reset_hold_start_time = 0
+            app.SINGLE_MENU_reset_complete = False
+
+            return
+
+        return
+
     if is_up(
         event
     ):
@@ -4897,11 +5010,6 @@ def handle_event_SINGLE_MENU(
 
                 return
 
-            #
-            # A new Endless run has not begun until the player
-            # confirms a lead in TEAM_PREVIEW.
-            #
-
             app.endless_active = False
             app.endless_wins = 0
             app.endless_trainer_index = None
@@ -4955,17 +5063,6 @@ def handle_event_SINGLE_MENU(
             change_state(
                 SINGLE_BRACKET
             )
-
-    elif is_vy(
-        event
-    ):
-
-        reset_save()
-        generate_test_teams()
-
-        change_state(
-            SINGLE_MENU
-        )
 
 def clamp_keyboard_cursor():
 

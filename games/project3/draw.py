@@ -5905,27 +5905,141 @@ def draw_SINGLE_MENU_TRAINER():
             )
 
 def draw_SINGLE_MENU():
-    app.screen.fill(COLOR_WHITE)
+
+    app.screen.fill(
+        COLOR_WHITE
+    )
+
     app.font0.draw_text(
         app.screen,
         "SINGLE PLAYER",
-        10, 10
+        10,
+        10
     )
+
     options = [
-       f"Trainer Battle        DEFEATED  {get_num_trainer_defeats()}",
-       f"Endless Battle          RECORD  {get_endless_record()}",
-       f"Defend Gym                GYMS  {get_num_completed_gyms()}",
-       f"Tournament              TITLES  {get_num_titles()}"
+        (
+            f"Trainer Battle        "
+            f"DEFEATED  "
+            f"{get_num_trainer_defeats()}"
+        ),
+        (
+            f"Endless Battle          "
+            f"RECORD  "
+            f"{get_endless_record()}"
+        ),
+        (
+            f"Defend Gym                "
+            f"GYMS  "
+            f"{get_num_completed_gyms()}"
+        ),
+        (
+            f"Tournament              "
+            f"TITLES  "
+            f"{get_num_titles()}"
+        )
     ]
-    for i, text in enumerate(options):
-        y = 40 + i * 20
-        if i == app.SINGLE_MENU_index:
-            app.screen.blit(cursor, (10, y))
+
+    for index, text in enumerate(
+        options
+    ):
+
+        y = (
+            40
+            + index
+            * 20
+        )
+
+        if (
+            index
+            == app.SINGLE_MENU_index
+        ):
+
+            app.screen.blit(
+                cursor,
+                (
+                    10,
+                    y
+                )
+            )
+
         app.font0.draw_text(
             app.screen,
             text,
-            20, y
+            20,
+            y
         )
+
+    button_x_label = (
+        get_input_label(
+            INPUT_BUTTON_X
+        )
+    )
+
+    button_y_label = (
+        get_input_label(
+            INPUT_BUTTON_Y
+        )
+    )
+
+    if app.SINGLE_MENU_reset_confirmation:
+
+        pygame.draw.rect(
+            app.screen,
+            COLOR_WHITE,
+            (
+                12,
+                44,
+                216,
+                72
+            )
+        )
+
+        pygame.draw.rect(
+            app.screen,
+            COLOR_BLACK,
+            (
+                12,
+                44,
+                216,
+                72
+            ),
+            1
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            "RESET ALL SAVE DATA?",
+            33,
+            54
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            (
+                f"{get_input_label(INPUT_CONFIRM)}:"
+                "YES  "
+                f"{get_input_label(INPUT_CANCEL)}:"
+                "NO"
+            ),
+            41,
+            86
+        )
+
+        return
+
+    app.font0.draw_text(
+        app.screen,
+        (
+            f"HOLD "
+            f"{button_x_label}"
+            f"+"
+            f"{button_y_label}"
+            f" 5 SEC: RESET SAVE"
+        ),
+        8,
+        146
+    )
 
 def draw_OPTIONS_MUSIC():
     app.screen.fill(COLOR_WHITE)

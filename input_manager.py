@@ -53,9 +53,9 @@ IS_LINUX = (
 #
 # System controls:
 #
-# B = Minus
-# N = Plus
-# 1 = Left stick button
+# M = Minus / Mute
+# N = Plus / Skip song
+# Backtick = Left stick button / Window size
 # 2 = Right stick button
 #
 
@@ -86,15 +86,19 @@ KEYBOARD_RIGHT_SHOULDER_BACK = (
 )
 
 KEYBOARD_PLUS = pygame.K_n
-KEYBOARD_MINUS = pygame.K_b
+KEYBOARD_MINUS = pygame.K_m
 
 KEYBOARD_LEFT_STICK_BUTTON = (
-    pygame.K_1
+    pygame.K_BACKQUOTE
 )
 
 KEYBOARD_RIGHT_STICK_BUTTON = (
     pygame.K_2
 )
+
+
+KEYBOARD_MUTE = pygame.K_m
+KEYBOARD_SKIP_SONG = pygame.K_n
 
 KEYBOARD_UP = pygame.K_UP
 KEYBOARD_DOWN = pygame.K_DOWN
@@ -172,10 +176,10 @@ KEYBOARD_INPUT_LABELS = {
         "N",
 
     INPUT_MINUS:
-        "B",
+        "M",
 
     INPUT_LEFT_STICK_BUTTON:
-        "1",
+        "`",
 
     INPUT_RIGHT_STICK_BUTTON:
         "2"
@@ -563,10 +567,18 @@ def is_window_toggle(
     event
 ):
 
-    return is_keyboard(
-        event,
-        KEYBOARD_WINDOW_TOGGLE
+    return (
+        is_keyboard(
+            event,
+            KEYBOARD_WINDOW_TOGGLE
+        )
+        or
+        is_controller_button(
+            event,
+            CONTROLLER_LEFT_STICK_BUTTON
+        )
     )
+
 
 def is_controller_button(
     event,
@@ -914,6 +926,96 @@ def is_controller_dpad_down(
     return is_controller_button(
         event,
         CONTROLLER_DPAD_DOWN
+    )
+
+
+def is_controller_button_held(
+    button
+):
+
+    if button is None:
+
+        return False
+
+    controller = (
+        get_controller()
+    )
+
+    if controller is None:
+
+        return False
+
+    if not (
+        0
+        <= button
+        < controller.get_numbuttons()
+    ):
+
+        return False
+
+    return bool(
+        controller.get_button(
+            button
+        )
+    )
+
+
+def is_button_x_held():
+
+    keys = (
+        pygame.key.get_pressed()
+    )
+
+    keyboard_held = bool(
+        keys[
+            KEYBOARD_BUTTON_X
+        ]
+    )
+
+    controller_held = (
+        is_controller_button_held(
+            CONTROLLER_X
+        )
+    )
+
+    return (
+        keyboard_held
+        or
+        controller_held
+    )
+
+
+def is_button_y_held():
+
+    keys = (
+        pygame.key.get_pressed()
+    )
+
+    keyboard_held = bool(
+        keys[
+            KEYBOARD_BUTTON_Y
+        ]
+    )
+
+    controller_held = (
+        is_controller_button_held(
+            CONTROLLER_Y
+        )
+    )
+
+    return (
+        keyboard_held
+        or
+        controller_held
+    )
+
+
+def is_reset_save_hold_active():
+
+    return (
+        is_button_x_held()
+        and
+        is_button_y_held()
     )
 
 
@@ -1344,12 +1446,11 @@ def is_quit(
         )
     )
 
-
 def is_mute_toggle(
     event
 ):
 
-    return is_right_shoulder_front(
+    return is_minus(
         event
     )
 
@@ -1358,6 +1459,35 @@ def is_skip_song(
     event
 ):
 
-    return is_left_shoulder_front(
+    return is_plus(
         event
+    )
+
+def is_previous_pokemon(
+    event
+):
+
+    return (
+        is_left_shoulder_front(
+            event
+        )
+        or
+        is_left_shoulder_back(
+            event
+        )
+    )
+
+
+def is_next_pokemon(
+    event
+):
+
+    return (
+        is_right_shoulder_front(
+            event
+        )
+        or
+        is_right_shoulder_back(
+            event
+        )
     )

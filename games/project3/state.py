@@ -1898,10 +1898,18 @@ def initialize_single_menu():
 
     app.SINGLE_MENU_index = 0
 
-    trainers_data = load_trainers()
+    app.SINGLE_MENU_reset_hold_start_time = 0
+    app.SINGLE_MENU_reset_confirmation = False
+    app.SINGLE_MENU_reset_complete = False
+
+    trainers_data = (
+        load_trainers()
+    )
 
     app.trainers_data = (
-        trainers_data["trainers"]
+        trainers_data[
+            "trainers"
+        ]
     )
 
 

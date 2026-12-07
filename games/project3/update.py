@@ -159,6 +159,10 @@ def update():
 
         update_BATTLE_OUTCOME_TEXT()
 
+    elif app.state == SINGLE_MENU:
+
+        update_SINGLE_MENU()
+
 def update_BATTLE_AI_SELECT_ACTION():
 
     if (
@@ -3703,6 +3707,47 @@ def update_ONLINE_JOIN():
             mode="BATTLE",
             return_state=ONLINE_MENU
         )
+
+def update_SINGLE_MENU():
+
+    if app.SINGLE_MENU_reset_confirmation:
+
+        app.SINGLE_MENU_reset_hold_start_time = 0
+
+        return
+
+    if not is_reset_save_hold_active():
+
+        app.SINGLE_MENU_reset_hold_start_time = 0
+
+        return
+
+    current_time = (
+        pygame.time.get_ticks()
+    )
+
+    if (
+        app.SINGLE_MENU_reset_hold_start_time
+        == 0
+    ):
+
+        app.SINGLE_MENU_reset_hold_start_time = (
+            current_time
+        )
+
+        return
+
+    held_time = (
+        current_time
+        - app.SINGLE_MENU_reset_hold_start_time
+    )
+
+    if held_time < 5000:
+
+        return
+
+    app.SINGLE_MENU_reset_hold_start_time = 0
+    app.SINGLE_MENU_reset_confirmation = True
 
 def get_species_edit_hold_direction():
 

@@ -375,13 +375,7 @@ def main():
             # window sizes, then fullscreen.
             #
 
-            if (
-                event.type
-                == pygame.KEYDOWN
-                and
-                event.key
-                == pygame.K_BACKQUOTE
-            ):
+            if is_window_toggle(event):
 
                 display_mode_index = (
                     display_mode_index
@@ -483,16 +477,8 @@ def main():
 
                 continue
 
-            #
-            # M toggles music mute.
-            #
-
-            if (
-                event.type
-                == pygame.KEYDOWN
-                and
-                event.key
-                == pygame.K_m
+            if is_mute_toggle(
+                event
             ):
 
                 app.muted = (
@@ -513,16 +499,8 @@ def main():
 
                 continue
 
-            #
-            # N skips to another song in the current music pool.
-            #
-
-            if (
-                event.type
-                == pygame.KEYDOWN
-                and
-                event.key
-                == pygame.K_n
+            if is_skip_song(
+                event
             ):
 
                 if (
