@@ -278,6 +278,13 @@ def get_battle_background(
 
         return None
 
+    if not isinstance(
+        background_index,
+        int
+    ):
+
+        return None
+
     if not (
         0
         <= background_index
@@ -312,7 +319,6 @@ def get_battle_background(
             background_rect
         )
     )
-
 
 def get_trainer_back_sprite(
     player_sprite,
