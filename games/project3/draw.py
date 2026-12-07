@@ -5608,12 +5608,16 @@ def draw_BATTLE_MOVE_SELECT():
 
         return
 
-    recommended_move_index = (
-        get_recommended_battle_move_index(
-            player_pokemon,
-            opponent_pokemon
+    recommended_move_index = None
+
+    if app.option_omniscient:
+
+        recommended_move_index = (
+            get_recommended_battle_move_index(
+                player_pokemon,
+                opponent_pokemon
+            )
         )
-    )
 
     move_positions = (
         (
@@ -5635,7 +5639,9 @@ def draw_BATTLE_MOVE_SELECT():
     )
 
     for move_index, move in enumerate(
-        moves[:4]
+        moves[
+            :4
+        ]
     ):
 
         move_x, move_y = (
@@ -5649,6 +5655,9 @@ def draw_BATTLE_MOVE_SELECT():
         )
 
         if (
+            recommended_move_index
+            is not None
+            and
             move_index
             == recommended_move_index
         ):

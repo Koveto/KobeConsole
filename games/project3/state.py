@@ -511,7 +511,6 @@ def update_music_for_state_change(
 
         play_random_menu_music()
 
-
 def open_battle_damage_calculator():
 
     player_team = (
@@ -560,21 +559,63 @@ def open_battle_damage_calculator():
 
         return False
 
+    player_pokemon = (
+        player_team[
+            player_lead
+        ]
+    )
+
+    opponent_pokemon = (
+        opponent_team[
+            opponent_lead
+        ]
+    )
+
     app.DAMAGE_CALCULATOR_attacker = (
         Pokemon.from_pokemon(
-            player_team[
-                player_lead
-            ]
+            player_pokemon
         )
     )
 
-    app.DAMAGE_CALCULATOR_defender = (
-        Pokemon.from_pokemon(
-            opponent_team[
-                opponent_lead
-            ]
+    if app.option_omniscient:
+
+        app.DAMAGE_CALCULATOR_defender = (
+            Pokemon.from_pokemon(
+                opponent_pokemon
+            )
         )
-    )
+
+    else:
+
+        app.DAMAGE_CALCULATOR_defender = (
+            Pokemon.from_species_number(
+                opponent_pokemon.species_no,
+                level=(
+                    opponent_pokemon.level
+                ),
+                evs=[
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                ivs=[
+                    31,
+                    31,
+                    31,
+                    31,
+                    31,
+                    31
+                ],
+                moves=[],
+                is_shiny=False,
+                front_sprite_number=0,
+                back_sprite_number=0,
+                status=None
+            )
+        )
 
     app.DAMAGE_CALCULATOR_index = 0
     app.DAMAGE_CALCULATOR_column = 1
@@ -590,6 +631,7 @@ def open_battle_damage_calculator():
     )
 
     return True
+
 
 def handle_multiplayer_disconnect():
 

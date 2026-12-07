@@ -6166,7 +6166,7 @@ def handle_event_BATTLE_MOVE_SELECT(
         event
     ):
 
-        app.BATTLE_player_pending_action = {
+        action = {
             "type": "MOVE",
             "pokemon_index": (
                 app.player_lead
@@ -6176,7 +6176,23 @@ def handle_event_BATTLE_MOVE_SELECT(
             )
         }
 
+        app.BATTLE_player_pending_action = (
+            action
+        )
+
         if is_multiplayer_battle():
+
+            submitted = (
+                submit_multiplayer_battle_action(
+                    action
+                )
+            )
+
+            if not submitted:
+
+                app.BATTLE_player_pending_action = (
+                    None
+                )
 
             return
 
@@ -6446,6 +6462,57 @@ def handle_event_BATTLE_COMMAND(
         elif selected_index == 3:
 
             open_battle_damage_calculator()
+
+def submit_multiplayer_battle_action(
+    action
+):
+
+    if not isinstance(
+        action,
+        dict
+    ):
+
+        return False
+
+    if not is_multiplayer_battle():
+
+        return False
+
+    if (
+        app.connection_socket
+        is None
+    ):
+
+        return False
+
+    app.BATTLE_player_pending_action = (
+        action
+    )
+
+    if not is_battle_authority():
+
+        sent = (
+            send_packet(
+                {
+                    "type": "BATTLE_ACTION",
+                    "action": action
+                }
+            )
+        )
+
+        if not sent:
+
+            return False
+
+    app.BATTLE_waiting_reason = (
+        "TURN_ACTION"
+    )
+
+    change_state(
+        BATTLE_WAITING_FOR_OPPONENT
+    )
+
+    return True
 
 def handle_event_BATTLE_INTRO_POKEMON_APPEAR(
     event
@@ -6745,16 +6812,32 @@ def handle_event_BATTLE_POKEMON_SELECT(
 
             return
 
-        app.BATTLE_POKEMON_SELECT_error = None
-
-        app.BATTLE_player_pending_action = {
+        action = {
             "type": "SWITCH",
             "pokemon_index": (
                 selected_index
             )
         }
 
+        app.BATTLE_POKEMON_SELECT_error = None
+
+        app.BATTLE_player_pending_action = (
+            action
+        )
+
         if is_multiplayer_battle():
+
+            submitted = (
+                submit_multiplayer_battle_action(
+                    action
+                )
+            )
+
+            if not submitted:
+
+                app.BATTLE_player_pending_action = (
+                    None
+                )
 
             return
 

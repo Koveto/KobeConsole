@@ -882,6 +882,39 @@ def update_BATTLE_RESOLVE_TURN():
 
             return
 
+        if is_multiplayer_battle():
+
+            remote_resolution = (
+                mirror_battle_turn_resolution(
+                    resolved_turn
+                )
+            )
+
+            if remote_resolution is None:
+
+                handle_multiplayer_disconnect()
+
+                return
+
+            sent = (
+                send_packet(
+                    {
+                        "type": (
+                            "BATTLE_TURN_RESOLUTION"
+                        ),
+                        "resolution": (
+                            remote_resolution
+                        )
+                    }
+                )
+            )
+
+            if not sent:
+
+                handle_multiplayer_disconnect()
+
+                return
+
         app.BATTLE_turn_resolution = (
             resolved_turn
         )
@@ -899,13 +932,11 @@ def update_BATTLE_RESOLVE_TURN():
         )
 
         app.BATTLE_turn_event_index = 0
-
         app.BATTLE_resolution_ready = True
 
     change_state(
         BATTLE_PRESENT_NEXT_EVENT
     )
-
 
 def update_BATTLE_PRESENT_NEXT_EVENT():
 
@@ -2117,6 +2148,7 @@ def update_BATTLE_AI_FORCE_SWITCH():
 
     advance_battle_turn_event()
 
+
 def update_BATTLE_WAITING_FOR_OPPONENT():
 
     if not is_multiplayer_battle():
@@ -2149,6 +2181,148 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
             handle_multiplayer_disconnect()
 
             return
+
+        if (
+            packet_type
+            == "NETWORK_ERROR"
+        ):
+
+            handle_multiplayer_disconnect()
+
+            return
+
+        if (
+            packet_type
+            == "BATTLE_ACTION"
+            and
+            is_battle_authority()
+        ):
+
+            remote_action = (
+                packet.get(
+                    "action"
+                )
+            )
+
+            normalized_action = (
+                normalize_battle_action(
+                    TEXT_BATTLE_SIDE_1,
+                    remote_action
+                )
+            )
+
+            if normalized_action is None:
+
+                continue
+
+            app.BATTLE_opponent_pending_action = (
+                normalized_action
+            )
+
+            continue
+
+        if (
+            packet_type
+            == "BATTLE_TURN_RESOLUTION"
+            and
+            not is_battle_authority()
+        ):
+
+            resolution = (
+                packet.get(
+                    "resolution"
+                )
+            )
+
+            if not isinstance(
+                resolution,
+                dict
+            ):
+
+                continue
+
+            turn_events = (
+                resolution.get(
+                    "events"
+                )
+            )
+
+            if not isinstance(
+                turn_events,
+                list
+            ):
+
+                continue
+
+            app.BATTLE_turn_resolution = (
+                resolution
+            )
+
+            app.BATTLE_turn_actions = (
+                resolution.get(
+                    "ordered_actions",
+                    []
+                )
+            )
+
+            app.BATTLE_turn_events = (
+                turn_events
+            )
+
+            app.BATTLE_turn_event_index = 0
+            app.BATTLE_resolution_ready = True
+            app.BATTLE_current_event = None
+
+            app.BATTLE_waiting_reason = None
+
+            change_state(
+                BATTLE_PRESENT_NEXT_EVENT
+            )
+
+            return
+
+    if not is_battle_authority():
+
+        return
+
+    if (
+        app.BATTLE_player_pending_action
+        is None
+        or
+        app.BATTLE_opponent_pending_action
+        is None
+    ):
+
+        return
+
+    turn_resolution = (
+        build_battle_turn_resolution(
+            app.BATTLE_player_pending_action,
+            app.BATTLE_opponent_pending_action
+        )
+    )
+
+    if turn_resolution is None:
+
+        return
+
+    app.BATTLE_turn_resolution = (
+        turn_resolution
+    )
+
+    app.BATTLE_turn_actions = (
+        turn_resolution.get(
+            "ordered_actions",
+            []
+        )
+    )
+
+    app.BATTLE_resolution_ready = False
+    app.BATTLE_waiting_reason = None
+
+    change_state(
+        BATTLE_RESOLVE_TURN
+    )
 
 def update_battle_intro_player_ball():
 
@@ -2442,6 +2616,220 @@ def update_BATTLE_INTRO_POKEMON_APPEAR():
     app.BATTLE_INTRO_opponent_pokemon_alpha = 255
 
     app.BATTLE_INTRO_opponent_ball_visible = False
+
+
+
+def swap_battle_resolution_side(
+    side
+):
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        return (
+            TEXT_BATTLE_SIDE_1
+        )
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        return (
+            TEXT_BATTLE_SIDE_0
+        )
+
+    return side
+
+def mirror_battle_turn_resolution(
+    resolution
+):
+
+    if not isinstance(
+        resolution,
+        dict
+    ):
+
+        return None
+
+    mirrored = (
+        copy.deepcopy(
+            resolution
+        )
+    )
+
+    actions = (
+        mirrored.get(
+            "actions"
+        )
+    )
+
+    if isinstance(
+        actions,
+        dict
+    ):
+
+        side_0_action = (
+            actions.get(
+                TEXT_BATTLE_SIDE_0
+            )
+        )
+
+        side_1_action = (
+            actions.get(
+                TEXT_BATTLE_SIDE_1
+            )
+        )
+
+        mirrored["actions"] = {
+            TEXT_BATTLE_SIDE_0: (
+                side_1_action
+            ),
+            TEXT_BATTLE_SIDE_1: (
+                side_0_action
+            )
+        }
+
+    ordered_actions = (
+        mirrored.get(
+            "ordered_actions",
+            []
+        )
+    )
+
+    if isinstance(
+        ordered_actions,
+        list
+    ):
+
+        for ordered_entry in ordered_actions:
+
+            if not isinstance(
+                ordered_entry,
+                dict
+            ):
+
+                continue
+
+            ordered_entry["side"] = (
+                swap_battle_resolution_side(
+                    ordered_entry.get(
+                        "side"
+                    )
+                )
+            )
+
+    events = (
+        mirrored.get(
+            "events",
+            []
+        )
+    )
+
+    if isinstance(
+        events,
+        list
+    ):
+
+        for battle_event in events:
+
+            if not isinstance(
+                battle_event,
+                dict
+            ):
+
+                continue
+
+            for field_name in (
+                "side",
+                "source_side",
+                "target_side"
+            ):
+
+                if (
+                    field_name
+                    not in battle_event
+                ):
+
+                    continue
+
+                battle_event[
+                    field_name
+                ] = (
+                    swap_battle_resolution_side(
+                        battle_event.get(
+                            field_name
+                        )
+                    )
+                )
+
+    state_after = (
+        mirrored.get(
+            "state_after"
+        )
+    )
+
+    if isinstance(
+        state_after,
+        dict
+    ):
+
+        for state_name in (
+            "leads",
+            "hp"
+        ):
+
+            state_data = (
+                state_after.get(
+                    state_name
+                )
+            )
+
+            if not isinstance(
+                state_data,
+                dict
+            ):
+
+                continue
+
+            side_0_data = (
+                state_data.get(
+                    TEXT_BATTLE_SIDE_0
+                )
+            )
+
+            side_1_data = (
+                state_data.get(
+                    TEXT_BATTLE_SIDE_1
+                )
+            )
+
+            state_after[
+                state_name
+            ] = {
+                TEXT_BATTLE_SIDE_0: (
+                    side_1_data
+                ),
+                TEXT_BATTLE_SIDE_1: (
+                    side_0_data
+                )
+            }
+
+    battle_result = (
+        mirrored.get(
+            "battle_result"
+        )
+    )
+
+    mirrored["battle_result"] = (
+        swap_battle_resolution_side(
+            battle_result
+        )
+    )
+
+    return mirrored
 
 def update_BATTLE_PRE_TURN():
 
