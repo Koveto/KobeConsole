@@ -1,7 +1,7 @@
 import json
 import random
+import socket
 import socketserver
-import string
 import threading
 
 
@@ -28,6 +28,81 @@ def encode_packet(
     )
 
 
+def get_packet_types_from_data(
+    data
+):
+
+    packet_types = []
+
+    try:
+
+        text = (
+            data.decode(
+                "utf-8"
+            )
+        )
+
+    except UnicodeDecodeError:
+
+        return [
+            "INVALID_UTF8"
+        ]
+
+    for line in text.split(
+        "\n"
+    ):
+
+        if not line:
+
+            continue
+
+        try:
+
+            packet = (
+                json.loads(
+                    line
+                )
+            )
+
+        except json.JSONDecodeError:
+
+            packet_types.append(
+                "PARTIAL_OR_INVALID"
+            )
+
+            continue
+
+        if not isinstance(
+            packet,
+            dict
+        ):
+
+            packet_types.append(
+                "NON_DICT"
+            )
+
+            continue
+
+        packet_types.append(
+            str(
+                packet.get(
+                    "type",
+                    "UNKNOWN"
+                )
+            )
+        )
+
+    if len(
+        packet_types
+    ) == 0:
+
+        packet_types.append(
+            "PARTIAL_DATA"
+        )
+
+    return packet_types
+
+
 def generate_room_code():
 
     characters = (
@@ -45,38 +120,90 @@ def generate_room_code():
             for _ in range(
                 ROOM_CODE_LENGTH
             )
-
         )
 
         with ROOMS_LOCK:
 
-            if room_code not in ROOMS:
+            if (
+                room_code
+                not in ROOMS
+            ):
 
                 return room_code
 
 
-def send_relay_packet(
+def configure_relay_socket(
+    sock
+):
+
+    if sock is None:
+
+        return
+
+    try:
+
+        sock.setsockopt(
+            socket.IPPROTO_TCP,
+            socket.TCP_NODELAY,
+            1
+        )
+
+    except OSError:
+
+        pass
+
+    try:
+
+        sock.setsockopt(
+            socket.SOL_SOCKET,
+            socket.SO_KEEPALIVE,
+            1
+        )
+
+    except OSError:
+
+        pass
+
+
+def send_relay_data(
     sock,
-    packet
+    data,
+    send_lock,
+    room_code,
+    destination_name
 ):
 
     if sock is None:
 
         return False
 
+    if not isinstance(
+        data,
+        bytes
+    ):
+
+        return False
+
+    packet_types = (
+        get_packet_types_from_data(
+            data
+        )
+    )
+
     try:
 
-        sock.sendall(
-            encode_packet(
-                packet
+        with send_lock:
+
+            sock.sendall(
+                data
             )
-        )
 
     except OSError as error:
 
         print(
             (
-                "Relay send failed: "
+                f"[{room_code}] "
+                f"SEND TO {destination_name} FAILED: "
                 f"{error}"
             ),
             flush=True
@@ -84,7 +211,47 @@ def send_relay_packet(
 
         return False
 
+    print(
+        (
+            f"[{room_code}] "
+            f"SENT TO {destination_name}: "
+            f"{packet_types}"
+        ),
+        flush=True
+    )
+
     return True
+
+
+def send_relay_packet(
+    sock,
+    packet,
+    send_lock,
+    room_code,
+    destination_name
+):
+
+    return (
+        send_relay_data(
+            sock=(
+                sock
+            ),
+            data=(
+                encode_packet(
+                    packet
+                )
+            ),
+            send_lock=(
+                send_lock
+            ),
+            room_code=(
+                room_code
+            ),
+            destination_name=(
+                destination_name
+            )
+        )
+    )
 
 
 def receive_first_packet(
@@ -95,16 +262,20 @@ def receive_first_packet(
 
     while "\n" not in buffer:
 
-        data = request.recv(
-            4096
+        data = (
+            request.recv(
+                4096
+            )
         )
 
         if data == b"":
 
             return None
 
-        buffer += data.decode(
-            "utf-8"
+        buffer += (
+            data.decode(
+                "utf-8"
+            )
         )
 
         if len(
@@ -113,9 +284,11 @@ def receive_first_packet(
 
             return None
 
-    line, remainder = buffer.split(
-        "\n",
-        1
+    line, remainder = (
+        buffer.split(
+            "\n",
+            1
+        )
     )
 
     if not line:
@@ -124,11 +297,20 @@ def receive_first_packet(
 
     try:
 
-        packet = json.loads(
-            line
+        packet = (
+            json.loads(
+                line
+            )
         )
 
     except json.JSONDecodeError:
+
+        return None
+
+    if not isinstance(
+        packet,
+        dict
+    ):
 
         return None
 
@@ -146,7 +328,9 @@ class RelayRoom:
         host_socket
     ):
 
-        self.room_code = room_code
+        self.room_code = (
+            room_code
+        )
 
         self.host_socket = (
             host_socket
@@ -154,7 +338,11 @@ class RelayRoom:
 
         self.join_socket = None
 
-        self.lock = (
+        self.host_send_lock = (
+            threading.Lock()
+        )
+
+        self.join_send_lock = (
             threading.Lock()
         )
 
@@ -173,6 +361,18 @@ class RelayRequestHandler(
         is_host = False
         remainder = ""
 
+        configure_relay_socket(
+            self.request
+        )
+
+        print(
+            (
+                "Relay connection from "
+                f"{self.client_address}"
+            ),
+            flush=True
+        )
+
         try:
 
             first_result = (
@@ -182,6 +382,14 @@ class RelayRequestHandler(
             )
 
             if first_result is None:
+
+                print(
+                    (
+                        "Connection closed before "
+                        "a valid first packet"
+                    ),
+                    flush=True
+                )
 
                 return
 
@@ -218,14 +426,27 @@ class RelayRequestHandler(
 
             else:
 
+                temporary_lock = (
+                    threading.Lock()
+                )
+
                 send_relay_packet(
-                    self.request,
-                    {
+                    sock=(
+                        self.request
+                    ),
+                    packet={
                         "type": "ONLINE_ERROR",
-                        "message": (
-                            "INVALID REQUEST"
-                        )
-                    }
+                        "message": "INVALID REQUEST"
+                    },
+                    send_lock=(
+                        temporary_lock
+                    ),
+                    room_code=(
+                        "NO_ROOM"
+                    ),
+                    destination_name=(
+                        "CLIENT"
+                    )
                 )
 
                 return
@@ -237,10 +458,12 @@ class RelayRequestHandler(
             if remainder:
 
                 self.forward_data(
-                    room,
-                    is_host,
-                    remainder.encode(
-                        "utf-8"
+                    room=room,
+                    is_host=is_host,
+                    data=(
+                        remainder.encode(
+                            "utf-8"
+                        )
                     )
                 )
 
@@ -254,9 +477,35 @@ class RelayRequestHandler(
             OSError,
             UnicodeDecodeError,
             json.JSONDecodeError
-        ):
+        ) as error:
 
-            pass
+            if room is None:
+
+                room_name = (
+                    "NO_ROOM"
+                )
+
+            else:
+
+                room_name = (
+                    room.room_code
+                )
+
+            side_name = (
+                "HOST"
+                if is_host
+                else
+                "JOINER"
+            )
+
+            print(
+                (
+                    f"[{room_name}] "
+                    f"{side_name} HANDLER ERROR: "
+                    f"{error}"
+                ),
+                flush=True
+            )
 
         finally:
 
@@ -267,7 +516,6 @@ class RelayRequestHandler(
                     is_host
                 )
 
-
     def create_room(
         self
     ):
@@ -276,9 +524,11 @@ class RelayRequestHandler(
             generate_room_code()
         )
 
-        room = RelayRoom(
-            room_code,
-            self.request
+        room = (
+            RelayRoom(
+                room_code,
+                self.request
+            )
         )
 
         with ROOMS_LOCK:
@@ -289,11 +539,22 @@ class RelayRequestHandler(
 
         sent = (
             send_relay_packet(
-                self.request,
-                {
+                sock=(
+                    self.request
+                ),
+                packet={
                     "type": "ROOM_CREATED",
                     "room_code": room_code
-                }
+                },
+                send_lock=(
+                    room.host_send_lock
+                ),
+                room_code=(
+                    room_code
+                ),
+                destination_name=(
+                    "HOST"
+                )
             )
         )
 
@@ -319,8 +580,8 @@ class RelayRequestHandler(
 
         print(
             (
-                "Room created: "
-                f"{room_code}"
+                f"[{room_code}] "
+                "ROOM CREATED"
             ),
             flush=True
         )
@@ -337,8 +598,10 @@ class RelayRequestHandler(
 
         with ROOMS_LOCK:
 
-            room = ROOMS.get(
-                room_code
+            room = (
+                ROOMS.get(
+                    room_code
+                )
             )
 
             if (
@@ -347,22 +610,27 @@ class RelayRequestHandler(
                 room.closed
             ):
 
-                send_relay_packet(
-                    self.request,
-                    {
-                        "type": "ONLINE_ERROR",
-                        "message": (
-                            "ROOM NOT FOUND"
-                        )
-                    }
+                temporary_lock = (
+                    threading.Lock()
                 )
 
-                print(
-                    (
-                        "Join failed, room "
-                        f"not found: {room_code}"
+                send_relay_packet(
+                    sock=(
+                        self.request
                     ),
-                    flush=True
+                    packet={
+                        "type": "ONLINE_ERROR",
+                        "message": "ROOM NOT FOUND"
+                    },
+                    send_lock=(
+                        temporary_lock
+                    ),
+                    room_code=(
+                        room_code
+                    ),
+                    destination_name=(
+                        "JOINER"
+                    )
                 )
 
                 return (
@@ -376,21 +644,22 @@ class RelayRequestHandler(
             ):
 
                 send_relay_packet(
-                    self.request,
-                    {
-                        "type": "ONLINE_ERROR",
-                        "message": (
-                            "ROOM IS FULL"
-                        )
-                    }
-                )
-
-                print(
-                    (
-                        "Join failed, room "
-                        f"full: {room_code}"
+                    sock=(
+                        self.request
                     ),
-                    flush=True
+                    packet={
+                        "type": "ONLINE_ERROR",
+                        "message": "ROOM IS FULL"
+                    },
+                    send_lock=(
+                        room.join_send_lock
+                    ),
+                    room_code=(
+                        room_code
+                    ),
+                    destination_name=(
+                        "JOINER"
+                    )
                 )
 
                 return (
@@ -402,21 +671,29 @@ class RelayRequestHandler(
                 self.request
             )
 
-        #
-        # Notify the joining client first.
-        #
-        # The host must not advance unless the joining
-        # client was also successfully notified.
-        #
+        configure_relay_socket(
+            room.join_socket
+        )
 
         join_notified = (
             send_relay_packet(
-                room.join_socket,
-                {
+                sock=(
+                    room.join_socket
+                ),
+                packet={
                     "type": "MATCH_FOUND",
                     "room_code": room_code,
                     "is_host": False
-                }
+                },
+                send_lock=(
+                    room.join_send_lock
+                ),
+                room_code=(
+                    room_code
+                ),
+                destination_name=(
+                    "JOINER"
+                )
             )
         )
 
@@ -431,14 +708,6 @@ class RelayRequestHandler(
 
                     room.join_socket = None
 
-            print(
-                (
-                    "Could not notify joining "
-                    f"client for room {room_code}"
-                ),
-                flush=True
-            )
-
             return (
                 None,
                 False
@@ -446,33 +715,45 @@ class RelayRequestHandler(
 
         host_notified = (
             send_relay_packet(
-                room.host_socket,
-                {
+                sock=(
+                    room.host_socket
+                ),
+                packet={
                     "type": "MATCH_FOUND",
                     "room_code": room_code,
                     "is_host": True
-                }
+                },
+                send_lock=(
+                    room.host_send_lock
+                ),
+                room_code=(
+                    room_code
+                ),
+                destination_name=(
+                    "HOST"
+                )
             )
         )
 
         if not host_notified:
 
             send_relay_packet(
-                room.join_socket,
-                {
-                    "type": "ONLINE_ERROR",
-                    "message": (
-                        "HOST DISCONNECTED"
-                    )
-                }
-            )
-
-            print(
-                (
-                    "Could not notify host "
-                    f"for room {room_code}"
+                sock=(
+                    room.join_socket
                 ),
-                flush=True
+                packet={
+                    "type": "ONLINE_ERROR",
+                    "message": "HOST DISCONNECTED"
+                },
+                send_lock=(
+                    room.join_send_lock
+                ),
+                room_code=(
+                    room_code
+                ),
+                destination_name=(
+                    "JOINER"
+                )
             )
 
             return (
@@ -482,8 +763,8 @@ class RelayRequestHandler(
 
         print(
             (
-                "Match found in room: "
-                f"{room_code}"
+                f"[{room_code}] "
+                "MATCH FOUND"
             ),
             flush=True
         )
@@ -492,9 +773,8 @@ class RelayRequestHandler(
             room,
             False
         )
-    
 
-    def get_peer_socket(
+    def get_peer_information(
         self,
         room,
         is_host
@@ -502,10 +782,17 @@ class RelayRequestHandler(
 
         if is_host:
 
-            return room.join_socket
+            return (
+                room.join_socket,
+                room.join_send_lock,
+                "JOINER"
+            )
 
-        return room.host_socket
-
+        return (
+            room.host_socket,
+            room.host_send_lock,
+            "HOST"
+        )
 
     def forward_data(
         self,
@@ -514,29 +801,84 @@ class RelayRequestHandler(
         data
     ):
 
-        peer_socket = (
-            self.get_peer_socket(
+        (
+            peer_socket,
+            peer_send_lock,
+            peer_name
+        ) = (
+            self.get_peer_information(
                 room,
                 is_host
             )
         )
 
-        if peer_socket is None:
+        source_name = (
+            "HOST"
+            if is_host
+            else
+            "JOINER"
+        )
 
-            return
-
-        with room.lock:
-
-            peer_socket.sendall(
+        packet_types = (
+            get_packet_types_from_data(
                 data
             )
+        )
 
+        print(
+            (
+                f"[{room.room_code}] "
+                f"RECEIVED FROM {source_name}: "
+                f"{packet_types}"
+            ),
+            flush=True
+        )
+
+        if peer_socket is None:
+
+            print(
+                (
+                    f"[{room.room_code}] "
+                    f"NO {peer_name} SOCKET; "
+                    "DATA NOT FORWARDED"
+                ),
+                flush=True
+            )
+
+            return False
+
+        return (
+            send_relay_data(
+                sock=(
+                    peer_socket
+                ),
+                data=(
+                    data
+                ),
+                send_lock=(
+                    peer_send_lock
+                ),
+                room_code=(
+                    room.room_code
+                ),
+                destination_name=(
+                    peer_name
+                )
+            )
+        )
 
     def forward_loop(
         self,
         room,
         is_host
     ):
+
+        source_name = (
+            "HOST"
+            if is_host
+            else
+            "JOINER"
+        )
 
         self.request.settimeout(
             0.5
@@ -550,35 +892,60 @@ class RelayRequestHandler(
 
             try:
 
-                data = self.request.recv(
-                    8192
+                data = (
+                    self.request.recv(
+                        8192
+                    )
                 )
 
-            except TimeoutError:
+            except socket.timeout:
 
                 continue
 
             except OSError as error:
 
-                if (
-                    error.__class__.__name__
-                    == "TimeoutError"
-                ):
-
-                    continue
-
-                raise
-
-            if data == b"":
+                print(
+                    (
+                        f"[{room.room_code}] "
+                        f"{source_name} RECEIVE FAILED: "
+                        f"{error}"
+                    ),
+                    flush=True
+                )
 
                 return
 
-            self.forward_data(
-                room,
-                is_host,
-                data
+            if data == b"":
+
+                print(
+                    (
+                        f"[{room.room_code}] "
+                        f"{source_name} CLOSED CONNECTION"
+                    ),
+                    flush=True
+                )
+
+                return
+
+            forwarded = (
+                self.forward_data(
+                    room,
+                    is_host,
+                    data
+                )
             )
 
+            if not forwarded:
+
+                print(
+                    (
+                        f"[{room.room_code}] "
+                        f"FORWARD FROM {source_name} FAILED"
+                    ),
+                    flush=True
+                )
+
+                return
 
     def leave_room(
         self,
@@ -587,6 +954,15 @@ class RelayRequestHandler(
     ):
 
         peer_socket = None
+        peer_send_lock = None
+        peer_name = None
+
+        leaving_name = (
+            "HOST"
+            if is_host
+            else
+            "JOINER"
+        )
 
         with ROOMS_LOCK:
 
@@ -602,10 +978,26 @@ class RelayRequestHandler(
                     room.join_socket
                 )
 
+                peer_send_lock = (
+                    room.join_send_lock
+                )
+
+                peer_name = (
+                    "JOINER"
+                )
+
             else:
 
                 peer_socket = (
                     room.host_socket
+                )
+
+                peer_send_lock = (
+                    room.host_send_lock
+                )
+
+                peer_name = (
+                    "HOST"
                 )
 
             if (
@@ -619,22 +1011,38 @@ class RelayRequestHandler(
                     room.room_code
                 ]
 
-        if peer_socket is not None:
+        print(
+            (
+                f"[{room.room_code}] "
+                f"{leaving_name} LEFT; "
+                "ROOM CLOSED"
+            ),
+            flush=True
+        )
 
-            try:
+        if (
+            peer_socket is not None
+            and
+            peer_send_lock is not None
+        ):
 
-                send_relay_packet(
-                    peer_socket,
-                    {
-                        "type": (
-                            "DISCONNECT"
-                        )
-                    }
+            send_relay_packet(
+                sock=(
+                    peer_socket
+                ),
+                packet={
+                    "type": "DISCONNECT"
+                },
+                send_lock=(
+                    peer_send_lock
+                ),
+                room_code=(
+                    room.room_code
+                ),
+                destination_name=(
+                    peer_name
                 )
-
-            except OSError:
-
-                pass
+            )
 
 
 class ThreadedRelayServer(
@@ -662,7 +1070,8 @@ def main():
             (
                 "Online relay listening "
                 f"on port {RELAY_PORT}"
-            )
+            ),
+            flush=True
         )
 
         server.serve_forever()

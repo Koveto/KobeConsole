@@ -2402,6 +2402,59 @@ def receive_multiplayer_packets():
 
     return recv_packets()
 
+def get_expected_connection_packet_types():
+
+    common_packet_types = {
+        "DISCONNECT",
+        "NETWORK_ERROR"
+    }
+
+    state_packet_types = {
+        ONLINE_HOST: {
+            "ROOM_CREATED",
+            "MATCH_FOUND",
+            "ONLINE_ERROR"
+        },
+        ONLINE_JOIN: {
+            "ROOM_CREATED",
+            "MATCH_FOUND",
+            "ONLINE_ERROR"
+        },
+        TEAM_SELECT: {
+            "TEAM"
+        },
+        TEAM_PREVIEW: {
+            "LEAD"
+        },
+        BATTLE_START: {
+            "BATTLE_INIT",
+            "BATTLE_ADVANCE_REQUEST",
+            "BATTLE_ADVANCE"
+        },
+        BATTLE_WAITING_FOR_OPPONENT: {
+            "BATTLE_ACTION",
+            "BATTLE_TURN_RESOLUTION",
+            "BATTLE_FORCED_SWITCH_CHOICE",
+            "BATTLE_FORCED_SWITCH_RESOLUTION"
+        },
+        BATTLE_END: {
+            "BATTLE_REMATCH_CHOICE",
+            "BATTLE_REMATCH_DECISION"
+        }
+    }
+
+    expected_packet_types = set(
+        common_packet_types
+    )
+
+    expected_packet_types.update(
+        state_packet_types.get(
+            app.state,
+            set()
+        )
+    )
+
+    return expected_packet_types
 
 def disconnect_multiplayer():
 
@@ -2593,14 +2646,37 @@ def send_packet(
 
 def recv_packets():
 
-    packets = []
-
     if (
         app.connection_socket
         is None
     ):
 
-        return packets
+        app.connection_pending_packets = []
+        app.connection_pending_socket_id = None
+
+        return []
+
+    current_socket_id = id(
+        app.connection_socket
+    )
+
+    if (
+        app.connection_pending_socket_id
+        != current_socket_id
+    ):
+
+        app.connection_pending_packets = []
+
+        app.connection_pending_socket_id = (
+            current_socket_id
+        )
+
+    if not isinstance(
+        app.connection_pending_packets,
+        list
+    ):
+
+        app.connection_pending_packets = []
 
     send_ok = (
         flush_connection_send_buffer()
@@ -2608,76 +2684,79 @@ def recv_packets():
 
     if not send_ok:
 
-        packets.append(
+        app.connection_pending_packets.append(
             {
                 "type": "DISCONNECT"
             }
         )
 
-        return packets
+    else:
 
-    while True:
+        while True:
 
-        try:
+            try:
 
-            data = (
-                app.connection_socket.recv(
-                    8192
+                data = (
+                    app.connection_socket.recv(
+                        8192
+                    )
                 )
-            )
 
-        except BlockingIOError:
+            except BlockingIOError:
 
-            break
+                break
 
-        except (
-            ConnectionResetError,
-            OSError,
-            UnicodeDecodeError
-        ):
+            except (
+                ConnectionResetError,
+                OSError
+            ):
 
-            packets.append(
-                {
-                    "type": "DISCONNECT"
-                }
-            )
+                app.connection_pending_packets.append(
+                    {
+                        "type": "DISCONNECT"
+                    }
+                )
 
-            return packets
+                break
 
-        if data == b"":
+            if data == b"":
 
-            packets.append(
-                {
-                    "type": "DISCONNECT"
-                }
-            )
+                app.connection_pending_packets.append(
+                    {
+                        "type": "DISCONNECT"
+                    }
+                )
 
-            return packets
+                break
 
-        try:
+            try:
+
+                decoded_data = (
+                    data.decode(
+                        "utf-8"
+                    )
+                )
+
+            except UnicodeDecodeError:
+
+                app.connection_pending_packets.append(
+                    {
+                        "type": "NETWORK_ERROR",
+                        "message": "INVALID UTF-8"
+                    }
+                )
+
+                break
 
             app.connection_buffer += (
-                data.decode(
-                    "utf-8"
-                )
+                decoded_data
             )
 
-        except UnicodeDecodeError:
+            if len(
+                data
+            ) < 8192:
 
-            packets.append(
-                {
-                    "type": "NETWORK_ERROR",
-                    "message": "INVALID UTF-8"
-                }
-            )
-
-            return packets
-
-        if len(
-            data
-        ) < 8192:
-
-            break
+                break
 
     while (
         "\n"
@@ -2705,7 +2784,7 @@ def recv_packets():
 
         except json.JSONDecodeError:
 
-            packets.append(
+            app.connection_pending_packets.append(
                 {
                     "type": "NETWORK_ERROR",
                     "message": "INVALID PACKET"
@@ -2719,11 +2798,54 @@ def recv_packets():
             dict
         ):
 
-            packets.append(
+            app.connection_pending_packets.append(
                 packet
             )
 
-    return packets
+    expected_packet_types = (
+        get_expected_connection_packet_types()
+    )
+
+    returned_packets = []
+    remaining_packets = []
+
+    for packet in (
+        app.connection_pending_packets
+    ):
+
+        if not isinstance(
+            packet,
+            dict
+        ):
+
+            continue
+
+        packet_type = (
+            packet.get(
+                "type"
+            )
+        )
+
+        if (
+            packet_type
+            in expected_packet_types
+        ):
+
+            returned_packets.append(
+                packet
+            )
+
+        else:
+
+            remaining_packets.append(
+                packet
+            )
+
+    app.connection_pending_packets = (
+        remaining_packets
+    )
+
+    return returned_packets
 
 SPECIES = {}
 def load_species():
