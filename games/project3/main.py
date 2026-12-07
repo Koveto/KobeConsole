@@ -1,4 +1,5 @@
 import pygame
+import os
 
 from constants import *
 from update import *
@@ -8,6 +9,15 @@ from font import *
 from save import *
 
 def main():
+
+    #
+    # Ask SDL to center ordinary windowed display modes.
+    # This must be set before the first display is created.
+    #
+
+    os.environ[
+        "SDL_VIDEO_CENTERED"
+    ] = "1"
 
     pygame.init()
 
@@ -29,35 +39,135 @@ def main():
         display_info.current_h
     )
 
-    windowed_width = (
-        W_SCREEN_LOGICAL
-        * 3
-    )
+    #
+    # Build every integer window scale that comfortably fits
+    # inside the desktop. Start at 3x because 1x and 2x are
+    # unnecessarily small for normal desktop use.
+    #
 
-    windowed_height = (
-        H_SCREEN_LOGICAL
-        * 3
-    )
-
-    windowed = False
-
-    screen_width = (
+    maximum_window_scale = min(
         desktop_width
-    )
-
-    screen_height = (
+        // W_SCREEN_LOGICAL,
         desktop_height
+        // H_SCREEN_LOGICAL
     )
 
-    screen = (
-        pygame.display.set_mode(
-            (
-                screen_width,
-                screen_height
-            ),
-            pygame.NOFRAME
+    window_scales = [
+        scale
+        for scale
+        in range(
+            3,
+            maximum_window_scale + 1
         )
+        if (
+            W_SCREEN_LOGICAL
+            * scale
+            <= desktop_width
+            and
+            H_SCREEN_LOGICAL
+            * scale
+            <= desktop_height
+        )
+    ]
+
+    if len(
+        window_scales
+    ) == 0:
+
+        fallback_scale = max(
+            1,
+            min(
+                desktop_width
+                // W_SCREEN_LOGICAL,
+                desktop_height
+                // H_SCREEN_LOGICAL
+            )
+        )
+
+        window_scales = [
+            fallback_scale
+        ]
+
+    display_modes = [
+        {
+            "fullscreen": False,
+            "scale": scale
+        }
+        for scale
+        in window_scales
+    ]
+
+    display_modes.append(
+        {
+            "fullscreen": True,
+            "scale": None
+        }
     )
+
+    #
+    # Begin in fullscreen mode.
+    #
+
+    display_mode_index = (
+        len(
+            display_modes
+        ) - 1
+    )
+
+    current_display_mode = (
+        display_modes[
+            display_mode_index
+        ]
+    )
+
+    if current_display_mode[
+        "fullscreen"
+    ]:
+
+        screen_width = (
+            desktop_width
+        )
+
+        screen_height = (
+            desktop_height
+        )
+
+        screen = (
+            pygame.display.set_mode(
+                (
+                    screen_width,
+                    screen_height
+                ),
+                pygame.NOFRAME
+            )
+        )
+
+    else:
+
+        window_scale = (
+            current_display_mode[
+                "scale"
+            ]
+        )
+
+        screen_width = (
+            W_SCREEN_LOGICAL
+            * window_scale
+        )
+
+        screen_height = (
+            H_SCREEN_LOGICAL
+            * window_scale
+        )
+
+        screen = (
+            pygame.display.set_mode(
+                (
+                    screen_width,
+                    screen_height
+                )
+            )
+        )
 
     game_scale = min(
         screen_width
@@ -165,7 +275,11 @@ def main():
         ]
     )
 
-    if app.option_mute:
+    app.muted = bool(
+        app.option_mute
+    )
+
+    if app.muted:
 
         pygame.mixer.music.set_volume(
             0.0
@@ -256,34 +370,35 @@ def main():
 
                 continue
 
-            if is_window_toggle(
-                event
+            #
+            # Backtick cycles through all available integer
+            # window sizes, then fullscreen.
+            #
+
+            if (
+                event.type
+                == pygame.KEYDOWN
+                and
+                event.key
+                == pygame.K_BACKQUOTE
             ):
 
-                windowed = (
-                    not windowed
+                display_mode_index = (
+                    display_mode_index
+                    + 1
+                ) % len(
+                    display_modes
                 )
 
-                if windowed:
+                current_display_mode = (
+                    display_modes[
+                        display_mode_index
+                    ]
+                )
 
-                    screen_width = (
-                        windowed_width
-                    )
-
-                    screen_height = (
-                        windowed_height
-                    )
-
-                    screen = (
-                        pygame.display.set_mode(
-                            (
-                                screen_width,
-                                screen_height
-                            )
-                        )
-                    )
-
-                else:
+                if current_display_mode[
+                    "fullscreen"
+                ]:
 
                     screen_width = (
                         desktop_width
@@ -300,6 +415,42 @@ def main():
                                 screen_height
                             ),
                             pygame.NOFRAME
+                        )
+                    )
+
+                else:
+
+                    window_scale = (
+                        current_display_mode[
+                            "scale"
+                        ]
+                    )
+
+                    screen_width = (
+                        W_SCREEN_LOGICAL
+                        * window_scale
+                    )
+
+                    screen_height = (
+                        H_SCREEN_LOGICAL
+                        * window_scale
+                    )
+
+                    #
+                    # Reapply the centering hint before creating
+                    # the new windowed display mode.
+                    #
+
+                    os.environ[
+                        "SDL_VIDEO_CENTERED"
+                    ] = "1"
+
+                    screen = (
+                        pygame.display.set_mode(
+                            (
+                                screen_width,
+                                screen_height
+                            )
                         )
                     )
 
@@ -332,6 +483,64 @@ def main():
 
                 continue
 
+            #
+            # M toggles music mute.
+            #
+
+            if (
+                event.type
+                == pygame.KEYDOWN
+                and
+                event.key
+                == pygame.K_m
+            ):
+
+                app.muted = (
+                    not app.muted
+                )
+
+                if app.muted:
+
+                    pygame.mixer.music.set_volume(
+                        0.0
+                    )
+
+                else:
+
+                    pygame.mixer.music.set_volume(
+                        1.0
+                    )
+
+                continue
+
+            #
+            # N skips to another song in the current music pool.
+            #
+
+            if (
+                event.type
+                == pygame.KEYDOWN
+                and
+                event.key
+                == pygame.K_n
+            ):
+
+                if (
+                    app.current_music_mode
+                    == "MENU"
+                ):
+
+                    play_random_menu_music()
+
+                elif (
+                    app.current_music_mode
+                    == "BATTLE"
+                ):
+
+                    play_random_battle_music()
+
+                continue
+
             if (
                 event.type
                 == NUM_MUSIC_END_EVENT
@@ -354,48 +563,6 @@ def main():
                     ):
 
                         play_random_battle_music()
-
-                continue
-
-            if is_mute_toggle(
-                event
-            ):
-
-                app.muted = (
-                    not app.muted
-                )
-
-                if app.muted:
-
-                    pygame.mixer.music.set_volume(
-                        0.0
-                    )
-
-                else:
-
-                    pygame.mixer.music.set_volume(
-                        1.0
-                    )
-
-                continue
-
-            if is_skip_song(
-                event
-            ):
-
-                if (
-                    app.current_music_mode
-                    == "MENU"
-                ):
-
-                    play_random_menu_music()
-
-                elif (
-                    app.current_music_mode
-                    == "BATTLE"
-                ):
-
-                    play_random_battle_music()
 
                 continue
 

@@ -1,62 +1,264 @@
-import pygame
-import subprocess
-import random
 import os
+import random
+import subprocess
 import sys
+
+import pygame
+
 from input_manager import *
 
+
 BASE_DIR = os.path.dirname(
-    os.path.abspath(__file__)
+    os.path.abspath(
+        __file__
+    )
 )
+
 print(
     "Launcher Running From:",
     BASE_DIR
 )
 
+
+LOGICAL_WIDTH = 1750
+LOGICAL_HEIGHT = 1100
+
+BACKGROUND_COLOR = (
+    20,
+    20,
+    40
+)
+
+LETTERBOX_COLOR = (
+    0,
+    0,
+    0
+)
+
+
 pygame.init()
 
 
-display_info = pygame.display.Info()
-#1750x1100
-screen = pygame.display.set_mode(
-    (display_info.current_w, display_info.current_h),
-    pygame.NOFRAME
+display_sizes = (
+    pygame.display.get_desktop_sizes()
 )
-WIDTH = screen.get_width()
-HEIGHT = screen.get_height()
-pygame.display.set_caption("KobeConsole")
 
-title_font = pygame.font.SysFont(None, 56)
-game_font = pygame.font.SysFont(None, 36)
-info_font = pygame.font.SysFont(None, 28)
+if len(
+    display_sizes
+) > 0:
 
-def create_particles(count):
+    desktop_width, desktop_height = (
+        display_sizes[
+            0
+        ]
+    )
+
+else:
+
+    display_info = (
+        pygame.display.Info()
+    )
+
+    desktop_width = (
+        display_info.current_w
+    )
+
+    desktop_height = (
+        display_info.current_h
+    )
+
+
+display_screen = (
+    pygame.display.set_mode(
+        (
+            desktop_width,
+            desktop_height
+        ),
+        pygame.NOFRAME
+    )
+)
+
+logical_screen = (
+    pygame.Surface(
+        (
+            LOGICAL_WIDTH,
+            LOGICAL_HEIGHT
+        )
+    )
+)
+
+pygame.display.set_caption(
+    "KobeConsole"
+)
+
+
+title_font = (
+    pygame.font.SysFont(
+        None,
+        56
+    )
+)
+
+game_font = (
+    pygame.font.SysFont(
+        None,
+        36
+    )
+)
+
+info_font = (
+    pygame.font.SysFont(
+        None,
+        28
+    )
+)
+
+
+def get_launcher_destination():
+
+    display_width = (
+        display_screen.get_width()
+    )
+
+    display_height = (
+        display_screen.get_height()
+    )
+
+    launcher_scale = min(
+        display_width
+        / LOGICAL_WIDTH,
+        display_height
+        / LOGICAL_HEIGHT
+    )
+
+    scaled_width = max(
+        1,
+        int(
+            LOGICAL_WIDTH
+            * launcher_scale
+        )
+    )
+
+    scaled_height = max(
+        1,
+        int(
+            LOGICAL_HEIGHT
+            * launcher_scale
+        )
+    )
+
+    offset_x = (
+        display_width
+        - scaled_width
+    ) // 2
+
+    offset_y = (
+        display_height
+        - scaled_height
+    ) // 2
+
+    return (
+        scaled_width,
+        scaled_height,
+        offset_x,
+        offset_y
+    )
+
+
+def present_launcher():
+
+    (
+        scaled_width,
+        scaled_height,
+        offset_x,
+        offset_y
+    ) = (
+        get_launcher_destination()
+    )
+
+    display_screen.fill(
+        LETTERBOX_COLOR
+    )
+
+    scaled_launcher = (
+        pygame.transform.smoothscale(
+            logical_screen,
+            (
+                scaled_width,
+                scaled_height
+            )
+        )
+    )
+
+    display_screen.blit(
+        scaled_launcher,
+        (
+            offset_x,
+            offset_y
+        )
+    )
+
+    pygame.display.flip()
+
+
+def create_particles(
+    count
+):
 
     particles = []
 
-    for _ in range(count):
-        particles.append({
-            "x": random.randint(0, screen.get_width()),
-            "y": random.randint(0, screen.get_height()),
-            "speed": random.uniform(0.2, 1.0),
-            "size": random.randint(2, 5)
-        })
+    for _ in range(
+        count
+    ):
+
+        particles.append(
+            {
+                "x": random.randint(
+                    0,
+                    LOGICAL_WIDTH
+                ),
+                "y": random.randint(
+                    0,
+                    LOGICAL_HEIGHT
+                ),
+                "speed": random.uniform(
+                    0.2,
+                    1.0
+                ),
+                "size": random.randint(
+                    2,
+                    5
+                )
+            }
+        )
 
     return particles
-particles = create_particles(80)
+
+
+particles = (
+    create_particles(
+        80
+    )
+)
+
 
 selected_index = 0
-fullscreen = False
-time = 0
+
 fresh_install_armed = False
 fresh_install_armed_until = 0
+
 launcher_status = ""
+
 
 games = [
     {
         "title": "Update",
         "path": None,
-        "color": (220, 180, 0),
+        "color": (
+            220,
+            180,
+            0
+        ),
         "logo": os.path.join(
             BASE_DIR,
             "assets",
@@ -64,10 +266,14 @@ games = [
             "logo1.png"
         )
     },
-        {
+    {
         "title": "Fresh Install",
         "path": None,
-        "color": (200, 50, 50),
+        "color": (
+            200,
+            50,
+            50
+        ),
         "logo": os.path.join(
             BASE_DIR,
             "assets",
@@ -78,7 +284,11 @@ games = [
     {
         "title": "Tic Tac Toe",
         "path": "games/tic_tac_toe.py",
-        "color": (0, 180, 0),
+        "color": (
+            0,
+            180,
+            0
+        ),
         "logo": os.path.join(
             BASE_DIR,
             "assets",
@@ -89,7 +299,11 @@ games = [
     {
         "title": "Pokemon Battle Simulator",
         "path": "games/project2/main.py",
-        "color": (0, 100, 255),
+        "color": (
+            0,
+            100,
+            255
+        ),
         "logo": os.path.join(
             BASE_DIR,
             "assets",
@@ -100,44 +314,388 @@ games = [
     {
         "title": "Pokemon Battle Simulator V2",
         "path": "games/project3/main.py",
-        "color": (0, 100, 255),
+        "color": (
+            0,
+            100,
+            255
+        ),
         "logo": os.path.join(
             BASE_DIR,
             "assets",
             "logos",
             "logo0.png"
         )
-    },
+    }
 ]
 
-#background = pygame.image.load("assets/backgrounds/bg0.jpg")
-#background = pygame.transform.scale(background, (800, 600))
 
 for game in games:
-    game["logo_surface"] = pygame.image.load(game["logo"]).convert_alpha()
+
+    game[
+        "logo_surface"
+    ] = (
+        pygame.image.load(
+            game[
+                "logo"
+            ]
+        ).convert_alpha()
+    )
+
+
+def draw_text_outline(
+    surface,
+    text,
+    font,
+    color,
+    outline_color,
+    center
+):
+
+    outline = (
+        font.render(
+            text,
+            True,
+            outline_color
+        )
+    )
+
+    for dx in range(
+        -3,
+        4
+    ):
+
+        for dy in range(
+            -3,
+            4
+        ):
+
+            if (
+                dx == 0
+                and
+                dy == 0
+            ):
+
+                continue
+
+            rect = (
+                outline.get_rect(
+                    center=(
+                        center[
+                            0
+                        ]
+                        + dx,
+                        center[
+                            1
+                        ]
+                        + dy
+                    )
+                )
+            )
+
+            surface.blit(
+                outline,
+                rect
+            )
+
+    text_surface = (
+        font.render(
+            text,
+            True,
+            color
+        )
+    )
+
+    rect = (
+        text_surface.get_rect(
+            center=center
+        )
+    )
+
+    surface.blit(
+        text_surface,
+        rect
+    )
+
+
+def draw_launcher():
+
+    logical_screen.fill(
+        BACKGROUND_COLOR
+    )
+
+    for particle in particles:
+
+        particle[
+            "y"
+        ] += (
+            particle[
+                "speed"
+            ]
+        )
+
+        if (
+            particle[
+                "y"
+            ]
+            > LOGICAL_HEIGHT
+        ):
+
+            particle[
+                "y"
+            ] = 0
+
+            particle[
+                "x"
+            ] = (
+                random.randint(
+                    0,
+                    LOGICAL_WIDTH
+                )
+            )
+
+        pygame.draw.circle(
+            logical_screen,
+            (
+                100,
+                100,
+                160
+            ),
+            (
+                int(
+                    particle[
+                        "x"
+                    ]
+                ),
+                int(
+                    particle[
+                        "y"
+                    ]
+                )
+            ),
+            particle[
+                "size"
+            ]
+        )
+
+    selected_name = (
+        games[
+            selected_index
+        ][
+            "title"
+        ]
+    )
+
+    draw_text_outline(
+        logical_screen,
+        selected_name,
+        title_font,
+        (
+            255,
+            255,
+            255
+        ),
+        (
+            0,
+            0,
+            0
+        ),
+        (
+            LOGICAL_WIDTH
+            // 2,
+            80
+        )
+    )
+
+    card_y = (
+        LOGICAL_HEIGHT
+        // 2
+        - 90
+    )
+
+    center_x = (
+        LOGICAL_WIDTH
+        // 2
+    )
+
+    spacing = 220
+
+    for index, game in enumerate(
+        games
+    ):
+
+        offset = (
+            index
+            - selected_index
+        )
+
+        if abs(
+            offset
+        ) > 2:
+
+            continue
+
+        card_x = (
+            center_x
+            + offset
+            * spacing
+        )
+
+        if (
+            index
+            == selected_index
+        ):
+
+            rect = (
+                pygame.Rect(
+                    card_x - 90,
+                    card_y,
+                    180,
+                    180
+                )
+            )
+
+            logo = (
+                pygame.transform.smoothscale(
+                    game[
+                        "logo_surface"
+                    ],
+                    (
+                        rect.width,
+                        rect.height
+                    )
+                )
+            )
+
+            logical_screen.blit(
+                logo,
+                rect
+            )
+
+            pygame.draw.rect(
+                logical_screen,
+                (
+                    255,
+                    255,
+                    255
+                ),
+                rect,
+                4
+            )
+
+        else:
+
+            rect = (
+                pygame.Rect(
+                    card_x - 70,
+                    card_y + 20,
+                    140,
+                    140
+                )
+            )
+
+            logo = (
+                pygame.transform.smoothscale(
+                    game[
+                        "logo_surface"
+                    ],
+                    (
+                        rect.width,
+                        rect.height
+                    )
+                )
+            )
+
+            logical_screen.blit(
+                logo,
+                rect
+            )
+
+    draw_text_outline(
+        logical_screen,
+        get_launcher_text(),
+        info_font,
+        (
+            255,
+            255,
+            255
+        ),
+        (
+            0,
+            0,
+            0
+        ),
+        (
+            LOGICAL_WIDTH
+            // 2,
+            LOGICAL_HEIGHT
+            - 50
+        )
+    )
+
+    if launcher_status:
+
+        draw_text_outline(
+            logical_screen,
+            launcher_status,
+            info_font,
+            (
+                255,
+                220,
+                80
+            ),
+            (
+                0,
+                0,
+                0
+            ),
+            (
+                LOGICAL_WIDTH
+                // 2,
+                LOGICAL_HEIGHT
+                - 95
+            )
+        )
+
+
+def show_launcher_status(
+    status
+):
+
+    global launcher_status
+
+    launcher_status = (
+        status
+    )
+
+    draw_launcher()
+
+    present_launcher()
 
 
 def update_kobeconsole():
 
     global launcher_status
 
-    launcher_status = (
+    show_launcher_status(
         "UPDATING..."
     )
 
-    pygame.display.flip()
-
-    result = subprocess.run(
-        [
-            "git",
-            "pull",
-            "--ff-only"
-        ],
-        cwd=BASE_DIR,
-        check=False
+    result = (
+        subprocess.run(
+            [
+                "git",
+                "pull",
+                "--ff-only"
+            ],
+            cwd=BASE_DIR,
+            check=False
+        )
     )
 
-    if result.returncode != 0:
+    if (
+        result.returncode
+        != 0
+    ):
 
         launcher_status = (
             "UPDATE FAILED"
@@ -161,15 +719,14 @@ def update_kobeconsole():
 
     return True
 
+
 def factory_reset_kobeconsole():
 
     global launcher_status
 
-    launcher_status = (
+    show_launcher_status(
         "PREPARING FRESH INSTALL..."
     )
-
-    pygame.display.flip()
 
     try:
 
@@ -223,7 +780,9 @@ def factory_reset_kobeconsole():
 
     if not branch_name:
 
-        branch_name = "main"
+        branch_name = (
+            "main"
+        )
 
     repository_path = (
         os.path.abspath(
@@ -344,68 +903,45 @@ exec python3 "$LAUNCHER_FILENAME"
 
     return True
 
-def launch_game(path):
 
-    full_path = os.path.join(
-        BASE_DIR,
-        path
+def launch_game(
+    path
+):
+
+    full_path = (
+        os.path.join(
+            BASE_DIR,
+            path
+        )
     )
 
-    game_dir = os.path.dirname(
-        full_path
+    game_dir = (
+        os.path.dirname(
+            full_path
+        )
     )
 
     subprocess.run(
         [
             "python3",
-            os.path.basename(full_path)
+            os.path.basename(
+                full_path
+            )
         ],
         cwd=game_dir
     )
+
     pygame.event.clear()
 
-def draw_text_outline(
-    surface,
-    text,
-    font,
-    color,
-    outline_color,
-    center
-):
-    outline = font.render(text, True, outline_color)
 
-    for dx in range(-3, 4):
-        for dy in range(-3, 4):
-            if dx or dy:
-                rect = outline.get_rect(center=(center[0] + dx, center[1] + dy))
-                surface.blit(outline, rect)
-
-    text_surface = font.render(text, True, color)
-    rect = text_surface.get_rect(center=center)
-    surface.blit(text_surface, rect)
-
+clock = (
+    pygame.time.Clock()
+)
 
 running = True
 
+
 while running:
-
-    WIDTH = screen.get_width()
-    HEIGHT = screen.get_height()
-    screen.fill((20, 20, 40))
-    for particle in particles:
-
-        particle["y"] += particle["speed"]
-
-        if particle["y"] > HEIGHT:
-            particle["y"] = 0
-            particle["x"] = random.randint(0, WIDTH)
-
-        pygame.draw.circle(
-            screen,
-            (100, 100, 160),
-            (int(particle["x"]), int(particle["y"])),
-            particle["size"]
-        )
 
     for event in pygame.event.get():
 
@@ -457,7 +993,9 @@ while running:
             )
 
             if (
-                selected_game["title"]
+                selected_game[
+                    "title"
+                ]
                 == "Update"
             ):
 
@@ -467,7 +1005,9 @@ while running:
                 update_kobeconsole()
 
             elif (
-                selected_game["title"]
+                selected_game[
+                    "title"
+                ]
                 == "Fresh Install"
             ):
 
@@ -529,112 +1069,37 @@ while running:
 
                 running = False
 
-
-    selected_index = max(0, min(selected_index, len(games) - 1))
-
-
-    #
-    # Draw selected game title
-    #
-    selected_name = games[selected_index]["title"]
-
-    draw_text_outline(
-        screen,
-        selected_name,
-        title_font,
-        (255, 255, 255),
-        (0, 0, 0),
-        (WIDTH // 2, 80)
+    selected_index = max(
+        0,
+        min(
+            selected_index,
+            len(
+                games
+            ) - 1
+        )
     )
 
-    #
-    # Draw game cards
-    #
-    card_y = HEIGHT // 2 - 90
-    center_x = WIDTH // 2
-    spacing = 220
+    if (
+        fresh_install_armed
+        and
+        pygame.time.get_ticks()
+        > fresh_install_armed_until
+    ):
 
-    for index, game in enumerate(games):
+        fresh_install_armed = False
+        fresh_install_armed_until = 0
 
-        offset = index - selected_index
-        if abs(offset) > 2:
-            continue
-
-        card_x = center_x + offset * spacing
-
-        if index == selected_index:
-
-            rect = pygame.Rect(
-                card_x - 90,
-                card_y,
-                180,
-                180
-            )
-
-            logo = pygame.transform.smoothscale(
-                game["logo_surface"],
-                (rect.width, rect.height)
-            )
-
-            screen.blit(logo, rect)
-
-            pygame.draw.rect(
-                screen,
-                (255, 255, 255),
-                rect,
-                4
-            )
-
-        else:
-
-            rect = pygame.Rect(
-                card_x - 70,
-                card_y + 20,
-                140,
-                140
-            )
-
-            logo = pygame.transform.smoothscale(
-                game["logo_surface"],
-                (rect.width, rect.height)
-            )
-
-            screen.blit(logo, rect)
-
-    #
-    # Draw instructions
-    #
-    draw_text_outline(
-        screen,
-        get_launcher_text(),
-        info_font,
-        (255, 255, 255),
-        (0, 0, 0),
-        (WIDTH // 2, HEIGHT - 50)
-    )
-
-    if launcher_status:
-
-        draw_text_outline(
-            screen,
-            launcher_status,
-            info_font,
-            (
-                255,
-                220,
-                80
-            ),
-            (
-                0,
-                0,
-                0
-            ),
-            (
-                WIDTH // 2,
-                HEIGHT - 95
-            )
+        launcher_status = (
+            "FRESH INSTALL CONFIRMATION EXPIRED"
         )
 
-    pygame.display.flip()
+    draw_launcher()
+
+    present_launcher()
+
+    clock.tick(
+        60
+    )
+
 
 pygame.quit()
