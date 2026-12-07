@@ -2150,56 +2150,16 @@ def update_BATTLE_AI_FORCE_SWITCH():
 
 def update_BATTLE_WAITING_FOR_OPPONENT():
 
-    if not is_multiplayer_battle():
-
-        print(
-            (
-                "WAITING FAILED: "
-                "MULTIPLAYER TRANSPORT IS NOT ACTIVE "
-                f"TRANSPORT={app.multiplayer_transport}"
-            ),
-            flush=True
-        )
-
-        change_state(
-            BATTLE_PRESENT_NEXT_EVENT
-        )
-
-        return
-
     if (
         app.connection_socket
         is None
     ):
 
-        print(
-            (
-                "WAITING FAILED: "
-                "ACTIVE CONNECTION SOCKET IS NONE "
-                f"TRANSPORT={app.multiplayer_transport}"
-            ),
-            flush=True
-        )
-
         handle_multiplayer_disconnect()
 
         return
 
-    received_packets = (
-        recv_packets()
-    )
-
-    for packet in received_packets:
-
-        print(
-            (
-                "BATTLE WAITING RECEIVED "
-                f"TRANSPORT={app.multiplayer_transport} "
-                f"HOST={app.connection_is_host} "
-                f"PACKET={packet}"
-            ),
-            flush=True
-        )
+    for packet in recv_packets():
 
         packet_type = (
             packet.get(
@@ -2207,21 +2167,26 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
             )
         )
 
-        if packet_type == "DISCONNECT":
+        if (
+            packet_type
+            in (
+                "DISCONNECT",
+                "NETWORK_ERROR"
+            )
+        ):
 
             handle_multiplayer_disconnect()
 
             return
 
-        if packet_type == "NETWORK_ERROR":
+        if (
+            packet_type
+            == "BATTLE_ACTION"
+        ):
 
-            handle_multiplayer_disconnect()
-
-            return
-
-        if packet_type == "BATTLE_ACTION":
-
-            if not is_battle_authority():
+            if not bool(
+                app.connection_is_host
+            ):
 
                 continue
 
@@ -2236,15 +2201,6 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
                     TEXT_BATTLE_SIDE_1,
                     remote_action
                 )
-            )
-
-            print(
-                (
-                    "HOST NORMALIZED REMOTE ACTION "
-                    f"RAW={remote_action} "
-                    f"NORMALIZED={normalized_action}"
-                ),
-                flush=True
             )
 
             if normalized_action is None:
@@ -2262,7 +2218,9 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
             == "BATTLE_TURN_RESOLUTION"
         ):
 
-            if is_battle_authority():
+            if bool(
+                app.connection_is_host
+            ):
 
                 continue
 
@@ -2319,7 +2277,9 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
 
             return
 
-    if not is_battle_authority():
+    if not bool(
+        app.connection_is_host
+    ):
 
         return
 
@@ -2333,15 +2293,6 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
 
         return
 
-    print(
-        (
-            "HOST HAS BOTH ACTIONS "
-            f"LOCAL={app.BATTLE_player_pending_action} "
-            f"REMOTE={app.BATTLE_opponent_pending_action}"
-        ),
-        flush=True
-    )
-
     turn_resolution = (
         build_battle_turn_resolution(
             app.BATTLE_player_pending_action,
@@ -2350,11 +2301,6 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
     )
 
     if turn_resolution is None:
-
-        print(
-            "HOST FAILED TO BUILD TURN RESOLUTION",
-            flush=True
-        )
 
         return
 

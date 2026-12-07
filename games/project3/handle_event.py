@@ -6467,34 +6467,10 @@ def submit_multiplayer_battle_action(
     action
 ):
 
-    print(
-        (
-            "SUBMIT BATTLE ACTION "
-            f"HOST={app.connection_is_host} "
-            f"SOCKET={app.connection_socket is not None} "
-            f"ACTION={action}"
-        ),
-        flush=True
-    )
-
     if not isinstance(
         action,
         dict
     ):
-
-        print(
-            "SUBMIT FAILED: ACTION IS NOT A DICT",
-            flush=True
-        )
-
-        return False
-
-    if not is_multiplayer_battle():
-
-        print(
-            "SUBMIT FAILED: NOT MULTIPLAYER",
-            flush=True
-        )
 
         return False
 
@@ -6503,28 +6479,15 @@ def submit_multiplayer_battle_action(
         is None
     ):
 
-        print(
-            "SUBMIT FAILED: NO CONNECTION SOCKET",
-            flush=True
-        )
-
         return False
 
     app.BATTLE_player_pending_action = (
         action
     )
 
-    if is_battle_authority():
-
-        print(
-            (
-                "HOST STORED LOCAL ACTION "
-                f"{app.BATTLE_player_pending_action}"
-            ),
-            flush=True
-        )
-
-    else:
+    if not bool(
+        app.connection_is_host
+    ):
 
         sent = (
             send_packet(
@@ -6533,15 +6496,6 @@ def submit_multiplayer_battle_action(
                     "action": action
                 }
             )
-        )
-
-        print(
-            (
-                "JOINER SENT BATTLE ACTION "
-                f"SUCCESS={sent} "
-                f"ACTION={action}"
-            ),
-            flush=True
         )
 
         if not sent:
