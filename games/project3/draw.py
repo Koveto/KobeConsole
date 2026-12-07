@@ -5712,30 +5712,83 @@ def draw_BATTLE_END():
         COLOR_WHITE
     )
 
-    if is_multiplayer_battle():
+    if (
+        app.connection_socket
+        is None
+    ):
 
         app.font0.draw_text(
             app.screen,
-            "MULTIPLAYER BATTLE END",
-            35,
-            65
-        )
-
-        app.font0.draw_text(
-            app.screen,
-            "REMATCH MENU NEXT",
-            55,
-            85
+            "BATTLE END",
+            75,
+            75
         )
 
         return
 
     app.font0.draw_text(
         app.screen,
-        "BATTLE END",
-        75,
-        75
+        "BATTLE COMPLETE",
+        65,
+        32
     )
+
+    options = (
+        "REMATCH",
+        "QUIT"
+    )
+
+    for option_index, option_text in enumerate(
+        options
+    ):
+
+        option_y = (
+            66
+            + option_index
+            * 22
+        )
+
+        if (
+            app.BATTLE_rematch_local_choice
+            is None
+            and
+            option_index
+            == app.BATTLE_END_index
+        ):
+
+            app.screen.blit(
+                cursor,
+                (
+                    64,
+                    option_y
+                )
+            )
+
+        app.font0.draw_text(
+            app.screen,
+            option_text,
+            80,
+            option_y
+        )
+
+    if (
+        app.BATTLE_rematch_local_choice
+        is not None
+    ):
+
+        app.font0.draw_text(
+            app.screen,
+            "WAITING FOR",
+            63,
+            122
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            "OPPONENT...",
+            69,
+            136
+        )
 
 def draw_SINGLE_MENU_TRAINER():
     app.screen.fill(COLOR_WHITE)
@@ -7045,5 +7098,5 @@ def draw_LAUNCHER_MENU():
             - revision_width
             - 3
         ),
-        149
+        146
     )

@@ -4198,7 +4198,247 @@ def update_PKMN_INFO():
 
 def update_BATTLE_END():
 
-    if is_multiplayer_battle():
+    if (
+        app.connection_socket
+        is not None
+    ):
+
+        if not app.BATTLE_END_initialized:
+
+            app.BATTLE_END_index = 0
+
+            app.BATTLE_rematch_local_choice = None
+            app.BATTLE_rematch_remote_choice = None
+            app.BATTLE_rematch_decision_sent = False
+
+            app.BATTLE_END_initialized = True
+
+        for packet in recv_packets():
+
+            packet_type = (
+                packet.get(
+                    "type"
+                )
+            )
+
+            if (
+                packet_type
+                in (
+                    "DISCONNECT",
+                    "NETWORK_ERROR"
+                )
+            ):
+
+                disconnect()
+
+                app.BATTLE_END_initialized = False
+
+                change_state(
+                    LAN_HOST_JOIN
+                )
+
+                return
+
+            if (
+                packet_type
+                == "BATTLE_REMATCH_CHOICE"
+                and
+                bool(
+                    app.connection_is_host
+                )
+            ):
+
+                remote_choice = (
+                    packet.get(
+                        "choice"
+                    )
+                )
+
+                if (
+                    remote_choice
+                    not in (
+                        "REMATCH",
+                        "QUIT"
+                    )
+                ):
+
+                    continue
+
+                app.BATTLE_rematch_remote_choice = (
+                    remote_choice
+                )
+
+                continue
+
+            if (
+                packet_type
+                == "BATTLE_REMATCH_DECISION"
+                and
+                not bool(
+                    app.connection_is_host
+                )
+            ):
+
+                decision = (
+                    packet.get(
+                        "decision"
+                    )
+                )
+
+                if decision == "QUIT":
+
+                    disconnect()
+
+                    app.BATTLE_END_initialized = False
+
+                    change_state(
+                        LAN_HOST_JOIN
+                    )
+
+                    return
+
+                if decision != "REMATCH":
+
+                    continue
+
+                app.player_lead = None
+                app.opponent_lead = None
+
+                app.TEAM_PREVIEW_index = 0
+                app.TEAM_PREVIEW_column = 0
+
+                app.TEAM_PREVIEW_ready_sent = False
+                app.TEAM_PREVIEW_opponent_ready = False
+
+                app.BATTLE_player_pending_action = None
+                app.BATTLE_opponent_pending_action = None
+
+                app.BATTLE_turn_resolution = None
+                app.BATTLE_turn_actions = []
+                app.BATTLE_turn_events = []
+
+                app.BATTLE_turn_event_index = 0
+                app.BATTLE_resolution_ready = False
+                app.BATTLE_current_event = None
+
+                app.BATTLE_rematch_local_choice = None
+                app.BATTLE_rematch_remote_choice = None
+                app.BATTLE_rematch_decision_sent = False
+                app.BATTLE_END_initialized = False
+
+                change_state(
+                    TEAM_PREVIEW
+                )
+
+                return
+
+        if not bool(
+            app.connection_is_host
+        ):
+
+            return
+
+        local_choice = (
+            app.BATTLE_rematch_local_choice
+        )
+
+        remote_choice = (
+            app.BATTLE_rematch_remote_choice
+        )
+
+        if (
+            local_choice is None
+            or
+            remote_choice is None
+        ):
+
+            return
+
+        if (
+            local_choice == "QUIT"
+            or
+            remote_choice == "QUIT"
+        ):
+
+            decision = (
+                "QUIT"
+            )
+
+        else:
+
+            decision = (
+                "REMATCH"
+            )
+
+        if not app.BATTLE_rematch_decision_sent:
+
+            sent = (
+                send_packet(
+                    {
+                        "type": (
+                            "BATTLE_REMATCH_DECISION"
+                        ),
+                        "decision": (
+                            decision
+                        )
+                    }
+                )
+            )
+
+            if not sent:
+
+                disconnect()
+
+                app.BATTLE_END_initialized = False
+
+                change_state(
+                    LAN_HOST_JOIN
+                )
+
+                return
+
+            app.BATTLE_rematch_decision_sent = True
+
+        if decision == "QUIT":
+
+            disconnect()
+
+            app.BATTLE_END_initialized = False
+
+            change_state(
+                LAN_HOST_JOIN
+            )
+
+            return
+
+        app.player_lead = None
+        app.opponent_lead = None
+
+        app.TEAM_PREVIEW_index = 0
+        app.TEAM_PREVIEW_column = 0
+
+        app.TEAM_PREVIEW_ready_sent = False
+        app.TEAM_PREVIEW_opponent_ready = False
+
+        app.BATTLE_player_pending_action = None
+        app.BATTLE_opponent_pending_action = None
+
+        app.BATTLE_turn_resolution = None
+        app.BATTLE_turn_actions = []
+        app.BATTLE_turn_events = []
+
+        app.BATTLE_turn_event_index = 0
+        app.BATTLE_resolution_ready = False
+        app.BATTLE_current_event = None
+
+        app.BATTLE_rematch_local_choice = None
+        app.BATTLE_rematch_remote_choice = None
+        app.BATTLE_rematch_decision_sent = False
+        app.BATTLE_END_initialized = False
+
+        change_state(
+            TEAM_PREVIEW
+        )
 
         return
 
@@ -4209,16 +4449,6 @@ def update_BATTLE_END():
     player_won = (
         battle_outcome
         == TEXT_BATTLE_SIDE_0
-    )
-
-    player_lost = (
-        battle_outcome
-        == TEXT_BATTLE_SIDE_1
-    )
-
-    battle_was_draw = (
-        battle_outcome
-        == "DRAW"
     )
 
     app.battle_result = (

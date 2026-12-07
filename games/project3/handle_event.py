@@ -4524,8 +4524,96 @@ def start_next_endless_battle():
     )
 
 
-def handle_event_BATTLE_END(event):
-    pass
+def handle_event_BATTLE_END(
+    event
+):
+
+    if (
+        app.connection_socket
+        is None
+    ):
+
+        return
+
+    if (
+        app.BATTLE_rematch_local_choice
+        is not None
+    ):
+
+        return
+
+    if is_up(
+        event
+    ):
+
+        app.BATTLE_END_index = 0
+
+    elif is_down(
+        event
+    ):
+
+        app.BATTLE_END_index = 1
+
+    elif is_cancel(
+        event
+    ):
+
+        app.BATTLE_END_index = 1
+
+    elif not is_confirm(
+        event
+    ):
+
+        return
+
+    if (
+        app.BATTLE_END_index
+        == 0
+    ):
+
+        local_choice = (
+            "REMATCH"
+        )
+
+    else:
+
+        local_choice = (
+            "QUIT"
+        )
+
+    app.BATTLE_rematch_local_choice = (
+        local_choice
+    )
+
+    #
+    # The joiner sends its choice to the host. The host keeps
+    # its own choice locally and decides once both choices exist.
+    #
+
+    if not bool(
+        app.connection_is_host
+    ):
+
+        sent = (
+            send_packet(
+                {
+                    "type": (
+                        "BATTLE_REMATCH_CHOICE"
+                    ),
+                    "choice": (
+                        local_choice
+                    )
+                }
+            )
+        )
+
+        if not sent:
+
+            app.BATTLE_rematch_local_choice = None
+
+            handle_multiplayer_disconnect()
+
+            return
 
 def handle_event_SINGLE_MENU_TRAINER(event):
     if is_up(event):

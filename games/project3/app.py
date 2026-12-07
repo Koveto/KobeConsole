@@ -216,10 +216,6 @@ class App:
         self.ONLINE_JOIN_entering_code = False
         self.ONLINE_JOIN_connect_requested = False
 
-        #
-        # Battle initialization and text
-        #
-
         self.BATTLE_background_index = None
         self.BATTLE_initialized = False
         self.BATTLE_init_sent = False
@@ -230,10 +226,6 @@ class App:
         self.BATTLE_text_complete = False
 
         self.BATTLE_advance_requested = False
-
-        #
-        # Pending actions and turn resolution
-        #
 
         self.BATTLE_player_pending_action = None
         self.BATTLE_opponent_pending_action = None
@@ -251,16 +243,8 @@ class App:
         self.BATTLE_revealed_opponent_indices = set()
         self.BATTLE_revealed_opponent_moves = {}
 
-        #
-        # Battle text presentation
-        #
-
         self.BATTLE_move_text_hold_start_time = 0
         self.BATTLE_faint_text_hold_start_time = 0
-
-        #
-        # Move animation
-        #
 
         self.BATTLE_animation_phase = None
 
@@ -276,10 +260,6 @@ class App:
             255,
             255
         )
-
-        #
-        # Displayed HP and damage animation
-        #
 
         self.BATTLE_displayed_player_hp = 0
         self.BATTLE_displayed_opponent_hp = 0
@@ -316,16 +296,8 @@ class App:
         self.BATTLE_switch_opponent_pokemon_alpha = 255
         self.BATTLE_switch_opponent_pokemon_scale = 1.0
 
-        #
-        # Multiplayer waiting and battle outcome
-        #
-
         self.BATTLE_waiting_reason = None
         self.BATTLE_outcome = None
-
-        #
-        # Battle intro
-        #
 
         self.BATTLE_INTRO_start_time = 0
 
@@ -354,44 +326,31 @@ class App:
         self.BATTLE_INTRO_opponent_pokemon_alpha = 0
         self.BATTLE_INTRO_opponent_ball_visible = True
 
-        #
-        # Battle command menu
-        #
-
         self.BATTLE_COMMAND_row = 0
         self.BATTLE_COMMAND_column = 0
-
-        #
-        # Battle move menu
-        #
 
         self.BATTLE_MOVE_SELECT_index = 0
         self.BATTLE_MOVE_SELECT_show_info = False
 
-        #
-        # Battle party menu
-        #
-
         self.BATTLE_POKEMON_SELECT_index = 0
         self.BATTLE_POKEMON_SELECT_error = None
 
-        #
-        # Battle information overview
-        #
-
         self.BATTLE_INFO_SELECT_row = 0
         self.BATTLE_INFO_SELECT_column = 0
-
-        #
-        # Battle damage calculator
-        #
-
+        
         self.DAMAGE_CALCULATOR_battle_mode = False
         self.DAMAGE_CALCULATOR_return_state = None
 
         self.BATTLE_CALCULATOR_SELECT_row = 0
         self.BATTLE_CALCULATOR_SELECT_column = 0
         self.BATTLE_CALCULATOR_SELECT_target = None
+
+        self.BATTLE_END_index = 0
+        self.BATTLE_END_initialized = False
+
+        self.BATTLE_rematch_local_choice = None
+        self.BATTLE_rematch_remote_choice = None
+        self.BATTLE_rematch_decision_sent = False
 
 
 
