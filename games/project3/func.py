@@ -3059,6 +3059,7 @@ def create_online_room():
 
     app.connection_is_host = True
     app.connection_buffer = ""
+    app.connection_send_buffer = b""
 
     app.multiplayer_transport = (
         "ONLINE"
@@ -3074,14 +3075,17 @@ def create_online_room():
 
     app.ONLINE_room_code = ""
     app.ONLINE_error = None
+
     app.ONLINE_status = (
         "CREATING ROOM"
     )
 
-    sent = send_packet(
-        {
-            "type": "CREATE_ROOM"
-        }
+    sent = (
+        send_packet(
+            {
+                "type": "CREATE_ROOM"
+            }
+        )
     )
 
     if not sent:
@@ -3092,10 +3096,13 @@ def create_online_room():
             "CONNECTION FAILED"
         )
 
+        app.ONLINE_status = (
+            "FAILED"
+        )
+
         return False
 
     return True
-
 
 def join_online_room(
     room_code
@@ -3135,6 +3142,7 @@ def join_online_room(
 
     app.connection_is_host = False
     app.connection_buffer = ""
+    app.connection_send_buffer = b""
 
     app.multiplayer_transport = (
         "ONLINE"
@@ -3153,15 +3161,18 @@ def join_online_room(
     )
 
     app.ONLINE_error = None
+
     app.ONLINE_status = (
         "JOINING ROOM"
     )
 
-    sent = send_packet(
-        {
-            "type": "JOIN_ROOM",
-            "room_code": room_code
-        }
+    sent = (
+        send_packet(
+            {
+                "type": "JOIN_ROOM",
+                "room_code": room_code
+            }
+        )
     )
 
     if not sent:
@@ -3170,6 +3181,10 @@ def join_online_room(
 
         app.ONLINE_error = (
             "CONNECTION FAILED"
+        )
+
+        app.ONLINE_status = (
+            "FAILED"
         )
 
         return False

@@ -1,376 +1,211 @@
-KOBECONSOLE RASPBERRY PI SETUP GUIDE
+KOBECONSOLE RASPBERRY PI SETUP
 
-========================================
-1. FLASH THE SD CARD
-========================================
+This guide sets up a new Raspberry Pi to:
+- run KobeConsole automatically after desktop login
+- update or reinstall KobeConsole from its launcher
+- use Tailscale for online multiplayer
 
-Install Raspberry Pi Imager on PC.
+Use a unique hostname for each Pi:
+- kobepi-1
+- kobepi-2
 
-Choose Device:
-    Raspberry Pi 5
+==================================================
+1. WRITE RASPBERRY PI OS
+==================================================
 
-Choose OS:
-    Raspberry Pi OS (64-bit)
+On a PC, open Raspberry Pi Imager.
 
-========================================
-2. CUSTOM SETTINGS
-========================================
+Choose:
+- Device: your Raspberry Pi model
+- OS: Raspberry Pi OS (64-bit) with desktop
+- Storage: the Pi's microSD card
 
-Hostname:
-    kobepi-1
+In OS customisation, set:
+- Hostname: kobepi-1 or kobepi-2
+- Username and password
+- Wi-Fi name and password
+- Correct Wi-Fi country, locale, and time zone
+- SSH: enabled with password authentication
+- Raspberry Pi Connect: optional; it is not required by KobeConsole
 
-For second Pi:
-    kobepi-2
+Write the card, insert it into the Pi, and boot.
 
-Wi-Fi:
-    Use home Wi-Fi
-    Security = Secure Network
+KobeConsole autostart requires the Pi to log into the desktop automatically. If it does not, enable Desktop Autologin in Raspberry Pi Configuration or raspi-config.
 
-SSH:
-    Enabled
-    Password Authentication
+==================================================
+2. UPDATE THE PI AND INSTALL REQUIREMENTS
+==================================================
 
-Raspberry Pi Connect:
-    Disabled
+Open Terminal and run:
 
-Choose username and password.
+sudo apt update
+sudo apt full-upgrade -y
+sudo apt install -y git curl python3-pygame
 
-Write image to SD card.
+Reboot after the system upgrade:
 
-========================================
-3. FIRST BOOT
-========================================
+sudo reboot
 
-Insert SD card into Pi.
+==================================================
+3. CLONE KOBECONSOLE
+==================================================
 
-Connect:
-    HDMI monitor
-    USB keyboard
-    USB mouse
-    Power
+After reboot, open Terminal and run:
 
-Boot Pi.
+cd "$HOME"
+git clone https://github.com/Koveto/KobeConsole.git
+cd "$HOME/KobeConsole"
+python3 launcher.py
 
-Log into desktop.
+Confirm that the launcher opens. Quit the launcher before continuing.
 
-========================================
-4. VERIFY SYSTEM
-========================================
+If the repository already exists, update it instead:
 
-Open Terminal.
+cd "$HOME/KobeConsole"
+git pull --ff-only
 
-Check Python:
+==================================================
+4. INSTALL AND CONNECT TAILSCALE
+==================================================
 
-    python3 --version
+Install Tailscale:
 
-Expected:
-    Python 3.x
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo systemctl enable --now tailscaled
+sudo tailscale up
 
-Check Git:
+The last command prints an authentication link. Open the link in a browser and authorize this Pi in the same Tailscale network as the relay computer.
 
-    git --version
+For kobepi-2, either:
+- authorize the Pi yourself in your Tailscale network, or
+- invite your brother's own Tailscale account to the network and let that account authorize the Pi.
 
-Expected:
-    git version 2.x
+Do not share account passwords.
 
-========================================
-5. CLONE KOBECONSOLE
-========================================
+Verify the connection:
 
-Go home:
+tailscale status
+tailscale ip -4
 
-    cd
+The relay computer should appear in `tailscale status`. KobeConsole currently expects the relay computer at:
 
-Clone repo:
+100.121.252.21:5001
 
-    git clone https://github.com/Koveto/KobeConsole.git
+From the Pi, test that the relay computer is reachable:
 
-Enter repo:
+tailscale ping 100.121.252.21
 
-    cd KobeConsole
+The online relay still must be running separately on the Windows computer:
 
-Verify files:
+python online_relay_server.py
 
-    ls
+==================================================
+5. START KOBECONSOLE AUTOMATICALLY
+==================================================
 
-========================================
-6. TEST KOBECONSOLE
-========================================
+Create the desktop autostart folder:
 
-Run launcher:
+mkdir -p "$HOME/.config/autostart"
 
-    python3 launcher.py
+Create the autostart entry:
 
-Expected:
-    Launcher opens
-
-Test:
-    Tic Tac Toe launches
-
-========================================
-7. CREATE LAUNCH DESKTOP ICON
-========================================
-
-Create file:
-
-    nano ~/Desktop/Launch-KobeConsole.desktop
+nano "$HOME/.config/autostart/kobeconsole.desktop"
 
 Paste:
-
-[Desktop Entry]
-Type=Application
-Name=Launch KobeConsole
-Comment=Start KobeConsole Launcher
-Exec=/usr/bin/python3 /home/kobepi-1/KobeConsole/launcher.py
-Path=/home/kobepi-1/KobeConsole
-Icon=/home/kobepi-1/KobeConsole/assets/logos/logo0.png
-Terminal=false
-
-Save:
-
-    Ctrl+O
-    Enter
-    Ctrl+X
-
-Make executable:
-
-    chmod +x ~/Desktop/Launch-KobeConsole.desktop
-
-========================================
-8. CREATE UPDATE DESKTOP ICON
-========================================
-
-Create file:
-
-    nano ~/Desktop/Update-KobeConsole.desktop
-
-Paste:
-
-[Desktop Entry]
-Type=Application
-Name=Update KobeConsole
-Exec=lxterminal -e bash -c "cd /home/kobepi-1/KobeConsole && git pull; echo; echo Done. Press Enter.; read"
-Icon=/home/kobepi-1/KobeConsole/assets/logos/logo0.png
-Terminal=false
-
-Save:
-
-    Ctrl+O
-    Enter
-    Ctrl+X
-
-Make executable:
-
-    chmod +x ~/Desktop/Update-KobeConsole.desktop
-
-========================================
-9. UPDATE WORKFLOW
-========================================
-
-On PC:
-
-    Commit
-    Push
-
-On Pi:
-
-    Double-click:
-        Update KobeConsole
-
-Then:
-
-    Double-click:
-        Launch KobeConsole
-
-========================================
-10. MANUAL UPDATE BACKUP
-========================================
-
-If updater icon fails:
-
-    cd ~/KobeConsole
-    git pull
-
-========================================
-KNOWN WORKING
-========================================
-
-✓ Pi boots
-✓ Desktop loads
-✓ Wi-Fi works
-✓ Git works
-✓ Python works
-✓ KobeConsole cloned
-✓ Launcher works
-✓ Tic Tac Toe works
-✓ Launch desktop icon works
-✓ Update desktop icon works
-
-========================================
-KNOWN ISSUE
-========================================
-
-Pokemon SMT Game:
-    FileNotFoundError on Raspberry Pi
-
-Needs investigation later.
-
-========================================
-SECOND PI
-========================================
-
-Repeat entire process.
-
-Only difference:
-
-Hostname:
-    kobepi-2
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-KOBECONSOLE AUTOSTART (RASPBERRY PI)
-
-1. Create autostart folder
-
-mkdir -p ~/.config/autostart
-
-2. Create autostart file
-
-nano ~/.config/autostart/kobeconsole.desktop
-
-3. Paste
 
 [Desktop Entry]
 Type=Application
 Name=KobeConsole
-Exec=lxterminal -e bash -c "/usr/bin/python3 /home/USERNAME/KobeConsole/launcher.py"
+Comment=Start KobeConsole Launcher
+Exec=lxterminal -e bash -lc 'cd "$HOME/KobeConsole" && python3 launcher.py; echo; echo "Launcher exited. Press Enter."; read'
 Terminal=false
 X-GNOME-Autostart-enabled=true
 
-Replace USERNAME with your Pi username.
+Save with:
+- Ctrl+O
+- Enter
+- Ctrl+X
 
-Example:
-
-Exec=lxterminal -e bash -c "/usr/bin/python3 /home/kobepi-1/KobeConsole/launcher.py"
-
-4. Save
-
-Ctrl+X
-Y
-Enter
-
-5. Reboot
+Reboot:
 
 sudo reboot
 
---------------------------------------------------
+Expected result: the desktop logs in and KobeConsole starts automatically.
 
-IMPORTANT LESSON LEARNED
+==================================================
+6. NORMAL UPDATE WORKFLOW
+==================================================
 
-Do NOT use:
+Preferred method:
+- Start KobeConsole.
+- Choose Update in the launcher.
 
-Exec=/usr/bin/python3 /home/USERNAME/KobeConsole/launcher.py
+Manual fallback:
 
-The launcher may fail silently because the working directory changes during autostart.
+cd "$HOME/KobeConsole"
+git pull --ff-only
 
-Use:
+If Git says local changes would be overwritten and no Pi-side changes need to be kept:
 
-Exec=lxterminal -e bash -c "/usr/bin/python3 /home/USERNAME/KobeConsole/launcher.py"
-
-This opens a terminal and makes debugging much easier.
-
---------------------------------------------------
-
-IF LAUNCHER OPENS MANUALLY BUT FAILS ON BOOT
-
-Run:
-
-nano ~/.config/autostart/kobeconsole.desktop
-
-Change Exec to:
-
-Exec=lxterminal -e bash -c "/usr/bin/python3 /home/USERNAME/KobeConsole/launcher.py; echo; echo Launcher exited. Press Enter.; read"
-
-Reboot.
-
-Any Python errors will remain visible in the terminal instead of disappearing immediately.
-
---------------------------------------------------
-
-IF YOU GET FILE NOT FOUND ERRORS
-
-Inside launcher.py:
-
-import os
-
-BASE_DIR = os.path.dirname(
-    os.path.abspath(__file__)
-)
-
-Use:
-
-os.path.join(BASE_DIR, ...)
-
-instead of relative paths like:
-
-assets/logos/logo0.png
-
-This fixes asset loading when launched from autostart.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Error: Your local changes to the following files would be overwritten 
+cd "$HOME/KobeConsole"
 git fetch origin
 git reset --hard origin/master
 git clean -fd
-git pull
+
+If the repository uses `main` instead of `master`, replace `origin/master` with `origin/main`.
+
+Warning: `git reset --hard` and `git clean -fd` permanently discard local changes and untracked files inside the repository.
+
+==================================================
+7. FRESH INSTALL FALLBACK
+==================================================
+
+The launcher includes Fresh Install. It reclones the repository and removes local repository changes.
+
+Use it only when a normal update cannot repair the installation. Keep personal files outside the KobeConsole repository.
+
+==================================================
+8. QUICK VERIFICATION
+==================================================
+
+After setup, verify:
+
+1. The Pi reaches the desktop automatically.
+2. KobeConsole starts automatically.
+3. Controller or keyboard input works.
+4. Update works from the launcher.
+5. `tailscale status` shows the relay computer.
+6. `tailscale ping 100.121.252.21` succeeds.
+7. Online Host or Online Join can reach the relay while `online_relay_server.py` is running on the Windows computer.
+
+==================================================
+9. TROUBLESHOOTING
+==================================================
+
+Launcher does not start after reboot:
+
+cd "$HOME/KobeConsole"
+python3 launcher.py
+
+Because the autostart entry opens a terminal, any Python error should remain visible after the launcher exits.
+
+Tailscale is not connected:
+
+sudo systemctl status tailscaled
+sudo tailscale up
+tailscale status
+
+KobeConsole cannot reach the online relay:
+
+1. Confirm the Windows computer is online in Tailscale.
+2. Confirm `online_relay_server.py` is running on the Windows computer.
+3. Run `tailscale ping 100.121.252.21` on the Pi.
+4. Confirm Windows Firewall permits Python to accept the relay connection on port 5001 through the Tailscale network.
+
+Repository is missing or damaged:
+
+cd "$HOME"
+rm -rf KobeConsole
+git clone https://github.com/Koveto/KobeConsole.git
+
+Warning: removing the repository deletes all files stored inside it.
