@@ -1813,8 +1813,11 @@ def get_battle_opponent_profile():
 def is_multiplayer_battle():
 
     return (
-        app.connection_socket
-        is not None
+        app.multiplayer_transport
+        in (
+            "LAN",
+            "ONLINE"
+        )
     )
 
 
