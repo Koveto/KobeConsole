@@ -338,6 +338,8 @@ def handle_event_BATTLE_FORCE_SWITCH(
             ]
         )
 
+        app.BATTLE_FORCE_SWITCH_error = None
+
     elif is_down(
         event
     ):
@@ -355,6 +357,8 @@ def handle_event_BATTLE_FORCE_SWITCH(
             ]
         )
 
+        app.BATTLE_FORCE_SWITCH_error = None
+
     elif is_confirm(
         event
     ):
@@ -363,17 +367,11 @@ def handle_event_BATTLE_FORCE_SWITCH(
             app.BATTLE_FORCE_SWITCH_index
         )
 
-        inserted = (
-            insert_forced_switch_event(
-                side=TEXT_BATTLE_SIDE_0,
-                from_index=(
-                    app.BATTLE_force_switch_fainted_index
-                ),
-                to_index=replacement_index
-            )
+        fainted_index = (
+            app.BATTLE_force_switch_fainted_index
         )
 
-        if not inserted:
+        if fainted_index is None:
 
             app.BATTLE_FORCE_SWITCH_error = (
                 "CANNOT SWITCH"
@@ -381,9 +379,135 @@ def handle_event_BATTLE_FORCE_SWITCH(
 
             return
 
+        #
+        # Single-player replacement.
+        #
+
+        if (
+            app.connection_socket
+            is None
+        ):
+
+            inserted = (
+                insert_forced_switch_event(
+                    side=TEXT_BATTLE_SIDE_0,
+                    from_index=fainted_index,
+                    to_index=replacement_index
+                )
+            )
+
+            if not inserted:
+
+                app.BATTLE_FORCE_SWITCH_error = (
+                    "CANNOT SWITCH"
+                )
+
+                return
+
+            app.BATTLE_FORCE_SWITCH_error = None
+
+            advance_battle_turn_event()
+
+            return
+
+        #
+        # LAN host's own Pokemon fainted. The host inserts its
+        # replacement locally and sends the authoritative result
+        # to the joiner. From the host's perspective, the fainted
+        # side is SIDE_0.
+        #
+
+        if bool(
+            app.connection_is_host
+        ):
+
+            inserted = (
+                insert_forced_switch_event(
+                    side=TEXT_BATTLE_SIDE_0,
+                    from_index=fainted_index,
+                    to_index=replacement_index
+                )
+            )
+
+            if not inserted:
+
+                app.BATTLE_FORCE_SWITCH_error = (
+                    "CANNOT SWITCH"
+                )
+
+                return
+
+            sent = (
+                send_packet(
+                    {
+                        "type": (
+                            "BATTLE_FORCED_SWITCH_RESOLUTION"
+                        ),
+                        "side": (
+                            TEXT_BATTLE_SIDE_0
+                        ),
+                        "fainted_index": (
+                            fainted_index
+                        ),
+                        "replacement_index": (
+                            replacement_index
+                        )
+                    }
+                )
+            )
+
+            if not sent:
+
+                handle_multiplayer_disconnect()
+
+                return
+
+            app.BATTLE_FORCE_SWITCH_error = None
+            app.BATTLE_waiting_reason = None
+
+            advance_battle_turn_event()
+
+            return
+
+        #
+        # LAN joiner's Pokemon fainted. The joiner sends its
+        # requested replacement to the host and waits for the
+        # host's authoritative replacement result.
+        #
+
+        sent = (
+            send_packet(
+                {
+                    "type": (
+                        "BATTLE_FORCED_SWITCH_CHOICE"
+                    ),
+                    "fainted_index": (
+                        fainted_index
+                    ),
+                    "replacement_index": (
+                        replacement_index
+                    )
+                }
+            )
+        )
+
+        if not sent:
+
+            app.BATTLE_FORCE_SWITCH_error = (
+                "NETWORK ERROR"
+            )
+
+            return
+
         app.BATTLE_FORCE_SWITCH_error = None
 
-        advance_battle_turn_event()
+        app.BATTLE_waiting_reason = (
+            "FORCED_SWITCH"
+        )
+
+        change_state(
+            BATTLE_WAITING_FOR_OPPONENT
+        )
 
 def reset_options_music_hold():
 

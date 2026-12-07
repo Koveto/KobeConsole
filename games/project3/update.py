@@ -2090,7 +2090,6 @@ def update_BATTLE_FORCE_SWITCH():
 
     return
 
-
 def update_BATTLE_AI_FORCE_SWITCH():
 
     fainted_side = (
@@ -2110,7 +2109,16 @@ def update_BATTLE_AI_FORCE_SWITCH():
 
         return
 
-    if is_multiplayer_battle():
+    #
+    # In multiplayer, SIDE_1 is the remote player. Wait for that
+    # player to choose a replacement. The host will receive the
+    # choice and broadcast the authoritative replacement.
+    #
+
+    if (
+        app.connection_socket
+        is not None
+    ):
 
         app.BATTLE_waiting_reason = (
             "FORCED_SWITCH"
@@ -2121,6 +2129,10 @@ def update_BATTLE_AI_FORCE_SWITCH():
         )
 
         return
+
+    #
+    # Single-player opponent replacement.
+    #
 
     replacement_index = (
         choose_ai_forced_replacement()
@@ -2179,6 +2191,10 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
 
             return
 
+        #
+        # Ordinary turn action sent by the joiner.
+        #
+
         if (
             packet_type
             == "BATTLE_ACTION"
@@ -2212,6 +2228,10 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
             )
 
             continue
+
+        #
+        # Ordinary authoritative turn resolution sent by the host.
+        #
 
         if (
             packet_type
@@ -2277,11 +2297,224 @@ def update_BATTLE_WAITING_FOR_OPPONENT():
 
             return
 
+        #
+        # The joiner's local Pokemon fainted. The joiner sends its
+        # selected replacement to the host. From the host's local
+        # perspective, that Pokemon belongs to SIDE_1.
+        #
+
+        if (
+            packet_type
+            == "BATTLE_FORCED_SWITCH_CHOICE"
+        ):
+
+            if not bool(
+                app.connection_is_host
+            ):
+
+                continue
+
+            try:
+
+                fainted_index = int(
+                    packet.get(
+                        "fainted_index"
+                    )
+                )
+
+                replacement_index = int(
+                    packet.get(
+                        "replacement_index"
+                    )
+                )
+
+            except (
+                TypeError,
+                ValueError
+            ):
+
+                continue
+
+            replacement_indices = (
+                get_battle_replacement_indices(
+                    TEXT_BATTLE_SIDE_1
+                )
+            )
+
+            if (
+                replacement_index
+                not in replacement_indices
+            ):
+
+                continue
+
+            inserted = (
+                insert_forced_switch_event(
+                    side=TEXT_BATTLE_SIDE_1,
+                    from_index=fainted_index,
+                    to_index=replacement_index
+                )
+            )
+
+            if not inserted:
+
+                continue
+
+            sent = (
+                send_packet(
+                    {
+                        "type": (
+                            "BATTLE_FORCED_SWITCH_RESOLUTION"
+                        ),
+                        "side": (
+                            TEXT_BATTLE_SIDE_1
+                        ),
+                        "fainted_index": (
+                            fainted_index
+                        ),
+                        "replacement_index": (
+                            replacement_index
+                        )
+                    }
+                )
+            )
+
+            if not sent:
+
+                handle_multiplayer_disconnect()
+
+                return
+
+            app.BATTLE_waiting_reason = None
+
+            advance_battle_turn_event()
+
+            return
+
+        #
+        # The host broadcasts the authoritative replacement.
+        #
+        # Host SIDE_0 becomes joiner SIDE_1.
+        # Host SIDE_1 becomes joiner SIDE_0.
+        #
+
+        if (
+            packet_type
+            == "BATTLE_FORCED_SWITCH_RESOLUTION"
+        ):
+
+            if bool(
+                app.connection_is_host
+            ):
+
+                continue
+
+            host_side = (
+                packet.get(
+                    "side"
+                )
+            )
+
+            if (
+                host_side
+                == TEXT_BATTLE_SIDE_0
+            ):
+
+                local_side = (
+                    TEXT_BATTLE_SIDE_1
+                )
+
+            elif (
+                host_side
+                == TEXT_BATTLE_SIDE_1
+            ):
+
+                local_side = (
+                    TEXT_BATTLE_SIDE_0
+                )
+
+            else:
+
+                continue
+
+            try:
+
+                fainted_index = int(
+                    packet.get(
+                        "fainted_index"
+                    )
+                )
+
+                replacement_index = int(
+                    packet.get(
+                        "replacement_index"
+                    )
+                )
+
+            except (
+                TypeError,
+                ValueError
+            ):
+
+                continue
+
+            replacement_indices = (
+                get_battle_replacement_indices(
+                    local_side
+                )
+            )
+
+            if (
+                replacement_index
+                not in replacement_indices
+            ):
+
+                continue
+
+            inserted = (
+                insert_forced_switch_event(
+                    side=local_side,
+                    from_index=fainted_index,
+                    to_index=replacement_index
+                )
+            )
+
+            if not inserted:
+
+                continue
+
+            app.BATTLE_waiting_reason = None
+
+            advance_battle_turn_event()
+
+            return
+
+    #
+    # A joiner never resolves an ordinary turn.
+    #
+
     if not bool(
         app.connection_is_host
     ):
 
         return
+
+    #
+    # Forced replacement waiting is resolved only by one of the
+    # forced-switch packets above. Do not attempt to build a new
+    # ordinary turn while a replacement is pending.
+    #
+
+    if (
+        app.BATTLE_waiting_reason
+        == "FORCED_SWITCH"
+    ):
+
+        return
+
+    #
+    # Host ordinary-turn resolution.
+    #
 
     if (
         app.BATTLE_player_pending_action
