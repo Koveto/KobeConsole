@@ -208,6 +208,12 @@ def handle_event(
             event
         )
 
+    elif app.state == BATTLE_INTRO_POKEMON_APPEAR:
+
+        handle_event_BATTLE_INTRO_POKEMON_APPEAR(
+            event
+        )
+
 def handle_event_BATTLE_OUTCOME_TEXT(
     event
 ):
@@ -4609,57 +4615,142 @@ def generate_test_teams():
         save_data
     )
 
+def handle_event_SINGLE_MENU(
+    event
+):
 
-def handle_event_SINGLE_MENU(event):
-    if is_up(event):
-        app.SINGLE_MENU_index = max(0, app.SINGLE_MENU_index - 1)
-    elif is_down(event):
-        app.SINGLE_MENU_index = min(len(app.SINGLE_MENU_options) - 1, app.SINGLE_MENU_index + 1)
-    elif is_cancel(event):
-        change_state(LAUNCHER_MENU)
-    elif is_confirm(event):
-        if app.SINGLE_MENU_index == 0:
+    if is_up(
+        event
+    ):
+
+        app.SINGLE_MENU_index = max(
+            0,
+            app.SINGLE_MENU_index - 1
+        )
+
+    elif is_down(
+        event
+    ):
+
+        app.SINGLE_MENU_index = min(
+            len(
+                app.SINGLE_MENU_options
+            ) - 1,
+            app.SINGLE_MENU_index + 1
+        )
+
+    elif is_cancel(
+        event
+    ):
+
+        change_state(
+            LAUNCHER_MENU
+        )
+
+    elif is_confirm(
+        event
+    ):
+
+        if (
+            app.SINGLE_MENU_index
+            == 0
+        ):
+
             change_state(
                 SINGLE_MENU_TRAINER
             )
-        elif app.SINGLE_MENU_index == 1:
+
+        elif (
+            app.SINGLE_MENU_index
+            == 1
+        ):
+
             app.game_mode = (
                 "ENDLESS"
             )
+
             if app.endless_active:
+
                 start_next_endless_battle()
+
+                app.player_lead = None
+                app.opponent_lead = None
+
+                app.allow_team_change = False
+                app.allow_lead_change = True
+
                 change_state(
                     TEAM_PREVIEW
                 )
-            else:
-                app.endless_active = (
-                    True
-                )
-                app.endless_wins = 0
-                app.allow_team_change = True
-                app.allow_lead_change = True
-                open_team_select(
-                    mode="BATTLE",
-                    return_state=SINGLE_MENU
-                )
-        elif app.SINGLE_MENU_index == 2:
 
-            gyms_data = load_gyms()
+                return
+
+            #
+            # A new Endless run has not begun until the player
+            # confirms a lead in TEAM_PREVIEW.
+            #
+
+            app.endless_active = False
+            app.endless_wins = 0
+            app.endless_trainer_index = None
+
+            app.player_team = None
+            app.opponent_team = None
+
+            app.player_lead = None
+            app.opponent_lead = None
+
+            app.selected_trainer_data = None
+
+            app.allow_team_change = True
+            app.allow_lead_change = True
+
+            open_team_select(
+                mode="BATTLE",
+                return_state=SINGLE_MENU
+            )
+
+        elif (
+            app.SINGLE_MENU_index
+            == 2
+        ):
+
+            gyms_data = (
+                load_gyms()
+            )
 
             app.gyms_data = (
-                gyms_data["gyms"]
+                gyms_data[
+                    "gyms"
+                ]
             )
 
             change_state(
                 SINGLE_DEFEND_GYM
             )
-        elif app.SINGLE_MENU_index == 3:
-            app.game_mode = "TOURNAMENT"
+
+        elif (
+            app.SINGLE_MENU_index
+            == 3
+        ):
+
+            app.game_mode = (
+                "TOURNAMENT"
+            )
+
             start_tournament()
-            change_state(SINGLE_BRACKET)
-    elif is_vy(event):
+
+            change_state(
+                SINGLE_BRACKET
+            )
+
+    elif is_vy(
+        event
+    ):
+
         reset_save()
         generate_test_teams()
+
         change_state(
             SINGLE_MENU
         )
@@ -6177,15 +6268,34 @@ def handle_event_BATTLE_CALCULATOR_SELECT(
 
         else:
 
+            if not app.option_omniscient:
+
+                return
+
             team_index += (
                 column - 3
             )
 
-            selected_pokemon = (
-                get_revealed_battle_opponent_copy(
-                    team_index
-                )
+            opponent_team = (
+                app.opponent_team
+                or []
             )
+
+            if (
+                0
+                <= team_index
+                < len(
+                    opponent_team
+                )
+            ):
+
+                selected_pokemon = (
+                    Pokemon.from_pokemon(
+                        opponent_team[
+                            team_index
+                        ]
+                    )
+                )
 
         if selected_pokemon is None:
 
@@ -6231,6 +6341,7 @@ def handle_event_BATTLE_CALCULATOR_SELECT(
         change_state(
             DAMAGE_CALCULATOR
         )
+
 
 def handle_event_BATTLE_COMMAND(
     event
@@ -6336,6 +6447,50 @@ def handle_event_BATTLE_COMMAND(
 
             open_battle_damage_calculator()
 
+def handle_event_BATTLE_INTRO_POKEMON_APPEAR(
+    event
+):
+
+    if (
+        skip_current_battle_text(
+            event
+        )
+    ):
+
+        return
+
+    animation_complete = (
+        app.BATTLE_INTRO_player_pokemon_y
+        == Y_BATTLE_INTRO_PLAYER_POKEMON_END
+        and
+        app.BATTLE_INTRO_opponent_pokemon_alpha
+        >= 255
+        and
+        not app.BATTLE_INTRO_opponent_ball_visible
+    )
+
+    if not animation_complete:
+
+        return
+
+    if not (
+        app.BATTLE_text_complete
+    ):
+
+        return
+
+    if not (
+        is_confirm(
+            event
+        )
+    ):
+
+        return
+
+    change_state(
+        BATTLE_PRE_TURN
+    )
+
 def handle_event_BATTLE_INFO_SELECT(
     event
 ):
@@ -6428,6 +6583,10 @@ def handle_event_BATTLE_INFO_SELECT(
 
             return
 
+        if not app.option_omniscient:
+
+            return
+
         team_index += (
             selected_column
             - 3
@@ -6449,14 +6608,10 @@ def handle_event_BATTLE_INFO_SELECT(
             return
 
         selected_pokemon = (
-            get_revealed_battle_opponent_copy(
+            opponent_team[
                 team_index
-            )
+            ]
         )
-
-        if selected_pokemon is None:
-
-            return
 
         open_pokemon_details(
             pokemon=selected_pokemon,
@@ -6854,7 +7009,9 @@ def handle_event_TEAM_PREVIEW(
     event
 ):
 
-    if is_up(event):
+    if is_up(
+        event
+    ):
 
         current_team = (
             app.player_team
@@ -6877,7 +7034,9 @@ def handle_event_TEAM_PREVIEW(
                 )
             )
 
-    elif is_down(event):
+    elif is_down(
+        event
+    ):
 
         current_team = (
             app.player_team
@@ -6897,7 +7056,9 @@ def handle_event_TEAM_PREVIEW(
                 app.TEAM_PREVIEW_index + 1
             )
 
-    elif is_left(event):
+    elif is_left(
+        event
+    ):
 
         app.TEAM_PREVIEW_column = 0
 
@@ -6913,9 +7074,12 @@ def handle_event_TEAM_PREVIEW(
                 player_team_size - 1
             )
 
-    elif is_right(event):
+    elif is_right(
+        event
+    ):
 
         if not app.option_omniscient:
+
             return
 
         opponent_team_size = len(
@@ -6932,27 +7096,66 @@ def handle_event_TEAM_PREVIEW(
                 opponent_team_size - 1
             )
 
-    elif is_confirm(event):
+    elif is_confirm(
+        event
+    ):
 
         if (
             app.TEAM_PREVIEW_column
-            == 0
+            != 0
         ):
 
-            app.player_lead = (
-                app.TEAM_PREVIEW_index
+            return
+
+        player_team = (
+            app.player_team
+            or []
+        )
+
+        if not (
+            0
+            <= app.TEAM_PREVIEW_index
+            < len(
+                player_team
             )
+        ):
 
-            if (
-                app.connection_socket
-                is None
-            ):
+            return
 
-                change_state(
-                    BATTLE_START
-                )
+        app.player_lead = (
+            app.TEAM_PREVIEW_index
+        )
 
-    elif is_cvxy(event):
+        if (
+            app.connection_socket
+            is not None
+        ):
+
+            return
+
+        if (
+            app.game_mode
+            == "ENDLESS"
+        ):
+
+            #
+            # The Endless run officially begins only after the
+            # player has selected a team and confirmed the first
+            # lead.
+            #
+
+            app.endless_active = True
+
+            app.allow_team_change = False
+            app.allow_lead_change = True
+
+        change_state(
+            BATTLE_START
+        )
+
+    elif is_cvxy(
+        event
+    ):
 
         pokemon = None
 
@@ -7002,21 +7205,61 @@ def handle_event_TEAM_PREVIEW(
                 species=False
             )
 
-    elif is_cancel(event):
+    elif is_cancel(
+        event
+    ):
+
+        if (
+            app.connection_socket
+            is not None
+        ):
+
+            return
 
         if (
             app.game_mode
             == "ENDLESS"
         ):
 
+            #
+            # Canceling from Endless lead selection abandons the
+            # pending or active run and clears every selected-team
+            # value that could skip setup on the next attempt.
+            #
+
+            app.endless_active = False
+            app.endless_wins = 0
+            app.endless_trainer_index = None
+
+            app.player_team = None
+            app.opponent_team = None
+
+            app.player_lead = None
+            app.opponent_lead = None
+
+            app.selected_trainer_data = None
+            app.selected_team_data = None
+
+            app.allow_team_change = True
+            app.allow_lead_change = True
+
+            app.TEAM_PREVIEW_index = 0
+            app.TEAM_PREVIEW_column = 0
+
+            app.TEAM_PREVIEW_return_state = None
+
+            app.game_mode = None
+
             change_state(
                 SINGLE_MENU
             )
 
-        elif (
+            return
+
+        if (
             app.allow_team_change
             and
-            app.TEAM_SELECT_return_state
+            app.TEAM_PREVIEW_return_state
             is not None
         ):
 

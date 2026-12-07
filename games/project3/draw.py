@@ -2061,7 +2061,6 @@ def draw_BATTLE_POKEMON_SELECT():
             97
         )
 
-
 def draw_BATTLE_INFO_SELECT():
 
     app.screen.fill(
@@ -2147,8 +2146,11 @@ def draw_BATTLE_INFO_SELECT():
 
         player_pokemon = None
 
-        if team_index < len(
-            player_team
+        if (
+            team_index
+            < len(
+                player_team
+            )
         ):
 
             player_pokemon = (
@@ -2167,7 +2169,9 @@ def draw_BATTLE_INFO_SELECT():
 
         slots_to_draw.append(
             {
-                "pokemon": player_pokemon,
+                "pokemon": (
+                    player_pokemon
+                ),
                 "x": (
                     player_x_positions[
                         column
@@ -2185,15 +2189,22 @@ def draw_BATTLE_INFO_SELECT():
                     team_index
                     == player_lead
                 ),
-                "concealed": False
+                "concealed": False,
+                "known": (
+                    player_pokemon
+                    is not None
+                )
             }
         )
 
         opponent_pokemon = None
         opponent_concealed = False
 
-        if team_index < len(
-            opponent_team
+        if (
+            team_index
+            < len(
+                opponent_team
+            )
         ):
 
             opponent_is_visible = (
@@ -2249,13 +2260,26 @@ def draw_BATTLE_INFO_SELECT():
                 ),
                 "concealed": (
                     opponent_concealed
+                ),
+                "known": (
+                    opponent_pokemon
+                    is not None
                 )
             }
         )
 
+    #
+    # Draw concealed and empty slots first so their boxes
+    # remain behind overlapping known Pokemon sprites.
+    #
+
     for slot in slots_to_draw:
 
         if slot["selected"]:
+
+            continue
+
+        if slot["known"]:
 
             continue
 
@@ -2267,6 +2291,34 @@ def draw_BATTLE_INFO_SELECT():
             active=slot["active"],
             concealed=slot["concealed"]
         )
+
+    #
+    # Draw all known Pokemon above concealed and empty boxes.
+    #
+
+    for slot in slots_to_draw:
+
+        if slot["selected"]:
+
+            continue
+
+        if not slot["known"]:
+
+            continue
+
+        draw_BATTLE_INFO_pokemon_slot(
+            pokemon=slot["pokemon"],
+            x=slot["x"],
+            y=slot["y"],
+            selected=False,
+            active=slot["active"],
+            concealed=False
+        )
+
+    #
+    # Draw the selected slot last so its sprite or question box
+    # and selection outline remain unmistakable.
+    #
 
     for slot in slots_to_draw:
 
@@ -2298,8 +2350,11 @@ def draw_BATTLE_INFO_SELECT():
             selected_column
         )
 
-        if selected_team_index < len(
-            player_team
+        if (
+            selected_team_index
+            < len(
+                player_team
+            )
         ):
 
             selected_pokemon = (
@@ -2321,8 +2376,11 @@ def draw_BATTLE_INFO_SELECT():
             - 3
         )
 
-        if selected_team_index < len(
-            opponent_team
+        if (
+            selected_team_index
+            < len(
+                opponent_team
+            )
         ):
 
             if (
@@ -2368,7 +2426,8 @@ def draw_BATTLE_INFO_SELECT():
     )
 
     if (
-        selected_pokemon is not None
+        selected_pokemon
+        is not None
         and
         selected_is_known
     ):
@@ -2380,25 +2439,13 @@ def draw_BATTLE_INFO_SELECT():
             135
         )
 
-        if selected_column < 3:
-
-            hp_text = (
-                f"HP "
-                f"{selected_pokemon.hp_current}"
-                f"/{selected_pokemon.hp_max}"
-            )
-
-        else:
-
-            hp_text = (
-                f"HP "
-                f"{selected_pokemon.hp_current}"
-                f"/{selected_pokemon.hp_max}"
-            )
-
         app.font0.draw_text(
             app.screen,
-            hp_text,
+            (
+                f"HP "
+                f"{selected_pokemon.hp_current}"
+                f"/{selected_pokemon.hp_max}"
+            ),
             112,
             135
         )
@@ -2515,6 +2562,47 @@ def draw_BATTLE_INTRO_POKEMON_APPEAR():
                 0,
                 H_SCREEN_LOGICAL
                 - H_BATTLE_FRAME
+            )
+        )
+
+    #
+    # The send-out text belongs only to the actual intro state.
+    # Other battle states reuse this function solely to draw the
+    # completed battlefield.
+    #
+
+    if (
+        app.state
+        != BATTLE_INTRO_POKEMON_APPEAR
+    ):
+
+        return
+
+    draw_battle_text()
+
+    animation_complete = (
+        app.BATTLE_INTRO_player_pokemon_y
+        == Y_BATTLE_INTRO_PLAYER_POKEMON_END
+        and
+        app.BATTLE_INTRO_opponent_pokemon_alpha
+        >= 255
+        and
+        not app.BATTLE_INTRO_opponent_ball_visible
+    )
+
+    if (
+        animation_complete
+        and
+        app.BATTLE_text_complete
+        and
+        should_draw_flashing_cursor()
+    ):
+
+        app.screen.blit(
+            cursor,
+            (
+                227,
+                143
             )
         )
 

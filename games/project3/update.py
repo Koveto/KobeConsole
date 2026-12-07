@@ -2294,6 +2294,26 @@ def update_BATTLE_INTRO_POKEBALL_THROW():
         pygame.time.get_ticks()
     )
 
+    player_pokemon = (
+        get_active_player_pokemon()
+    )
+
+    if player_pokemon is None:
+
+        pokemon_name = (
+            "POKEMON"
+        )
+
+    else:
+
+        pokemon_name = str(
+            player_pokemon.nickname
+        ).upper()
+
+    start_battle_text(
+        f"GO! {pokemon_name}!"
+    )
+
     change_state(
         BATTLE_INTRO_POKEMON_APPEAR
     )
@@ -2329,6 +2349,8 @@ def update_BATTLE_INTRO_POKEMON_APPEAR():
                 handle_multiplayer_disconnect()
 
                 return
+
+    update_battle_text()
 
     current_time = (
         pygame.time.get_ticks()
@@ -2420,10 +2442,6 @@ def update_BATTLE_INTRO_POKEMON_APPEAR():
     app.BATTLE_INTRO_opponent_pokemon_alpha = 255
 
     app.BATTLE_INTRO_opponent_ball_visible = False
-
-    change_state(
-        BATTLE_PRE_TURN
-    )
 
 def update_BATTLE_PRE_TURN():
 
