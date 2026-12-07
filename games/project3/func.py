@@ -2229,7 +2229,12 @@ def disconnect():
                 }
             )
 
-        except OSError:
+            flush_connection_send_buffer()
+
+        except (
+            OSError,
+            AttributeError
+        ):
 
             pass
 
@@ -2254,13 +2259,26 @@ def disconnect():
             sock
         )
 
-        if socket_id in closed_socket_ids:
+        if (
+            socket_id
+            in closed_socket_ids
+        ):
 
             continue
 
         closed_socket_ids.add(
             socket_id
         )
+
+        try:
+
+            sock.shutdown(
+                socket.SHUT_RDWR
+            )
+
+        except OSError:
+
+            pass
 
         try:
 
@@ -2273,6 +2291,7 @@ def disconnect():
     app.connection_socket = None
     app.connection_is_host = False
     app.connection_buffer = ""
+    app.connection_send_buffer = b""
 
     app.multiplayer_transport = None
 
@@ -2327,6 +2346,24 @@ def disconnect():
     app.BATTLE_text_complete = False
 
     app.BATTLE_advance_requested = False
+
+    app.BATTLE_player_pending_action = None
+    app.BATTLE_opponent_pending_action = None
+
+    app.BATTLE_turn_resolution = None
+    app.BATTLE_turn_actions = []
+    app.BATTLE_turn_events = []
+
+    app.BATTLE_turn_event_index = 0
+    app.BATTLE_resolution_ready = False
+    app.BATTLE_current_event = None
+
+    app.BATTLE_waiting_reason = None
+
+    app.BATTLE_rematch_local_choice = None
+    app.BATTLE_rematch_remote_choice = None
+    app.BATTLE_rematch_decision_sent = False
+    app.BATTLE_END_initialized = False
 
 def is_multiplayer_connected():
 
@@ -2512,28 +2549,47 @@ def send_packet(
 
         return False
 
-    packet_data = (
-        (
-            json.dumps(
-                packet
-            )
-            + "\n"
-        ).encode(
-            "utf-8"
-        )
-    )
-
-    try:
-
-        app.connection_socket.sendall(
-            packet_data
-        )
-
-    except OSError:
+    if not isinstance(
+        packet,
+        dict
+    ):
 
         return False
 
-    return True
+    try:
+
+        packet_data = (
+            (
+                json.dumps(
+                    packet
+                )
+                + "\n"
+            ).encode(
+                "utf-8"
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return False
+
+    if not isinstance(
+        app.connection_send_buffer,
+        bytes
+    ):
+
+        app.connection_send_buffer = b""
+
+    app.connection_send_buffer += (
+        packet_data
+    )
+
+    return (
+        flush_connection_send_buffer()
+    )
 
 def recv_packets():
 
@@ -2546,13 +2602,47 @@ def recv_packets():
 
         return packets
 
-    try:
+    send_ok = (
+        flush_connection_send_buffer()
+    )
 
-        data = (
-            app.connection_socket.recv(
-                8192
-            )
+    if not send_ok:
+
+        packets.append(
+            {
+                "type": "DISCONNECT"
+            }
         )
+
+        return packets
+
+    while True:
+
+        try:
+
+            data = (
+                app.connection_socket.recv(
+                    8192
+                )
+            )
+
+        except BlockingIOError:
+
+            break
+
+        except (
+            ConnectionResetError,
+            OSError,
+            UnicodeDecodeError
+        ):
+
+            packets.append(
+                {
+                    "type": "DISCONNECT"
+                }
+            )
+
+            return packets
 
         if data == b"":
 
@@ -2564,7 +2654,7 @@ def recv_packets():
 
             return packets
 
-        if data:
+        try:
 
             app.connection_buffer += (
                 data.decode(
@@ -2572,22 +2662,22 @@ def recv_packets():
                 )
             )
 
-    except BlockingIOError:
+        except UnicodeDecodeError:
 
-        pass
+            packets.append(
+                {
+                    "type": "NETWORK_ERROR",
+                    "message": "INVALID UTF-8"
+                }
+            )
 
-    except (
-        OSError,
-        UnicodeDecodeError
-    ):
+            return packets
 
-        packets.append(
-            {
-                "type": "DISCONNECT"
-            }
-        )
+        if len(
+            data
+        ) < 8192:
 
-        return packets
+            break
 
     while (
         "\n"
@@ -2617,12 +2707,8 @@ def recv_packets():
 
             packets.append(
                 {
-                    "type": (
-                        "NETWORK_ERROR"
-                    ),
-                    "message": (
-                        "INVALID PACKET"
-                    )
+                    "type": "NETWORK_ERROR",
+                    "message": "INVALID PACKET"
                 }
             )
 
@@ -2779,23 +2865,47 @@ def create_server(
     ip_address
 ):
 
-    server_socket = socket.socket(
-        socket.AF_INET,
-        socket.SOCK_STREAM
-    )
-
-    server_socket.bind(
-        (
-            ip_address,
-            NUM_PORT
+    server_socket = (
+        socket.socket(
+            socket.AF_INET,
+            socket.SOCK_STREAM
         )
     )
 
-    server_socket.listen(1)
-
-    server_socket.setblocking(
-        False
+    server_socket.setsockopt(
+        socket.SOL_SOCKET,
+        socket.SO_REUSEADDR,
+        1
     )
+
+    try:
+
+        server_socket.bind(
+            (
+                ip_address,
+                NUM_PORT
+            )
+        )
+
+        server_socket.listen(
+            1
+        )
+
+        server_socket.setblocking(
+            False
+        )
+
+    except OSError:
+
+        try:
+
+            server_socket.close()
+
+        except OSError:
+
+            pass
+
+        raise
 
     return server_socket
 
@@ -2803,27 +2913,95 @@ def connect_to_server(
     host_ip
 ):
 
-    client_socket = socket.socket(
-        socket.AF_INET,
-        socket.SOCK_STREAM
+    client_socket = (
+        socket.socket(
+            socket.AF_INET,
+            socket.SOCK_STREAM
+        )
     )
 
     client_socket.settimeout(
         2
     )
 
-    client_socket.connect(
-        (
-            host_ip,
-            NUM_PORT
-        )
-    )
+    try:
 
-    client_socket.setblocking(
-        False
-    )
+        client_socket.connect(
+            (
+                host_ip,
+                NUM_PORT
+            )
+        )
+
+        client_socket.setblocking(
+            False
+        )
+
+    except OSError:
+
+        try:
+
+            client_socket.close()
+
+        except OSError:
+
+            pass
+
+        raise
 
     return client_socket
+
+def flush_connection_send_buffer():
+
+    if (
+        app.connection_socket
+        is None
+    ):
+
+        return False
+
+    if not isinstance(
+        app.connection_send_buffer,
+        bytes
+    ):
+
+        app.connection_send_buffer = b""
+
+    while len(
+        app.connection_send_buffer
+    ) > 0:
+
+        try:
+
+            sent_count = (
+                app.connection_socket.send(
+                    app.connection_send_buffer
+                )
+            )
+
+        except BlockingIOError:
+
+            return True
+
+        except (
+            BrokenPipeError,
+            ConnectionResetError,
+            OSError
+        ):
+
+            return False
+
+        if sent_count <= 0:
+
+            return False
+
+        app.connection_send_buffer = (
+            app.connection_send_buffer[
+                sent_count:
+            ]
+        )
+
+    return True
 
 def connect_to_online_relay():
 

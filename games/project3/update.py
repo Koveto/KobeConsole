@@ -4922,7 +4922,9 @@ def update_LAN_JOIN():
             )
 
             app.LAN_JOIN_discovered_host_ip = (
-                address[0]
+                address[
+                    0
+                ]
             )
 
         except (
@@ -4958,6 +4960,7 @@ def update_LAN_JOIN():
 
         app.connection_is_host = False
         app.connection_buffer = ""
+        app.connection_send_buffer = b""
 
         app.multiplayer_transport = (
             "LAN"
@@ -4991,6 +4994,7 @@ def update_LAN_HOST():
         )
 
     if app.LAN_HOST_connected:
+
         return
 
     try:
@@ -5015,6 +5019,7 @@ def update_LAN_HOST():
 
         app.connection_is_host = True
         app.connection_buffer = ""
+        app.connection_send_buffer = b""
 
         app.multiplayer_transport = (
             "LAN"

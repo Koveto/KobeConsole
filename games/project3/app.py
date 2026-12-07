@@ -7,6 +7,7 @@ class App:
         self.connection_socket = None
         self.connection_is_host = None
         self.connection_buffer = ""
+        self.connection_send_buffer = b""
         self.player_team = None
         self.opponent_team = None
         self.available_teams = []
