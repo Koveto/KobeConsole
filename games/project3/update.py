@@ -4301,34 +4301,7 @@ def update_BATTLE_END():
 
                     continue
 
-                app.player_lead = None
-                app.opponent_lead = None
-
-                app.TEAM_PREVIEW_index = 0
-                app.TEAM_PREVIEW_column = 0
-
-                app.TEAM_PREVIEW_ready_sent = False
-                app.TEAM_PREVIEW_opponent_ready = False
-
-                app.BATTLE_player_pending_action = None
-                app.BATTLE_opponent_pending_action = None
-
-                app.BATTLE_turn_resolution = None
-                app.BATTLE_turn_actions = []
-                app.BATTLE_turn_events = []
-
-                app.BATTLE_turn_event_index = 0
-                app.BATTLE_resolution_ready = False
-                app.BATTLE_current_event = None
-
-                app.BATTLE_rematch_local_choice = None
-                app.BATTLE_rematch_remote_choice = None
-                app.BATTLE_rematch_decision_sent = False
-                app.BATTLE_END_initialized = False
-
-                change_state(
-                    TEAM_PREVIEW
-                )
+                start_LAN_rematch_team_select()
 
                 return
 
@@ -4355,9 +4328,11 @@ def update_BATTLE_END():
             return
 
         if (
-            local_choice == "QUIT"
+            local_choice
+            == "QUIT"
             or
-            remote_choice == "QUIT"
+            remote_choice
+            == "QUIT"
         ):
 
             decision = (
@@ -4411,34 +4386,7 @@ def update_BATTLE_END():
 
             return
 
-        app.player_lead = None
-        app.opponent_lead = None
-
-        app.TEAM_PREVIEW_index = 0
-        app.TEAM_PREVIEW_column = 0
-
-        app.TEAM_PREVIEW_ready_sent = False
-        app.TEAM_PREVIEW_opponent_ready = False
-
-        app.BATTLE_player_pending_action = None
-        app.BATTLE_opponent_pending_action = None
-
-        app.BATTLE_turn_resolution = None
-        app.BATTLE_turn_actions = []
-        app.BATTLE_turn_events = []
-
-        app.BATTLE_turn_event_index = 0
-        app.BATTLE_resolution_ready = False
-        app.BATTLE_current_event = None
-
-        app.BATTLE_rematch_local_choice = None
-        app.BATTLE_rematch_remote_choice = None
-        app.BATTLE_rematch_decision_sent = False
-        app.BATTLE_END_initialized = False
-
-        change_state(
-            TEAM_PREVIEW
-        )
+        start_LAN_rematch_team_select()
 
         return
 
@@ -4668,6 +4616,109 @@ def update_BATTLE_END():
 
     change_state(
         SINGLE_MENU_TRAINER
+    )
+
+def start_LAN_rematch_team_select():
+
+    #
+    # Preserve the active LAN connection, host role, receive
+    # buffer, send buffer, and multiplayer transport.
+    #
+    # Clear all information belonging to the completed match.
+    #
+
+    app.player_team = None
+    app.opponent_team = None
+
+    app.player_lead = None
+    app.opponent_lead = None
+
+    app.selected_team_data = None
+    app.selected_trainer_data = None
+
+    app.opponent_name = None
+    app.opponent_sprite = None
+
+    #
+    # Reset team-selection exchange.
+    #
+
+    app.TEAM_SELECT_team_sent = False
+    app.TEAM_SELECT_opponent_team = None
+    app.TEAM_SELECT_error = None
+
+    app.TEAM_SELECT_index = 0
+    app.TEAM_SELECT_scroll = 0
+
+    app.TEAM_SELECT_preview_team = []
+
+    app.TEAM_SELECT_selecting_pokemon = False
+    app.TEAM_SELECT_pokemon_index = 0
+
+    app.TEAM_SELECT_submenu = False
+    app.TEAM_SELECT_submenu_index = 0
+
+    app.TEAM_SELECT_restore_index = None
+    app.TEAM_SELECT_restore_scroll = None
+
+    app.restore_team_select = False
+
+    #
+    # Reset lead-selection exchange.
+    #
+
+    app.TEAM_PREVIEW_index = 0
+    app.TEAM_PREVIEW_column = 0
+
+    app.TEAM_PREVIEW_ready_sent = False
+    app.TEAM_PREVIEW_opponent_ready = False
+
+    app.TEAM_PREVIEW_return_state = (
+        TEAM_SELECT
+    )
+
+    #
+    # Reset completed-turn and presentation state.
+    #
+
+    app.BATTLE_player_pending_action = None
+    app.BATTLE_opponent_pending_action = None
+
+    app.BATTLE_turn_resolution = None
+    app.BATTLE_turn_actions = []
+    app.BATTLE_turn_events = []
+
+    app.BATTLE_turn_event_index = 0
+    app.BATTLE_resolution_ready = False
+    app.BATTLE_current_event = None
+
+    app.BATTLE_waiting_reason = None
+    app.BATTLE_outcome = None
+    app.battle_result = None
+
+    app.BATTLE_initialized = False
+    app.BATTLE_init_sent = False
+    app.BATTLE_background_index = None
+
+    #
+    # Reset the rematch menu itself before leaving BATTLE_END.
+    #
+
+    app.BATTLE_END_index = 0
+    app.BATTLE_END_initialized = False
+
+    app.BATTLE_rematch_local_choice = None
+    app.BATTLE_rematch_remote_choice = None
+    app.BATTLE_rematch_decision_sent = False
+
+    #
+    # Keep the LAN connection alive and begin a fresh team-choice
+    # exchange on both devices.
+    #
+
+    open_team_select(
+        mode="BATTLE",
+        return_state=LAN_HOST_JOIN
     )
 
 def update_TEAM_SELECT():
