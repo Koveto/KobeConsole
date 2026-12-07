@@ -6972,32 +6972,78 @@ def draw_LAN_HOST_JOIN():
         )
 
 def draw_LAUNCHER_MENU():
-    app.screen.fill(COLOR_WHITE)
+
+    app.screen.fill(
+        COLOR_WHITE
+    )
+
     app.font0.draw_text(
         app.screen,
         "Pokemon Battle Simulator",
-        30, 10
+        30,
+        10
     )
-    for i, option in enumerate(app.LAUNCHER_MENU_options):
-        y = 30 + (i * 20)
-        if i == app.LAUNCHER_MENU_index:
+
+    for i, option in enumerate(
+        app.LAUNCHER_MENU_options
+    ):
+
+        y = (
+            30
+            + i * 20
+        )
+
+        if (
+            i
+            == app.LAUNCHER_MENU_index
+        ):
+
             app.screen.blit(
                 cursor,
-                (30, y)
+                (
+                    30,
+                    y
+                )
             )
+
         app.font0.draw_text(
             app.screen,
             option,
-            45, y
+            45,
+            y
         )
-    
+
     app.screen.blit(
-        get_trainer_sprite(app.player_sprite),
-        (170,50)
+        get_trainer_sprite(
+            app.player_sprite
+        ),
+        (
+            170,
+            50
+        )
     )
+
     app.font0.draw_text(
         app.screen,
         app.player_name,
         170,
         120
+    )
+
+    revision_width = (
+        len(
+            TEXT_REVISION
+        )
+        * app.font0.spacing
+    )
+
+    app.font0.draw_text(
+        app.screen,
+        TEXT_REVISION,
+        (
+            W_SCREEN_LOGICAL
+            - revision_width
+            - 3
+        ),
+        149
     )
