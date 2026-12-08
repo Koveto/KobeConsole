@@ -4921,7 +4921,7 @@ def handle_event_SINGLE_MENU(
             event
         ):
 
-            reset_save()
+            reset_save_preserving_music()
             generate_test_teams()
 
             app.SINGLE_MENU_reset_confirmation = False

@@ -141,6 +141,43 @@ def load_options():
         "options"
     ]
 
+def reset_save_preserving_music():
+
+    old_save_data = (
+        load_save()
+    )
+
+    old_music_data = (
+        copy.deepcopy(
+            old_save_data.get(
+                "music",
+                {}
+            )
+        )
+    )
+
+    if not isinstance(
+        old_music_data,
+        dict
+    ):
+
+        old_music_data = {}
+
+    reset_save()
+
+    new_save_data = (
+        load_save()
+    )
+
+    new_save_data[
+        "music"
+    ] = (
+        old_music_data
+    )
+
+    save_save(
+        new_save_data
+    )
 
 def save_options():
     save_data = load_save()
@@ -229,53 +266,202 @@ def save_trainer_defeat(
     )
 
 def load_music_data():
-    save_data = load_save()
-    music_data = save_data[
-        "music"
-    ]
+
+    save_data = (
+        load_save()
+    )
+
+    local_music_data = (
+        save_data.get(
+            "music",
+            {}
+        )
+    )
+
+    if not isinstance(
+        local_music_data,
+        dict
+    ):
+
+        local_music_data = {}
+
+    defaults_path = os.path.join(
+        TEXT_ROOT,
+        "data",
+        "music_defaults.json"
+    )
+
+    try:
+
+        with open(
+            defaults_path,
+            "r",
+            encoding="utf-8"
+        ) as infile:
+
+            defaults_file_data = (
+                json.load(
+                    infile
+                )
+            )
+
+    except (
+        FileNotFoundError,
+        json.JSONDecodeError,
+        OSError
+    ):
+
+        defaults_file_data = {
+            "music": {}
+        }
+
+    if not isinstance(
+        defaults_file_data,
+        dict
+    ):
+
+        defaults_file_data = {
+            "music": {}
+        }
+
+    default_music_data = (
+        defaults_file_data.get(
+            "music",
+            {}
+        )
+    )
+
+    if not isinstance(
+        default_music_data,
+        dict
+    ):
+
+        default_music_data = {}
+
     music_folder = os.path.join(
         TEXT_ROOT,
         "music"
     )
+
     current_music_files = set()
-    for filename in os.listdir(
+
+    if os.path.isdir(
         music_folder
     ):
-        if (
-            filename.lower().endswith(
-                ".ogg"
-            )
+
+        for filename in os.listdir(
+            music_folder
         ):
+
+            if not filename.lower().endswith(
+                ".ogg"
+            ):
+
+                continue
+
             current_music_files.add(
                 filename
             )
-            if (
-                filename
-                not in music_data
-            ):
-                music_data[
+
+            local_song_data = (
+                local_music_data.get(
                     filename
-                ] = {
-                    "menu": False,
-                    "battle": False
-                }
+                )
+            )
+
+            #
+            # Preserve an existing local selection.
+            #
+
+            if isinstance(
+                local_song_data,
+                dict
+            ):
+
+                menu_enabled = bool(
+                    local_song_data.get(
+                        "menu",
+                        False
+                    )
+                )
+
+                battle_enabled = bool(
+                    local_song_data.get(
+                        "battle",
+                        False
+                    )
+                )
+
+            #
+            # If this device has never configured the song,
+            # copy its tracked default into the local save.
+            #
+
+            else:
+
+                default_song_data = (
+                    default_music_data.get(
+                        filename,
+                        {}
+                    )
+                )
+
+                if not isinstance(
+                    default_song_data,
+                    dict
+                ):
+
+                    default_song_data = {}
+
+                menu_enabled = bool(
+                    default_song_data.get(
+                        "menu",
+                        False
+                    )
+                )
+
+                battle_enabled = bool(
+                    default_song_data.get(
+                        "battle",
+                        False
+                    )
+                )
+
+            local_music_data[
+                filename
+            ] = {
+                "menu": menu_enabled,
+                "battle": battle_enabled
+            }
+
+    #
+    # Remove local entries for music files that no longer exist.
+    #
+
     for filename in list(
-        music_data.keys()
+        local_music_data.keys()
     ):
+
         if (
             filename
             not in current_music_files
         ):
-            del music_data[
+
+            del local_music_data[
                 filename
             ]
+
     save_data[
         "music"
-    ] = music_data
+    ] = (
+        local_music_data
+    )
+
     save_save(
         save_data
     )
-    return music_data
+
+    return local_music_data
 
 def save_music_data(
     music_data
