@@ -31,5 +31,8 @@ Awesome! I think the online multiplayer is pretty much good I think? I was able 
 7) We have like dozens and dozens of trainer sprites but only ten or so trainers programmed. Populate trainers.json with information. We want at least one trainer for every sprite. Every trainer should have six pokemon that are logical for them to have. We'll want unique training for the pokemon and logical movesets. Every time we update moves/movesets, we'll need to revise this.
 8) Add abilities and all the logic/comms that would be involved.
 9) Clean up code​‌
+10) New animations
+11) items
+12) doubles
 
 I see that X cycles through actual/base/ev stats in the info state, but not Y. Make Y cycle the other direction. We'll want to change it so you have to hold X/Y for five seconds in the singleplayer menu state, then it'll ask if you are sure you want to reset save data. Add some text that indicates you can do this, but make sure it says the key or game button depending on what they're using. We'll make the shoulder buttons (LR and ZL ZR) used for navigating pokemon while in the info state. L/ZL goes to the previous pokemon and R/ZR goes to the next pokemon. That needs to be in every version of the info/edit state, but handle it differently. Of course, there are times it doesn't make sense and they should do nothing. The plus and minus buttons should be mapped the same and N and M. B should not represent the generic minus option. Assign backtick to the left stick button.

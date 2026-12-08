@@ -312,22 +312,28 @@ def roll_battle_move_damage(
         )
     )
 
-    accuracy_roll = (
-        random.randint(
-            1,
-            100
+    if accuracy == 0:
+
+        accuracy_roll = None
+
+    else:
+
+        accuracy_roll = (
+            random.randint(
+                1,
+                100
+            )
         )
-    )
 
-    if accuracy_roll > accuracy:
+        if accuracy_roll > accuracy:
 
-        return {
-            "hit": False,
-            "accuracy": accuracy,
-            "accuracy_roll": accuracy_roll,
-            "damage_roll": None,
-            "damage": 0
-        }
+            return {
+                "hit": False,
+                "accuracy": accuracy,
+                "accuracy_roll": accuracy_roll,
+                "damage_roll": None,
+                "damage": 0
+            }
 
     damage_roll_percent = (
         random.randint(

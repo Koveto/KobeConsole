@@ -1,0 +1,2835 @@
+{
+  "moves": {
+    "Pound": {
+      "type": "Normal",
+      "category": "Physical",
+      "accuracy": 100,
+      "power": 40,
+      "note": ""
+    },
+
+    "Karate Chop": {
+      "type": "Fighting",
+      "category": "Physical",
+      "accuracy": 100,
+      "power": 50,
+      "note": "high crit"
+    },
+
+    "Double Slap": {
+      "type": "Normal",
+      "category": "Physical",
+      "accuracy": 85,
+      "power": 15,
+      "note": "2-5x"
+    },
+
+    "Comet Punch": {
+      "type": "Normal",
+      "category": "Physical",
+      "accuracy": 85,
+      "power": 18,
+      "note": "2-5x"
+    },
+
+    "Mega Punch": {
+      "type": "Normal",
+      "category": "Physical",
+      "accuracy": 85,
+      "power": 80,
+      "note": ""
+    },
+
+    "Pay Day": {
+      "type": "Normal",
+      "category": "Physical",
+      "accuracy": 100,
+      "power": 40,
+      "note": "money"
+    },
+
+    "Fire Punch": {
+      "type": "Fire",
+      "category": "Physical",
+      "accuracy": 100,
+      "power": 75,
+      "note": "10% burn"
+    },
+
+    "Ice Punch": {
+      "type": "Ice",
+      "category": "Physical",
+      "accuracy": 100,
+      "power": 75,
+      "note": "10% freeze"
+    },
+
+    "Thunder Punch": {
+      "type": "Electric",
+      "category": "Physical",
+      "accuracy": 100,
+      "power": 75,
+      "note": "10% paralyze"
+    },
+
+    "Scratch": {
+      "type": "Normal",
+      "category": "Physical",
+      "accuracy": 100,
+      "power": 40,
+      "note": ""
+    },
+
+    "Vise Grip": {
+      "type": "Normal",
+      "category": "Physical",
+      "accuracy": 100,
+      "power": 55,
+      "note": ""
+    },
+
+    "Guillotine": {
+      "type": "Normal",
+      "category": "Physical",
+      "accuracy": 30,
+      "power": 0,
+      "note": "OHKO"
+    },
+
+    "Razor Wind": {
+      "type": "Normal",
+      "category": "Special",
+      "accuracy": 100,
+      "power": 80,
+      "note": "charge turn"
+    },
+
+    "Swords Dance": {
+      "type": "Normal",
+      "category": "Status",
+      "accuracy": 0,
+      "power": 0,
+      "note": "+2 attack"
+    },
+
+    "Cut": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 95,
+    "power": 50,
+    "note": ""
+    },
+
+    "Gust": {
+    "type": "Flying",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": "hits flying"
+    },
+
+    "Wing Attack": {
+    "type": "Flying",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 60,
+    "note": ""
+    },
+
+    "Whirlwind": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "-6 priority. forces switch. ends wild battle"
+    },
+
+    "Fly": {
+    "type": "Flying",
+    "category": "Physical",
+    "accuracy": 95,
+    "power": 90,
+    "note": "fly turn"
+    },
+
+    "Bind": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 15,
+    "note": "prevents flee. inflicts damage 2-5 turns"
+    },
+
+    "Slam": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 75,
+    "power": 80,
+    "note": ""
+    },
+
+    "Vine Whip": {
+    "type": "Grass",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 45,
+    "note": ""
+    },
+
+    "Stomp": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 65,
+    "note": "30% flinch"
+    },
+
+    "Double Kick": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 30,
+    "note": "2x"
+    },
+
+    "Mega Kick": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 75,
+    "power": 120,
+    "note": ""
+    },
+
+    "Jump Kick": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 95,
+    "power": 100,
+    "note": "if miss, 50% recoil"
+    },
+
+    "Rolling Kick": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 60,
+    "note": "30% flinch"
+    },
+
+    "Sand Attack": {
+    "type": "Ground",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-1 accuracy"
+    },
+
+    "Headbutt": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 70,
+    "note": "30% flinch"
+    },
+
+    "Horn Attack": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 65
+    },
+
+    "Fury Attack": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 15,
+    "note": "2-5x"
+    },
+
+    "Horn Drill": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 30,
+    "power": 0,
+    "note": "OHKO"
+    },
+
+    "Tackle": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 40,
+    "note": ""
+    },
+
+    "Body Slam": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 85,
+    "note": "30% paralyze"
+    },
+
+    "Wrap": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 15,
+    "note": "prevents flee. inflicts damage 2-5 turns"
+    },
+
+    "Take Down": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 90,
+    "note": "25% recoil"
+    },
+
+    "Thrash": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 120,
+    "note": "repeat 2-3 turns then confuse user"
+    },
+
+    "Double-Edge": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 120,
+    "note": "33% recoil"
+    },
+
+    "Tail Whip": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-1 defense"
+    },
+
+    "Poison Sting": {
+    "type": "Poison",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 15,
+    "note": "30% poison"
+    },
+
+    "Twineedle": {
+    "type": "Bug",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 25,
+    "note": "2x. 20% poison"
+    },
+
+    "Pin Missile": {
+    "type": "Bug",
+    "category": "Physical",
+    "accuracy": 95,
+    "power": 25,
+    "note": "2-5x"
+    },
+
+    "Leer": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-1 defense"
+    },
+
+    "Bite": {
+    "type": "Dark",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 60,
+    "note": "30% flinch"
+    },
+
+    "Growl": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-1 attack"
+    },
+
+    "Roar": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "-6 priority. forces switch. ends wild battle"
+    },
+
+    "Sing": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 55,
+    "power": 0,
+    "note": "100% sleep"
+    },
+
+    "Supersonic": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 55,
+    "power": 0,
+    "note": "100% confuse"
+    },
+
+    "Sonic Boom": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 90,
+    "power": 0,
+    "note": "20 damage"
+    },
+
+    "Disable": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "disable 1-8 turns"
+    },
+
+    "Acid": {
+    "type": "Poison",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": "10% -1 special defense"
+    },
+
+    "Ember": {
+    "type": "Fire",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": "10% burn"
+    },
+
+    "Flamethrower": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 90,
+    "note": "10% burn"
+    },
+
+    "Mist": {
+    "type": "Ice",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "prevent user stat changes"
+    },
+
+    "Water Gun": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": ""
+    },
+
+    "Hydro Pump": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 70,
+    "power": 40,
+    "note": ""
+    },
+
+    "Surf": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 90,
+    "note": "hits dive"
+    },
+
+    "Ice Beam": {
+    "type": "Ice",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 90,
+    "note": "10% freeze"
+    },
+
+    "Blizzard": {
+    "type": "Ice",
+    "category": "Special",
+    "accuracy": 70,
+    "power": 110,
+    "note": "10% freeze"
+    },
+
+    "Psybean": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 65,
+    "note": "10% confuse"
+    },
+
+    "Bubble Beam": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 65,
+    "note": "10% -1 speed"
+    },
+
+    "Aurora Beam": {
+    "type": "Ice",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 65,
+    "note": "10% -1 attack"
+    },
+
+    "Hyper Beam": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 90,
+    "power": 150,
+    "note": "recharge"
+    },
+
+    "Peck": {
+    "type": "Flying",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 35,
+    "note": ""
+    },
+
+    "Drill Peck": {
+    "type": "Flying",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 80,
+    "note": ""
+    },
+
+    "Submission": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 80,
+    "power": 80,
+    "note": "25% recoil"
+    },
+
+    "Low Kick": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "more damage the heavier, max 120 power"
+    },
+
+    "Counter": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-5 priority counter double physical damage"
+    },
+
+    "Seismic Toss": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "user level damage"
+    },
+
+    "Strength": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 80,
+    "note": ""
+    },
+
+    "Absorb": {
+    "type": "Grass",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 20,
+    "note": "drain 50%"
+    },
+
+    "Mega Drain": {
+    "type": "Grass",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": "drain 50%"
+    },
+
+    "Leech Seed": {
+    "type": "Grass",
+    "category": "Status",
+    "accuracy": 90,
+    "power": 0,
+    "note": "seeds"
+    },
+
+    "Growth": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 attack +1 special attack"
+    },
+
+    "Razor Leaf": {
+    "type": "Grass",
+    "category": "Physical",
+    "accuracy": 95,
+    "power": 55,
+    "note": "high crit"
+    },
+
+    "Solar Beam": {
+    "type": "Grass",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 120,
+    "note": "charge turn"
+    },
+
+    "Poison Powder": {
+    "type": "Poison",
+    "category": "Status",
+    "accuracy": 75,
+    "power": 0,
+    "note": "100% poison"
+    },
+
+    "Stun Spore": {
+    "type": "Grass",
+    "category": "Status",
+    "accuracy": 75,
+    "power": 0,
+    "note": "100% paralyze"
+    },
+
+    "Sleep Powder": {
+    "type": "Grass",
+    "category": "Status",
+    "accuracy": 75,
+    "power": 0,
+    "note": "100% sleep"
+    },
+
+    "Petal Dance": {
+    "type": "Grass",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 120,
+    "note": "repeat 2-3 turns then confuse user"
+    },
+
+    "String Shot": {
+    "type": "Bug",
+    "category": "Status",
+    "accuracy": 95,
+    "power": 0,
+    "note": "-1 speed"
+    },
+
+    "Dragon Rage": {
+    "type": "Dragon",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 0,
+    "note": "40 damage"
+    },
+
+    "Fire Spin": {
+    "type": "Fire",
+    "category": "Special",
+    "accuracy": 85,
+    "power": 35,
+    "note": "prevents flee. inflicts damage 2-5 turns"
+    },
+
+    "Thunder Shock": {
+    "type": "Electric",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": "10% paralyze"
+    },
+
+    "Thunderbolt": {
+    "type": "Electric",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 90,
+    "note": "10% paralyze"
+    },
+
+    "Thunder Wave": {
+    "type": "Electric",
+    "category": "Status",
+    "accuracy": 90,
+    "power": 0,
+    "note": "100% paralyze"
+    },
+
+    "Thunder": {
+    "type": "Electric",
+    "category": "Special",
+    "accuracy": 70,
+    "power": 110,
+    "note": "30% paralyze"
+    },
+
+    "Rock Throw": {
+    "type": "Rock",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 50,
+    "note": ""
+    },
+
+    "Earthquake": {
+    "type": "Ground",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 100,
+    "note": "hits dig"
+    },
+
+    "Fissure": {
+    "type": "Ground",
+    "category": "Physical",
+    "accuracy": 30,
+    "power": 0,
+    "note": "OHKO"
+    },
+
+    "Dig": {
+    "type": "Ground",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 80,
+    "note": "dig turn"
+    },
+
+    "Toxic": {
+    "type": "Poison",
+    "category": "Status",
+    "accuracy": 90,
+    "power": 0,
+    "note": "100% toxic"
+    },
+
+    "Confusion": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 50,
+    "note": "10% confuse"
+    },
+
+    "Psychic": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 90,
+    "note": "10% -1 special defense"
+    },
+
+    "Hypnosis": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 60,
+    "power": 0,
+    "note": "100% sleep"
+    },
+
+    "Meditate": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 attack"
+    },
+
+    "Agility": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+2 speed"
+    },
+
+    "Quick Attack": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 40,
+    "note": "+1 priority"
+    },
+
+    "Rage": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 20,
+    "note": "+1 attack if not hit"
+    },
+
+    "Teleport": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "-6 priority. switches out. ends wild battle"
+    },
+
+    "Night Shade": {
+    "type": "Ghost",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 0,
+    "note": "user level damage"
+    },
+
+    "Mimic": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "copy target last move"
+    },
+
+    "Screech": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 85,
+    "power": 0,
+    "note": "-2 defense"
+    },
+
+    "Double Team": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+2 evasion"
+    },
+
+    "Recover": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "50% healing"
+    },
+
+    "Harden": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 defense"
+    },
+
+    "Minimize": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+2 evasion"
+    },
+
+    "Smokescreen": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-1 accuracy"
+    },
+
+    "Confuse Ray": {
+    "type": "Ghost",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "100% confuse"
+    },
+
+    "Withdraw": {
+    "type": "Water",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 defense"
+    },
+
+    "Defense Curl": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": "drain 50%"
+    },
+
+    "Barrier": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+2 defense"
+    },
+
+    "Light Screen": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "reduce special damage 50% 5 turns"
+    },
+
+    "Haze": {
+    "type": "Ice",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "reset all stat"
+    },
+
+    "Reflect": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "reduce physical damage 50% 5 turns"
+    },
+
+    "Focus Energy": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 crit"
+    },
+
+    "Bide": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 priority wait two turns, deal double damage received"
+    },
+
+    "Metronome": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "use random move"
+    },
+
+    "Mirror Move": {
+    "type": "Flying",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "use target last used move"
+    },
+
+    "Self-Destruct": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 200,
+    "note": "user faints"
+    },
+
+    "Egg Bomb": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 75,
+    "power": 100,
+    "note": ""
+    },
+
+    "Lick": {
+    "type": "Ghost",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 30,
+    "note": "30% paralyze"
+    },
+
+    "Smog": {
+    "type": "Poison",
+    "category": "Special",
+    "accuracy": 70,
+    "power": 30,
+    "note": "40% poison"
+    },
+
+    "Sludge": {
+    "type": "Poison",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 65,
+    "note": "30% poison"
+    },
+
+    "Bone Club": {
+    "type": "Ground",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 65,
+    "note": "10% flinch"
+    },
+
+    "Fire Blast": {
+    "type": "Fire",
+    "category": "Special",
+    "accuracy": 85,
+    "power": 110,
+    "note": "10% burn"
+    },
+
+    "Waterfall": {
+    "type": "Water",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 80,
+    "note": "20% flinch"
+    },
+
+    "Clamp": {
+    "type": "Water",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 35,
+    "note": "prevents flee. inflicts damage 2-5 turns"
+    },
+
+    "Swift": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 0,
+    "power": 60,
+    "note": ""
+    },
+
+    "Skull Bash": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 130,
+    "note": "+1 defense. charge turn"
+    },
+
+    "Spike Cannon": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 20,
+    "note": "2-5x"
+    },
+
+    "Constrict": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 10,
+    "note": "10% -1 speed"
+    },
+
+    "Amnesia": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+2 special defense"
+    },
+
+    "Kinesis": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 80,
+    "power": 0,
+    "note": "-1 accuracy"
+    },
+
+    "Soft-Boiled": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "50% healing"
+    },
+
+    "High Jump Kick": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 130,
+    "note": "if miss, 50% recoil"
+    },
+
+    "Glare": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "100% paralyze"
+    },
+
+    "Dream Eater": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 100,
+    "note": "only on sleeping pkmn. drain 50%"
+    },
+
+    "Poison Gas": {
+    "type": "Poison",
+    "category": "Status",
+    "accuracy": 90,
+    "power": 0,
+    "note": "100% poison"
+    },
+
+    "Barrage": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 15,
+    "note": "2-5x"
+    },
+
+    "Leech Life": {
+    "type": "Bug",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 80,
+    "note": "drain 50%"
+    },
+
+    "Lovely Kiss": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 75,
+    "power": 0,
+    "note": "100% sleep"
+    },
+
+    "Sky Attack": {
+    "type": "Flying",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 140,
+    "note": "charge turn. 30% flinch"
+    },
+
+    "Transform": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "transforms"
+    },
+
+    "Bubble": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": "10% -1 speed"
+    },
+
+    "Dizzy Punch": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 70,
+    "note": "20% confuse"
+    },
+
+    "Spore": {
+    "type": "Grass",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "100% sleep"
+    },
+
+    "Flash": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-1 accuracy"
+    },
+
+    "Psywave": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 0,
+    "note": "inflicts damage between 50% and 150% of user's level"
+    },
+
+    "Splash": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "does nothing"
+    },
+
+    "Acid Armor": {
+    "type": "Poison",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+2 defense"
+    },
+
+    "Crabhammer": {
+    "type": "Water",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 100,
+    "note": "high crit"
+    },
+
+    "Explosion": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 250,
+    "note": "user faints"
+    },
+
+    "Fury Swipes": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 80,
+    "power": 18,
+    "note": "2-5x"
+    },
+
+    "Bonemerang": {
+    "type": "Ground",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 50,
+    "note": "2x"
+    },
+
+    "Rest": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "100% healing, falls asleep"
+    },
+
+    "Rock Slide": {
+    "type": "Rock",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 75,
+    "note": "30% flinch"
+    },
+
+    "Hyper Fang": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 80,
+    "note": "10% flinch"
+    },
+
+    "Sharpen": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 attack"
+    },
+
+    "Conversion": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "change type to random user move type"
+    },
+
+    "Tri Attack": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 80,
+    "note": "20% burn freeze or paralyze"
+    },
+
+    "Super Fang": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 0,
+    "note": "damage equal to half target remaining hp"
+    },
+
+    "Slash": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 70,
+    "note": "high crit"
+    },
+
+    "Substitute": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "25% sub"
+    },
+
+    "Struggle": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 0,
+    "power": 50,
+    "note": "25% remaining hp recoil"
+    },
+
+    "Sketch": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "learn move"
+    },
+
+    "Triple Kick": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 10,
+    "note": "x30: 10 then 20 then 30"
+    },
+
+    "Thief": {
+    "type": "Dark",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 60,
+    "note": "thief item"
+    },
+
+    "Spider Web": {
+    "type": "Bug",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "prevent switch or flee"
+    },
+
+    "Mind Reader": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "next move hits"
+    },
+
+    "Nightmare": {
+    "type": "Ghost",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "only on sleeping pkmn. deal 50%"
+    },
+
+    "Flame Wheel": {
+    "type": "Fire",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 60,
+    "note": "10% burn. thaws frozen"
+    },
+
+    "Snore": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 50,
+    "note": "only if asleep. 30% flinch"
+    },
+
+    "Curse": {
+    "type": "Ghost",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "ghost-type pkmn lose 50% hp, then deal damage every turn. non-ghost +1 attack +1 defense -1 speed"
+    },
+
+    "Flail": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "less hp, more power. max 200 power"
+    },
+
+    "Conversion 2": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "change type to random type resist or immune to previous move used against it"
+    },
+
+    "Aeroblast": {
+    "type": "Flying",
+    "category": "Special",
+    "accuracy": 95,
+    "power": 10,
+    "note": "high crit"
+    },
+
+    "Cotton Spore": {
+    "type": "Grass",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-2 speed"
+    },
+
+    "Reversal": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "less hp, more power. max 200 power"
+    },
+
+    "Spite": {
+    "type": "Ghost",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "target last move reduce 4 PP"
+    },
+
+    "Powder Snow": {
+    "type": "Ice",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": "10% freeze"
+    },
+
+    "Protect": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+4 priority protect"
+    },
+
+    "Mach Punch": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 40,
+    "note": "+1 priority"
+    },
+
+    "Scary Face": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-2 speed"
+    },
+
+    "Feint Attack": {
+    "type": "Dark",
+    "category": "Physical",
+    "accuracy": 0,
+    "power": 60,
+    "note": ""
+    },
+
+    "Sweet Kiss": {
+    "type": "Fairy",
+    "category": "Status",
+    "accuracy": 75,
+    "power": 0,
+    "note": "100% confuse"
+    },
+
+    "Belly Drum": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "halve user hp, max attack"
+    },
+
+    "Sludge Bomb": {
+    "type": "Poison",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 90,
+    "note": "30% poison"
+    },
+
+    "Mud-Slap": {
+    "type": "Ground",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 20,
+    "note": "-1 accuracy"
+    },
+
+    "Octazooka": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 85,
+    "power": 65,
+    "note": "50% -1 accuracy"
+    },
+
+    "Spikes": {
+    "type": "Ground",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "spike"
+    },
+
+    "Zap Cannon": {
+    "type": "Electric",
+    "category": "Special",
+    "accuracy": 50,
+    "power": 120,
+    "note": "100% paralyze"
+    },
+
+    "Foresight": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "normal/fighting hit ghost"
+    },
+
+    "Destiny Bond": {
+    "type": "Ghost",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "if user faint this turn, OHKO"
+    },
+
+    "Perish Song": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "perish song"
+    },
+
+    "Icy Wind": {
+    "type": "Ice",
+    "category": "Special",
+    "accuracy": 95,
+    "power": 55,
+    "note": "-1 speed"
+    },
+
+    "Detect": {
+    "type": "Fighting",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+4 priority protect"
+    },
+
+    "Bone Rush": {
+    "type": "Ground",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 25,
+    "note": "2-5x"
+    },
+
+    "Lock-On": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "next move hits"
+    },
+
+    "Outrage": {
+    "type": "Dragon",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 120,
+    "note": "repeat 2-3 turns then confuse user"
+    },
+
+    "Sandstorm": {
+    "type": "Rock",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "sandstorm"
+    },
+
+    "Giga Drain": {
+    "type": "Grass",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 75,
+    "note": "drain 50%"
+    },
+
+    "Endure": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+4 priority. prevents hp from lowering below 1 this turn"
+    },
+
+    "Charm": {
+    "type": "Fairy",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-2 attack"
+    },
+
+    "Rollout": {
+    "type": "Rock",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 30,
+    "note": "five turns doubling power every time"
+    },
+
+    "False Swipe": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 40,
+    "note": "cannot lower below 1 hp"
+    },
+
+    "Swagger": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 85,
+    "power": 0,
+    "note": "target +2 attack but confuse"
+    },
+
+    "Milk Drink": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "50% healing"
+    },
+
+    "Spark": {
+    "type": "Electric",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 65,
+    "note": "30% paralyze"
+    },
+
+    "Fury Cutter": {
+    "type": "Bug",
+    "category": "Physical",
+    "accuracy": 95,
+    "power": 40,
+    "note": "power doubles if used in succession, max five turns"
+    },
+
+    "Steel Wing": {
+    "type": "Steel",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 70,
+    "note": "10% +1 defense"
+    },
+
+    "Mean Look": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "prevent switch or flee"
+    },
+
+    "Attract": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "infatuation"
+    },
+
+    "Sleep Talk": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "only if asleep. use random other learned move"
+    },
+
+    "Heal Bell": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "cure party status"
+    },
+
+    "Return": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "more happiness more power up to 102"
+    },
+
+    "Present": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 0,
+    "note": "randomly do damage 40-120 power or heal target 25%"
+    },
+
+    "Frustration": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "less happiness more power up to 102"
+    },
+
+    "Safeguard": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "protect user field from ailment and confusion five turns"
+    },
+
+    "Pain Split": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "set user and target hp to average of their current hp"
+    },
+
+    "Sacred Fire": {
+    "type": "Fire",
+    "category": "Special",
+    "accuracy": 95,
+    "power": 100,
+    "note": "50% burn. thaws"
+    },
+
+    "Magnitude": {
+    "type": "Ground",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "random power 10-150"
+    },
+
+    "Dynamic Punch": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 50,
+    "power": 100,
+    "note": "100% confuse"
+    },
+
+    "Megahorn": {
+    "type": "Bug",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 120,
+    "note": ""
+    },
+
+    "Dragon Breath": {
+    "type": "Dragon",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 60,
+    "note": "30% paralyze"
+    },
+
+    "Baton Pass": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "switch and pass effects"
+    },
+
+    "Encore": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "target repeat last used move 2-6 turns"
+    },
+
+    "Pursuit": {
+    "type": "Dark",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 40,
+    "note": "hits switch out for double power"
+    },
+
+    "Rapid Spin": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 50,
+    "note": "clear hazard and binding and seed"
+    },
+
+    "Sweet Scent": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-1 evasion"
+    },
+
+    "Iron Tail": {
+    "type": "Steel",
+    "category": "Physical",
+    "accuracy": 75,
+    "power": 100,
+    "note": "30% -1 defense"
+    },
+
+    "Metal Claw": {
+    "type": "Steel",
+    "category": "Physical",
+    "accuracy": 95,
+    "power": 50,
+    "note": "10% +1 attack"
+    },
+
+    "Vital Throw": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 0,
+    "power": 70,
+    "note": "-1 priority"
+    },
+
+    "Morning Sun": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "50% healing affected by weather"
+    },
+
+    "Synthesis": {
+    "type": "Grass",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "50% healing affected by weather"
+    },
+
+    "Moonlight": {
+    "type": "Fairy",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "50% healing affected by weather"
+    },
+
+    "Hidden Power": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 70,
+    "note": "power and type depend on IV"
+    },
+
+    "Cross Chop": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 80,
+    "power": 100,
+    "note": "high crit"
+    },
+
+    "Twister": {
+    "type": "Dragon",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 40,
+    "note": "20% flinch"
+    },
+
+    "Rain Dance": {
+    "type": "Water",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "rain"
+    },
+
+    "Sunny Day": {
+    "type": "Fire",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "sun"
+    },
+
+    "Crunch": {
+    "type": "Dark",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 80,
+    "note": "20% -1 defense"
+    },
+
+    "Mirror Coat": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 0,
+    "power": 0,
+    "note": "-5 priority counter double special damage"
+    },
+
+    "Psych Up": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "copy target stat change"
+    },
+
+    "Extreme Speed": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 80,
+    "note": "+2 priority"
+    },
+
+    "Ancient Power": {
+    "type": "Rock",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 60,
+    "note": "10% +1 all stat"
+    },
+
+    "Shadow Ball": {
+    "type": "Ghost",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 80,
+    "note": "20% -1 special defense"
+    },
+
+    "Future Sight": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 120,
+    "note": "hit target two turns later"
+    },
+
+    "Rock Smash": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 40,
+    "note": "50% -1 defense"
+    },
+
+    "Whirlpool": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 85,
+    "power": 35,
+    "note": "prevents flee. inflicts damage 2-5 turns"
+    },
+
+    "Beat Up": {
+    "type": "Dark",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "hit once for every conscious pokemon owned by target"
+    },
+
+    "Fake Out": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 40,
+    "note": "+3 priority. can only be used first turn user in battle. flinch"
+    },
+
+    "Uproar": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 90,
+    "note": "repeat several turns, can't fall asleep"
+    },
+
+    "Stockpile": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "store energy"
+    },
+
+    "Spit Up": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 0,
+    "note": "power is 100 times energy"
+    },
+
+    "Swallow": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "heals 25% one energy, 50% two, 100% three"
+    },
+
+    "Heat Wave": {
+    "type": "Fire",
+    "category": "Special",
+    "accuracy": 90,
+    "power": 95,
+    "note": "10% burn"
+    },
+
+    "Hail": {
+    "type": "Ice",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "hailstorm"
+    },
+
+    "Torment": {
+    "type": "Dark",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "prevent using same move twice in a row"
+    },
+
+    "Flatter": {
+    "type": "Dark",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "target +1 special attack and confuse"
+    },
+
+    "Will-O-Wisp": {
+    "type": "Fire",
+    "category": "Status",
+    "accuracy": 85,
+    "power": 0,
+    "note": "100% burn"
+    },
+
+    "Memento": {
+    "type": "Dark",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "target -2 attack -2 special attack. user faints"
+    },
+
+    "Facade": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 70,
+    "note": "140 power if user burned paralyzed or poisoned"
+    },
+
+    "Focus Punch": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 150,
+    "note": "-3 priority. if use takes damage, cancel attack"
+    },
+
+    "Smelling Salts": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 70,
+    "note": "if user paralyzed, 140 power and cure paralysis"
+    },
+
+    "Follow Me": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+2 priority. redirects damage"
+    },
+
+    "Nature Power": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "depends on terrain"
+    },
+
+    "Charge": {
+    "type": "Electric",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 special defense, next electric doubled"
+    },
+
+    "Taunt": {
+    "type": "Dark",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "target only use damaging moves"
+    },
+
+    "Helping Hand": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+5 priority, boost ally 50% power"
+    },
+
+    "Trick": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "swap items"
+    },
+
+    "Role Play": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "copy target ability"
+    },
+
+    "Wish": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "50% healing next turn"
+    },
+
+    "Assist": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "randomly use target trainer's move"
+    },
+
+    "Ingrain": {
+    "type": "Grass",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "prevent user flee, 1/16 healing every turn"
+    },
+
+    "Superpower": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 120,
+    "note": "-1 user attack -1 user defense"
+    },
+
+    "Magic Coat": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+4 priority reflect move used on user"
+    },
+
+    "Recycle": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "recycle item"
+    },
+
+    "Revenge": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 60,
+    "note": "-4 priority, 120 power if damaged this turn"
+    },
+
+    "Brick Break": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 75,
+    "note": "breaks screens"
+    },
+
+    "Yawn": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "target sleeps at end of next turn"
+    },
+
+    "Knock Off": {
+    "type": "Dark",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 65,
+    "note": "target drops item"
+    },
+
+    "Endeavor": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 0,
+    "note": "lower target hp to user hp"
+    },
+
+    "Eruption": {
+    "type": "Fire",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 150,
+    "note": "more user remaining hp, more power. up to 150"
+    },
+
+    "Skill Swap": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "swap abilities"
+    },
+
+    "Imprison": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "prevent target from using moves that both target and user learned"
+    },
+
+    "Refresh": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "cure burn paralysis poison"
+    },
+
+    "Grudge": {
+    "type": "Ghost",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "if user faint this turn, target move PP to 0"
+    },
+
+    "Snatch": {
+    "type": "Dark",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+4 priority steals targets move"
+    },
+
+    "Secret Power": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 70,
+    "note": "30% status depending on terrain"
+    },
+
+    "Dive": {
+    "type": "Water",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 80,
+    "note": "dive turn"
+    },
+
+    "Arm Thrust": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 15,
+    "note": "2-5x"
+    },
+
+    "Camoflauge": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "user type change to terrain"
+    },
+
+    "Tail Glow": {
+    "type": "Bug",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+3 special attack"
+    },
+
+    "Luster Purge": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 95,
+    "note": "50% -1 special defense"
+    },
+
+    "Mist Ball": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 95,
+    "note": "50% -1 special attack"
+    },
+
+    "Feather Dance": {
+    "type": "Flying",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-2 attack"
+    },
+
+    "Teeter Dance": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "100% confuse"
+    },
+
+    "Blaze Kick": {
+    "type": "Fire",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 85,
+    "note": "high crit and 10% burn"
+    },
+
+    "Mud Sport": {
+    "type": "Ground",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "halve electric type damage"
+    },
+
+    "Ice Ball": {
+    "type": "Ice",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 30,
+    "note": "power doubles if used in succession, max five turns"
+    },
+
+    "Needle Arm": {
+    "type": "Grass",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 60,
+    "note": "30% flinch"
+    },
+
+    "Slack Off": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "50% healing"
+    },
+
+    "Hyper Voice": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 90,
+    "note": ""
+    },
+
+    "Poison Fang": {
+    "type": "Poison",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 50,
+    "note": "50% toxic"
+    },
+
+    "Crush Claw": {
+    "type": "Normal",
+    "category": "Physical",
+    "accuracy": 95,
+    "power": 75,
+    "note": "50% -1 defense"
+    },
+
+    "Blast Burn": {
+    "type": "Fire",
+    "category": "Special",
+    "accuracy": 90,
+    "power": 150,
+    "note": "recharge"
+    },
+
+    "Hydro Cannon": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 90,
+    "power": 150,
+    "note": "recharge"
+    },
+
+    "Meteor Mash": {
+    "type": "Steel",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 90,
+    "note": "20% +1 attack"
+    },
+
+    "Astonish": {
+    "type": "Ghost",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 30,
+    "note": "30% flinch"
+    },
+
+    "Weather Ball": {
+    "type": "Normal",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 50,
+    "note": "100 power in weather, changes type"
+    },
+
+    "Aromatherapy": {
+    "type": "Grass",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "cure party status"
+    },
+
+    "Fake Tears": {
+    "type": "Dark",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-2 special defense"
+    },
+
+    "Air Cutter": {
+    "type": "Flying",
+    "category": "Special",
+    "accuracy": 95,
+    "power": 60,
+    "note": "high crit"
+    },
+
+    "Overheat": {
+    "type": "Fire",
+    "category": "Special",
+    "accuracy": 90,
+    "power": 130,
+    "note": "user -2 special attack"
+    },
+
+    "Odor Sleuth": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "ignore evastion, normal/fighting hit ghost"
+    },
+
+    "Rock Tomb": {
+    "type": "Rock",
+    "category": "Physical",
+    "accuracy": 95,
+    "power": 60,
+    "note": "-1 speed"
+    },
+
+    "Silver Wind": {
+    "type": "Bug",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 60,
+    "note": "10% +1 all stat"
+    },
+
+    "Metal Sound": {
+    "type": "Steel",
+    "category": "Status",
+    "accuracy": 85,
+    "power": 0,
+    "note": "-2 special defense"
+    },
+
+    "Grass Whistle": {
+    "type": "Grass",
+    "category": "Status",
+    "accuracy": 55,
+    "power": 0,
+    "note": "100% sleep"
+    },
+
+    "Tickle": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 0,
+    "note": "-1 attack -1 defense"
+    },
+
+    "Cosmic Power": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 defense +1 special defense"
+    },
+
+    "Water Spout": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 150,
+    "note": "more user remaining hp, more power. up to 150"
+    },
+
+    "Signal Beam": {
+    "type": "Bug",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 75,
+    "note": "10% confuse"
+    },
+
+    "Shadow Punch": {
+    "type": "Ghost",
+    "category": "Physical",
+    "accuracy": 0,
+    "power": 60,
+    "note": ""
+    },
+
+    "Extrasensory": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 80,
+    "note": "10% flinch"
+    },
+
+    "Sky Uppercut": {
+    "type": "Fighting",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 85,
+    "note": "hits bounce and fly"
+    },
+
+    "Sand Tomb": {
+    "type": "Ground",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 35,
+    "note": "prevents flee. inflicts damage 2-5 turns"
+    },
+
+    "Sheer Cold": {
+    "type": "Ice",
+    "category": "Special",
+    "accuracy": 30,
+    "power": 0,
+    "note": "OHKO"
+    },
+
+    "Muddy Water": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 85,
+    "power": 90,
+    "note": "30% -1 accuracy"
+    },
+
+    "Bullet Seed": {
+    "type": "Grass",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 25,
+    "note": "2-5x"
+    },
+
+    "Aerial Ace": {
+    "type": "Flying",
+    "category": "Physical",
+    "accuracy": 0,
+    "power": 60,
+    "note": ""
+    },
+
+    "Icicle Spear": {
+    "type": "Ice",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 25,
+    "note": "2-5x"
+    },
+
+    "Iron Defense": {
+    "type": "Steel",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+2 defense"
+    },
+
+    "Block": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "prevent switch or flee"
+    },
+
+    "Howl": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 attack"
+    },
+
+    "Dragon Claw": {
+    "type": "Dragon",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 80,
+    "note": ""
+    },
+
+    "Frenzy Plant": {
+    "type": "Grass",
+    "category": "Special",
+    "accuracy": 90,
+    "power": 150,
+    "note": "recharge"
+    },
+
+    "Bulk Up": {
+    "type": "Fighting",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 attack +1 defense"
+    },
+
+    "Bounce": {
+    "type": "Flying",
+    "category": "Physical",
+    "accuracy": 85,
+    "power": 85,
+    "note": "bounce turn"
+    },
+
+    "Mud Shot": {
+    "type": "Ground",
+    "category": "Special",
+    "accuracy": 95,
+    "power": 55,
+    "note": "-1 speed"
+    },
+
+    "Poison Tail": {
+    "type": "Poison",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 50,
+    "note": "high crit and 10% poison"
+    },
+
+    "Covet": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 100,
+    "power": 60,
+    "note": "take target turn"
+    },
+
+    "Volt Tackle": {
+    "type": "Electric",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 120,
+    "note": "33% recoil and 10% paralyze"
+    },
+
+    "Magical Leaf": {
+    "type": "Grass",
+    "category": "Special",
+    "accuracy": 0,
+    "power": 60,
+    "note": ""
+    },
+
+    "Water Sport": {
+    "type": "Water",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "halve fire type damage"
+    },
+
+    "Calm Mind": {
+    "type": "Psychic",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 special attack +1 special defense"
+    },
+
+    "Leaf Blade": {
+    "type": "Grass",
+    "category": "Physical",
+    "accuracy": 100,
+    "power": 90,
+    "note": "high crit"
+    },
+
+    "Dragon Dance": {
+    "type": "Dragon",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 attack +1 speed"
+    },
+
+    "Rock Blast": {
+    "type": "Rock",
+    "category": "Physical",
+    "accuracy": 90,
+    "power": 25,
+    "note": "2-5x"
+    },
+
+    "Shock Wave": {
+    "type": "Electric",
+    "category": "Special",
+    "accuracy": 0,
+    "power": 60,
+    "note": ""
+    },
+
+    "Water Pulse": {
+    "type": "Water",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 60,
+    "note": "20% confuse"
+    },
+
+    "Doom Desire": {
+    "type": "Steel",
+    "category": "Special",
+    "accuracy": 100,
+    "power": 140,
+    "note": "hit target two turns later"
+    },
+
+    "Psycho Boost": {
+    "type": "Psychic",
+    "category": "Special",
+    "accuracy": 90,
+    "power": 140,
+    "note": "user -2 special attack"
+    }
+
+  }
+}
