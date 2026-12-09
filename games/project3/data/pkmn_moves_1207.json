@@ -105,11 +105,21 @@
     },
 
     "Swords Dance": {
-      "type": "Normal",
-      "category": "Status",
-      "accuracy": 0,
-      "power": 0,
-      "note": "+2 attack"
+        "type": "Normal",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+2 attack",
+        "description": "Raises Attack by two stages.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "ATK",
+                "stages": 2,
+                "chance": 100
+            }
+        ]
     },
 
     "Cut": {
@@ -585,11 +595,28 @@
     },
 
     "Growth": {
-    "type": "Normal",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 attack +1 special attack"
+        "type": "Normal",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 attack +1 special attack",
+        "description": "Raises Attack and Sp. Atk by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "ATK",
+                "stages": 1,
+                "chance": 100
+            },
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "SPA",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Razor Leaf": {
@@ -761,19 +788,39 @@
     },
 
     "Meditate": {
-    "type": "Psychic",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 attack"
+        "type": "Psychic",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 attack",
+        "description": "Raises Attack by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "ATK",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Agility": {
-    "type": "Psychic",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+2 speed"
+        "type": "Psychic",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+2 speed",
+        "description": "Raises Speed by two stages.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "SPE",
+                "stages": 2,
+                "chance": 100
+            }
+        ]
     },
 
     "Quick Attack": {
@@ -841,11 +888,21 @@
     },
 
     "Harden": {
-    "type": "Normal",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 defense"
+        "type": "Normal",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 defense",
+        "description": "Raises Defense by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "DEF",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Minimize": {
@@ -873,11 +930,21 @@
     },
 
     "Withdraw": {
-    "type": "Water",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 defense"
+        "type": "Water",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 defense",
+        "description": "Raises Defense by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "DEF",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Defense Curl": {
@@ -889,11 +956,21 @@
     },
 
     "Barrier": {
-    "type": "Psychic",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+2 defense"
+        "type": "Psychic",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+2 defense",
+        "description": "Raises Defense by two stages.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "DEF",
+                "stages": 2,
+                "chance": 100
+            }
+        ]
     },
 
     "Light Screen": {
@@ -1057,11 +1134,21 @@
     },
 
     "Amnesia": {
-    "type": "Psychic",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+2 special defense"
+        "type": "Psychic",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+2 special defense",
+        "description": "Raises Sp. Def by two stages.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "SPD",
+                "stages": 2,
+                "chance": 100
+            }
+        ]
     },
 
     "Kinesis": {
@@ -1201,11 +1288,21 @@
     },
 
     "Acid Armor": {
-    "type": "Poison",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+2 defense"
+        "type": "Poison",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+2 defense",
+        "description": "Raises Defense by two stages.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "DEF",
+                "stages": 2,
+                "chance": 100
+            }
+        ]
     },
 
     "Crabhammer": {
@@ -1265,11 +1362,21 @@
     },
 
     "Sharpen": {
-    "type": "Normal",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 attack"
+        "type": "Normal",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 attack",
+        "description": "Raises Attack by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "ATK",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Conversion": {
@@ -2345,11 +2452,21 @@
     },
 
     "Tail Glow": {
-    "type": "Bug",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+3 special attack"
+        "type": "Bug",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+3 special attack",
+        "description": "Raises Sp. Atk by three stages.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "SPA",
+                "stages": 3,
+                "chance": 100
+            }
+        ]
     },
 
     "Luster Purge": {
@@ -2569,11 +2686,28 @@
     },
 
     "Cosmic Power": {
-    "type": "Psychic",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 defense +1 special defense"
+        "type": "Psychic",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 defense +1 special defense",
+        "description": "Raises Defense and Sp. Def by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "DEF",
+                "stages": 1,
+                "chance": 100
+            },
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "SPD",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Water Spout": {
@@ -2665,11 +2799,21 @@
     },
 
     "Iron Defense": {
-    "type": "Steel",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+2 defense"
+        "type": "Steel",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+2 defense",
+        "description": "Raises Defense by two stages.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "DEF",
+                "stages": 2,
+                "chance": 100
+            }
+        ]
     },
 
     "Block": {
@@ -2681,11 +2825,21 @@
     },
 
     "Howl": {
-    "type": "Normal",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 attack"
+        "type": "Normal",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 attack",
+        "description": "Raises Attack by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "ATK",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Dragon Claw": {
@@ -2705,11 +2859,28 @@
     },
 
     "Bulk Up": {
-    "type": "Fighting",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 attack +1 defense"
+        "type": "Fighting",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 attack +1 defense",
+        "description": "Raises Attack and Defense by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "ATK",
+                "stages": 1,
+                "chance": 100
+            },
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "DEF",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Bounce": {
@@ -2769,11 +2940,28 @@
     },
 
     "Calm Mind": {
-    "type": "Psychic",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 special attack +1 special defense"
+        "type": "Psychic",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 special attack +1 special defense",
+        "description": "Raises Sp. Atk and Sp. Def by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "SPA",
+                "stages": 1,
+                "chance": 100
+            },
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "SPD",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Leaf Blade": {
@@ -2785,11 +2973,28 @@
     },
 
     "Dragon Dance": {
-    "type": "Dragon",
-    "category": "Status",
-    "accuracy": 0,
-    "power": 0,
-    "note": "+1 attack +1 speed"
+        "type": "Dragon",
+        "category": "Status",
+        "accuracy": 0,
+        "power": 0,
+        "note": "+1 attack +1 speed",
+        "description": "Raises Attack and Speed by one stage.",
+        "effects": [
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "ATK",
+                "stages": 1,
+                "chance": 100
+            },
+            {
+                "effect": "STAT_STAGE",
+                "target": "SELF",
+                "stat": "SPE",
+                "stages": 1,
+                "chance": 100
+            }
+        ]
     },
 
     "Rock Blast": {

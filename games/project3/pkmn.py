@@ -1299,6 +1299,230 @@ class Pokemon:
             for move in self.moves
         )
 
+    @staticmethod
+    def normalize_modifier(
+        modifier
+    ):
+
+        try:
+
+            modifier = int(
+                modifier
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            modifier = 0
+
+        return max(
+            -6,
+            min(
+                6,
+                modifier
+            )
+        )
+
+
+    def get_stat_modifier(
+        self,
+        stat_name
+    ):
+
+        modifier_attributes = {
+            "ATK": "attack_modifier",
+            "DEF": "defense_modifier",
+            "SPA": "special_attack_modifier",
+            "SPD": "special_defense_modifier",
+            "SPE": "speed_modifier"
+        }
+
+        attribute_name = (
+            modifier_attributes.get(
+                stat_name
+            )
+        )
+
+        if attribute_name is None:
+
+            return 0
+
+        return Pokemon.normalize_modifier(
+            getattr(
+                self,
+                attribute_name,
+                0
+            )
+        )
+
+
+    def set_stat_modifier(
+        self,
+        stat_name,
+        modifier
+    ):
+
+        modifier_attributes = {
+            "ATK": "attack_modifier",
+            "DEF": "defense_modifier",
+            "SPA": "special_attack_modifier",
+            "SPD": "special_defense_modifier",
+            "SPE": "speed_modifier"
+        }
+
+        attribute_name = (
+            modifier_attributes.get(
+                stat_name
+            )
+        )
+
+        if attribute_name is None:
+
+            raise ValueError(
+                (
+                    "Invalid stat modifier: "
+                    f"{stat_name}"
+                )
+            )
+
+        normalized_modifier = (
+            Pokemon.normalize_modifier(
+                modifier
+            )
+        )
+
+        setattr(
+            self,
+            attribute_name,
+            normalized_modifier
+        )
+
+        return normalized_modifier
+
+
+    def change_stat_modifier(
+        self,
+        stat_name,
+        stages
+    ):
+
+        try:
+
+            requested_stages = int(
+                stages
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            requested_stages = 0
+
+        old_modifier = (
+            self.get_stat_modifier(
+                stat_name
+            )
+        )
+
+        new_modifier = (
+            Pokemon.normalize_modifier(
+                old_modifier
+                + requested_stages
+            )
+        )
+
+        self.set_stat_modifier(
+            stat_name,
+            new_modifier
+        )
+
+        applied_stages = (
+            new_modifier
+            - old_modifier
+        )
+
+        return {
+            "stat": stat_name,
+            "old_stage": old_modifier,
+            "requested_stages": (
+                requested_stages
+            ),
+            "applied_stages": (
+                applied_stages
+            ),
+            "new_stage": new_modifier
+        }
+
+
+    def reset_stat_modifiers(
+        self
+    ):
+
+        self.attack_modifier = 0
+        self.defense_modifier = 0
+        self.special_attack_modifier = 0
+        self.special_defense_modifier = 0
+        self.speed_modifier = 0
+
+
+    def get_effective_stat(
+        self,
+        stat_name
+    ):
+
+        stat_attributes = {
+            "ATK": "attack",
+            "DEF": "defense",
+            "SPA": "special_attack",
+            "SPD": "special_defense",
+            "SPE": "speed"
+        }
+
+        attribute_name = (
+            stat_attributes.get(
+                stat_name
+            )
+        )
+
+        if attribute_name is None:
+
+            raise ValueError(
+                (
+                    "Invalid effective stat: "
+                    f"{stat_name}"
+                )
+            )
+
+        base_value = int(
+            getattr(
+                self,
+                attribute_name
+            )
+        )
+
+        modifier = (
+            self.get_stat_modifier(
+                stat_name
+            )
+        )
+
+        multiplier = (
+            Pokemon.modifier_multiplier(
+                modifier
+            )
+        )
+
+        return max(
+            1,
+            math.floor(
+                base_value
+                * multiplier
+            )
+        )
+
     def set_evs(
         self,
         evs

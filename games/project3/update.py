@@ -163,6 +163,18 @@ def update():
 
         update_SINGLE_MENU()
 
+    elif (
+        app.state
+        == BATTLE_STAT_CHANGE_TEXT
+    ):
+
+        update_BATTLE_STAT_CHANGE_TEXT()
+
+
+def update_BATTLE_STAT_CHANGE_TEXT():
+
+    update_battle_text()
+
 def update_BATTLE_AI_SELECT_ACTION():
 
     if (
@@ -377,9 +389,46 @@ def get_battle_move_animation(
             "PHYSICAL_LUNGE"
         )
 
-    return (
-        "SPECIAL_FLASH"
-    )
+    if (
+        move.category
+        == "Special"
+    ):
+
+        return (
+            "SPECIAL_FLASH"
+        )
+
+    if (
+        move.category
+        == "Status"
+    ):
+
+        for effect in move.effects:
+
+            if not isinstance(
+                effect,
+                dict
+            ):
+
+                continue
+
+            if (
+                effect.get(
+                    "effect"
+                )
+                == "STAT_STAGE"
+                and
+                effect.get(
+                    "target"
+                )
+                == "SELF"
+            ):
+
+                return (
+                    "BUFF"
+                )
+
+    return None
 
 def resolve_battle_turn(
     turn_resolution
@@ -442,6 +491,14 @@ def resolve_battle_turn(
         )
     }
 
+    #
+    # HP and temporary stat stages are simulated while the authority
+    # resolves the entire turn.
+    #
+    # Live Pokemon are not modified here. Both clients later apply
+    # the exact resolved events during presentation.
+    #
+
     simulated_hp = {
         TEXT_BATTLE_SIDE_0: [
             pokemon.hp_current
@@ -454,6 +511,13 @@ def resolve_battle_turn(
             in side_1_team
         ]
     }
+
+    simulated_stat_modifiers = (
+        build_simulated_battle_stat_modifiers(
+            side_0_team,
+            side_1_team
+        )
+    )
 
     unable_to_act_sides = set()
 
@@ -519,6 +583,13 @@ def resolve_battle_turn(
             )
         )
 
+        #
+        # SWITCH ACTION
+        #
+        # The authority records the switch and clears the outgoing
+        # Pokemon's simulated temporary stat stages.
+        #
+
         if action_type == "SWITCH":
 
             try:
@@ -580,6 +651,12 @@ def resolve_battle_turn(
                 }
             )
 
+            reset_simulated_stat_modifiers(
+                simulated_stat_modifiers,
+                side,
+                old_index
+            )
+
             current_leads[
                 side
             ] = (
@@ -618,9 +695,7 @@ def resolve_battle_turn(
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": (
-                        attacker_index
-                    )
+                    "pokemon_index": attacker_index
                 }
             )
 
@@ -660,9 +735,7 @@ def resolve_battle_turn(
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": (
-                        attacker_index
-                    )
+                    "pokemon_index": attacker_index
                 }
             )
 
@@ -724,6 +797,9 @@ def resolve_battle_turn(
                 defender=defender,
                 simulated_hp=(
                     simulated_hp
+                ),
+                simulated_stat_modifiers=(
+                    simulated_stat_modifiers
                 ),
                 unable_to_act_sides=(
                     unable_to_act_sides
@@ -844,7 +920,10 @@ def resolve_battle_turn(
                         TEXT_BATTLE_SIDE_1
                     ]
                 )
-            }
+            },
+            "stat_modifiers": (
+                simulated_stat_modifiers
+            )
         },
         "battle_result": (
             battle_result
@@ -1058,6 +1137,21 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
         return
 
+    if (
+        event_type
+        == "STAT_STAGE_CHANGE"
+    ):
+
+        app.BATTLE_current_event = (
+            event
+        )
+
+        change_state(
+            BATTLE_STAT_CHANGE_TEXT
+        )
+
+        return
+
     if event_type == "SWITCH":
 
         side = (
@@ -1170,6 +1264,7 @@ def resolve_battle_move_events(
     attacker,
     defender,
     simulated_hp,
+    simulated_stat_modifiers,
     unable_to_act_sides
 ):
 
@@ -1190,21 +1285,141 @@ def resolve_battle_move_events(
         }
     ]
 
+    #
+    # STATUS MOVE PATH
+    #
+    # The authority translates structured move effects into final,
+    # explicit battle events. Clients never calculate the new stage
+    # independently.
+    #
+
+    if (
+        move.category
+        == "Status"
+    ):
+
+        animation_name = (
+            get_battle_move_animation(
+                move
+            )
+        )
+
+        if animation_name is not None:
+
+            events.append(
+                {
+                    "type": "MOVE_ANIMATION",
+                    "side": side,
+                    "pokemon_index": attacker_index,
+                    "move_index": move_index,
+                    "move_name": move.name,
+                    "move_type": move.type,
+                    "category": move.category,
+                    "animation": animation_name
+                }
+            )
+
+        if not isinstance(
+            move.effects,
+            list
+        ):
+
+            return events
+
+        for effect in move.effects:
+
+            stage_event = (
+                resolve_battle_stat_stage_effect(
+                    side=side,
+                    pokemon_index=(
+                        attacker_index
+                    ),
+                    move_index=(
+                        move_index
+                    ),
+                    move=move,
+                    effect=effect,
+                    simulated_stat_modifiers=(
+                        simulated_stat_modifiers
+                    )
+                )
+            )
+
+            if stage_event is not None:
+
+                events.append(
+                    stage_event
+                )
+
+        return events
+
+    #
+    # DAMAGING MOVE PATH
+    #
+    # Temporary shallow copies receive the authority's simulated
+    # stages. This allows an earlier stat change in the same turn
+    # to affect later damage without modifying the live Pokemon.
+    #
+
+    attacker_side_modifiers = (
+        simulated_stat_modifiers.get(
+            side,
+            []
+        )
+    )
+
+    defender_side_modifiers = (
+        simulated_stat_modifiers.get(
+            opposing_side,
+            []
+        )
+    )
+
+    if not (
+        0
+        <= attacker_index
+        < len(
+            attacker_side_modifiers
+        )
+        and
+        0
+        <= defender_index
+        < len(
+            defender_side_modifiers
+        )
+    ):
+
+        return events
+
+    simulated_attacker = (
+        build_simulated_battle_pokemon(
+            attacker,
+            attacker_side_modifiers[
+                attacker_index
+            ]
+        )
+    )
+
+    simulated_defender = (
+        build_simulated_battle_pokemon(
+            defender,
+            defender_side_modifiers[
+                defender_index
+            ]
+        )
+    )
+
     roll_result = (
         roll_battle_move_damage(
-            attacker,
-            defender,
+            simulated_attacker,
+            simulated_defender,
             move
         )
     )
 
-    #
-    # A missed move gets only its declaration followed by
-    # the miss dialogue. It does not play an attack animation,
-    # flash the target, animate HP, or show effectiveness.
-    #
-
-    if not roll_result["hit"]:
+    if not roll_result[
+        "hit"
+    ]:
 
         events.append(
             {
@@ -1237,27 +1452,26 @@ def resolve_battle_move_events(
         )
     )
 
-    #
-    # The generic physical or special animation is added only
-    # after the authority has established that the move hit.
-    #
-
-    events.append(
-        {
-            "type": "MOVE_ANIMATION",
-            "side": side,
-            "pokemon_index": attacker_index,
-            "move_index": move_index,
-            "move_name": move.name,
-            "move_type": move.type,
-            "category": move.category,
-            "animation": (
-                get_battle_move_animation(
-                    move
-                )
-            )
-        }
+    animation_name = (
+        get_battle_move_animation(
+            move
+        )
     )
+
+    if animation_name is not None:
+
+        events.append(
+            {
+                "type": "MOVE_ANIMATION",
+                "side": side,
+                "pokemon_index": attacker_index,
+                "move_index": move_index,
+                "move_name": move.name,
+                "move_type": move.type,
+                "category": move.category,
+                "animation": animation_name
+            }
+        )
 
     hp_before = (
         simulated_hp[
@@ -1285,12 +1499,6 @@ def resolve_battle_move_events(
     ][
         defender_index
     ] = hp_after
-
-    #
-    # A type immunity does not animate HP or make the target
-    # flash because no damage was dealt. The effectiveness
-    # dialogue still explains the result.
-    #
 
     if effectiveness != 0.0:
 
@@ -1434,9 +1642,23 @@ def update_BATTLE_SWITCH():
             ]
         )
 
+        #
+        # The outgoing Pokemon loses all temporary stat stages
+        # when it leaves battle.
+        #
+        # This must happen before player_lead changes, because
+        # get_battle_side_active_pokemon() still needs to return
+        # the outgoing Pokemon.
+        #
+
+        reset_battle_side_active_stat_modifiers(
+            side
+        )
+
         app.player_lead = (
             to_index
         )
+
 
         app.BATTLE_displayed_player_hp = (
             incoming_pokemon.hp_current
@@ -1575,6 +1797,17 @@ def update_BATTLE_SWITCH():
             ]
         )
 
+        #
+        # The outgoing Pokemon loses all temporary stat stages
+        # when it leaves battle.
+        #
+        # This must happen before opponent_lead changes.
+        #
+
+        reset_battle_side_active_stat_modifiers(
+            side
+        )
+
         app.opponent_lead = (
             to_index
         )
@@ -1689,6 +1922,363 @@ def update_BATTLE_SWITCH():
 
     advance_battle_turn_event()
 
+def get_pokemon_stat_modifier_snapshot(
+    pokemon
+):
+
+    if pokemon is None:
+
+        return {
+            "ATK": 0,
+            "DEF": 0,
+            "SPA": 0,
+            "SPD": 0,
+            "SPE": 0
+        }
+
+    return {
+        "ATK": (
+            pokemon.get_stat_modifier(
+                "ATK"
+            )
+        ),
+        "DEF": (
+            pokemon.get_stat_modifier(
+                "DEF"
+            )
+        ),
+        "SPA": (
+            pokemon.get_stat_modifier(
+                "SPA"
+            )
+        ),
+        "SPD": (
+            pokemon.get_stat_modifier(
+                "SPD"
+            )
+        ),
+        "SPE": (
+            pokemon.get_stat_modifier(
+                "SPE"
+            )
+        )
+    }
+
+def build_simulated_battle_stat_modifiers(
+    side_0_team,
+    side_1_team
+):
+
+    return {
+        TEXT_BATTLE_SIDE_0: [
+            get_pokemon_stat_modifier_snapshot(
+                pokemon
+            )
+            for pokemon in side_0_team
+        ],
+        TEXT_BATTLE_SIDE_1: [
+            get_pokemon_stat_modifier_snapshot(
+                pokemon
+            )
+            for pokemon in side_1_team
+        ]
+    }
+
+
+def reset_simulated_stat_modifiers(
+    simulated_stat_modifiers,
+    side,
+    pokemon_index
+):
+
+    side_modifiers = (
+        simulated_stat_modifiers.get(
+            side
+        )
+    )
+
+    if not isinstance(
+        side_modifiers,
+        list
+    ):
+
+        return
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            side_modifiers
+        )
+    ):
+
+        return
+
+    side_modifiers[
+        pokemon_index
+    ] = {
+        "ATK": 0,
+        "DEF": 0,
+        "SPA": 0,
+        "SPD": 0,
+        "SPE": 0
+    }
+
+def build_simulated_battle_pokemon(
+    pokemon,
+    simulated_modifiers
+):
+
+    simulated_pokemon = (
+        copy.copy(
+            pokemon
+        )
+    )
+
+    if not isinstance(
+        simulated_modifiers,
+        dict
+    ):
+
+        simulated_modifiers = {}
+
+    simulated_pokemon.attack_modifier = int(
+        simulated_modifiers.get(
+            "ATK",
+            0
+        )
+    )
+
+    simulated_pokemon.defense_modifier = int(
+        simulated_modifiers.get(
+            "DEF",
+            0
+        )
+    )
+
+    simulated_pokemon.special_attack_modifier = int(
+        simulated_modifiers.get(
+            "SPA",
+            0
+        )
+    )
+
+    simulated_pokemon.special_defense_modifier = int(
+        simulated_modifiers.get(
+            "SPD",
+            0
+        )
+    )
+
+    simulated_pokemon.speed_modifier = int(
+        simulated_modifiers.get(
+            "SPE",
+            0
+        )
+    )
+
+    return simulated_pokemon
+
+def resolve_battle_stat_stage_effect(
+    side,
+    pokemon_index,
+    move_index,
+    move,
+    effect,
+    simulated_stat_modifiers
+):
+
+    if not isinstance(
+        effect,
+        dict
+    ):
+
+        return None
+
+    if (
+        effect.get(
+            "effect"
+        )
+        != "STAT_STAGE"
+    ):
+
+        return None
+
+    if (
+        effect.get(
+            "target"
+        )
+        != "SELF"
+    ):
+
+        return None
+
+    stat_name = str(
+        effect.get(
+            "stat",
+            ""
+        )
+    ).upper()
+
+    valid_stat_names = (
+        "ATK",
+        "DEF",
+        "SPA",
+        "SPD",
+        "SPE"
+    )
+
+    if (
+        stat_name
+        not in valid_stat_names
+    ):
+
+        return None
+
+    try:
+
+        requested_stages = int(
+            effect.get(
+                "stages",
+                0
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        requested_stages = 0
+
+    try:
+
+        chance = int(
+            effect.get(
+                "chance",
+                100
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        chance = 100
+
+    chance = max(
+        0,
+        min(
+            100,
+            chance
+        )
+    )
+
+    #
+    # This first implementation supports only deterministic effects.
+    #
+    # Chance-based secondary effects will be resolved by the authority
+    # later and included explicitly in the shared turn resolution.
+    #
+
+    if chance < 100:
+
+        return None
+
+    side_modifiers = (
+        simulated_stat_modifiers.get(
+            side
+        )
+    )
+
+    if not isinstance(
+        side_modifiers,
+        list
+    ):
+
+        return None
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            side_modifiers
+        )
+    ):
+
+        return None
+
+    pokemon_modifiers = (
+        side_modifiers[
+            pokemon_index
+        ]
+    )
+
+    if not isinstance(
+        pokemon_modifiers,
+        dict
+    ):
+
+        return None
+
+    try:
+
+        old_stage = int(
+            pokemon_modifiers.get(
+                stat_name,
+                0
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        old_stage = 0
+
+    old_stage = max(
+        -6,
+        min(
+            6,
+            old_stage
+        )
+    )
+
+    new_stage = max(
+        -6,
+        min(
+            6,
+            old_stage
+            + requested_stages
+        )
+    )
+
+    applied_stages = (
+        new_stage
+        - old_stage
+    )
+
+    pokemon_modifiers[
+        stat_name
+    ] = (
+        new_stage
+    )
+
+    return {
+        "type": "STAT_STAGE_CHANGE",
+        "side": side,
+        "pokemon_index": pokemon_index,
+        "move_index": move_index,
+        "move_name": move.name,
+        "stat": stat_name,
+        "old_stage": old_stage,
+        "requested_stages": requested_stages,
+        "applied_stages": applied_stages,
+        "new_stage": new_stage
+    }
+
 def update_BATTLE_MOVE_ANIMATION():
 
     event = (
@@ -1756,6 +2346,21 @@ def update_BATTLE_MOVE_ANIMATION():
             )
 
             app.BATTLE_flash_alpha = 180
+
+        elif (
+            animation_name
+            == "BUFF"
+        ):
+
+            app.BATTLE_animation_phase = (
+                "RISE"
+            )
+
+            app.BATTLE_flash_color = (
+                COLOR_YELLOW
+            )
+
+            app.BATTLE_flash_alpha = 120
 
         else:
 
@@ -1936,6 +2541,136 @@ def update_BATTLE_MOVE_ANIMATION():
         if progress < 1.0:
 
             return
+
+        app.BATTLE_flash_alpha = 0
+        app.BATTLE_animation_phase = None
+        app.BATTLE_event_start_time = 0
+
+        advance_battle_turn_event()
+
+        return
+
+    if (
+        animation_name
+        == "BUFF"
+    ):
+
+        side = (
+            event.get(
+                "side"
+            )
+        )
+
+        if (
+            app.BATTLE_animation_phase
+            == "RISE"
+        ):
+
+            progress = min(
+                1.0,
+                elapsed_time
+                / NUM_BATTLE_BUFF_RISE_DURATION
+            )
+
+            offset_y = int(
+                -10
+                * progress
+            )
+
+            if (
+                side
+                == TEXT_BATTLE_SIDE_0
+            ):
+
+                app.BATTLE_player_offset_y = (
+                    offset_y
+                )
+
+            elif (
+                side
+                == TEXT_BATTLE_SIDE_1
+            ):
+
+                app.BATTLE_opponent_offset_y = (
+                    offset_y
+                )
+
+            app.BATTLE_flash_alpha = int(
+                120
+                * (
+                    1.0
+                    - progress
+                )
+            )
+
+            if progress < 1.0:
+
+                return
+
+            app.BATTLE_animation_phase = (
+                "RETURN"
+            )
+
+            app.BATTLE_event_start_time = (
+                current_time
+            )
+
+            return
+
+        if (
+            app.BATTLE_animation_phase
+            == "RETURN"
+        ):
+
+            progress = min(
+                1.0,
+                elapsed_time
+                / NUM_BATTLE_BUFF_RETURN_DURATION
+            )
+
+            offset_y = int(
+                -10
+                * (
+                    1.0
+                    - progress
+                )
+            )
+
+            if (
+                side
+                == TEXT_BATTLE_SIDE_0
+            ):
+
+                app.BATTLE_player_offset_y = (
+                    offset_y
+                )
+
+            elif (
+                side
+                == TEXT_BATTLE_SIDE_1
+            ):
+
+                app.BATTLE_opponent_offset_y = (
+                    offset_y
+                )
+
+            if progress < 1.0:
+
+                return
+
+            app.BATTLE_player_offset_y = 0
+            app.BATTLE_opponent_offset_y = 0
+
+            app.BATTLE_flash_alpha = 0
+            app.BATTLE_animation_phase = None
+            app.BATTLE_event_start_time = 0
+
+            advance_battle_turn_event()
+
+            return
+
+        app.BATTLE_player_offset_y = 0
+        app.BATTLE_opponent_offset_y = 0
 
         app.BATTLE_flash_alpha = 0
         app.BATTLE_animation_phase = None

@@ -1443,6 +1443,7 @@ def normalize_battle_action(
 
     return None
 
+
 def get_battle_action_order_speed(
     side
 ):
@@ -1457,9 +1458,49 @@ def get_battle_action_order_speed(
 
         return 0
 
-    return (
-        pokemon.speed
+    try:
+
+        return (
+            pokemon.get_effective_stat(
+                "SPE"
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        return (
+            pokemon.speed
+        )
+
+def reset_battle_side_active_stat_modifiers(
+    side
+):
+
+    pokemon = (
+        get_battle_side_active_pokemon(
+            side
+        )
     )
+
+    if pokemon is None:
+
+        return
+
+    try:
+
+        pokemon.reset_stat_modifiers()
+
+    except AttributeError:
+
+        pokemon.attack_modifier = 0
+        pokemon.defense_modifier = 0
+        pokemon.special_attack_modifier = 0
+        pokemon.special_defense_modifier = 0
+        pokemon.speed_modifier = 0
 
 def get_battle_action_priority(
     side,
@@ -3127,6 +3168,7 @@ def generate_list_names_dex_numbers():
     for species in SPECIES.values():
         print(f"PKMN_{species.name.upper().replace(' ', '_')} = {species.no}")
 
+
 MOVE_DATA = {}
 
 
@@ -3179,7 +3221,7 @@ def load_moves():
                     "accuracy"
                 ]
             ),
-                        power=(
+            power=(
                 move_data[
                     "power"
                 ]
@@ -3195,6 +3237,18 @@ def load_moves():
                     "note",
                     ""
                 )
+            ),
+            description=(
+                move_data.get(
+                    "description",
+                    ""
+                )
+            ),
+            effects=(
+                move_data.get(
+                    "effects",
+                    []
+                )
             )
         )
 
@@ -3204,19 +3258,33 @@ def get_move_note_text(
 
     try:
 
+        description = str(
+            move.description
+        ).strip()
+
+    except AttributeError:
+
+        description = ""
+
+    if description != "":
+
+        return description.upper()
+
+    try:
+
         note = str(
             move.note
         ).strip()
 
     except AttributeError:
 
-        return "-"
+        note = ""
 
-    if note == "":
+    if note != "":
 
-        return "-"
+        return note.upper()
 
-    return note.upper()
+    return "-"
 
 def get_move(name):
     load_moves()
@@ -3637,32 +3705,64 @@ def calculate_damage(
     random_multiplier
 ):
 
-    if move.category == "Physical":
+    if (
+        attacker is None
+        or
+        defender is None
+        or
+        move is None
+    ):
+
+        return 0
+
+    if (
+        move.category
+        == "Physical"
+    ):
 
         attack_stat = (
-            attacker.attack
+            attacker.get_effective_stat(
+                "ATK"
+            )
         )
 
         defense_stat = (
-            defender.defense
+            defender.get_effective_stat(
+                "DEF"
+            )
+        )
+
+    elif (
+        move.category
+        == "Special"
+    ):
+
+        attack_stat = (
+            attacker.get_effective_stat(
+                "SPA"
+            )
+        )
+
+        defense_stat = (
+            defender.get_effective_stat(
+                "SPD"
+            )
         )
 
     else:
 
-        attack_stat = (
-            attacker.special_attack
-        )
+        return 0
 
-        defense_stat = (
-            defender.special_defense
-        )
+    defense_stat = max(
+        1,
+        defense_stat
+    )
 
     stab = 1.0
 
     if (
         move.type
-        in
-        attacker.species.types
+        in attacker.species.types
     ):
 
         stab = 1.5
@@ -3675,60 +3775,34 @@ def calculate_damage(
     )
 
     base_damage = (
-
         2
-
-        +
-
-        math.floor(
-
+        + math.floor(
             (
-
                 (
                     attack_stat
-                    /
-                    defense_stat
+                    / defense_stat
                 )
-
-                *
-
-                move.power
-
-                *
-
-                (
+                * move.power
+                * (
                     2
-                    +
-                    math.floor(
+                    + math.floor(
                         (
                             2
-                            *
-                            attacker.level
+                            * attacker.level
                         )
-                        /
-                        5
+                        / 5
                     )
                 )
-
             )
-
-            /
-            50
-
+            / 50
         )
-
     )
 
     damage = math.floor(
-
         base_damage
-        *
-        stab
-        *
-        effectiveness
-        *
-        random_multiplier
-
+        * stab
+        * effectiveness
+        * random_multiplier
     )
 
     return max(

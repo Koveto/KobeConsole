@@ -202,7 +202,7 @@ def load_battle_hud():
                 glyph_h=8,
                 scale=1,
                 spacing=5,
-                row2="0123456789♂♀/"
+                row2="0123456789♂♀/'"
             )
         )
 
@@ -635,6 +635,34 @@ def draw():
     elif app.state == BATTLE_RESULT_TEXT:
 
         draw_BATTLE_RESULT_TEXT()
+
+    elif (
+        app.state
+        == BATTLE_STAT_CHANGE_TEXT
+    ):
+
+        draw_BATTLE_STAT_CHANGE_TEXT()
+
+def draw_BATTLE_STAT_CHANGE_TEXT():
+
+    draw_resolved_battlefield()
+
+    draw_battle_text()
+
+    if (
+        app.BATTLE_text_complete
+        and
+        should_draw_flashing_cursor()
+    ):
+
+        app.screen.blit(
+            cursor,
+            (
+                227,
+                143
+            )
+        )
+
 
 def draw_BATTLE_RESULT_TEXT():
 

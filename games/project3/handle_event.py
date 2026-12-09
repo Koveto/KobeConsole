@@ -214,6 +214,44 @@ def handle_event(
             event
         )
 
+    elif (
+        app.state
+        == BATTLE_STAT_CHANGE_TEXT
+    ):
+
+        handle_event_BATTLE_STAT_CHANGE_TEXT(
+            event
+        )
+
+def handle_event_BATTLE_STAT_CHANGE_TEXT(
+    event
+):
+
+    if (
+        skip_current_battle_text(
+            event
+        )
+    ):
+
+        return
+
+    if not (
+        app.BATTLE_text_complete
+    ):
+
+        return
+
+    if not (
+        is_confirm(
+            event
+        )
+    ):
+
+        return
+
+    advance_battle_turn_event()
+
+
 def handle_event_BATTLE_OUTCOME_TEXT(
     event
 ):

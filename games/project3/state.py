@@ -2442,6 +2442,239 @@ def initialize_lan_join(
     app.LAN_JOIN_discovered_host_ip = None
     app.LAN_JOIN_client_socket = None
 
+def get_battle_stat_display_name(
+    stat_name
+):
+
+    stat_names = {
+        "ATK": "ATTACK",
+        "DEF": "DEFENSE",
+        "SPA": "SP. ATK",
+        "SPD": "SP. DEF",
+        "SPE": "SPEED"
+    }
+
+    return stat_names.get(
+        stat_name,
+        str(
+            stat_name
+        ).upper()
+    )
+
+def get_battle_stat_change_text(
+    event
+):
+
+    stat_name = (
+        get_battle_stat_display_name(
+            event.get(
+                "stat",
+                "STAT"
+            )
+        )
+    )
+
+    try:
+
+        requested_stages = int(
+            event.get(
+                "requested_stages",
+                0
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        requested_stages = 0
+
+    try:
+
+        applied_stages = int(
+            event.get(
+                "applied_stages",
+                0
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        applied_stages = 0
+
+    if applied_stages == 0:
+
+        if requested_stages > 0:
+
+            return (
+                f"{stat_name} WON'T\n"
+                "GO ANY HIGHER!"
+            )
+
+        if requested_stages < 0:
+
+            return (
+                f"{stat_name} WON'T\n"
+                "GO ANY LOWER!"
+            )
+
+        return (
+            f"{stat_name} DID NOT CHANGE."
+        )
+
+    stage_count = abs(
+        applied_stages
+    )
+
+    if applied_stages > 0:
+
+        if stage_count == 1:
+
+            return (
+                f"{stat_name} ROSE!"
+            )
+
+        if stage_count == 2:
+
+            return (
+                f"{stat_name}\n"
+                "ROSE SHARPLY!"
+            )
+
+        return (
+            f"{stat_name}\n"
+            "ROSE DRASTICALLY!"
+        )
+
+    if stage_count == 1:
+
+        return (
+            f"{stat_name} FELL!"
+        )
+
+    if stage_count == 2:
+
+        return (
+            f"{stat_name}\n"
+            "FELL SHARPLY!"
+        )
+
+    return (
+        f"{stat_name}\n"
+        "FELL DRASTICALLY!"
+    )
+
+def initialize_battle_stat_change_text():
+
+    event = (
+        get_current_battle_turn_event()
+    )
+
+    app.BATTLE_current_event = (
+        event
+    )
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        start_battle_text(
+            ""
+        )
+
+        return
+
+    side = (
+        event.get(
+            "side"
+        )
+    )
+
+    try:
+
+        pokemon_index = int(
+            event.get(
+                "pokemon_index"
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        pokemon_index = None
+
+    stat_name = (
+        event.get(
+            "stat"
+        )
+    )
+
+    try:
+
+        new_stage = int(
+            event.get(
+                "new_stage",
+                0
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        new_stage = 0
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    if (
+        pokemon_index is not None
+        and
+        0
+        <= pokemon_index
+        < len(
+            team
+        )
+    ):
+
+        pokemon = (
+            team[
+                pokemon_index
+            ]
+        )
+
+        try:
+
+            pokemon.set_stat_modifier(
+                stat_name,
+                new_stage
+            )
+
+        except (
+            AttributeError,
+            TypeError,
+            ValueError
+        ):
+
+            pass
+
+    start_battle_text(
+        get_battle_stat_change_text(
+            event
+        )
+    )
+
 def change_state(
     new_state
 ):
@@ -2588,6 +2821,13 @@ def change_state(
     ):
 
         initialize_battle_outcome_text()
+
+    elif (
+        new_state
+        == BATTLE_STAT_CHANGE_TEXT
+    ):
+
+        initialize_battle_stat_change_text()
 
     update_music_for_state_change(
         old_state,

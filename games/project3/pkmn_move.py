@@ -8,7 +8,9 @@ class Move:
         accuracy,
         power,
         priority=0,
-        note=""
+        note="",
+        description="",
+        effects=None
     ):
 
         self.name = (
@@ -23,13 +25,31 @@ class Move:
             category
         )
 
-        self.accuracy = (
-            accuracy
-        )
+        try:
 
-        self.power = (
-            power
-        )
+            self.accuracy = int(
+                accuracy
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            self.accuracy = 0
+
+        try:
+
+            self.power = int(
+                power
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            self.power = 0
 
         try:
 
@@ -46,4 +66,26 @@ class Move:
 
         self.note = str(
             note
-        )
+        ).strip()
+
+        self.description = str(
+            description
+        ).strip()
+
+        if isinstance(
+            effects,
+            list
+        ):
+
+            self.effects = [
+                effect.copy()
+                for effect in effects
+                if isinstance(
+                    effect,
+                    dict
+                )
+            ]
+
+        else:
+
+            self.effects = []

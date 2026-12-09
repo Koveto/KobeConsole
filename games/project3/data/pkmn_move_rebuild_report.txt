@@ -1,1371 +1,1380 @@
 SUPPORTED MOVE DATA REBUILD REPORT
 
 Source moves: 354
-Supported moves: 31
+Supported moves: 48
+Supported damaging moves: 31
+Supported status moves: 17
 Pokemon: 392
 Validation errors: 0
 
 MOVE USAGE:
-  Aerial Ace: 27
+  Acid Armor: 38
+  Aerial Ace: 26
+  Agility: 15
+  Amnesia: 20
+  Barrier: 16
+  Bulk Up: 13
+  Calm Mind: 35
+  Cosmic Power: 40
   Cut: 1
-  Dragon Claw: 43
-  Drill Peck: 38
+  Dragon Claw: 44
+  Dragon Dance: 8
+  Drill Peck: 36
   Egg Bomb: 1
-  Extreme Speed: 74
+  Extreme Speed: 40
   Feint Attack: 15
+  Growth: 1
+  Harden: 1
   Horn Attack: 1
-  Hydro Pump: 189
-  Hyper Voice: 202
+  Howl: 1
+  Hydro Pump: 146
+  Hyper Voice: 159
+  Iron Defense: 14
   Mach Punch: 17
   Magical Leaf: 38
-  Mega Kick: 216
+  Meditate: 10
+  Mega Kick: 150
   Mega Punch: 1
-  Megahorn: 195
-  Peck: 11
+  Megahorn: 160
+  Peck: 9
   Pound: 1
   Quick Attack: 1
   Rock Throw: 29
   Scratch: 1
   Shadow Punch: 45
-  Shock Wave: 47
+  Sharpen: 1
+  Shock Wave: 35
   Slam: 1
-  Strength: 132
-  Swift: 84
+  Strength: 100
+  Swift: 42
+  Swords Dance: 1
   Tackle: 1
+  Tail Glow: 28
   Vine Whip: 37
   Vise Grip: 1
   Vital Throw: 18
   Water Gun: 77
   Wing Attack: 34
+  Withdraw: 59
 
 VALIDATION ERRORS:
   NONE
 
 AUTOMATIC ADDITIONS:
-  ADDED FOR COVERAGE: Pound -> Slaking
-  ADDED FOR COVERAGE: Mega Punch -> Slaking
-  ADDED FOR COVERAGE: Scratch -> Slaking
-  ADDED FOR COVERAGE: Vise Grip -> Slaking
-  ADDED FOR COVERAGE: Cut -> Slaking
-  ADDED FOR COVERAGE: Wing Attack -> Rayquaza
-  ADDED FOR COVERAGE: Slam -> Slaking
-  ADDED FOR COVERAGE: Vine Whip -> Breloom
-  ADDED FOR COVERAGE: Mega Kick -> Slaking
-  ADDED FOR COVERAGE: Horn Attack -> Slaking
-  ADDED FOR COVERAGE: Tackle -> Slaking
-  ADDED FOR COVERAGE: Water Gun -> Kyogre
-  ADDED FOR COVERAGE: Peck -> Rayquaza
-  ADDED FOR COVERAGE: Drill Peck -> Rayquaza
-  ADDED FOR COVERAGE: Strength -> Slaking
-  ADDED FOR COVERAGE: Rock Throw -> Tyranitar
-  ADDED FOR COVERAGE: Quick Attack -> Slaking
-  ADDED FOR COVERAGE: Egg Bomb -> Slaking
-  ADDED FOR COVERAGE: Swift -> Porygon2
-  ADDED FOR COVERAGE: Mach Punch -> Breloom
-  ADDED FOR COVERAGE: Feint Attack -> Tyranitar
-  ADDED FOR COVERAGE: Megahorn -> Scizor
-  ADDED FOR COVERAGE: Vital Throw -> Machamp
-  ADDED FOR COVERAGE: Extreme Speed -> Slaking
-  ADDED FOR COVERAGE: Aerial Ace -> Rayquaza
-  ADDED FOR COVERAGE: Magical Leaf -> Exeggutor
-  ADDED FOR COVERAGE: Shock Wave -> Zapdos
-  ADDED FOR MINIMUM: Magical Leaf -> Bulbasaur
-  ADDED FOR MINIMUM: Vine Whip -> Bulbasaur
-  ADDED FOR MINIMUM: Hyper Voice -> Bulbasaur
-  ADDED FOR MINIMUM: Hydro Pump -> Bulbasaur
-  ADDED FOR MINIMUM: Magical Leaf -> Ivysaur
-  ADDED FOR MINIMUM: Vine Whip -> Ivysaur
-  ADDED FOR MINIMUM: Hyper Voice -> Ivysaur
-  ADDED FOR MINIMUM: Magical Leaf -> Venusaur
-  ADDED FOR MINIMUM: Vine Whip -> Venusaur
-  ADDED FOR MINIMUM: Hydro Pump -> Venusaur
-  ADDED FOR MINIMUM: Hyper Voice -> Charmander
-  ADDED FOR MINIMUM: Hydro Pump -> Charmander
-  ADDED FOR MINIMUM: Swift -> Charmander
-  ADDED FOR MINIMUM: Shock Wave -> Charmander
-  ADDED FOR MINIMUM: Hyper Voice -> Charmeleon
-  ADDED FOR MINIMUM: Swift -> Charmeleon
-  ADDED FOR MINIMUM: Shock Wave -> Charmeleon
-  ADDED FOR MINIMUM: Drill Peck -> Charizard
-  ADDED FOR MINIMUM: Wing Attack -> Charizard
-  ADDED FOR MINIMUM: Aerial Ace -> Charizard
-  ADDED FOR MINIMUM: Peck -> Charizard
-  ADDED FOR MINIMUM: Water Gun -> Squirtle
-  ADDED FOR MINIMUM: Hyper Voice -> Squirtle
-  ADDED FOR MINIMUM: Swift -> Squirtle
-  ADDED FOR MINIMUM: Water Gun -> Wartortle
-  ADDED FOR MINIMUM: Hyper Voice -> Wartortle
-  ADDED FOR MINIMUM: Swift -> Wartortle
-  ADDED FOR MINIMUM: Water Gun -> Blastoise
-  ADDED FOR MINIMUM: Swift -> Blastoise
-  ADDED FOR MINIMUM: Megahorn -> Caterpie
-  ADDED FOR MINIMUM: Mega Kick -> Caterpie
-  ADDED FOR MINIMUM: Strength -> Caterpie
-  ADDED FOR MINIMUM: Megahorn -> Metapod
-  ADDED FOR MINIMUM: Hyper Voice -> Metapod
-  ADDED FOR MINIMUM: Hydro Pump -> Metapod
-  ADDED FOR MINIMUM: Swift -> Metapod
-  ADDED FOR MINIMUM: Megahorn -> Butterfree
-  ADDED FOR MINIMUM: Drill Peck -> Butterfree
-  ADDED FOR MINIMUM: Wing Attack -> Butterfree
-  ADDED FOR MINIMUM: Aerial Ace -> Butterfree
-  ADDED FOR MINIMUM: Megahorn -> Weedle
-  ADDED FOR MINIMUM: Mega Kick -> Weedle
-  ADDED FOR MINIMUM: Strength -> Weedle
-  ADDED FOR MINIMUM: Extreme Speed -> Weedle
-  ADDED FOR MINIMUM: Megahorn -> Kakuna
-  ADDED FOR MINIMUM: Mega Kick -> Kakuna
-  ADDED FOR MINIMUM: Hyper Voice -> Kakuna
-  ADDED FOR MINIMUM: Hydro Pump -> Kakuna
-  ADDED FOR MINIMUM: Megahorn -> Beedrill
-  ADDED FOR MINIMUM: Mega Kick -> Beedrill
-  ADDED FOR MINIMUM: Strength -> Beedrill
-  ADDED FOR MINIMUM: Mega Kick -> Pidgey
-  ADDED FOR MINIMUM: Strength -> Pidgey
-  ADDED FOR MINIMUM: Extreme Speed -> Pidgey
-  ADDED FOR MINIMUM: Mega Kick -> Pidgeotto
-  ADDED FOR MINIMUM: Strength -> Pidgeotto
-  ADDED FOR MINIMUM: Extreme Speed -> Pidgeotto
-  ADDED FOR MINIMUM: Mega Kick -> Pidgeot
-  ADDED FOR MINIMUM: Strength -> Pidgeot
-  ADDED FOR MINIMUM: Extreme Speed -> Pidgeot
-  ADDED FOR MINIMUM: Drill Peck -> Pidgeot
-  ADDED FOR MINIMUM: Mega Kick -> Rattata
-  ADDED FOR MINIMUM: Strength -> Rattata
-  ADDED FOR MINIMUM: Extreme Speed -> Rattata
-  ADDED FOR MINIMUM: Mega Kick -> Raticate
-  ADDED FOR MINIMUM: Strength -> Raticate
-  ADDED FOR MINIMUM: Extreme Speed -> Raticate
-  ADDED FOR MINIMUM: Mega Kick -> Spearow
-  ADDED FOR MINIMUM: Strength -> Spearow
-  ADDED FOR MINIMUM: Extreme Speed -> Spearow
-  ADDED FOR MINIMUM: Mega Kick -> Fearow
-  ADDED FOR MINIMUM: Strength -> Fearow
-  ADDED FOR MINIMUM: Extreme Speed -> Fearow
-  ADDED FOR MINIMUM: Megahorn -> Ekans
-  ADDED FOR MINIMUM: Mega Kick -> Ekans
-  ADDED FOR MINIMUM: Strength -> Ekans
-  ADDED FOR MINIMUM: Extreme Speed -> Ekans
-  ADDED FOR MINIMUM: Megahorn -> Arbok
-  ADDED FOR MINIMUM: Mega Kick -> Arbok
-  ADDED FOR MINIMUM: Strength -> Arbok
-  ADDED FOR MINIMUM: Extreme Speed -> Arbok
-  ADDED FOR MINIMUM: Shock Wave -> Pikachu
-  ADDED FOR MINIMUM: Megahorn -> Pikachu
-  ADDED FOR MINIMUM: Mega Kick -> Pikachu
-  ADDED FOR MINIMUM: Strength -> Pikachu
-  ADDED FOR MINIMUM: Shock Wave -> Raichu
-  ADDED FOR MINIMUM: Megahorn -> Raichu
-  ADDED FOR MINIMUM: Mega Kick -> Raichu
-  ADDED FOR MINIMUM: Hyper Voice -> Raichu
-  ADDED FOR MINIMUM: Megahorn -> Sandshrew
-  ADDED FOR MINIMUM: Mega Kick -> Sandshrew
-  ADDED FOR MINIMUM: Strength -> Sandshrew
-  ADDED FOR MINIMUM: Extreme Speed -> Sandshrew
-  ADDED FOR MINIMUM: Megahorn -> Sandslash
-  ADDED FOR MINIMUM: Mega Kick -> Sandslash
-  ADDED FOR MINIMUM: Strength -> Sandslash
-  ADDED FOR MINIMUM: Extreme Speed -> Sandslash
-  ADDED FOR MINIMUM: Megahorn -> NidoranF
-  ADDED FOR MINIMUM: Mega Kick -> NidoranF
-  ADDED FOR MINIMUM: Strength -> NidoranF
-  ADDED FOR MINIMUM: Megahorn -> Nidorina
-  ADDED FOR MINIMUM: Mega Kick -> Nidorina
-  ADDED FOR MINIMUM: Strength -> Nidorina
-  ADDED FOR MINIMUM: Megahorn -> Nidoqueen
-  ADDED FOR MINIMUM: Mega Kick -> Nidoqueen
-  ADDED FOR MINIMUM: Strength -> Nidoqueen
-  ADDED FOR MINIMUM: Extreme Speed -> Nidoqueen
-  ADDED FOR MINIMUM: Megahorn -> NidoranM
-  ADDED FOR MINIMUM: Mega Kick -> NidoranM
-  ADDED FOR MINIMUM: Strength -> NidoranM
-  ADDED FOR MINIMUM: Extreme Speed -> NidoranM
-  ADDED FOR MINIMUM: Megahorn -> Nidorino
-  ADDED FOR MINIMUM: Mega Kick -> Nidorino
-  ADDED FOR MINIMUM: Strength -> Nidorino
-  ADDED FOR MINIMUM: Megahorn -> Nidoking
-  ADDED FOR MINIMUM: Mega Kick -> Nidoking
-  ADDED FOR MINIMUM: Strength -> Nidoking
-  ADDED FOR MINIMUM: Extreme Speed -> Nidoking
-  ADDED FOR MINIMUM: Hyper Voice -> Clefairy
-  ADDED FOR MINIMUM: Hydro Pump -> Clefairy
-  ADDED FOR MINIMUM: Swift -> Clefairy
-  ADDED FOR MINIMUM: Shock Wave -> Clefairy
-  ADDED FOR MINIMUM: Hyper Voice -> Clefable
-  ADDED FOR MINIMUM: Hydro Pump -> Clefable
-  ADDED FOR MINIMUM: Swift -> Clefable
-  ADDED FOR MINIMUM: Shock Wave -> Clefable
-  ADDED FOR MINIMUM: Hyper Voice -> Vulpix
-  ADDED FOR MINIMUM: Hydro Pump -> Vulpix
-  ADDED FOR MINIMUM: Swift -> Vulpix
-  ADDED FOR MINIMUM: Shock Wave -> Vulpix
-  ADDED FOR MINIMUM: Hyper Voice -> Ninetales
-  ADDED FOR MINIMUM: Hydro Pump -> Ninetales
-  ADDED FOR MINIMUM: Swift -> Ninetales
-  ADDED FOR MINIMUM: Mega Kick -> Jigglypuff
-  ADDED FOR MINIMUM: Strength -> Jigglypuff
-  ADDED FOR MINIMUM: Extreme Speed -> Jigglypuff
-  ADDED FOR MINIMUM: Hyper Voice -> Wigglytuff
-  ADDED FOR MINIMUM: Swift -> Wigglytuff
-  ADDED FOR MINIMUM: Mega Kick -> Wigglytuff
-  ADDED FOR MINIMUM: Strength -> Wigglytuff
-  ADDED FOR MINIMUM: Drill Peck -> Zubat
-  ADDED FOR MINIMUM: Wing Attack -> Zubat
-  ADDED FOR MINIMUM: Aerial Ace -> Zubat
-  ADDED FOR MINIMUM: Drill Peck -> Golbat
-  ADDED FOR MINIMUM: Wing Attack -> Golbat
-  ADDED FOR MINIMUM: Aerial Ace -> Golbat
-  ADDED FOR MINIMUM: Magical Leaf -> Oddish
-  ADDED FOR MINIMUM: Vine Whip -> Oddish
-  ADDED FOR MINIMUM: Hyper Voice -> Oddish
-  ADDED FOR MINIMUM: Hydro Pump -> Oddish
-  ADDED FOR MINIMUM: Magical Leaf -> Gloom
-  ADDED FOR MINIMUM: Vine Whip -> Gloom
-  ADDED FOR MINIMUM: Hyper Voice -> Gloom
-  ADDED FOR MINIMUM: Hydro Pump -> Gloom
-  ADDED FOR MINIMUM: Magical Leaf -> Vileplume
-  ADDED FOR MINIMUM: Vine Whip -> Vileplume
-  ADDED FOR MINIMUM: Hyper Voice -> Vileplume
-  ADDED FOR MINIMUM: Megahorn -> Paras
-  ADDED FOR MINIMUM: Vine Whip -> Paras
-  ADDED FOR MINIMUM: Megahorn -> Parasect
-  ADDED FOR MINIMUM: Vine Whip -> Parasect
-  ADDED FOR MINIMUM: Magical Leaf -> Parasect
-  ADDED FOR MINIMUM: Mega Kick -> Parasect
-  ADDED FOR MINIMUM: Megahorn -> Venonat
-  ADDED FOR MINIMUM: Mega Kick -> Venonat
-  ADDED FOR MINIMUM: Strength -> Venonat
-  ADDED FOR MINIMUM: Extreme Speed -> Venonat
-  ADDED FOR MINIMUM: Megahorn -> Venomoth
-  ADDED FOR MINIMUM: Hyper Voice -> Venomoth
-  ADDED FOR MINIMUM: Hydro Pump -> Venomoth
-  ADDED FOR MINIMUM: Swift -> Venomoth
-  ADDED FOR MINIMUM: Megahorn -> Diglett
-  ADDED FOR MINIMUM: Mega Kick -> Diglett
-  ADDED FOR MINIMUM: Strength -> Diglett
-  ADDED FOR MINIMUM: Extreme Speed -> Diglett
-  ADDED FOR MINIMUM: Megahorn -> Dugtrio
-  ADDED FOR MINIMUM: Mega Kick -> Dugtrio
-  ADDED FOR MINIMUM: Strength -> Dugtrio
-  ADDED FOR MINIMUM: Swift -> Meowth
-  ADDED FOR MINIMUM: Mega Kick -> Meowth
-  ADDED FOR MINIMUM: Strength -> Meowth
-  ADDED FOR MINIMUM: Mega Kick -> Persian
-  ADDED FOR MINIMUM: Strength -> Persian
-  ADDED FOR MINIMUM: Extreme Speed -> Persian
-  ADDED FOR MINIMUM: Water Gun -> Psyduck
-  ADDED FOR MINIMUM: Hyper Voice -> Psyduck
-  ADDED FOR MINIMUM: Swift -> Psyduck
-  ADDED FOR MINIMUM: Water Gun -> Golduck
-  ADDED FOR MINIMUM: Hyper Voice -> Golduck
-  ADDED FOR MINIMUM: Vital Throw -> Mankey
-  ADDED FOR MINIMUM: Mach Punch -> Mankey
-  ADDED FOR MINIMUM: Megahorn -> Mankey
-  ADDED FOR MINIMUM: Vital Throw -> Primeape
-  ADDED FOR MINIMUM: Mach Punch -> Primeape
-  ADDED FOR MINIMUM: Megahorn -> Primeape
-  ADDED FOR MINIMUM: Mega Kick -> Primeape
-  ADDED FOR MINIMUM: Megahorn -> Growlithe
-  ADDED FOR MINIMUM: Mega Kick -> Growlithe
-  ADDED FOR MINIMUM: Megahorn -> Arcanine
-  ADDED FOR MINIMUM: Mega Kick -> Arcanine
-  ADDED FOR MINIMUM: Water Gun -> Poliwag
-  ADDED FOR MINIMUM: Megahorn -> Poliwag
-  ADDED FOR MINIMUM: Mega Kick -> Poliwag
-  ADDED FOR MINIMUM: Water Gun -> Poliwhirl
-  ADDED FOR MINIMUM: Megahorn -> Poliwhirl
-  ADDED FOR MINIMUM: Mega Kick -> Poliwhirl
-  ADDED FOR MINIMUM: Vital Throw -> Poliwrath
-  ADDED FOR MINIMUM: Hyper Voice -> Abra
-  ADDED FOR MINIMUM: Hydro Pump -> Abra
-  ADDED FOR MINIMUM: Swift -> Abra
-  ADDED FOR MINIMUM: Hyper Voice -> Kadabra
-  ADDED FOR MINIMUM: Hydro Pump -> Kadabra
-  ADDED FOR MINIMUM: Swift -> Kadabra
-  ADDED FOR MINIMUM: Shock Wave -> Kadabra
-  ADDED FOR MINIMUM: Hyper Voice -> Alakazam
-  ADDED FOR MINIMUM: Hydro Pump -> Alakazam
-  ADDED FOR MINIMUM: Swift -> Alakazam
-  ADDED FOR MINIMUM: Shock Wave -> Alakazam
-  ADDED FOR MINIMUM: Vital Throw -> Machop
-  ADDED FOR MINIMUM: Mach Punch -> Machop
-  ADDED FOR MINIMUM: Megahorn -> Machop
-  ADDED FOR MINIMUM: Mega Kick -> Machop
-  ADDED FOR MINIMUM: Vital Throw -> Machoke
-  ADDED FOR MINIMUM: Mach Punch -> Machoke
-  ADDED FOR MINIMUM: Megahorn -> Machoke
-  ADDED FOR MINIMUM: Mega Kick -> Machoke
-  ADDED FOR MINIMUM: Mach Punch -> Machamp
-  ADDED FOR MINIMUM: Vine Whip -> Bellsprout
-  ADDED FOR MINIMUM: Magical Leaf -> Bellsprout
-  ADDED FOR MINIMUM: Megahorn -> Bellsprout
-  ADDED FOR MINIMUM: Vine Whip -> Weepinbell
-  ADDED FOR MINIMUM: Magical Leaf -> Weepinbell
-  ADDED FOR MINIMUM: Megahorn -> Weepinbell
-  ADDED FOR MINIMUM: Mega Kick -> Weepinbell
-  ADDED FOR MINIMUM: Vine Whip -> Victreebel
-  ADDED FOR MINIMUM: Magical Leaf -> Victreebel
-  ADDED FOR MINIMUM: Megahorn -> Victreebel
-  ADDED FOR MINIMUM: Mega Kick -> Victreebel
-  ADDED FOR MINIMUM: Hydro Pump -> Tentacool
-  ADDED FOR MINIMUM: Water Gun -> Tentacool
-  ADDED FOR MINIMUM: Water Gun -> Tentacruel
-  ADDED FOR MINIMUM: Hyper Voice -> Tentacruel
-  ADDED FOR MINIMUM: Swift -> Tentacruel
-  ADDED FOR MINIMUM: Rock Throw -> Geodude
-  ADDED FOR MINIMUM: Megahorn -> Geodude
-  ADDED FOR MINIMUM: Mega Kick -> Geodude
-  ADDED FOR MINIMUM: Strength -> Geodude
-  ADDED FOR MINIMUM: Rock Throw -> Graveler
-  ADDED FOR MINIMUM: Megahorn -> Graveler
-  ADDED FOR MINIMUM: Rock Throw -> Golem
-  ADDED FOR MINIMUM: Megahorn -> Golem
-  ADDED FOR MINIMUM: Mega Kick -> Golem
-  ADDED FOR MINIMUM: Strength -> Golem
-  ADDED FOR MINIMUM: Megahorn -> Ponyta
-  ADDED FOR MINIMUM: Mega Kick -> Ponyta
-  ADDED FOR MINIMUM: Strength -> Ponyta
-  ADDED FOR MINIMUM: Extreme Speed -> Ponyta
-  ADDED FOR MINIMUM: Megahorn -> Rapidash
-  ADDED FOR MINIMUM: Mega Kick -> Rapidash
-  ADDED FOR MINIMUM: Strength -> Rapidash
-  ADDED FOR MINIMUM: Extreme Speed -> Rapidash
-  ADDED FOR MINIMUM: Water Gun -> Slowpoke
-  ADDED FOR MINIMUM: Megahorn -> Slowpoke
-  ADDED FOR MINIMUM: Mega Kick -> Slowpoke
-  ADDED FOR MINIMUM: Hydro Pump -> Slowbro
-  ADDED FOR MINIMUM: Water Gun -> Slowbro
-  ADDED FOR MINIMUM: Hyper Voice -> Slowbro
-  ADDED FOR MINIMUM: Swift -> Slowbro
-  ADDED FOR MINIMUM: Shock Wave -> Magnemite
-  ADDED FOR MINIMUM: Hyper Voice -> Magnemite
-  ADDED FOR MINIMUM: Swift -> Magnemite
-  ADDED FOR MINIMUM: Shock Wave -> Magneton
-  ADDED FOR MINIMUM: Hydro Pump -> Magneton
-  ADDED FOR MINIMUM: Mega Kick -> Farfetchd
-  ADDED FOR MINIMUM: Strength -> Farfetchd
-  ADDED FOR MINIMUM: Extreme Speed -> Farfetchd
-  ADDED FOR MINIMUM: Mega Kick -> Doduo
-  ADDED FOR MINIMUM: Strength -> Doduo
-  ADDED FOR MINIMUM: Extreme Speed -> Doduo
-  ADDED FOR MINIMUM: Mega Kick -> Dodrio
-  ADDED FOR MINIMUM: Strength -> Dodrio
-  ADDED FOR MINIMUM: Extreme Speed -> Dodrio
-  ADDED FOR MINIMUM: Drill Peck -> Dodrio
-  ADDED FOR MINIMUM: Water Gun -> Seel
-  ADDED FOR MINIMUM: Megahorn -> Seel
-  ADDED FOR MINIMUM: Mega Kick -> Seel
-  ADDED FOR MINIMUM: Water Gun -> Dewgong
-  ADDED FOR MINIMUM: Megahorn -> Dewgong
-  ADDED FOR MINIMUM: Mega Kick -> Dewgong
-  ADDED FOR MINIMUM: Megahorn -> Grimer
-  ADDED FOR MINIMUM: Mega Kick -> Grimer
-  ADDED FOR MINIMUM: Strength -> Grimer
-  ADDED FOR MINIMUM: Extreme Speed -> Grimer
-  ADDED FOR MINIMUM: Megahorn -> Muk
-  ADDED FOR MINIMUM: Mega Kick -> Muk
-  ADDED FOR MINIMUM: Strength -> Muk
-  ADDED FOR MINIMUM: Water Gun -> Shellder
-  ADDED FOR MINIMUM: Megahorn -> Shellder
-  ADDED FOR MINIMUM: Mega Kick -> Shellder
-  ADDED FOR MINIMUM: Water Gun -> Cloyster
-  ADDED FOR MINIMUM: Megahorn -> Cloyster
-  ADDED FOR MINIMUM: Mega Kick -> Cloyster
-  ADDED FOR MINIMUM: Shadow Punch -> Gastly
-  ADDED FOR MINIMUM: Hyper Voice -> Gastly
-  ADDED FOR MINIMUM: Hydro Pump -> Gastly
-  ADDED FOR MINIMUM: Shadow Punch -> Haunter
-  ADDED FOR MINIMUM: Hyper Voice -> Haunter
-  ADDED FOR MINIMUM: Hydro Pump -> Haunter
-  ADDED FOR MINIMUM: Swift -> Haunter
-  ADDED FOR MINIMUM: Hyper Voice -> Gengar
-  ADDED FOR MINIMUM: Hydro Pump -> Gengar
-  ADDED FOR MINIMUM: Swift -> Gengar
-  ADDED FOR MINIMUM: Rock Throw -> Onix
-  ADDED FOR MINIMUM: Megahorn -> Onix
-  ADDED FOR MINIMUM: Mega Kick -> Onix
-  ADDED FOR MINIMUM: Strength -> Onix
-  ADDED FOR MINIMUM: Megahorn -> Drowzee
-  ADDED FOR MINIMUM: Mega Kick -> Drowzee
-  ADDED FOR MINIMUM: Strength -> Drowzee
-  ADDED FOR MINIMUM: Extreme Speed -> Drowzee
-  ADDED FOR MINIMUM: Megahorn -> Hypno
-  ADDED FOR MINIMUM: Mega Kick -> Hypno
-  ADDED FOR MINIMUM: Hyper Voice -> Hypno
-  ADDED FOR MINIMUM: Hydro Pump -> Hypno
-  ADDED FOR MINIMUM: Water Gun -> Krabby
-  ADDED FOR MINIMUM: Megahorn -> Krabby
-  ADDED FOR MINIMUM: Mega Kick -> Krabby
-  ADDED FOR MINIMUM: Water Gun -> Kingler
-  ADDED FOR MINIMUM: Megahorn -> Kingler
-  ADDED FOR MINIMUM: Mega Kick -> Kingler
-  ADDED FOR MINIMUM: Shock Wave -> Voltorb
-  ADDED FOR MINIMUM: Hyper Voice -> Voltorb
-  ADDED FOR MINIMUM: Hydro Pump -> Voltorb
-  ADDED FOR MINIMUM: Swift -> Voltorb
-  ADDED FOR MINIMUM: Shock Wave -> Electrode
-  ADDED FOR MINIMUM: Hyper Voice -> Electrode
-  ADDED FOR MINIMUM: Hydro Pump -> Electrode
-  ADDED FOR MINIMUM: Swift -> Electrode
-  ADDED FOR MINIMUM: Magical Leaf -> Exeggcute
-  ADDED FOR MINIMUM: Vine Whip -> Exeggcute
-  ADDED FOR MINIMUM: Hyper Voice -> Exeggcute
-  ADDED FOR MINIMUM: Vine Whip -> Exeggutor
-  ADDED FOR MINIMUM: Hyper Voice -> Exeggutor
-  ADDED FOR MINIMUM: Hydro Pump -> Exeggutor
-  ADDED FOR MINIMUM: Megahorn -> Cubone
-  ADDED FOR MINIMUM: Mega Kick -> Cubone
-  ADDED FOR MINIMUM: Strength -> Cubone
-  ADDED FOR MINIMUM: Extreme Speed -> Cubone
-  ADDED FOR MINIMUM: Megahorn -> Marowak
-  ADDED FOR MINIMUM: Mega Kick -> Marowak
-  ADDED FOR MINIMUM: Strength -> Marowak
-  ADDED FOR MINIMUM: Extreme Speed -> Marowak
-  ADDED FOR MINIMUM: Vital Throw -> Hitmonlee
-  ADDED FOR MINIMUM: Mach Punch -> Hitmonlee
-  ADDED FOR MINIMUM: Megahorn -> Hitmonlee
-  ADDED FOR MINIMUM: Mega Kick -> Hitmonlee
-  ADDED FOR MINIMUM: Vital Throw -> Hitmonchan
-  ADDED FOR MINIMUM: Mach Punch -> Hitmonchan
-  ADDED FOR MINIMUM: Megahorn -> Hitmonchan
-  ADDED FOR MINIMUM: Mega Kick -> Hitmonchan
-  ADDED FOR MINIMUM: Swift -> Lickitung
-  ADDED FOR MINIMUM: Mega Kick -> Lickitung
-  ADDED FOR MINIMUM: Strength -> Lickitung
-  ADDED FOR MINIMUM: Megahorn -> Koffing
-  ADDED FOR MINIMUM: Mega Kick -> Koffing
-  ADDED FOR MINIMUM: Strength -> Koffing
-  ADDED FOR MINIMUM: Megahorn -> Weezing
-  ADDED FOR MINIMUM: Mega Kick -> Weezing
-  ADDED FOR MINIMUM: Strength -> Weezing
-  ADDED FOR MINIMUM: Extreme Speed -> Weezing
-  ADDED FOR MINIMUM: Rock Throw -> Rhyhorn
-  ADDED FOR MINIMUM: Megahorn -> Rhyhorn
-  ADDED FOR MINIMUM: Mega Kick -> Rhyhorn
-  ADDED FOR MINIMUM: Strength -> Rhyhorn
-  ADDED FOR MINIMUM: Rock Throw -> Rhydon
-  ADDED FOR MINIMUM: Megahorn -> Rhydon
-  ADDED FOR MINIMUM: Mega Kick -> Rhydon
-  ADDED FOR MINIMUM: Swift -> Chansey
-  ADDED FOR MINIMUM: Mega Kick -> Chansey
-  ADDED FOR MINIMUM: Strength -> Chansey
-  ADDED FOR MINIMUM: Magical Leaf -> Tangela
-  ADDED FOR MINIMUM: Vine Whip -> Tangela
-  ADDED FOR MINIMUM: Hyper Voice -> Tangela
-  ADDED FOR MINIMUM: Hydro Pump -> Tangela
-  ADDED FOR MINIMUM: Mega Kick -> Kangaskhan
-  ADDED FOR MINIMUM: Strength -> Kangaskhan
-  ADDED FOR MINIMUM: Extreme Speed -> Kangaskhan
-  ADDED FOR MINIMUM: Water Gun -> Seadra
-  ADDED FOR MINIMUM: Hyper Voice -> Seadra
-  ADDED FOR MINIMUM: Swift -> Seadra
-  ADDED FOR MINIMUM: Water Gun -> Goldeen
-  ADDED FOR MINIMUM: Megahorn -> Goldeen
-  ADDED FOR MINIMUM: Mega Kick -> Goldeen
-  ADDED FOR MINIMUM: Water Gun -> Seaking
-  ADDED FOR MINIMUM: Megahorn -> Seaking
-  ADDED FOR MINIMUM: Water Gun -> Staryu
-  ADDED FOR MINIMUM: Swift -> Staryu
-  ADDED FOR MINIMUM: Water Gun -> Starmie
-  ADDED FOR MINIMUM: Hyper Voice -> Starmie
-  ADDED FOR MINIMUM: Swift -> Starmie
-  ADDED FOR MINIMUM: Hydro Pump -> Mr. Mime
-  ADDED FOR MINIMUM: Swift -> Mr. Mime
-  ADDED FOR MINIMUM: Shock Wave -> Mr. Mime
-  ADDED FOR MINIMUM: Megahorn -> Scyther
-  ADDED FOR MINIMUM: Drill Peck -> Scyther
-  ADDED FOR MINIMUM: Wing Attack -> Scyther
-  ADDED FOR MINIMUM: Aerial Ace -> Scyther
-  ADDED FOR MINIMUM: Hyper Voice -> Jynx
-  ADDED FOR MINIMUM: Hydro Pump -> Jynx
-  ADDED FOR MINIMUM: Swift -> Jynx
-  ADDED FOR MINIMUM: Shock Wave -> Jynx
-  ADDED FOR MINIMUM: Shock Wave -> Electabuzz
-  ADDED FOR MINIMUM: Hyper Voice -> Electabuzz
-  ADDED FOR MINIMUM: Hydro Pump -> Electabuzz
-  ADDED FOR MINIMUM: Swift -> Electabuzz
-  ADDED FOR MINIMUM: Hyper Voice -> Magmar
-  ADDED FOR MINIMUM: Hydro Pump -> Magmar
-  ADDED FOR MINIMUM: Swift -> Magmar
-  ADDED FOR MINIMUM: Shock Wave -> Magmar
-  ADDED FOR MINIMUM: Megahorn -> Pinsir
-  ADDED FOR MINIMUM: Mega Kick -> Pinsir
-  ADDED FOR MINIMUM: Strength -> Pinsir
-  ADDED FOR MINIMUM: Extreme Speed -> Pinsir
-  ADDED FOR MINIMUM: Mega Kick -> Tauros
-  ADDED FOR MINIMUM: Strength -> Tauros
-  ADDED FOR MINIMUM: Extreme Speed -> Tauros
-  ADDED FOR MINIMUM: Water Gun -> Magikarp
-  ADDED FOR MINIMUM: Hyper Voice -> Magikarp
-  ADDED FOR MINIMUM: Swift -> Magikarp
-  ADDED FOR MINIMUM: Drill Peck -> Gyarados
-  ADDED FOR MINIMUM: Wing Attack -> Gyarados
-  ADDED FOR MINIMUM: Aerial Ace -> Gyarados
-  ADDED FOR MINIMUM: Water Gun -> Lapras
-  ADDED FOR MINIMUM: Megahorn -> Lapras
-  ADDED FOR MINIMUM: Mega Kick -> Lapras
-  ADDED FOR MINIMUM: Mega Kick -> Ditto
-  ADDED FOR MINIMUM: Mega Kick -> Eevee
-  ADDED FOR MINIMUM: Strength -> Eevee
-  ADDED FOR MINIMUM: Extreme Speed -> Eevee
-  ADDED FOR MINIMUM: Water Gun -> Vaporeon
-  ADDED FOR MINIMUM: Hyper Voice -> Vaporeon
-  ADDED FOR MINIMUM: Swift -> Vaporeon
-  ADDED FOR MINIMUM: Shock Wave -> Jolteon
-  ADDED FOR MINIMUM: Hyper Voice -> Jolteon
-  ADDED FOR MINIMUM: Hydro Pump -> Jolteon
-  ADDED FOR MINIMUM: Swift -> Jolteon
-  ADDED FOR MINIMUM: Megahorn -> Flareon
-  ADDED FOR MINIMUM: Mega Kick -> Flareon
-  ADDED FOR MINIMUM: Strength -> Flareon
-  ADDED FOR MINIMUM: Extreme Speed -> Flareon
-  ADDED FOR MINIMUM: Swift -> Porygon
-  ADDED FOR MINIMUM: Hydro Pump -> Omanyte
-  ADDED FOR MINIMUM: Water Gun -> Omanyte
-  ADDED FOR MINIMUM: Rock Throw -> Omanyte
-  ADDED FOR MINIMUM: Hyper Voice -> Omanyte
-  ADDED FOR MINIMUM: Water Gun -> Omastar
-  ADDED FOR MINIMUM: Rock Throw -> Omastar
-  ADDED FOR MINIMUM: Rock Throw -> Kabuto
-  ADDED FOR MINIMUM: Hydro Pump -> Kabuto
-  ADDED FOR MINIMUM: Water Gun -> Kabuto
-  ADDED FOR MINIMUM: Megahorn -> Kabuto
-  ADDED FOR MINIMUM: Rock Throw -> Kabutops
-  ADDED FOR MINIMUM: Water Gun -> Kabutops
-  ADDED FOR MINIMUM: Megahorn -> Kabutops
-  ADDED FOR MINIMUM: Drill Peck -> Aerodactyl
-  ADDED FOR MINIMUM: Wing Attack -> Aerodactyl
-  ADDED FOR MINIMUM: Aerial Ace -> Aerodactyl
-  ADDED FOR MINIMUM: Mega Kick -> Snorlax
-  ADDED FOR MINIMUM: Strength -> Snorlax
-  ADDED FOR MINIMUM: Extreme Speed -> Snorlax
-  ADDED FOR MINIMUM: Drill Peck -> Articuno
-  ADDED FOR MINIMUM: Wing Attack -> Articuno
-  ADDED FOR MINIMUM: Aerial Ace -> Articuno
-  ADDED FOR MINIMUM: Peck -> Articuno
-  ADDED FOR MINIMUM: Drill Peck -> Zapdos
-  ADDED FOR MINIMUM: Wing Attack -> Zapdos
-  ADDED FOR MINIMUM: Drill Peck -> Moltres
-  ADDED FOR MINIMUM: Wing Attack -> Moltres
-  ADDED FOR MINIMUM: Aerial Ace -> Moltres
-  ADDED FOR MINIMUM: Peck -> Moltres
-  ADDED FOR MINIMUM: Megahorn -> Dratini
-  ADDED FOR MINIMUM: Mega Kick -> Dratini
-  ADDED FOR MINIMUM: Megahorn -> Dragonair
-  ADDED FOR MINIMUM: Mega Kick -> Dragonair
-  ADDED FOR MINIMUM: Strength -> Dragonair
-  ADDED FOR MINIMUM: Drill Peck -> Dragonite
-  ADDED FOR MINIMUM: Wing Attack -> Dragonite
-  ADDED FOR MINIMUM: Aerial Ace -> Dragonite
-  ADDED FOR MINIMUM: Hyper Voice -> Mewtwo
-  ADDED FOR MINIMUM: Hydro Pump -> Mewtwo
-  ADDED FOR MINIMUM: Swift -> Mewtwo
-  ADDED FOR MINIMUM: Shock Wave -> Mewtwo
-  ADDED FOR MINIMUM: Megahorn -> Mew
-  ADDED FOR MINIMUM: Mega Kick -> Mew
-  ADDED FOR MINIMUM: Hydro Pump -> Mew
-  ADDED FOR MINIMUM: Magical Leaf -> Chikorita
-  ADDED FOR MINIMUM: Vine Whip -> Chikorita
-  ADDED FOR MINIMUM: Megahorn -> Chikorita
-  ADDED FOR MINIMUM: Mega Kick -> Chikorita
-  ADDED FOR MINIMUM: Magical Leaf -> Bayleef
-  ADDED FOR MINIMUM: Vine Whip -> Bayleef
-  ADDED FOR MINIMUM: Hyper Voice -> Bayleef
-  ADDED FOR MINIMUM: Hydro Pump -> Bayleef
-  ADDED FOR MINIMUM: Magical Leaf -> Meganium
-  ADDED FOR MINIMUM: Vine Whip -> Meganium
-  ADDED FOR MINIMUM: Hyper Voice -> Meganium
-  ADDED FOR MINIMUM: Hyper Voice -> Cyndaquil
-  ADDED FOR MINIMUM: Hydro Pump -> Cyndaquil
-  ADDED FOR MINIMUM: Swift -> Cyndaquil
-  ADDED FOR MINIMUM: Shock Wave -> Cyndaquil
-  ADDED FOR MINIMUM: Hyper Voice -> Quilava
-  ADDED FOR MINIMUM: Hydro Pump -> Quilava
-  ADDED FOR MINIMUM: Swift -> Quilava
-  ADDED FOR MINIMUM: Shock Wave -> Quilava
-  ADDED FOR MINIMUM: Hyper Voice -> Typhlosion
-  ADDED FOR MINIMUM: Hydro Pump -> Typhlosion
-  ADDED FOR MINIMUM: Swift -> Typhlosion
-  ADDED FOR MINIMUM: Shock Wave -> Typhlosion
-  ADDED FOR MINIMUM: Water Gun -> Totodile
-  ADDED FOR MINIMUM: Megahorn -> Totodile
-  ADDED FOR MINIMUM: Mega Kick -> Totodile
-  ADDED FOR MINIMUM: Water Gun -> Croconaw
-  ADDED FOR MINIMUM: Megahorn -> Croconaw
-  ADDED FOR MINIMUM: Mega Kick -> Croconaw
-  ADDED FOR MINIMUM: Water Gun -> Feraligatr
-  ADDED FOR MINIMUM: Megahorn -> Feraligatr
-  ADDED FOR MINIMUM: Mega Kick -> Feraligatr
-  ADDED FOR MINIMUM: Mega Kick -> Sentret
-  ADDED FOR MINIMUM: Strength -> Sentret
-  ADDED FOR MINIMUM: Extreme Speed -> Sentret
-  ADDED FOR MINIMUM: Mega Kick -> Furret
-  ADDED FOR MINIMUM: Strength -> Furret
-  ADDED FOR MINIMUM: Extreme Speed -> Furret
-  ADDED FOR MINIMUM: Swift -> Hoothoot
-  ADDED FOR MINIMUM: Mega Kick -> Hoothoot
-  ADDED FOR MINIMUM: Strength -> Hoothoot
-  ADDED FOR MINIMUM: Swift -> Noctowl
-  ADDED FOR MINIMUM: Mega Kick -> Noctowl
-  ADDED FOR MINIMUM: Strength -> Noctowl
-  ADDED FOR MINIMUM: Megahorn -> Ledyba
-  ADDED FOR MINIMUM: Drill Peck -> Ledyba
-  ADDED FOR MINIMUM: Wing Attack -> Ledyba
-  ADDED FOR MINIMUM: Aerial Ace -> Ledyba
-  ADDED FOR MINIMUM: Megahorn -> Ledian
-  ADDED FOR MINIMUM: Drill Peck -> Ledian
-  ADDED FOR MINIMUM: Wing Attack -> Ledian
-  ADDED FOR MINIMUM: Aerial Ace -> Ledian
-  ADDED FOR MINIMUM: Megahorn -> Spinarak
-  ADDED FOR MINIMUM: Mega Kick -> Spinarak
-  ADDED FOR MINIMUM: Strength -> Spinarak
-  ADDED FOR MINIMUM: Extreme Speed -> Spinarak
-  ADDED FOR MINIMUM: Megahorn -> Ariados
-  ADDED FOR MINIMUM: Mega Kick -> Ariados
-  ADDED FOR MINIMUM: Strength -> Ariados
-  ADDED FOR MINIMUM: Extreme Speed -> Ariados
-  ADDED FOR MINIMUM: Drill Peck -> Crobat
-  ADDED FOR MINIMUM: Wing Attack -> Crobat
-  ADDED FOR MINIMUM: Aerial Ace -> Crobat
-  ADDED FOR MINIMUM: Hydro Pump -> Chinchou
-  ADDED FOR MINIMUM: Shock Wave -> Chinchou
-  ADDED FOR MINIMUM: Water Gun -> Chinchou
-  ADDED FOR MINIMUM: Hyper Voice -> Chinchou
-  ADDED FOR MINIMUM: Shock Wave -> Lantern
-  ADDED FOR MINIMUM: Water Gun -> Lantern
-  ADDED FOR MINIMUM: Hyper Voice -> Lantern
-  ADDED FOR MINIMUM: Shock Wave -> Pichu
-  ADDED FOR MINIMUM: Megahorn -> Pichu
-  ADDED FOR MINIMUM: Mega Kick -> Pichu
-  ADDED FOR MINIMUM: Strength -> Pichu
-  ADDED FOR MINIMUM: Hyper Voice -> Cleffa
-  ADDED FOR MINIMUM: Hydro Pump -> Cleffa
-  ADDED FOR MINIMUM: Swift -> Cleffa
-  ADDED FOR MINIMUM: Shock Wave -> Cleffa
-  ADDED FOR MINIMUM: Swift -> Igglybuff
-  ADDED FOR MINIMUM: Mega Kick -> Igglybuff
-  ADDED FOR MINIMUM: Strength -> Igglybuff
-  ADDED FOR MINIMUM: Hyper Voice -> Togepi
-  ADDED FOR MINIMUM: Hydro Pump -> Togepi
-  ADDED FOR MINIMUM: Swift -> Togepi
-  ADDED FOR MINIMUM: Drill Peck -> Togetic
-  ADDED FOR MINIMUM: Wing Attack -> Togetic
-  ADDED FOR MINIMUM: Aerial Ace -> Togetic
-  ADDED FOR MINIMUM: Peck -> Togetic
-  ADDED FOR MINIMUM: Drill Peck -> Natu
-  ADDED FOR MINIMUM: Wing Attack -> Natu
-  ADDED FOR MINIMUM: Aerial Ace -> Natu
-  ADDED FOR MINIMUM: Peck -> Natu
-  ADDED FOR MINIMUM: Drill Peck -> Xatu
-  ADDED FOR MINIMUM: Wing Attack -> Xatu
-  ADDED FOR MINIMUM: Aerial Ace -> Xatu
-  ADDED FOR MINIMUM: Peck -> Xatu
-  ADDED FOR MINIMUM: Shock Wave -> Mareep
-  ADDED FOR MINIMUM: Hyper Voice -> Mareep
-  ADDED FOR MINIMUM: Hydro Pump -> Mareep
-  ADDED FOR MINIMUM: Swift -> Mareep
-  ADDED FOR MINIMUM: Shock Wave -> Flaaffy
-  ADDED FOR MINIMUM: Hyper Voice -> Flaaffy
-  ADDED FOR MINIMUM: Hydro Pump -> Flaaffy
-  ADDED FOR MINIMUM: Swift -> Flaaffy
-  ADDED FOR MINIMUM: Shock Wave -> Ampharos
-  ADDED FOR MINIMUM: Hyper Voice -> Ampharos
-  ADDED FOR MINIMUM: Hydro Pump -> Ampharos
-  ADDED FOR MINIMUM: Swift -> Ampharos
-  ADDED FOR MINIMUM: Magical Leaf -> Bellossom
-  ADDED FOR MINIMUM: Vine Whip -> Bellossom
-  ADDED FOR MINIMUM: Hyper Voice -> Bellossom
-  ADDED FOR MINIMUM: Hydro Pump -> Bellossom
-  ADDED FOR MINIMUM: Water Gun -> Marill
-  ADDED FOR MINIMUM: Megahorn -> Marill
-  ADDED FOR MINIMUM: Mega Kick -> Marill
-  ADDED FOR MINIMUM: Hydro Pump -> Azumarill
-  ADDED FOR MINIMUM: Water Gun -> Azumarill
-  ADDED FOR MINIMUM: Hyper Voice -> Azumarill
-  ADDED FOR MINIMUM: Swift -> Azumarill
-  ADDED FOR MINIMUM: Rock Throw -> Sudowoodo
-  ADDED FOR MINIMUM: Megahorn -> Sudowoodo
-  ADDED FOR MINIMUM: Mega Kick -> Sudowoodo
-  ADDED FOR MINIMUM: Strength -> Sudowoodo
-  ADDED FOR MINIMUM: Water Gun -> Politoed
-  ADDED FOR MINIMUM: Swift -> Politoed
-  ADDED FOR MINIMUM: Drill Peck -> Hoppip
-  ADDED FOR MINIMUM: Wing Attack -> Hoppip
-  ADDED FOR MINIMUM: Magical Leaf -> Hoppip
-  ADDED FOR MINIMUM: Aerial Ace -> Hoppip
-  ADDED FOR MINIMUM: Drill Peck -> Skiploom
-  ADDED FOR MINIMUM: Wing Attack -> Skiploom
-  ADDED FOR MINIMUM: Drill Peck -> Jumpluff
-  ADDED FOR MINIMUM: Wing Attack -> Jumpluff
-  ADDED FOR MINIMUM: Mega Kick -> Aipom
-  ADDED FOR MINIMUM: Strength -> Aipom
-  ADDED FOR MINIMUM: Extreme Speed -> Aipom
-  ADDED FOR MINIMUM: Magical Leaf -> Sunkern
-  ADDED FOR MINIMUM: Vine Whip -> Sunkern
-  ADDED FOR MINIMUM: Megahorn -> Sunkern
-  ADDED FOR MINIMUM: Mega Kick -> Sunkern
-  ADDED FOR MINIMUM: Magical Leaf -> Sunflora
-  ADDED FOR MINIMUM: Vine Whip -> Sunflora
-  ADDED FOR MINIMUM: Hyper Voice -> Sunflora
-  ADDED FOR MINIMUM: Megahorn -> Yanma
-  ADDED FOR MINIMUM: Drill Peck -> Yanma
-  ADDED FOR MINIMUM: Wing Attack -> Yanma
-  ADDED FOR MINIMUM: Aerial Ace -> Yanma
-  ADDED FOR MINIMUM: Water Gun -> Wooper
-  ADDED FOR MINIMUM: Megahorn -> Wooper
-  ADDED FOR MINIMUM: Mega Kick -> Wooper
-  ADDED FOR MINIMUM: Water Gun -> Quagsire
-  ADDED FOR MINIMUM: Megahorn -> Quagsire
-  ADDED FOR MINIMUM: Mega Kick -> Quagsire
-  ADDED FOR MINIMUM: Hyper Voice -> Espeon
-  ADDED FOR MINIMUM: Hydro Pump -> Espeon
-  ADDED FOR MINIMUM: Swift -> Espeon
-  ADDED FOR MINIMUM: Shock Wave -> Espeon
-  ADDED FOR MINIMUM: Feint Attack -> Umbreon
-  ADDED FOR MINIMUM: Megahorn -> Umbreon
-  ADDED FOR MINIMUM: Mega Kick -> Umbreon
-  ADDED FOR MINIMUM: Strength -> Umbreon
-  ADDED FOR MINIMUM: Drill Peck -> Murkrow
-  ADDED FOR MINIMUM: Wing Attack -> Murkrow
-  ADDED FOR MINIMUM: Water Gun -> Slowking
-  ADDED FOR MINIMUM: Hyper Voice -> Slowking
-  ADDED FOR MINIMUM: Hyper Voice -> Misdreavus
-  ADDED FOR MINIMUM: Hydro Pump -> Misdreavus
-  ADDED FOR MINIMUM: Swift -> Misdreavus
-  ADDED FOR MINIMUM: Megahorn -> Unown
-  ADDED FOR MINIMUM: Mega Kick -> Unown
-  ADDED FOR MINIMUM: Hyper Voice -> Unown
-  ADDED FOR MINIMUM: Hydro Pump -> Unown
-  ADDED FOR MINIMUM: Megahorn -> Wobbuffet
-  ADDED FOR MINIMUM: Mega Kick -> Wobbuffet
-  ADDED FOR MINIMUM: Hyper Voice -> Wobbuffet
-  ADDED FOR MINIMUM: Hydro Pump -> Wobbuffet
-  ADDED FOR MINIMUM: Swift -> Girafarig
-  ADDED FOR MINIMUM: Mega Kick -> Girafarig
-  ADDED FOR MINIMUM: Strength -> Girafarig
-  ADDED FOR MINIMUM: Megahorn -> Pineco
-  ADDED FOR MINIMUM: Mega Kick -> Pineco
-  ADDED FOR MINIMUM: Strength -> Pineco
-  ADDED FOR MINIMUM: Megahorn -> Forretress
-  ADDED FOR MINIMUM: Mega Kick -> Forretress
-  ADDED FOR MINIMUM: Strength -> Forretress
-  ADDED FOR MINIMUM: Extreme Speed -> Forretress
-  ADDED FOR MINIMUM: Mega Kick -> Dunsparce
-  ADDED FOR MINIMUM: Strength -> Dunsparce
-  ADDED FOR MINIMUM: Extreme Speed -> Dunsparce
-  ADDED FOR MINIMUM: Drill Peck -> Gligar
-  ADDED FOR MINIMUM: Wing Attack -> Gligar
-  ADDED FOR MINIMUM: Aerial Ace -> Gligar
-  ADDED FOR MINIMUM: Peck -> Gligar
-  ADDED FOR MINIMUM: Megahorn -> Steelix
-  ADDED FOR MINIMUM: Mega Kick -> Steelix
-  ADDED FOR MINIMUM: Strength -> Steelix
-  ADDED FOR MINIMUM: Extreme Speed -> Steelix
-  ADDED FOR MINIMUM: Megahorn -> Snubbull
-  ADDED FOR MINIMUM: Mega Kick -> Snubbull
-  ADDED FOR MINIMUM: Strength -> Snubbull
-  ADDED FOR MINIMUM: Megahorn -> Granbull
-  ADDED FOR MINIMUM: Mega Kick -> Granbull
-  ADDED FOR MINIMUM: Strength -> Granbull
-  ADDED FOR MINIMUM: Extreme Speed -> Granbull
-  ADDED FOR MINIMUM: Hydro Pump -> Qwilfish
-  ADDED FOR MINIMUM: Water Gun -> Qwilfish
-  ADDED FOR MINIMUM: Megahorn -> Qwilfish
-  ADDED FOR MINIMUM: Mega Kick -> Qwilfish
-  ADDED FOR MINIMUM: Mega Kick -> Scizor
-  ADDED FOR MINIMUM: Strength -> Scizor
-  ADDED FOR MINIMUM: Extreme Speed -> Scizor
-  ADDED FOR MINIMUM: Megahorn -> Shuckle
-  ADDED FOR MINIMUM: Rock Throw -> Shuckle
-  ADDED FOR MINIMUM: Mega Kick -> Shuckle
-  ADDED FOR MINIMUM: Hyper Voice -> Shuckle
-  ADDED FOR MINIMUM: Megahorn -> Heracross
-  ADDED FOR MINIMUM: Vital Throw -> Heracross
-  ADDED FOR MINIMUM: Mach Punch -> Heracross
-  ADDED FOR MINIMUM: Mega Kick -> Heracross
-  ADDED FOR MINIMUM: Feint Attack -> Sneasel
-  ADDED FOR MINIMUM: Megahorn -> Sneasel
-  ADDED FOR MINIMUM: Mega Kick -> Sneasel
-  ADDED FOR MINIMUM: Strength -> Sneasel
-  ADDED FOR MINIMUM: Mega Kick -> Teddiursa
-  ADDED FOR MINIMUM: Strength -> Teddiursa
-  ADDED FOR MINIMUM: Mega Kick -> Ursaring
-  ADDED FOR MINIMUM: Strength -> Ursaring
-  ADDED FOR MINIMUM: Extreme Speed -> Ursaring
-  ADDED FOR MINIMUM: Hyper Voice -> Slugma
-  ADDED FOR MINIMUM: Hydro Pump -> Slugma
-  ADDED FOR MINIMUM: Swift -> Slugma
-  ADDED FOR MINIMUM: Shock Wave -> Slugma
-  ADDED FOR MINIMUM: Rock Throw -> Magcargo
-  ADDED FOR MINIMUM: Hyper Voice -> Magcargo
-  ADDED FOR MINIMUM: Hydro Pump -> Magcargo
-  ADDED FOR MINIMUM: Swift -> Magcargo
-  ADDED FOR MINIMUM: Megahorn -> Swinub
-  ADDED FOR MINIMUM: Mega Kick -> Swinub
-  ADDED FOR MINIMUM: Strength -> Swinub
-  ADDED FOR MINIMUM: Extreme Speed -> Swinub
-  ADDED FOR MINIMUM: Megahorn -> Piloswine
-  ADDED FOR MINIMUM: Mega Kick -> Piloswine
-  ADDED FOR MINIMUM: Strength -> Piloswine
-  ADDED FOR MINIMUM: Water Gun -> Corsola
-  ADDED FOR MINIMUM: Rock Throw -> Corsola
-  ADDED FOR MINIMUM: Water Gun -> Remoraid
-  ADDED FOR MINIMUM: Megahorn -> Remoraid
-  ADDED FOR MINIMUM: Water Gun -> Octillery
-  ADDED FOR MINIMUM: Megahorn -> Octillery
-  ADDED FOR MINIMUM: Mega Kick -> Octillery
-  ADDED FOR MINIMUM: Drill Peck -> Deliberd
-  ADDED FOR MINIMUM: Wing Attack -> Deliberd
-  ADDED FOR MINIMUM: Aerial Ace -> Deliberd
-  ADDED FOR MINIMUM: Water Gun -> Mantine
-  ADDED FOR MINIMUM: Drill Peck -> Mantine
-  ADDED FOR MINIMUM: Wing Attack -> Mantine
-  ADDED FOR MINIMUM: Drill Peck -> Skarmory
-  ADDED FOR MINIMUM: Wing Attack -> Skarmory
-  ADDED FOR MINIMUM: Aerial Ace -> Skarmory
-  ADDED FOR MINIMUM: Peck -> Skarmory
-  ADDED FOR MINIMUM: Feint Attack -> Houndour
-  ADDED FOR MINIMUM: Hyper Voice -> Houndour
-  ADDED FOR MINIMUM: Hydro Pump -> Houndour
-  ADDED FOR MINIMUM: Swift -> Houndour
-  ADDED FOR MINIMUM: Feint Attack -> Houndoom
-  ADDED FOR MINIMUM: Hyper Voice -> Houndoom
-  ADDED FOR MINIMUM: Swift -> Houndoom
-  ADDED FOR MINIMUM: Hydro Pump -> Kingdra
-  ADDED FOR MINIMUM: Water Gun -> Kingdra
-  ADDED FOR MINIMUM: Megahorn -> Kingdra
-  ADDED FOR MINIMUM: Megahorn -> Phanpy
-  ADDED FOR MINIMUM: Mega Kick -> Phanpy
-  ADDED FOR MINIMUM: Strength -> Phanpy
-  ADDED FOR MINIMUM: Extreme Speed -> Phanpy
-  ADDED FOR MINIMUM: Megahorn -> Donphan
-  ADDED FOR MINIMUM: Mega Kick -> Donphan
-  ADDED FOR MINIMUM: Strength -> Donphan
-  ADDED FOR MINIMUM: Extreme Speed -> Donphan
-  ADDED FOR MINIMUM: Mega Kick -> Porygon2
-  ADDED FOR MINIMUM: Strength -> Porygon2
-  ADDED FOR MINIMUM: Mega Kick -> Stantler
-  ADDED FOR MINIMUM: Strength -> Stantler
-  ADDED FOR MINIMUM: Extreme Speed -> Stantler
-  ADDED FOR MINIMUM: Mega Kick -> Smeargle
-  ADDED FOR MINIMUM: Strength -> Smeargle
-  ADDED FOR MINIMUM: Vital Throw -> Tyrogue
-  ADDED FOR MINIMUM: Mach Punch -> Tyrogue
-  ADDED FOR MINIMUM: Megahorn -> Tyrogue
-  ADDED FOR MINIMUM: Mega Kick -> Tyrogue
-  ADDED FOR MINIMUM: Vital Throw -> Hitmontop
-  ADDED FOR MINIMUM: Mach Punch -> Hitmontop
-  ADDED FOR MINIMUM: Megahorn -> Hitmontop
-  ADDED FOR MINIMUM: Mega Kick -> Hitmontop
-  ADDED FOR MINIMUM: Hyper Voice -> Smoochum
-  ADDED FOR MINIMUM: Hydro Pump -> Smoochum
-  ADDED FOR MINIMUM: Swift -> Smoochum
-  ADDED FOR MINIMUM: Shock Wave -> Elekid
-  ADDED FOR MINIMUM: Hyper Voice -> Elekid
-  ADDED FOR MINIMUM: Hydro Pump -> Elekid
-  ADDED FOR MINIMUM: Swift -> Elekid
-  ADDED FOR MINIMUM: Megahorn -> Magby
-  ADDED FOR MINIMUM: Mega Kick -> Magby
-  ADDED FOR MINIMUM: Strength -> Magby
-  ADDED FOR MINIMUM: Extreme Speed -> Magby
-  ADDED FOR MINIMUM: Mega Kick -> Miltank
-  ADDED FOR MINIMUM: Strength -> Miltank
-  ADDED FOR MINIMUM: Extreme Speed -> Miltank
-  ADDED FOR MINIMUM: Swift -> Blissey
-  ADDED FOR MINIMUM: Mega Kick -> Blissey
-  ADDED FOR MINIMUM: Strength -> Blissey
-  ADDED FOR MINIMUM: Shock Wave -> Raikou
-  ADDED FOR MINIMUM: Hyper Voice -> Raikou
-  ADDED FOR MINIMUM: Hydro Pump -> Raikou
-  ADDED FOR MINIMUM: Swift -> Raikou
-  ADDED FOR MINIMUM: Megahorn -> Entei
-  ADDED FOR MINIMUM: Mega Kick -> Entei
-  ADDED FOR MINIMUM: Strength -> Entei
-  ADDED FOR MINIMUM: Extreme Speed -> Entei
-  ADDED FOR MINIMUM: Water Gun -> Suicune
-  ADDED FOR MINIMUM: Hyper Voice -> Suicune
-  ADDED FOR MINIMUM: Swift -> Suicune
-  ADDED FOR MINIMUM: Rock Throw -> Larvitar
-  ADDED FOR MINIMUM: Megahorn -> Larvitar
-  ADDED FOR MINIMUM: Mega Kick -> Larvitar
-  ADDED FOR MINIMUM: Strength -> Larvitar
-  ADDED FOR MINIMUM: Rock Throw -> Pupitar
-  ADDED FOR MINIMUM: Megahorn -> Pupitar
-  ADDED FOR MINIMUM: Mega Kick -> Pupitar
-  ADDED FOR MINIMUM: Strength -> Pupitar
-  ADDED FOR MINIMUM: Megahorn -> Tyranitar
-  ADDED FOR MINIMUM: Mega Kick -> Tyranitar
-  ADDED FOR MINIMUM: Drill Peck -> Lugia
-  ADDED FOR MINIMUM: Wing Attack -> Lugia
-  ADDED FOR MINIMUM: Aerial Ace -> Lugia
-  ADDED FOR MINIMUM: Peck -> Lugia
-  ADDED FOR MINIMUM: Drill Peck -> Ho-Oh
-  ADDED FOR MINIMUM: Wing Attack -> Ho-Oh
-  ADDED FOR MINIMUM: Aerial Ace -> Ho-Oh
-  ADDED FOR MINIMUM: Peck -> Ho-Oh
-  ADDED FOR MINIMUM: Magical Leaf -> Celebi
-  ADDED FOR MINIMUM: Vine Whip -> Celebi
-  ADDED FOR MINIMUM: Megahorn -> Celebi
-  ADDED FOR MINIMUM: Mega Kick -> Celebi
-  ADDED FOR MINIMUM: Magical Leaf -> Treecko
-  ADDED FOR MINIMUM: Vine Whip -> Treecko
-  ADDED FOR MINIMUM: Hyper Voice -> Treecko
-  ADDED FOR MINIMUM: Hydro Pump -> Treecko
-  ADDED FOR MINIMUM: Magical Leaf -> Grovyle
-  ADDED FOR MINIMUM: Vine Whip -> Grovyle
-  ADDED FOR MINIMUM: Hyper Voice -> Grovyle
-  ADDED FOR MINIMUM: Hydro Pump -> Grovyle
-  ADDED FOR MINIMUM: Magical Leaf -> Sceptile
-  ADDED FOR MINIMUM: Vine Whip -> Sceptile
-  ADDED FOR MINIMUM: Hyper Voice -> Sceptile
-  ADDED FOR MINIMUM: Hydro Pump -> Sceptile
-  ADDED FOR MINIMUM: Hyper Voice -> Torchic
-  ADDED FOR MINIMUM: Hydro Pump -> Torchic
-  ADDED FOR MINIMUM: Swift -> Torchic
-  ADDED FOR MINIMUM: Shock Wave -> Torchic
-  ADDED FOR MINIMUM: Vital Throw -> Combusken
-  ADDED FOR MINIMUM: Mach Punch -> Combusken
-  ADDED FOR MINIMUM: Megahorn -> Combusken
-  ADDED FOR MINIMUM: Mega Kick -> Combusken
-  ADDED FOR MINIMUM: Vital Throw -> Blaziken
-  ADDED FOR MINIMUM: Mach Punch -> Blaziken
-  ADDED FOR MINIMUM: Megahorn -> Blaziken
-  ADDED FOR MINIMUM: Mega Kick -> Blaziken
-  ADDED FOR MINIMUM: Water Gun -> Mudkip
-  ADDED FOR MINIMUM: Megahorn -> Mudkip
-  ADDED FOR MINIMUM: Mega Kick -> Mudkip
-  ADDED FOR MINIMUM: Water Gun -> Marshtomp
-  ADDED FOR MINIMUM: Megahorn -> Marshtomp
-  ADDED FOR MINIMUM: Mega Kick -> Marshtomp
-  ADDED FOR MINIMUM: Water Gun -> Swampert
-  ADDED FOR MINIMUM: Megahorn -> Swampert
-  ADDED FOR MINIMUM: Feint Attack -> Poochyena
-  ADDED FOR MINIMUM: Megahorn -> Poochyena
-  ADDED FOR MINIMUM: Mega Kick -> Poochyena
-  ADDED FOR MINIMUM: Strength -> Poochyena
-  ADDED FOR MINIMUM: Feint Attack -> Mightyena
-  ADDED FOR MINIMUM: Megahorn -> Mightyena
-  ADDED FOR MINIMUM: Mega Kick -> Mightyena
-  ADDED FOR MINIMUM: Strength -> Mightyena
-  ADDED FOR MINIMUM: Mega Kick -> Zigzagoon
-  ADDED FOR MINIMUM: Strength -> Zigzagoon
-  ADDED FOR MINIMUM: Mega Kick -> Linoone
-  ADDED FOR MINIMUM: Strength -> Linoone
-  ADDED FOR MINIMUM: Extreme Speed -> Linoone
-  ADDED FOR MINIMUM: Megahorn -> Wurmple
-  ADDED FOR MINIMUM: Mega Kick -> Wurmple
-  ADDED FOR MINIMUM: Strength -> Wurmple
-  ADDED FOR MINIMUM: Megahorn -> Silcoon
-  ADDED FOR MINIMUM: Mega Kick -> Silcoon
-  ADDED FOR MINIMUM: Strength -> Silcoon
-  ADDED FOR MINIMUM: Extreme Speed -> Silcoon
-  ADDED FOR MINIMUM: Megahorn -> Beautifly
-  ADDED FOR MINIMUM: Drill Peck -> Beautifly
-  ADDED FOR MINIMUM: Wing Attack -> Beautifly
-  ADDED FOR MINIMUM: Aerial Ace -> Beautifly
-  ADDED FOR MINIMUM: Megahorn -> Cascoon
-  ADDED FOR MINIMUM: Mega Kick -> Cascoon
-  ADDED FOR MINIMUM: Strength -> Cascoon
-  ADDED FOR MINIMUM: Extreme Speed -> Cascoon
-  ADDED FOR MINIMUM: Megahorn -> Dustox
-  ADDED FOR MINIMUM: Mega Kick -> Dustox
-  ADDED FOR MINIMUM: Hyper Voice -> Dustox
-  ADDED FOR MINIMUM: Hydro Pump -> Lotad
-  ADDED FOR MINIMUM: Magical Leaf -> Lotad
-  ADDED FOR MINIMUM: Water Gun -> Lotad
-  ADDED FOR MINIMUM: Vine Whip -> Lotad
-  ADDED FOR MINIMUM: Magical Leaf -> Lombre
-  ADDED FOR MINIMUM: Water Gun -> Lombre
-  ADDED FOR MINIMUM: Vine Whip -> Lombre
-  ADDED FOR MINIMUM: Magical Leaf -> Ludicolo
-  ADDED FOR MINIMUM: Water Gun -> Ludicolo
-  ADDED FOR MINIMUM: Vine Whip -> Ludicolo
-  ADDED FOR MINIMUM: Vine Whip -> Seedot
-  ADDED FOR MINIMUM: Magical Leaf -> Seedot
-  ADDED FOR MINIMUM: Megahorn -> Seedot
-  ADDED FOR MINIMUM: Mega Kick -> Seedot
-  ADDED FOR MINIMUM: Feint Attack -> Nuzleaf
-  ADDED FOR MINIMUM: Vine Whip -> Nuzleaf
-  ADDED FOR MINIMUM: Magical Leaf -> Nuzleaf
-  ADDED FOR MINIMUM: Megahorn -> Nuzleaf
-  ADDED FOR MINIMUM: Feint Attack -> Shiftry
-  ADDED FOR MINIMUM: Vine Whip -> Shiftry
-  ADDED FOR MINIMUM: Magical Leaf -> Shiftry
-  ADDED FOR MINIMUM: Megahorn -> Shiftry
-  ADDED FOR MINIMUM: Mega Kick -> Taillow
-  ADDED FOR MINIMUM: Strength -> Taillow
-  ADDED FOR MINIMUM: Mega Kick -> Swellow
-  ADDED FOR MINIMUM: Strength -> Swellow
-  ADDED FOR MINIMUM: Extreme Speed -> Swellow
-  ADDED FOR MINIMUM: Water Gun -> Wingull
-  ADDED FOR MINIMUM: Drill Peck -> Wingull
-  ADDED FOR MINIMUM: Hydro Pump -> Pelipper
-  ADDED FOR MINIMUM: Water Gun -> Pelipper
-  ADDED FOR MINIMUM: Drill Peck -> Pelipper
-  ADDED FOR MINIMUM: Wing Attack -> Pelipper
-  ADDED FOR MINIMUM: Hyper Voice -> Ralts
-  ADDED FOR MINIMUM: Hydro Pump -> Ralts
-  ADDED FOR MINIMUM: Swift -> Ralts
-  ADDED FOR MINIMUM: Shock Wave -> Ralts
-  ADDED FOR MINIMUM: Hyper Voice -> Kirlia
-  ADDED FOR MINIMUM: Hydro Pump -> Kirlia
-  ADDED FOR MINIMUM: Swift -> Kirlia
-  ADDED FOR MINIMUM: Shock Wave -> Kirlia
-  ADDED FOR MINIMUM: Hyper Voice -> Gardevoir
-  ADDED FOR MINIMUM: Hydro Pump -> Gardevoir
-  ADDED FOR MINIMUM: Swift -> Gardevoir
-  ADDED FOR MINIMUM: Shock Wave -> Gardevoir
-  ADDED FOR MINIMUM: Water Gun -> Surskit
-  ADDED FOR MINIMUM: Megahorn -> Surskit
-  ADDED FOR MINIMUM: Hyper Voice -> Surskit
-  ADDED FOR MINIMUM: Water Gun -> Masquerain
-  ADDED FOR MINIMUM: Megahorn -> Masquerain
-  ADDED FOR MINIMUM: Hyper Voice -> Masquerain
-  ADDED FOR MINIMUM: Magical Leaf -> Shroomish
-  ADDED FOR MINIMUM: Vine Whip -> Shroomish
-  ADDED FOR MINIMUM: Megahorn -> Shroomish
-  ADDED FOR MINIMUM: Vital Throw -> Breloom
-  ADDED FOR MINIMUM: Magical Leaf -> Breloom
-  ADDED FOR MINIMUM: Mega Kick -> Slakoth
-  ADDED FOR MINIMUM: Strength -> Slakoth
-  ADDED FOR MINIMUM: Extreme Speed -> Slakoth
-  ADDED FOR MINIMUM: Mega Kick -> Vigoroth
-  ADDED FOR MINIMUM: Strength -> Vigoroth
-  ADDED FOR MINIMUM: Extreme Speed -> Vigoroth
-  ADDED FOR MINIMUM: Megahorn -> Nincada
-  ADDED FOR MINIMUM: Mega Kick -> Nincada
-  ADDED FOR MINIMUM: Strength -> Nincada
-  ADDED FOR MINIMUM: Megahorn -> Ninjask
-  ADDED FOR MINIMUM: Drill Peck -> Ninjask
-  ADDED FOR MINIMUM: Megahorn -> Shedinja
-  ADDED FOR MINIMUM: Shadow Punch -> Shedinja
-  ADDED FOR MINIMUM: Mega Kick -> Shedinja
-  ADDED FOR MINIMUM: Strength -> Shedinja
-  ADDED FOR MINIMUM: Mega Kick -> Whismur
-  ADDED FOR MINIMUM: Strength -> Whismur
-  ADDED FOR MINIMUM: Extreme Speed -> Whismur
-  ADDED FOR MINIMUM: Mega Kick -> Loudred
-  ADDED FOR MINIMUM: Strength -> Loudred
-  ADDED FOR MINIMUM: Extreme Speed -> Loudred
-  ADDED FOR MINIMUM: Mega Kick -> Exploud
-  ADDED FOR MINIMUM: Strength -> Exploud
-  ADDED FOR MINIMUM: Vital Throw -> Makuhita
-  ADDED FOR MINIMUM: Mach Punch -> Makuhita
-  ADDED FOR MINIMUM: Megahorn -> Makuhita
-  ADDED FOR MINIMUM: Mega Kick -> Makuhita
-  ADDED FOR MINIMUM: Vital Throw -> Hariyama
-  ADDED FOR MINIMUM: Mach Punch -> Hariyama
-  ADDED FOR MINIMUM: Megahorn -> Hariyama
-  ADDED FOR MINIMUM: Mega Kick -> Hariyama
-  ADDED FOR MINIMUM: Mega Kick -> Azurill
-  ADDED FOR MINIMUM: Hyper Voice -> Azurill
-  ADDED FOR MINIMUM: Strength -> Azurill
-  ADDED FOR MINIMUM: Extreme Speed -> Azurill
-  ADDED FOR MINIMUM: Rock Throw -> Nosepass
-  ADDED FOR MINIMUM: Megahorn -> Nosepass
-  ADDED FOR MINIMUM: Mega Kick -> Nosepass
-  ADDED FOR MINIMUM: Mega Kick -> Skitty
-  ADDED FOR MINIMUM: Strength -> Skitty
-  ADDED FOR MINIMUM: Extreme Speed -> Skitty
-  ADDED FOR MINIMUM: Mega Kick -> Delcatty
-  ADDED FOR MINIMUM: Strength -> Delcatty
-  ADDED FOR MINIMUM: Extreme Speed -> Delcatty
-  ADDED FOR MINIMUM: Shadow Punch -> Sableye
-  ADDED FOR MINIMUM: Feint Attack -> Sableye
-  ADDED FOR MINIMUM: Megahorn -> Sableye
-  ADDED FOR MINIMUM: Megahorn -> Mawile
-  ADDED FOR MINIMUM: Mega Kick -> Mawile
-  ADDED FOR MINIMUM: Strength -> Mawile
-  ADDED FOR MINIMUM: Extreme Speed -> Mawile
-  ADDED FOR MINIMUM: Rock Throw -> Aron
-  ADDED FOR MINIMUM: Megahorn -> Aron
-  ADDED FOR MINIMUM: Mega Kick -> Aron
-  ADDED FOR MINIMUM: Strength -> Aron
-  ADDED FOR MINIMUM: Rock Throw -> Lairon
-  ADDED FOR MINIMUM: Megahorn -> Lairon
-  ADDED FOR MINIMUM: Rock Throw -> Aggron
-  ADDED FOR MINIMUM: Megahorn -> Aggron
-  ADDED FOR MINIMUM: Mega Kick -> Aggron
-  ADDED FOR MINIMUM: Strength -> Aggron
-  ADDED FOR MINIMUM: Vital Throw -> Meditite
-  ADDED FOR MINIMUM: Mach Punch -> Meditite
-  ADDED FOR MINIMUM: Megahorn -> Meditite
-  ADDED FOR MINIMUM: Mega Kick -> Meditite
-  ADDED FOR MINIMUM: Vital Throw -> Medicham
-  ADDED FOR MINIMUM: Mach Punch -> Medicham
-  ADDED FOR MINIMUM: Megahorn -> Medicham
-  ADDED FOR MINIMUM: Mega Kick -> Medicham
-  ADDED FOR MINIMUM: Shock Wave -> Electrike
-  ADDED FOR MINIMUM: Hyper Voice -> Electrike
-  ADDED FOR MINIMUM: Hydro Pump -> Electrike
-  ADDED FOR MINIMUM: Shock Wave -> Manectric
-  ADDED FOR MINIMUM: Hyper Voice -> Manectric
-  ADDED FOR MINIMUM: Hydro Pump -> Manectric
-  ADDED FOR MINIMUM: Shock Wave -> Plusle
-  ADDED FOR MINIMUM: Hyper Voice -> Plusle
-  ADDED FOR MINIMUM: Hydro Pump -> Plusle
-  ADDED FOR MINIMUM: Shock Wave -> Minun
-  ADDED FOR MINIMUM: Hyper Voice -> Minun
-  ADDED FOR MINIMUM: Hydro Pump -> Minun
-  ADDED FOR MINIMUM: Swift -> Minun
-  ADDED FOR MINIMUM: Megahorn -> Volbeat
-  ADDED FOR MINIMUM: Mega Kick -> Volbeat
-  ADDED FOR MINIMUM: Strength -> Volbeat
-  ADDED FOR MINIMUM: Extreme Speed -> Volbeat
-  ADDED FOR MINIMUM: Megahorn -> Illumise
-  ADDED FOR MINIMUM: Hyper Voice -> Illumise
-  ADDED FOR MINIMUM: Hydro Pump -> Illumise
-  ADDED FOR MINIMUM: Magical Leaf -> Roselia
-  ADDED FOR MINIMUM: Vine Whip -> Roselia
-  ADDED FOR MINIMUM: Hyper Voice -> Roselia
-  ADDED FOR MINIMUM: Hydro Pump -> Roselia
-  ADDED FOR MINIMUM: Megahorn -> Gulpin
-  ADDED FOR MINIMUM: Mega Kick -> Gulpin
-  ADDED FOR MINIMUM: Hyper Voice -> Gulpin
-  ADDED FOR MINIMUM: Hydro Pump -> Gulpin
-  ADDED FOR MINIMUM: Megahorn -> Swalot
-  ADDED FOR MINIMUM: Mega Kick -> Swalot
-  ADDED FOR MINIMUM: Hyper Voice -> Swalot
-  ADDED FOR MINIMUM: Hydro Pump -> Swalot
-  ADDED FOR MINIMUM: Feint Attack -> Carvanha
-  ADDED FOR MINIMUM: Water Gun -> Carvanha
-  ADDED FOR MINIMUM: Megahorn -> Carvanha
-  ADDED FOR MINIMUM: Feint Attack -> Sharpedo
-  ADDED FOR MINIMUM: Hydro Pump -> Sharpedo
-  ADDED FOR MINIMUM: Water Gun -> Sharpedo
-  ADDED FOR MINIMUM: Megahorn -> Sharpedo
-  ADDED FOR MINIMUM: Water Gun -> Wailmer
-  ADDED FOR MINIMUM: Megahorn -> Wailmer
-  ADDED FOR MINIMUM: Mega Kick -> Wailmer
-  ADDED FOR MINIMUM: Water Gun -> Wailord
-  ADDED FOR MINIMUM: Megahorn -> Wailord
-  ADDED FOR MINIMUM: Mega Kick -> Wailord
-  ADDED FOR MINIMUM: Hyper Voice -> Numel
-  ADDED FOR MINIMUM: Hydro Pump -> Numel
-  ADDED FOR MINIMUM: Swift -> Numel
-  ADDED FOR MINIMUM: Shock Wave -> Numel
-  ADDED FOR MINIMUM: Hyper Voice -> Camerupt
-  ADDED FOR MINIMUM: Hydro Pump -> Camerupt
-  ADDED FOR MINIMUM: Swift -> Camerupt
-  ADDED FOR MINIMUM: Megahorn -> Torkoal
-  ADDED FOR MINIMUM: Mega Kick -> Torkoal
-  ADDED FOR MINIMUM: Hyper Voice -> Torkoal
-  ADDED FOR MINIMUM: Hydro Pump -> Torkoal
-  ADDED FOR MINIMUM: Hydro Pump -> Spoink
-  ADDED FOR MINIMUM: Swift -> Spoink
-  ADDED FOR MINIMUM: Shock Wave -> Spoink
-  ADDED FOR MINIMUM: Hydro Pump -> Grumpig
-  ADDED FOR MINIMUM: Swift -> Grumpig
-  ADDED FOR MINIMUM: Shock Wave -> Grumpig
-  ADDED FOR MINIMUM: Mega Kick -> Spinda
-  ADDED FOR MINIMUM: Strength -> Spinda
-  ADDED FOR MINIMUM: Extreme Speed -> Spinda
-  ADDED FOR MINIMUM: Megahorn -> Trapinch
-  ADDED FOR MINIMUM: Mega Kick -> Trapinch
-  ADDED FOR MINIMUM: Strength -> Trapinch
-  ADDED FOR MINIMUM: Dragon Claw -> Vibrava
-  ADDED FOR MINIMUM: Megahorn -> Vibrava
-  ADDED FOR MINIMUM: Mega Kick -> Vibrava
-  ADDED FOR MINIMUM: Megahorn -> Flygon
-  ADDED FOR MINIMUM: Mega Kick -> Flygon
-  ADDED FOR MINIMUM: Strength -> Flygon
-  ADDED FOR MINIMUM: Magical Leaf -> Cacnea
-  ADDED FOR MINIMUM: Vine Whip -> Cacnea
-  ADDED FOR MINIMUM: Megahorn -> Cacnea
-  ADDED FOR MINIMUM: Mega Kick -> Cacnea
-  ADDED FOR MINIMUM: Magical Leaf -> Cacturne
-  ADDED FOR MINIMUM: Feint Attack -> Cacturne
-  ADDED FOR MINIMUM: Vine Whip -> Cacturne
-  ADDED FOR MINIMUM: Megahorn -> Cacturne
-  ADDED FOR MINIMUM: Mega Kick -> Swablu
-  ADDED FOR MINIMUM: Hyper Voice -> Swablu
-  ADDED FOR MINIMUM: Strength -> Swablu
-  ADDED FOR MINIMUM: Extreme Speed -> Swablu
-  ADDED FOR MINIMUM: Drill Peck -> Altaria
-  ADDED FOR MINIMUM: Dragon Claw -> Altaria
-  ADDED FOR MINIMUM: Wing Attack -> Altaria
-  ADDED FOR MINIMUM: Aerial Ace -> Altaria
-  ADDED FOR MINIMUM: Mega Kick -> Zangoose
-  ADDED FOR MINIMUM: Strength -> Zangoose
-  ADDED FOR MINIMUM: Extreme Speed -> Zangoose
-  ADDED FOR MINIMUM: Megahorn -> Seviper
-  ADDED FOR MINIMUM: Mega Kick -> Seviper
-  ADDED FOR MINIMUM: Hyper Voice -> Seviper
-  ADDED FOR MINIMUM: Hydro Pump -> Seviper
-  ADDED FOR MINIMUM: Rock Throw -> Lunatone
-  ADDED FOR MINIMUM: Hyper Voice -> Lunatone
-  ADDED FOR MINIMUM: Hydro Pump -> Lunatone
-  ADDED FOR MINIMUM: Swift -> Lunatone
-  ADDED FOR MINIMUM: Rock Throw -> Solrock
-  ADDED FOR MINIMUM: Megahorn -> Solrock
-  ADDED FOR MINIMUM: Mega Kick -> Solrock
-  ADDED FOR MINIMUM: Strength -> Solrock
-  ADDED FOR MINIMUM: Water Gun -> Barboach
-  ADDED FOR MINIMUM: Megahorn -> Barboach
-  ADDED FOR MINIMUM: Mega Kick -> Barboach
-  ADDED FOR MINIMUM: Water Gun -> Whiscash
-  ADDED FOR MINIMUM: Megahorn -> Whiscash
-  ADDED FOR MINIMUM: Mega Kick -> Whiscash
-  ADDED FOR MINIMUM: Water Gun -> Corphish
-  ADDED FOR MINIMUM: Megahorn -> Corphish
-  ADDED FOR MINIMUM: Mega Kick -> Corphish
-  ADDED FOR MINIMUM: Feint Attack -> Crawdaunt
-  ADDED FOR MINIMUM: Water Gun -> Crawdaunt
-  ADDED FOR MINIMUM: Megahorn -> Baltoy
-  ADDED FOR MINIMUM: Mega Kick -> Baltoy
-  ADDED FOR MINIMUM: Hyper Voice -> Baltoy
-  ADDED FOR MINIMUM: Hydro Pump -> Baltoy
-  ADDED FOR MINIMUM: Megahorn -> Claydol
-  ADDED FOR MINIMUM: Mega Kick -> Claydol
-  ADDED FOR MINIMUM: Hyper Voice -> Claydol
-  ADDED FOR MINIMUM: Hydro Pump -> Claydol
-  ADDED FOR MINIMUM: Magical Leaf -> Lileep
-  ADDED FOR MINIMUM: Rock Throw -> Lileep
-  ADDED FOR MINIMUM: Vine Whip -> Lileep
-  ADDED FOR MINIMUM: Hyper Voice -> Lileep
-  ADDED FOR MINIMUM: Magical Leaf -> Cradily
-  ADDED FOR MINIMUM: Rock Throw -> Cradily
-  ADDED FOR MINIMUM: Vine Whip -> Cradily
-  ADDED FOR MINIMUM: Megahorn -> Cradily
-  ADDED FOR MINIMUM: Megahorn -> Anorith
-  ADDED FOR MINIMUM: Rock Throw -> Anorith
-  ADDED FOR MINIMUM: Mega Kick -> Anorith
-  ADDED FOR MINIMUM: Strength -> Anorith
-  ADDED FOR MINIMUM: Megahorn -> Armaldo
-  ADDED FOR MINIMUM: Rock Throw -> Armaldo
-  ADDED FOR MINIMUM: Mega Kick -> Armaldo
-  ADDED FOR MINIMUM: Strength -> Armaldo
-  ADDED FOR MINIMUM: Water Gun -> Feebas
-  ADDED FOR MINIMUM: Megahorn -> Feebas
-  ADDED FOR MINIMUM: Mega Kick -> Feebas
-  ADDED FOR MINIMUM: Water Gun -> Milotic
-  ADDED FOR MINIMUM: Hyper Voice -> Milotic
-  ADDED FOR MINIMUM: Mega Kick -> Castform
-  ADDED FOR MINIMUM: Strength -> Castform
-  ADDED FOR MINIMUM: Extreme Speed -> Castform
-  ADDED FOR MINIMUM: Megahorn -> CastformSun
-  ADDED FOR MINIMUM: Mega Kick -> CastformSun
-  ADDED FOR MINIMUM: Hyper Voice -> CastformSun
-  ADDED FOR MINIMUM: Hydro Pump -> CastformSun
-  ADDED FOR MINIMUM: Water Gun -> CastformRain
-  ADDED FOR MINIMUM: Megahorn -> CastformRain
-  ADDED FOR MINIMUM: Megahorn -> CastformH
-  ADDED FOR MINIMUM: Mega Kick -> CastformH
-  ADDED FOR MINIMUM: Hyper Voice -> CastformH
-  ADDED FOR MINIMUM: Hydro Pump -> CastformH
-  ADDED FOR MINIMUM: Mega Kick -> Kecleon
-  ADDED FOR MINIMUM: Strength -> Kecleon
-  ADDED FOR MINIMUM: Megahorn -> Shuppet
-  ADDED FOR MINIMUM: Mega Kick -> Shuppet
-  ADDED FOR MINIMUM: Megahorn -> Banette
-  ADDED FOR MINIMUM: Mega Kick -> Banette
-  ADDED FOR MINIMUM: Strength -> Banette
-  ADDED FOR MINIMUM: Megahorn -> Duskull
-  ADDED FOR MINIMUM: Mega Kick -> Duskull
-  ADDED FOR MINIMUM: Strength -> Duskull
-  ADDED FOR MINIMUM: Megahorn -> Dusclops
-  ADDED FOR MINIMUM: Mega Kick -> Dusclops
-  ADDED FOR MINIMUM: Strength -> Dusclops
-  ADDED FOR MINIMUM: Magical Leaf -> Tropius
-  ADDED FOR MINIMUM: Drill Peck -> Tropius
-  ADDED FOR MINIMUM: Wing Attack -> Tropius
-  ADDED FOR MINIMUM: Hyper Voice -> Chimecho
-  ADDED FOR MINIMUM: Hydro Pump -> Chimecho
-  ADDED FOR MINIMUM: Swift -> Chimecho
-  ADDED FOR MINIMUM: Shock Wave -> Chimecho
-  ADDED FOR MINIMUM: Feint Attack -> Absol
-  ADDED FOR MINIMUM: Megahorn -> Absol
-  ADDED FOR MINIMUM: Mega Kick -> Absol
-  ADDED FOR MINIMUM: Megahorn -> Wynaut
-  ADDED FOR MINIMUM: Mega Kick -> Wynaut
-  ADDED FOR MINIMUM: Hyper Voice -> Wynaut
-  ADDED FOR MINIMUM: Hydro Pump -> Wynaut
-  ADDED FOR MINIMUM: Megahorn -> Snorunt
-  ADDED FOR MINIMUM: Mega Kick -> Snorunt
-  ADDED FOR MINIMUM: Hyper Voice -> Snorunt
-  ADDED FOR MINIMUM: Megahorn -> Glalie
-  ADDED FOR MINIMUM: Mega Kick -> Glalie
-  ADDED FOR MINIMUM: Hyper Voice -> Glalie
-  ADDED FOR MINIMUM: Water Gun -> Spheal
-  ADDED FOR MINIMUM: Hyper Voice -> Spheal
-  ADDED FOR MINIMUM: Swift -> Spheal
-  ADDED FOR MINIMUM: Water Gun -> Sealeo
-  ADDED FOR MINIMUM: Hyper Voice -> Sealeo
-  ADDED FOR MINIMUM: Swift -> Sealeo
-  ADDED FOR MINIMUM: Water Gun -> Walrein
-  ADDED FOR MINIMUM: Hyper Voice -> Walrein
-  ADDED FOR MINIMUM: Water Gun -> Clamperl
-  ADDED FOR MINIMUM: Hyper Voice -> Clamperl
-  ADDED FOR MINIMUM: Swift -> Clamperl
-  ADDED FOR MINIMUM: Water Gun -> Huntail
-  ADDED FOR MINIMUM: Megahorn -> Huntail
-  ADDED FOR MINIMUM: Water Gun -> Gorebyss
-  ADDED FOR MINIMUM: Hyper Voice -> Gorebyss
-  ADDED FOR MINIMUM: Swift -> Gorebyss
-  ADDED FOR MINIMUM: Rock Throw -> Relicanth
-  ADDED FOR MINIMUM: Water Gun -> Relicanth
-  ADDED FOR MINIMUM: Water Gun -> Luvdisc
-  ADDED FOR MINIMUM: Hyper Voice -> Luvdisc
-  ADDED FOR MINIMUM: Swift -> Luvdisc
-  ADDED FOR MINIMUM: Megahorn -> Bagon
-  ADDED FOR MINIMUM: Mega Kick -> Bagon
-  ADDED FOR MINIMUM: Strength -> Bagon
-  ADDED FOR MINIMUM: Megahorn -> Shelgon
-  ADDED FOR MINIMUM: Mega Kick -> Shelgon
-  ADDED FOR MINIMUM: Strength -> Shelgon
-  ADDED FOR MINIMUM: Drill Peck -> Salamence
-  ADDED FOR MINIMUM: Wing Attack -> Salamence
-  ADDED FOR MINIMUM: Aerial Ace -> Salamence
-  ADDED FOR MINIMUM: Megahorn -> Beldum
-  ADDED FOR MINIMUM: Mega Kick -> Beldum
-  ADDED FOR MINIMUM: Strength -> Beldum
-  ADDED FOR MINIMUM: Extreme Speed -> Beldum
-  ADDED FOR MINIMUM: Megahorn -> Metang
-  ADDED FOR MINIMUM: Mega Kick -> Metang
-  ADDED FOR MINIMUM: Strength -> Metang
-  ADDED FOR MINIMUM: Extreme Speed -> Metang
-  ADDED FOR MINIMUM: Megahorn -> Metagross
-  ADDED FOR MINIMUM: Mega Kick -> Metagross
-  ADDED FOR MINIMUM: Strength -> Metagross
-  ADDED FOR MINIMUM: Extreme Speed -> Metagross
-  ADDED FOR MINIMUM: Rock Throw -> Regirock
-  ADDED FOR MINIMUM: Megahorn -> Regirock
-  ADDED FOR MINIMUM: Mega Kick -> Regirock
-  ADDED FOR MINIMUM: Strength -> Regirock
-  ADDED FOR MINIMUM: Hydro Pump -> Regice
-  ADDED FOR MINIMUM: Swift -> Regice
-  ADDED FOR MINIMUM: Shock Wave -> Regice
-  ADDED FOR MINIMUM: Megahorn -> Registeel
-  ADDED FOR MINIMUM: Mega Kick -> Registeel
-  ADDED FOR MINIMUM: Hyper Voice -> Registeel
-  ADDED FOR MINIMUM: Hydro Pump -> Registeel
-  ADDED FOR MINIMUM: Hyper Voice -> Latias
-  ADDED FOR MINIMUM: Hydro Pump -> Latias
-  ADDED FOR MINIMUM: Swift -> Latias
-  ADDED FOR MINIMUM: Dragon Claw -> Latios
-  ADDED FOR MINIMUM: Hyper Voice -> Latios
-  ADDED FOR MINIMUM: Hydro Pump -> Latios
-  ADDED FOR MINIMUM: Swift -> Latios
-  ADDED FOR MINIMUM: Hyper Voice -> Kyogre
-  ADDED FOR MINIMUM: Swift -> Kyogre
-  ADDED FOR MINIMUM: Megahorn -> Groudon
-  ADDED FOR MINIMUM: Mega Kick -> Groudon
-  ADDED FOR MINIMUM: Strength -> Groudon
-  ADDED FOR MINIMUM: Megahorn -> Jirachi
-  ADDED FOR MINIMUM: Mega Kick -> Jirachi
-  ADDED FOR MINIMUM: Hyper Voice -> Jirachi
-  ADDED FOR MINIMUM: Hydro Pump -> Jirachi
-  ADDED FOR MINIMUM: Megahorn -> Deoxys
-  ADDED FOR MINIMUM: Mega Kick -> Deoxys
-  ADDED FOR MINIMUM: Hyper Voice -> Deoxys
-  ADDED FOR MINIMUM: Hydro Pump -> Deoxys
-  ADDED FOR MINIMUM: Megahorn -> DeoxysAtk
-  ADDED FOR MINIMUM: Mega Kick -> DeoxysAtk
-  ADDED FOR MINIMUM: Hyper Voice -> DeoxysAtk
-  ADDED FOR MINIMUM: Hydro Pump -> DeoxysAtk
-  ADDED FOR MINIMUM: Megahorn -> DeoxysDef
-  ADDED FOR MINIMUM: Mega Kick -> DeoxysDef
-  ADDED FOR MINIMUM: Hyper Voice -> DeoxysDef
-  ADDED FOR MINIMUM: Megahorn -> DeoxysSpd
-  ADDED FOR MINIMUM: Mega Kick -> DeoxysSpd
-  ADDED FOR MINIMUM: Hydro Pump -> DeoxysSpd
+  COVERAGE: Pound -> Dodrio
+  COVERAGE: Mega Punch -> Pidgeot
+  COVERAGE: Scratch -> Wigglytuff
+  COVERAGE: Vise Grip -> Swablu
+  COVERAGE: Swords Dance -> Azurill
+  COVERAGE: Cut -> Slaking
+  COVERAGE: Wing Attack -> Rayquaza
+  COVERAGE: Slam -> Ursaring
+  COVERAGE: Vine Whip -> Breloom
+  COVERAGE: Mega Kick -> Zangoose
+  COVERAGE: Horn Attack -> Dodrio
+  COVERAGE: Tackle -> Snorlax
+  COVERAGE: Water Gun -> Slowbro
+  COVERAGE: Peck -> Ho-Oh
+  COVERAGE: Drill Peck -> Scyther
+  COVERAGE: Strength -> Tauros
+  COVERAGE: Growth -> Porygon2
+  COVERAGE: Rock Throw -> Tyranitar
+  COVERAGE: Meditate -> DeoxysAtk
+  COVERAGE: Agility -> Deoxys
+  COVERAGE: Quick Attack -> Kangaskhan
+  COVERAGE: Harden -> Miltank
+  COVERAGE: Withdraw -> Omanyte
+  COVERAGE: Barrier -> Lugia
+  COVERAGE: Egg Bomb -> Stantler
+  COVERAGE: Swift -> Girafarig
+  COVERAGE: Amnesia -> Claydol
+  COVERAGE: Acid Armor -> Weezing
+  COVERAGE: Sharpen -> Fearow
+  COVERAGE: Mach Punch -> Heracross
+  COVERAGE: Feint Attack -> Sharpedo
+  COVERAGE: Megahorn -> Scizor
+  COVERAGE: Vital Throw -> Hitmonlee
+  COVERAGE: Extreme Speed -> Farfetchd
+  COVERAGE: Tail Glow -> Beautifly
+  COVERAGE: Cosmic Power -> Metagross
+  COVERAGE: Aerial Ace -> Moltres
+  COVERAGE: Iron Defense -> Steelix
+  COVERAGE: Howl -> Doduo
+  COVERAGE: Bulk Up -> Blaziken
+  COVERAGE: Magical Leaf -> Exeggutor
+  COVERAGE: Calm Mind -> Mewtwo
+  COVERAGE: Dragon Dance -> Latios
+  COVERAGE: Shock Wave -> Ampharos
+  MINIMUM: Magical Leaf -> Bulbasaur
+  MINIMUM: Vine Whip -> Bulbasaur
+  MINIMUM: Acid Armor -> Bulbasaur
+  MINIMUM: Hyper Voice -> Bulbasaur
+  MINIMUM: Magical Leaf -> Ivysaur
+  MINIMUM: Vine Whip -> Ivysaur
+  MINIMUM: Acid Armor -> Ivysaur
+  MINIMUM: Magical Leaf -> Venusaur
+  MINIMUM: Vine Whip -> Venusaur
+  MINIMUM: Acid Armor -> Venusaur
+  MINIMUM: Hyper Voice -> Charmander
+  MINIMUM: Hydro Pump -> Charmander
+  MINIMUM: Swift -> Charmander
+  MINIMUM: Shock Wave -> Charmander
+  MINIMUM: Hyper Voice -> Charmeleon
+  MINIMUM: Swift -> Charmeleon
+  MINIMUM: Shock Wave -> Charmeleon
+  MINIMUM: Drill Peck -> Charizard
+  MINIMUM: Wing Attack -> Charizard
+  MINIMUM: Aerial Ace -> Charizard
+  MINIMUM: Peck -> Charizard
+  MINIMUM: Water Gun -> Squirtle
+  MINIMUM: Withdraw -> Squirtle
+  MINIMUM: Hyper Voice -> Squirtle
+  MINIMUM: Water Gun -> Wartortle
+  MINIMUM: Withdraw -> Wartortle
+  MINIMUM: Hyper Voice -> Wartortle
+  MINIMUM: Water Gun -> Blastoise
+  MINIMUM: Withdraw -> Blastoise
+  MINIMUM: Megahorn -> Caterpie
+  MINIMUM: Tail Glow -> Caterpie
+  MINIMUM: Mega Kick -> Caterpie
+  MINIMUM: Megahorn -> Metapod
+  MINIMUM: Tail Glow -> Metapod
+  MINIMUM: Hyper Voice -> Metapod
+  MINIMUM: Hydro Pump -> Metapod
+  MINIMUM: Megahorn -> Butterfree
+  MINIMUM: Drill Peck -> Butterfree
+  MINIMUM: Wing Attack -> Butterfree
+  MINIMUM: Aerial Ace -> Butterfree
+  MINIMUM: Megahorn -> Weedle
+  MINIMUM: Acid Armor -> Weedle
+  MINIMUM: Tail Glow -> Weedle
+  MINIMUM: Mega Kick -> Weedle
+  MINIMUM: Megahorn -> Kakuna
+  MINIMUM: Acid Armor -> Kakuna
+  MINIMUM: Tail Glow -> Kakuna
+  MINIMUM: Mega Kick -> Kakuna
+  MINIMUM: Megahorn -> Beedrill
+  MINIMUM: Tail Glow -> Beedrill
+  MINIMUM: Acid Armor -> Beedrill
+  MINIMUM: Mega Kick -> Pidgey
+  MINIMUM: Strength -> Pidgey
+  MINIMUM: Extreme Speed -> Pidgey
+  MINIMUM: Mega Kick -> Pidgeotto
+  MINIMUM: Strength -> Pidgeotto
+  MINIMUM: Extreme Speed -> Pidgeotto
+  MINIMUM: Mega Kick -> Pidgeot
+  MINIMUM: Strength -> Pidgeot
+  MINIMUM: Extreme Speed -> Pidgeot
+  MINIMUM: Mega Kick -> Rattata
+  MINIMUM: Strength -> Rattata
+  MINIMUM: Extreme Speed -> Rattata
+  MINIMUM: Mega Kick -> Raticate
+  MINIMUM: Strength -> Raticate
+  MINIMUM: Extreme Speed -> Raticate
+  MINIMUM: Mega Kick -> Spearow
+  MINIMUM: Strength -> Spearow
+  MINIMUM: Extreme Speed -> Spearow
+  MINIMUM: Mega Kick -> Fearow
+  MINIMUM: Strength -> Fearow
+  MINIMUM: Acid Armor -> Ekans
+  MINIMUM: Megahorn -> Ekans
+  MINIMUM: Mega Kick -> Ekans
+  MINIMUM: Strength -> Ekans
+  MINIMUM: Acid Armor -> Arbok
+  MINIMUM: Megahorn -> Arbok
+  MINIMUM: Mega Kick -> Arbok
+  MINIMUM: Strength -> Arbok
+  MINIMUM: Shock Wave -> Pikachu
+  MINIMUM: Megahorn -> Pikachu
+  MINIMUM: Mega Kick -> Pikachu
+  MINIMUM: Strength -> Pikachu
+  MINIMUM: Shock Wave -> Raichu
+  MINIMUM: Megahorn -> Raichu
+  MINIMUM: Mega Kick -> Raichu
+  MINIMUM: Hyper Voice -> Raichu
+  MINIMUM: Megahorn -> Sandshrew
+  MINIMUM: Mega Kick -> Sandshrew
+  MINIMUM: Strength -> Sandshrew
+  MINIMUM: Extreme Speed -> Sandshrew
+  MINIMUM: Megahorn -> Sandslash
+  MINIMUM: Mega Kick -> Sandslash
+  MINIMUM: Strength -> Sandslash
+  MINIMUM: Extreme Speed -> Sandslash
+  MINIMUM: Acid Armor -> NidoranF
+  MINIMUM: Megahorn -> NidoranF
+  MINIMUM: Mega Kick -> NidoranF
+  MINIMUM: Acid Armor -> Nidorina
+  MINIMUM: Megahorn -> Nidorina
+  MINIMUM: Mega Kick -> Nidorina
+  MINIMUM: Acid Armor -> Nidoqueen
+  MINIMUM: Megahorn -> Nidoqueen
+  MINIMUM: Mega Kick -> Nidoqueen
+  MINIMUM: Strength -> Nidoqueen
+  MINIMUM: Acid Armor -> NidoranM
+  MINIMUM: Megahorn -> NidoranM
+  MINIMUM: Mega Kick -> NidoranM
+  MINIMUM: Strength -> NidoranM
+  MINIMUM: Acid Armor -> Nidorino
+  MINIMUM: Megahorn -> Nidorino
+  MINIMUM: Mega Kick -> Nidorino
+  MINIMUM: Acid Armor -> Nidoking
+  MINIMUM: Megahorn -> Nidoking
+  MINIMUM: Mega Kick -> Nidoking
+  MINIMUM: Strength -> Nidoking
+  MINIMUM: Hyper Voice -> Clefairy
+  MINIMUM: Hydro Pump -> Clefairy
+  MINIMUM: Swift -> Clefairy
+  MINIMUM: Shock Wave -> Clefairy
+  MINIMUM: Hyper Voice -> Clefable
+  MINIMUM: Hydro Pump -> Clefable
+  MINIMUM: Swift -> Clefable
+  MINIMUM: Shock Wave -> Clefable
+  MINIMUM: Hyper Voice -> Vulpix
+  MINIMUM: Hydro Pump -> Vulpix
+  MINIMUM: Swift -> Vulpix
+  MINIMUM: Shock Wave -> Vulpix
+  MINIMUM: Hyper Voice -> Ninetales
+  MINIMUM: Hydro Pump -> Ninetales
+  MINIMUM: Swift -> Ninetales
+  MINIMUM: Mega Kick -> Jigglypuff
+  MINIMUM: Strength -> Jigglypuff
+  MINIMUM: Extreme Speed -> Jigglypuff
+  MINIMUM: Hyper Voice -> Wigglytuff
+  MINIMUM: Swift -> Wigglytuff
+  MINIMUM: Mega Kick -> Wigglytuff
+  MINIMUM: Drill Peck -> Zubat
+  MINIMUM: Wing Attack -> Zubat
+  MINIMUM: Aerial Ace -> Zubat
+  MINIMUM: Drill Peck -> Golbat
+  MINIMUM: Wing Attack -> Golbat
+  MINIMUM: Aerial Ace -> Golbat
+  MINIMUM: Magical Leaf -> Oddish
+  MINIMUM: Vine Whip -> Oddish
+  MINIMUM: Acid Armor -> Oddish
+  MINIMUM: Hyper Voice -> Oddish
+  MINIMUM: Magical Leaf -> Gloom
+  MINIMUM: Vine Whip -> Gloom
+  MINIMUM: Acid Armor -> Gloom
+  MINIMUM: Hyper Voice -> Gloom
+  MINIMUM: Magical Leaf -> Vileplume
+  MINIMUM: Vine Whip -> Vileplume
+  MINIMUM: Acid Armor -> Vileplume
+  MINIMUM: Megahorn -> Paras
+  MINIMUM: Vine Whip -> Paras
+  MINIMUM: Megahorn -> Parasect
+  MINIMUM: Vine Whip -> Parasect
+  MINIMUM: Magical Leaf -> Parasect
+  MINIMUM: Tail Glow -> Parasect
+  MINIMUM: Megahorn -> Venonat
+  MINIMUM: Acid Armor -> Venonat
+  MINIMUM: Tail Glow -> Venonat
+  MINIMUM: Mega Kick -> Venonat
+  MINIMUM: Megahorn -> Venomoth
+  MINIMUM: Tail Glow -> Venomoth
+  MINIMUM: Acid Armor -> Venomoth
+  MINIMUM: Hyper Voice -> Venomoth
+  MINIMUM: Megahorn -> Diglett
+  MINIMUM: Mega Kick -> Diglett
+  MINIMUM: Strength -> Diglett
+  MINIMUM: Extreme Speed -> Diglett
+  MINIMUM: Megahorn -> Dugtrio
+  MINIMUM: Mega Kick -> Dugtrio
+  MINIMUM: Strength -> Dugtrio
+  MINIMUM: Swift -> Meowth
+  MINIMUM: Mega Kick -> Meowth
+  MINIMUM: Strength -> Meowth
+  MINIMUM: Mega Kick -> Persian
+  MINIMUM: Strength -> Persian
+  MINIMUM: Extreme Speed -> Persian
+  MINIMUM: Water Gun -> Psyduck
+  MINIMUM: Withdraw -> Psyduck
+  MINIMUM: Hyper Voice -> Psyduck
+  MINIMUM: Water Gun -> Golduck
+  MINIMUM: Withdraw -> Golduck
+  MINIMUM: Vital Throw -> Mankey
+  MINIMUM: Mach Punch -> Mankey
+  MINIMUM: Bulk Up -> Mankey
+  MINIMUM: Vital Throw -> Primeape
+  MINIMUM: Mach Punch -> Primeape
+  MINIMUM: Bulk Up -> Primeape
+  MINIMUM: Megahorn -> Primeape
+  MINIMUM: Megahorn -> Growlithe
+  MINIMUM: Mega Kick -> Growlithe
+  MINIMUM: Megahorn -> Arcanine
+  MINIMUM: Mega Kick -> Arcanine
+  MINIMUM: Water Gun -> Poliwag
+  MINIMUM: Withdraw -> Poliwag
+  MINIMUM: Megahorn -> Poliwag
+  MINIMUM: Water Gun -> Poliwhirl
+  MINIMUM: Withdraw -> Poliwhirl
+  MINIMUM: Megahorn -> Poliwhirl
+  MINIMUM: Vital Throw -> Poliwrath
+  MINIMUM: Calm Mind -> Abra
+  MINIMUM: Agility -> Abra
+  MINIMUM: Cosmic Power -> Abra
+  MINIMUM: Calm Mind -> Kadabra
+  MINIMUM: Agility -> Kadabra
+  MINIMUM: Cosmic Power -> Kadabra
+  MINIMUM: Amnesia -> Kadabra
+  MINIMUM: Calm Mind -> Alakazam
+  MINIMUM: Agility -> Alakazam
+  MINIMUM: Cosmic Power -> Alakazam
+  MINIMUM: Amnesia -> Alakazam
+  MINIMUM: Vital Throw -> Machop
+  MINIMUM: Mach Punch -> Machop
+  MINIMUM: Bulk Up -> Machop
+  MINIMUM: Megahorn -> Machop
+  MINIMUM: Vital Throw -> Machoke
+  MINIMUM: Mach Punch -> Machoke
+  MINIMUM: Bulk Up -> Machoke
+  MINIMUM: Megahorn -> Machoke
+  MINIMUM: Vital Throw -> Machamp
+  MINIMUM: Mach Punch -> Machamp
+  MINIMUM: Vine Whip -> Bellsprout
+  MINIMUM: Magical Leaf -> Bellsprout
+  MINIMUM: Acid Armor -> Bellsprout
+  MINIMUM: Vine Whip -> Weepinbell
+  MINIMUM: Magical Leaf -> Weepinbell
+  MINIMUM: Acid Armor -> Weepinbell
+  MINIMUM: Megahorn -> Weepinbell
+  MINIMUM: Vine Whip -> Victreebel
+  MINIMUM: Magical Leaf -> Victreebel
+  MINIMUM: Acid Armor -> Victreebel
+  MINIMUM: Megahorn -> Victreebel
+  MINIMUM: Hydro Pump -> Tentacool
+  MINIMUM: Water Gun -> Tentacool
+  MINIMUM: Water Gun -> Tentacruel
+  MINIMUM: Acid Armor -> Tentacruel
+  MINIMUM: Withdraw -> Tentacruel
+  MINIMUM: Rock Throw -> Geodude
+  MINIMUM: Megahorn -> Geodude
+  MINIMUM: Mega Kick -> Geodude
+  MINIMUM: Strength -> Geodude
+  MINIMUM: Rock Throw -> Graveler
+  MINIMUM: Megahorn -> Graveler
+  MINIMUM: Rock Throw -> Golem
+  MINIMUM: Megahorn -> Golem
+  MINIMUM: Mega Kick -> Golem
+  MINIMUM: Strength -> Golem
+  MINIMUM: Megahorn -> Ponyta
+  MINIMUM: Mega Kick -> Ponyta
+  MINIMUM: Strength -> Ponyta
+  MINIMUM: Extreme Speed -> Ponyta
+  MINIMUM: Megahorn -> Rapidash
+  MINIMUM: Mega Kick -> Rapidash
+  MINIMUM: Strength -> Rapidash
+  MINIMUM: Extreme Speed -> Rapidash
+  MINIMUM: Water Gun -> Slowpoke
+  MINIMUM: Cosmic Power -> Slowpoke
+  MINIMUM: Barrier -> Slowpoke
+  MINIMUM: Hydro Pump -> Slowbro
+  MINIMUM: Cosmic Power -> Slowbro
+  MINIMUM: Barrier -> Slowbro
+  MINIMUM: Shock Wave -> Magnemite
+  MINIMUM: Iron Defense -> Magnemite
+  MINIMUM: Hyper Voice -> Magnemite
+  MINIMUM: Shock Wave -> Magneton
+  MINIMUM: Iron Defense -> Magneton
+  MINIMUM: Mega Kick -> Farfetchd
+  MINIMUM: Strength -> Farfetchd
+  MINIMUM: Mega Kick -> Doduo
+  MINIMUM: Strength -> Doduo
+  MINIMUM: Mega Kick -> Dodrio
+  MINIMUM: Strength -> Dodrio
+  MINIMUM: Water Gun -> Seel
+  MINIMUM: Withdraw -> Seel
+  MINIMUM: Megahorn -> Seel
+  MINIMUM: Water Gun -> Dewgong
+  MINIMUM: Withdraw -> Dewgong
+  MINIMUM: Megahorn -> Dewgong
+  MINIMUM: Acid Armor -> Grimer
+  MINIMUM: Megahorn -> Grimer
+  MINIMUM: Mega Kick -> Grimer
+  MINIMUM: Strength -> Grimer
+  MINIMUM: Acid Armor -> Muk
+  MINIMUM: Megahorn -> Muk
+  MINIMUM: Mega Kick -> Muk
+  MINIMUM: Water Gun -> Shellder
+  MINIMUM: Withdraw -> Shellder
+  MINIMUM: Megahorn -> Shellder
+  MINIMUM: Water Gun -> Cloyster
+  MINIMUM: Withdraw -> Cloyster
+  MINIMUM: Megahorn -> Cloyster
+  MINIMUM: Shadow Punch -> Gastly
+  MINIMUM: Acid Armor -> Gastly
+  MINIMUM: Hyper Voice -> Gastly
+  MINIMUM: Shadow Punch -> Haunter
+  MINIMUM: Acid Armor -> Haunter
+  MINIMUM: Hyper Voice -> Haunter
+  MINIMUM: Hydro Pump -> Haunter
+  MINIMUM: Acid Armor -> Gengar
+  MINIMUM: Hyper Voice -> Gengar
+  MINIMUM: Hydro Pump -> Gengar
+  MINIMUM: Rock Throw -> Onix
+  MINIMUM: Megahorn -> Onix
+  MINIMUM: Mega Kick -> Onix
+  MINIMUM: Strength -> Onix
+  MINIMUM: Cosmic Power -> Drowzee
+  MINIMUM: Calm Mind -> Drowzee
+  MINIMUM: Amnesia -> Drowzee
+  MINIMUM: Meditate -> Drowzee
+  MINIMUM: Cosmic Power -> Hypno
+  MINIMUM: Calm Mind -> Hypno
+  MINIMUM: Amnesia -> Hypno
+  MINIMUM: Meditate -> Hypno
+  MINIMUM: Water Gun -> Krabby
+  MINIMUM: Withdraw -> Krabby
+  MINIMUM: Megahorn -> Krabby
+  MINIMUM: Water Gun -> Kingler
+  MINIMUM: Withdraw -> Kingler
+  MINIMUM: Megahorn -> Kingler
+  MINIMUM: Shock Wave -> Voltorb
+  MINIMUM: Hyper Voice -> Voltorb
+  MINIMUM: Hydro Pump -> Voltorb
+  MINIMUM: Swift -> Voltorb
+  MINIMUM: Shock Wave -> Electrode
+  MINIMUM: Hyper Voice -> Electrode
+  MINIMUM: Hydro Pump -> Electrode
+  MINIMUM: Swift -> Electrode
+  MINIMUM: Magical Leaf -> Exeggcute
+  MINIMUM: Vine Whip -> Exeggcute
+  MINIMUM: Cosmic Power -> Exeggcute
+  MINIMUM: Vine Whip -> Exeggutor
+  MINIMUM: Calm Mind -> Exeggutor
+  MINIMUM: Meditate -> Exeggutor
+  MINIMUM: Megahorn -> Cubone
+  MINIMUM: Mega Kick -> Cubone
+  MINIMUM: Strength -> Cubone
+  MINIMUM: Extreme Speed -> Cubone
+  MINIMUM: Megahorn -> Marowak
+  MINIMUM: Mega Kick -> Marowak
+  MINIMUM: Strength -> Marowak
+  MINIMUM: Extreme Speed -> Marowak
+  MINIMUM: Mach Punch -> Hitmonlee
+  MINIMUM: Bulk Up -> Hitmonlee
+  MINIMUM: Megahorn -> Hitmonlee
+  MINIMUM: Vital Throw -> Hitmonchan
+  MINIMUM: Mach Punch -> Hitmonchan
+  MINIMUM: Bulk Up -> Hitmonchan
+  MINIMUM: Megahorn -> Hitmonchan
+  MINIMUM: Swift -> Lickitung
+  MINIMUM: Mega Kick -> Lickitung
+  MINIMUM: Strength -> Lickitung
+  MINIMUM: Acid Armor -> Koffing
+  MINIMUM: Megahorn -> Koffing
+  MINIMUM: Mega Kick -> Koffing
+  MINIMUM: Megahorn -> Weezing
+  MINIMUM: Mega Kick -> Weezing
+  MINIMUM: Strength -> Weezing
+  MINIMUM: Rock Throw -> Rhyhorn
+  MINIMUM: Megahorn -> Rhyhorn
+  MINIMUM: Mega Kick -> Rhyhorn
+  MINIMUM: Strength -> Rhyhorn
+  MINIMUM: Rock Throw -> Rhydon
+  MINIMUM: Megahorn -> Rhydon
+  MINIMUM: Mega Kick -> Rhydon
+  MINIMUM: Swift -> Chansey
+  MINIMUM: Mega Kick -> Chansey
+  MINIMUM: Strength -> Chansey
+  MINIMUM: Magical Leaf -> Tangela
+  MINIMUM: Vine Whip -> Tangela
+  MINIMUM: Hyper Voice -> Tangela
+  MINIMUM: Hydro Pump -> Tangela
+  MINIMUM: Mega Kick -> Kangaskhan
+  MINIMUM: Strength -> Kangaskhan
+  MINIMUM: Water Gun -> Seadra
+  MINIMUM: Withdraw -> Seadra
+  MINIMUM: Hyper Voice -> Seadra
+  MINIMUM: Water Gun -> Goldeen
+  MINIMUM: Withdraw -> Goldeen
+  MINIMUM: Megahorn -> Goldeen
+  MINIMUM: Water Gun -> Seaking
+  MINIMUM: Withdraw -> Seaking
+  MINIMUM: Water Gun -> Staryu
+  MINIMUM: Withdraw -> Staryu
+  MINIMUM: Water Gun -> Starmie
+  MINIMUM: Agility -> Starmie
+  MINIMUM: Calm Mind -> Starmie
+  MINIMUM: Cosmic Power -> Mr. Mime
+  MINIMUM: Calm Mind -> Mr. Mime
+  MINIMUM: Amnesia -> Mr. Mime
+  MINIMUM: Megahorn -> Scyther
+  MINIMUM: Wing Attack -> Scyther
+  MINIMUM: Aerial Ace -> Scyther
+  MINIMUM: Calm Mind -> Jynx
+  MINIMUM: Cosmic Power -> Jynx
+  MINIMUM: Amnesia -> Jynx
+  MINIMUM: Agility -> Jynx
+  MINIMUM: Shock Wave -> Electabuzz
+  MINIMUM: Hyper Voice -> Electabuzz
+  MINIMUM: Hydro Pump -> Electabuzz
+  MINIMUM: Swift -> Electabuzz
+  MINIMUM: Hyper Voice -> Magmar
+  MINIMUM: Hydro Pump -> Magmar
+  MINIMUM: Swift -> Magmar
+  MINIMUM: Shock Wave -> Magmar
+  MINIMUM: Megahorn -> Pinsir
+  MINIMUM: Tail Glow -> Pinsir
+  MINIMUM: Mega Kick -> Pinsir
+  MINIMUM: Strength -> Pinsir
+  MINIMUM: Mega Kick -> Tauros
+  MINIMUM: Extreme Speed -> Tauros
+  MINIMUM: Water Gun -> Magikarp
+  MINIMUM: Withdraw -> Magikarp
+  MINIMUM: Hyper Voice -> Magikarp
+  MINIMUM: Drill Peck -> Gyarados
+  MINIMUM: Wing Attack -> Gyarados
+  MINIMUM: Aerial Ace -> Gyarados
+  MINIMUM: Water Gun -> Lapras
+  MINIMUM: Withdraw -> Lapras
+  MINIMUM: Megahorn -> Lapras
+  MINIMUM: Mega Kick -> Ditto
+  MINIMUM: Mega Kick -> Eevee
+  MINIMUM: Strength -> Eevee
+  MINIMUM: Extreme Speed -> Eevee
+  MINIMUM: Water Gun -> Vaporeon
+  MINIMUM: Withdraw -> Vaporeon
+  MINIMUM: Hyper Voice -> Vaporeon
+  MINIMUM: Shock Wave -> Jolteon
+  MINIMUM: Hyper Voice -> Jolteon
+  MINIMUM: Hydro Pump -> Jolteon
+  MINIMUM: Swift -> Jolteon
+  MINIMUM: Megahorn -> Flareon
+  MINIMUM: Mega Kick -> Flareon
+  MINIMUM: Strength -> Flareon
+  MINIMUM: Extreme Speed -> Flareon
+  MINIMUM: Swift -> Porygon
+  MINIMUM: Hydro Pump -> Omanyte
+  MINIMUM: Water Gun -> Omanyte
+  MINIMUM: Rock Throw -> Omanyte
+  MINIMUM: Water Gun -> Omastar
+  MINIMUM: Rock Throw -> Omastar
+  MINIMUM: Rock Throw -> Kabuto
+  MINIMUM: Hydro Pump -> Kabuto
+  MINIMUM: Water Gun -> Kabuto
+  MINIMUM: Withdraw -> Kabuto
+  MINIMUM: Rock Throw -> Kabutops
+  MINIMUM: Water Gun -> Kabutops
+  MINIMUM: Withdraw -> Kabutops
+  MINIMUM: Drill Peck -> Aerodactyl
+  MINIMUM: Wing Attack -> Aerodactyl
+  MINIMUM: Aerial Ace -> Aerodactyl
+  MINIMUM: Mega Kick -> Snorlax
+  MINIMUM: Strength -> Snorlax
+  MINIMUM: Drill Peck -> Articuno
+  MINIMUM: Wing Attack -> Articuno
+  MINIMUM: Aerial Ace -> Articuno
+  MINIMUM: Peck -> Articuno
+  MINIMUM: Shock Wave -> Zapdos
+  MINIMUM: Drill Peck -> Zapdos
+  MINIMUM: Wing Attack -> Zapdos
+  MINIMUM: Drill Peck -> Moltres
+  MINIMUM: Wing Attack -> Moltres
+  MINIMUM: Peck -> Moltres
+  MINIMUM: Dragon Dance -> Dratini
+  MINIMUM: Megahorn -> Dratini
+  MINIMUM: Dragon Dance -> Dragonair
+  MINIMUM: Megahorn -> Dragonair
+  MINIMUM: Mega Kick -> Dragonair
+  MINIMUM: Drill Peck -> Dragonite
+  MINIMUM: Wing Attack -> Dragonite
+  MINIMUM: Aerial Ace -> Dragonite
+  MINIMUM: Agility -> Mewtwo
+  MINIMUM: Meditate -> Mewtwo
+  MINIMUM: Cosmic Power -> Mewtwo
+  MINIMUM: Cosmic Power -> Mew
+  MINIMUM: Calm Mind -> Mew
+  MINIMUM: Barrier -> Mew
+  MINIMUM: Magical Leaf -> Chikorita
+  MINIMUM: Vine Whip -> Chikorita
+  MINIMUM: Megahorn -> Chikorita
+  MINIMUM: Mega Kick -> Chikorita
+  MINIMUM: Magical Leaf -> Bayleef
+  MINIMUM: Vine Whip -> Bayleef
+  MINIMUM: Hyper Voice -> Bayleef
+  MINIMUM: Hydro Pump -> Bayleef
+  MINIMUM: Magical Leaf -> Meganium
+  MINIMUM: Vine Whip -> Meganium
+  MINIMUM: Hyper Voice -> Meganium
+  MINIMUM: Hyper Voice -> Cyndaquil
+  MINIMUM: Hydro Pump -> Cyndaquil
+  MINIMUM: Swift -> Cyndaquil
+  MINIMUM: Shock Wave -> Cyndaquil
+  MINIMUM: Hyper Voice -> Quilava
+  MINIMUM: Hydro Pump -> Quilava
+  MINIMUM: Swift -> Quilava
+  MINIMUM: Shock Wave -> Quilava
+  MINIMUM: Hyper Voice -> Typhlosion
+  MINIMUM: Hydro Pump -> Typhlosion
+  MINIMUM: Swift -> Typhlosion
+  MINIMUM: Shock Wave -> Typhlosion
+  MINIMUM: Water Gun -> Totodile
+  MINIMUM: Withdraw -> Totodile
+  MINIMUM: Megahorn -> Totodile
+  MINIMUM: Water Gun -> Croconaw
+  MINIMUM: Withdraw -> Croconaw
+  MINIMUM: Megahorn -> Croconaw
+  MINIMUM: Water Gun -> Feraligatr
+  MINIMUM: Withdraw -> Feraligatr
+  MINIMUM: Megahorn -> Feraligatr
+  MINIMUM: Mega Kick -> Sentret
+  MINIMUM: Strength -> Sentret
+  MINIMUM: Extreme Speed -> Sentret
+  MINIMUM: Mega Kick -> Furret
+  MINIMUM: Strength -> Furret
+  MINIMUM: Extreme Speed -> Furret
+  MINIMUM: Swift -> Hoothoot
+  MINIMUM: Mega Kick -> Hoothoot
+  MINIMUM: Strength -> Hoothoot
+  MINIMUM: Swift -> Noctowl
+  MINIMUM: Mega Kick -> Noctowl
+  MINIMUM: Strength -> Noctowl
+  MINIMUM: Megahorn -> Ledyba
+  MINIMUM: Drill Peck -> Ledyba
+  MINIMUM: Wing Attack -> Ledyba
+  MINIMUM: Aerial Ace -> Ledyba
+  MINIMUM: Megahorn -> Ledian
+  MINIMUM: Drill Peck -> Ledian
+  MINIMUM: Wing Attack -> Ledian
+  MINIMUM: Aerial Ace -> Ledian
+  MINIMUM: Megahorn -> Spinarak
+  MINIMUM: Tail Glow -> Spinarak
+  MINIMUM: Acid Armor -> Spinarak
+  MINIMUM: Mega Kick -> Spinarak
+  MINIMUM: Megahorn -> Ariados
+  MINIMUM: Acid Armor -> Ariados
+  MINIMUM: Tail Glow -> Ariados
+  MINIMUM: Mega Kick -> Ariados
+  MINIMUM: Drill Peck -> Crobat
+  MINIMUM: Wing Attack -> Crobat
+  MINIMUM: Aerial Ace -> Crobat
+  MINIMUM: Hydro Pump -> Chinchou
+  MINIMUM: Shock Wave -> Chinchou
+  MINIMUM: Water Gun -> Chinchou
+  MINIMUM: Withdraw -> Chinchou
+  MINIMUM: Shock Wave -> Lantern
+  MINIMUM: Water Gun -> Lantern
+  MINIMUM: Withdraw -> Lantern
+  MINIMUM: Shock Wave -> Pichu
+  MINIMUM: Megahorn -> Pichu
+  MINIMUM: Mega Kick -> Pichu
+  MINIMUM: Strength -> Pichu
+  MINIMUM: Hyper Voice -> Cleffa
+  MINIMUM: Hydro Pump -> Cleffa
+  MINIMUM: Swift -> Cleffa
+  MINIMUM: Shock Wave -> Cleffa
+  MINIMUM: Swift -> Igglybuff
+  MINIMUM: Mega Kick -> Igglybuff
+  MINIMUM: Strength -> Igglybuff
+  MINIMUM: Hyper Voice -> Togepi
+  MINIMUM: Hydro Pump -> Togepi
+  MINIMUM: Swift -> Togepi
+  MINIMUM: Drill Peck -> Togetic
+  MINIMUM: Wing Attack -> Togetic
+  MINIMUM: Aerial Ace -> Togetic
+  MINIMUM: Peck -> Togetic
+  MINIMUM: Drill Peck -> Natu
+  MINIMUM: Wing Attack -> Natu
+  MINIMUM: Aerial Ace -> Natu
+  MINIMUM: Peck -> Natu
+  MINIMUM: Drill Peck -> Xatu
+  MINIMUM: Wing Attack -> Xatu
+  MINIMUM: Aerial Ace -> Xatu
+  MINIMUM: Peck -> Xatu
+  MINIMUM: Shock Wave -> Mareep
+  MINIMUM: Hyper Voice -> Mareep
+  MINIMUM: Hydro Pump -> Mareep
+  MINIMUM: Swift -> Mareep
+  MINIMUM: Shock Wave -> Flaaffy
+  MINIMUM: Hyper Voice -> Flaaffy
+  MINIMUM: Hydro Pump -> Flaaffy
+  MINIMUM: Swift -> Flaaffy
+  MINIMUM: Hyper Voice -> Ampharos
+  MINIMUM: Hydro Pump -> Ampharos
+  MINIMUM: Swift -> Ampharos
+  MINIMUM: Magical Leaf -> Bellossom
+  MINIMUM: Vine Whip -> Bellossom
+  MINIMUM: Hyper Voice -> Bellossom
+  MINIMUM: Hydro Pump -> Bellossom
+  MINIMUM: Water Gun -> Marill
+  MINIMUM: Withdraw -> Marill
+  MINIMUM: Megahorn -> Marill
+  MINIMUM: Hydro Pump -> Azumarill
+  MINIMUM: Water Gun -> Azumarill
+  MINIMUM: Withdraw -> Azumarill
+  MINIMUM: Hyper Voice -> Azumarill
+  MINIMUM: Rock Throw -> Sudowoodo
+  MINIMUM: Megahorn -> Sudowoodo
+  MINIMUM: Mega Kick -> Sudowoodo
+  MINIMUM: Strength -> Sudowoodo
+  MINIMUM: Water Gun -> Politoed
+  MINIMUM: Withdraw -> Politoed
+  MINIMUM: Drill Peck -> Hoppip
+  MINIMUM: Wing Attack -> Hoppip
+  MINIMUM: Magical Leaf -> Hoppip
+  MINIMUM: Aerial Ace -> Hoppip
+  MINIMUM: Drill Peck -> Skiploom
+  MINIMUM: Wing Attack -> Skiploom
+  MINIMUM: Drill Peck -> Jumpluff
+  MINIMUM: Wing Attack -> Jumpluff
+  MINIMUM: Mega Kick -> Aipom
+  MINIMUM: Strength -> Aipom
+  MINIMUM: Extreme Speed -> Aipom
+  MINIMUM: Magical Leaf -> Sunkern
+  MINIMUM: Vine Whip -> Sunkern
+  MINIMUM: Megahorn -> Sunkern
+  MINIMUM: Mega Kick -> Sunkern
+  MINIMUM: Magical Leaf -> Sunflora
+  MINIMUM: Vine Whip -> Sunflora
+  MINIMUM: Hyper Voice -> Sunflora
+  MINIMUM: Megahorn -> Yanma
+  MINIMUM: Drill Peck -> Yanma
+  MINIMUM: Wing Attack -> Yanma
+  MINIMUM: Aerial Ace -> Yanma
+  MINIMUM: Water Gun -> Wooper
+  MINIMUM: Withdraw -> Wooper
+  MINIMUM: Megahorn -> Wooper
+  MINIMUM: Water Gun -> Quagsire
+  MINIMUM: Withdraw -> Quagsire
+  MINIMUM: Megahorn -> Quagsire
+  MINIMUM: Calm Mind -> Espeon
+  MINIMUM: Agility -> Espeon
+  MINIMUM: Cosmic Power -> Espeon
+  MINIMUM: Amnesia -> Espeon
+  MINIMUM: Feint Attack -> Umbreon
+  MINIMUM: Megahorn -> Umbreon
+  MINIMUM: Mega Kick -> Umbreon
+  MINIMUM: Strength -> Umbreon
+  MINIMUM: Drill Peck -> Murkrow
+  MINIMUM: Wing Attack -> Murkrow
+  MINIMUM: Water Gun -> Slowking
+  MINIMUM: Cosmic Power -> Slowking
+  MINIMUM: Hyper Voice -> Misdreavus
+  MINIMUM: Hydro Pump -> Misdreavus
+  MINIMUM: Swift -> Misdreavus
+  MINIMUM: Calm Mind -> Unown
+  MINIMUM: Meditate -> Unown
+  MINIMUM: Cosmic Power -> Unown
+  MINIMUM: Barrier -> Unown
+  MINIMUM: Cosmic Power -> Wobbuffet
+  MINIMUM: Calm Mind -> Wobbuffet
+  MINIMUM: Barrier -> Wobbuffet
+  MINIMUM: Amnesia -> Wobbuffet
+  MINIMUM: Mega Kick -> Girafarig
+  MINIMUM: Strength -> Girafarig
+  MINIMUM: Megahorn -> Pineco
+  MINIMUM: Tail Glow -> Pineco
+  MINIMUM: Mega Kick -> Pineco
+  MINIMUM: Megahorn -> Forretress
+  MINIMUM: Iron Defense -> Forretress
+  MINIMUM: Tail Glow -> Forretress
+  MINIMUM: Mega Kick -> Forretress
+  MINIMUM: Mega Kick -> Dunsparce
+  MINIMUM: Strength -> Dunsparce
+  MINIMUM: Extreme Speed -> Dunsparce
+  MINIMUM: Drill Peck -> Gligar
+  MINIMUM: Wing Attack -> Gligar
+  MINIMUM: Aerial Ace -> Gligar
+  MINIMUM: Peck -> Gligar
+  MINIMUM: Megahorn -> Steelix
+  MINIMUM: Mega Kick -> Steelix
+  MINIMUM: Strength -> Steelix
+  MINIMUM: Megahorn -> Snubbull
+  MINIMUM: Mega Kick -> Snubbull
+  MINIMUM: Strength -> Snubbull
+  MINIMUM: Megahorn -> Granbull
+  MINIMUM: Mega Kick -> Granbull
+  MINIMUM: Strength -> Granbull
+  MINIMUM: Extreme Speed -> Granbull
+  MINIMUM: Hydro Pump -> Qwilfish
+  MINIMUM: Water Gun -> Qwilfish
+  MINIMUM: Acid Armor -> Qwilfish
+  MINIMUM: Withdraw -> Qwilfish
+  MINIMUM: Iron Defense -> Scizor
+  MINIMUM: Tail Glow -> Scizor
+  MINIMUM: Mega Kick -> Scizor
+  MINIMUM: Megahorn -> Shuckle
+  MINIMUM: Rock Throw -> Shuckle
+  MINIMUM: Tail Glow -> Shuckle
+  MINIMUM: Mega Kick -> Shuckle
+  MINIMUM: Megahorn -> Heracross
+  MINIMUM: Vital Throw -> Heracross
+  MINIMUM: Bulk Up -> Heracross
+  MINIMUM: Feint Attack -> Sneasel
+  MINIMUM: Megahorn -> Sneasel
+  MINIMUM: Mega Kick -> Sneasel
+  MINIMUM: Strength -> Sneasel
+  MINIMUM: Mega Kick -> Teddiursa
+  MINIMUM: Strength -> Teddiursa
+  MINIMUM: Mega Kick -> Ursaring
+  MINIMUM: Strength -> Ursaring
+  MINIMUM: Hyper Voice -> Slugma
+  MINIMUM: Hydro Pump -> Slugma
+  MINIMUM: Swift -> Slugma
+  MINIMUM: Shock Wave -> Slugma
+  MINIMUM: Rock Throw -> Magcargo
+  MINIMUM: Hyper Voice -> Magcargo
+  MINIMUM: Hydro Pump -> Magcargo
+  MINIMUM: Swift -> Magcargo
+  MINIMUM: Megahorn -> Swinub
+  MINIMUM: Mega Kick -> Swinub
+  MINIMUM: Strength -> Swinub
+  MINIMUM: Extreme Speed -> Swinub
+  MINIMUM: Megahorn -> Piloswine
+  MINIMUM: Mega Kick -> Piloswine
+  MINIMUM: Strength -> Piloswine
+  MINIMUM: Water Gun -> Corsola
+  MINIMUM: Rock Throw -> Corsola
+  MINIMUM: Water Gun -> Remoraid
+  MINIMUM: Withdraw -> Remoraid
+  MINIMUM: Water Gun -> Octillery
+  MINIMUM: Withdraw -> Octillery
+  MINIMUM: Megahorn -> Octillery
+  MINIMUM: Drill Peck -> Deliberd
+  MINIMUM: Wing Attack -> Deliberd
+  MINIMUM: Aerial Ace -> Deliberd
+  MINIMUM: Water Gun -> Mantine
+  MINIMUM: Drill Peck -> Mantine
+  MINIMUM: Wing Attack -> Mantine
+  MINIMUM: Drill Peck -> Skarmory
+  MINIMUM: Wing Attack -> Skarmory
+  MINIMUM: Aerial Ace -> Skarmory
+  MINIMUM: Peck -> Skarmory
+  MINIMUM: Feint Attack -> Houndour
+  MINIMUM: Hyper Voice -> Houndour
+  MINIMUM: Hydro Pump -> Houndour
+  MINIMUM: Swift -> Houndour
+  MINIMUM: Feint Attack -> Houndoom
+  MINIMUM: Hyper Voice -> Houndoom
+  MINIMUM: Swift -> Houndoom
+  MINIMUM: Hydro Pump -> Kingdra
+  MINIMUM: Water Gun -> Kingdra
+  MINIMUM: Dragon Dance -> Kingdra
+  MINIMUM: Megahorn -> Phanpy
+  MINIMUM: Mega Kick -> Phanpy
+  MINIMUM: Strength -> Phanpy
+  MINIMUM: Extreme Speed -> Phanpy
+  MINIMUM: Megahorn -> Donphan
+  MINIMUM: Mega Kick -> Donphan
+  MINIMUM: Strength -> Donphan
+  MINIMUM: Extreme Speed -> Donphan
+  MINIMUM: Swift -> Porygon2
+  MINIMUM: Mega Kick -> Porygon2
+  MINIMUM: Mega Kick -> Stantler
+  MINIMUM: Strength -> Stantler
+  MINIMUM: Mega Kick -> Smeargle
+  MINIMUM: Strength -> Smeargle
+  MINIMUM: Vital Throw -> Tyrogue
+  MINIMUM: Mach Punch -> Tyrogue
+  MINIMUM: Bulk Up -> Tyrogue
+  MINIMUM: Megahorn -> Tyrogue
+  MINIMUM: Vital Throw -> Hitmontop
+  MINIMUM: Mach Punch -> Hitmontop
+  MINIMUM: Bulk Up -> Hitmontop
+  MINIMUM: Megahorn -> Hitmontop
+  MINIMUM: Calm Mind -> Smoochum
+  MINIMUM: Cosmic Power -> Smoochum
+  MINIMUM: Amnesia -> Smoochum
+  MINIMUM: Shock Wave -> Elekid
+  MINIMUM: Hyper Voice -> Elekid
+  MINIMUM: Hydro Pump -> Elekid
+  MINIMUM: Swift -> Elekid
+  MINIMUM: Megahorn -> Magby
+  MINIMUM: Mega Kick -> Magby
+  MINIMUM: Strength -> Magby
+  MINIMUM: Extreme Speed -> Magby
+  MINIMUM: Mega Kick -> Miltank
+  MINIMUM: Strength -> Miltank
+  MINIMUM: Swift -> Blissey
+  MINIMUM: Mega Kick -> Blissey
+  MINIMUM: Strength -> Blissey
+  MINIMUM: Shock Wave -> Raikou
+  MINIMUM: Hyper Voice -> Raikou
+  MINIMUM: Hydro Pump -> Raikou
+  MINIMUM: Swift -> Raikou
+  MINIMUM: Megahorn -> Entei
+  MINIMUM: Mega Kick -> Entei
+  MINIMUM: Strength -> Entei
+  MINIMUM: Extreme Speed -> Entei
+  MINIMUM: Water Gun -> Suicune
+  MINIMUM: Withdraw -> Suicune
+  MINIMUM: Hyper Voice -> Suicune
+  MINIMUM: Rock Throw -> Larvitar
+  MINIMUM: Megahorn -> Larvitar
+  MINIMUM: Mega Kick -> Larvitar
+  MINIMUM: Strength -> Larvitar
+  MINIMUM: Rock Throw -> Pupitar
+  MINIMUM: Megahorn -> Pupitar
+  MINIMUM: Mega Kick -> Pupitar
+  MINIMUM: Strength -> Pupitar
+  MINIMUM: Feint Attack -> Tyranitar
+  MINIMUM: Megahorn -> Tyranitar
+  MINIMUM: Mega Kick -> Tyranitar
+  MINIMUM: Drill Peck -> Lugia
+  MINIMUM: Wing Attack -> Lugia
+  MINIMUM: Aerial Ace -> Lugia
+  MINIMUM: Drill Peck -> Ho-Oh
+  MINIMUM: Wing Attack -> Ho-Oh
+  MINIMUM: Aerial Ace -> Ho-Oh
+  MINIMUM: Magical Leaf -> Celebi
+  MINIMUM: Vine Whip -> Celebi
+  MINIMUM: Cosmic Power -> Celebi
+  MINIMUM: Calm Mind -> Celebi
+  MINIMUM: Magical Leaf -> Treecko
+  MINIMUM: Vine Whip -> Treecko
+  MINIMUM: Hyper Voice -> Treecko
+  MINIMUM: Hydro Pump -> Treecko
+  MINIMUM: Magical Leaf -> Grovyle
+  MINIMUM: Vine Whip -> Grovyle
+  MINIMUM: Hyper Voice -> Grovyle
+  MINIMUM: Hydro Pump -> Grovyle
+  MINIMUM: Magical Leaf -> Sceptile
+  MINIMUM: Vine Whip -> Sceptile
+  MINIMUM: Hyper Voice -> Sceptile
+  MINIMUM: Hydro Pump -> Sceptile
+  MINIMUM: Hyper Voice -> Torchic
+  MINIMUM: Hydro Pump -> Torchic
+  MINIMUM: Swift -> Torchic
+  MINIMUM: Shock Wave -> Torchic
+  MINIMUM: Vital Throw -> Combusken
+  MINIMUM: Mach Punch -> Combusken
+  MINIMUM: Bulk Up -> Combusken
+  MINIMUM: Megahorn -> Combusken
+  MINIMUM: Vital Throw -> Blaziken
+  MINIMUM: Mach Punch -> Blaziken
+  MINIMUM: Megahorn -> Blaziken
+  MINIMUM: Water Gun -> Mudkip
+  MINIMUM: Withdraw -> Mudkip
+  MINIMUM: Megahorn -> Mudkip
+  MINIMUM: Water Gun -> Marshtomp
+  MINIMUM: Withdraw -> Marshtomp
+  MINIMUM: Megahorn -> Marshtomp
+  MINIMUM: Water Gun -> Swampert
+  MINIMUM: Withdraw -> Swampert
+  MINIMUM: Feint Attack -> Poochyena
+  MINIMUM: Megahorn -> Poochyena
+  MINIMUM: Mega Kick -> Poochyena
+  MINIMUM: Strength -> Poochyena
+  MINIMUM: Feint Attack -> Mightyena
+  MINIMUM: Megahorn -> Mightyena
+  MINIMUM: Mega Kick -> Mightyena
+  MINIMUM: Strength -> Mightyena
+  MINIMUM: Mega Kick -> Zigzagoon
+  MINIMUM: Strength -> Zigzagoon
+  MINIMUM: Mega Kick -> Linoone
+  MINIMUM: Strength -> Linoone
+  MINIMUM: Extreme Speed -> Linoone
+  MINIMUM: Megahorn -> Wurmple
+  MINIMUM: Tail Glow -> Wurmple
+  MINIMUM: Mega Kick -> Wurmple
+  MINIMUM: Megahorn -> Silcoon
+  MINIMUM: Tail Glow -> Silcoon
+  MINIMUM: Mega Kick -> Silcoon
+  MINIMUM: Strength -> Silcoon
+  MINIMUM: Megahorn -> Beautifly
+  MINIMUM: Drill Peck -> Beautifly
+  MINIMUM: Wing Attack -> Beautifly
+  MINIMUM: Megahorn -> Cascoon
+  MINIMUM: Tail Glow -> Cascoon
+  MINIMUM: Mega Kick -> Cascoon
+  MINIMUM: Strength -> Cascoon
+  MINIMUM: Megahorn -> Dustox
+  MINIMUM: Acid Armor -> Dustox
+  MINIMUM: Tail Glow -> Dustox
+  MINIMUM: Hydro Pump -> Lotad
+  MINIMUM: Magical Leaf -> Lotad
+  MINIMUM: Water Gun -> Lotad
+  MINIMUM: Vine Whip -> Lotad
+  MINIMUM: Magical Leaf -> Lombre
+  MINIMUM: Water Gun -> Lombre
+  MINIMUM: Vine Whip -> Lombre
+  MINIMUM: Magical Leaf -> Ludicolo
+  MINIMUM: Water Gun -> Ludicolo
+  MINIMUM: Vine Whip -> Ludicolo
+  MINIMUM: Vine Whip -> Seedot
+  MINIMUM: Magical Leaf -> Seedot
+  MINIMUM: Megahorn -> Seedot
+  MINIMUM: Mega Kick -> Seedot
+  MINIMUM: Feint Attack -> Nuzleaf
+  MINIMUM: Vine Whip -> Nuzleaf
+  MINIMUM: Magical Leaf -> Nuzleaf
+  MINIMUM: Megahorn -> Nuzleaf
+  MINIMUM: Feint Attack -> Shiftry
+  MINIMUM: Vine Whip -> Shiftry
+  MINIMUM: Magical Leaf -> Shiftry
+  MINIMUM: Megahorn -> Shiftry
+  MINIMUM: Mega Kick -> Taillow
+  MINIMUM: Strength -> Taillow
+  MINIMUM: Mega Kick -> Swellow
+  MINIMUM: Strength -> Swellow
+  MINIMUM: Extreme Speed -> Swellow
+  MINIMUM: Water Gun -> Wingull
+  MINIMUM: Drill Peck -> Wingull
+  MINIMUM: Hydro Pump -> Pelipper
+  MINIMUM: Water Gun -> Pelipper
+  MINIMUM: Drill Peck -> Pelipper
+  MINIMUM: Wing Attack -> Pelipper
+  MINIMUM: Calm Mind -> Ralts
+  MINIMUM: Agility -> Ralts
+  MINIMUM: Cosmic Power -> Ralts
+  MINIMUM: Amnesia -> Ralts
+  MINIMUM: Calm Mind -> Kirlia
+  MINIMUM: Cosmic Power -> Kirlia
+  MINIMUM: Amnesia -> Kirlia
+  MINIMUM: Agility -> Kirlia
+  MINIMUM: Calm Mind -> Gardevoir
+  MINIMUM: Cosmic Power -> Gardevoir
+  MINIMUM: Amnesia -> Gardevoir
+  MINIMUM: Agility -> Gardevoir
+  MINIMUM: Water Gun -> Surskit
+  MINIMUM: Megahorn -> Surskit
+  MINIMUM: Tail Glow -> Surskit
+  MINIMUM: Water Gun -> Masquerain
+  MINIMUM: Megahorn -> Masquerain
+  MINIMUM: Tail Glow -> Masquerain
+  MINIMUM: Magical Leaf -> Shroomish
+  MINIMUM: Vine Whip -> Shroomish
+  MINIMUM: Megahorn -> Shroomish
+  MINIMUM: Vital Throw -> Breloom
+  MINIMUM: Mach Punch -> Breloom
+  MINIMUM: Magical Leaf -> Breloom
+  MINIMUM: Mega Kick -> Slakoth
+  MINIMUM: Strength -> Slakoth
+  MINIMUM: Extreme Speed -> Slakoth
+  MINIMUM: Mega Kick -> Vigoroth
+  MINIMUM: Strength -> Vigoroth
+  MINIMUM: Extreme Speed -> Vigoroth
+  MINIMUM: Mega Kick -> Slaking
+  MINIMUM: Strength -> Slaking
+  MINIMUM: Megahorn -> Nincada
+  MINIMUM: Tail Glow -> Nincada
+  MINIMUM: Mega Kick -> Nincada
+  MINIMUM: Megahorn -> Ninjask
+  MINIMUM: Drill Peck -> Ninjask
+  MINIMUM: Megahorn -> Shedinja
+  MINIMUM: Shadow Punch -> Shedinja
+  MINIMUM: Tail Glow -> Shedinja
+  MINIMUM: Mega Kick -> Shedinja
+  MINIMUM: Mega Kick -> Whismur
+  MINIMUM: Strength -> Whismur
+  MINIMUM: Extreme Speed -> Whismur
+  MINIMUM: Mega Kick -> Loudred
+  MINIMUM: Strength -> Loudred
+  MINIMUM: Extreme Speed -> Loudred
+  MINIMUM: Mega Kick -> Exploud
+  MINIMUM: Strength -> Exploud
+  MINIMUM: Vital Throw -> Makuhita
+  MINIMUM: Mach Punch -> Makuhita
+  MINIMUM: Bulk Up -> Makuhita
+  MINIMUM: Megahorn -> Makuhita
+  MINIMUM: Vital Throw -> Hariyama
+  MINIMUM: Mach Punch -> Hariyama
+  MINIMUM: Bulk Up -> Hariyama
+  MINIMUM: Megahorn -> Hariyama
+  MINIMUM: Mega Kick -> Azurill
+  MINIMUM: Hyper Voice -> Azurill
+  MINIMUM: Strength -> Azurill
+  MINIMUM: Rock Throw -> Nosepass
+  MINIMUM: Megahorn -> Nosepass
+  MINIMUM: Mega Kick -> Nosepass
+  MINIMUM: Mega Kick -> Skitty
+  MINIMUM: Strength -> Skitty
+  MINIMUM: Extreme Speed -> Skitty
+  MINIMUM: Mega Kick -> Delcatty
+  MINIMUM: Strength -> Delcatty
+  MINIMUM: Extreme Speed -> Delcatty
+  MINIMUM: Shadow Punch -> Sableye
+  MINIMUM: Feint Attack -> Sableye
+  MINIMUM: Megahorn -> Sableye
+  MINIMUM: Iron Defense -> Mawile
+  MINIMUM: Megahorn -> Mawile
+  MINIMUM: Mega Kick -> Mawile
+  MINIMUM: Strength -> Mawile
+  MINIMUM: Rock Throw -> Aron
+  MINIMUM: Iron Defense -> Aron
+  MINIMUM: Megahorn -> Aron
+  MINIMUM: Mega Kick -> Aron
+  MINIMUM: Rock Throw -> Lairon
+  MINIMUM: Iron Defense -> Lairon
+  MINIMUM: Rock Throw -> Aggron
+  MINIMUM: Iron Defense -> Aggron
+  MINIMUM: Megahorn -> Aggron
+  MINIMUM: Mega Kick -> Aggron
+  MINIMUM: Vital Throw -> Meditite
+  MINIMUM: Mach Punch -> Meditite
+  MINIMUM: Agility -> Meditite
+  MINIMUM: Cosmic Power -> Meditite
+  MINIMUM: Vital Throw -> Medicham
+  MINIMUM: Mach Punch -> Medicham
+  MINIMUM: Agility -> Medicham
+  MINIMUM: Cosmic Power -> Medicham
+  MINIMUM: Shock Wave -> Electrike
+  MINIMUM: Hyper Voice -> Electrike
+  MINIMUM: Hydro Pump -> Electrike
+  MINIMUM: Shock Wave -> Manectric
+  MINIMUM: Hyper Voice -> Manectric
+  MINIMUM: Hydro Pump -> Manectric
+  MINIMUM: Shock Wave -> Plusle
+  MINIMUM: Hyper Voice -> Plusle
+  MINIMUM: Hydro Pump -> Plusle
+  MINIMUM: Shock Wave -> Minun
+  MINIMUM: Hyper Voice -> Minun
+  MINIMUM: Hydro Pump -> Minun
+  MINIMUM: Swift -> Minun
+  MINIMUM: Megahorn -> Volbeat
+  MINIMUM: Tail Glow -> Volbeat
+  MINIMUM: Mega Kick -> Volbeat
+  MINIMUM: Strength -> Volbeat
+  MINIMUM: Megahorn -> Illumise
+  MINIMUM: Tail Glow -> Illumise
+  MINIMUM: Hyper Voice -> Illumise
+  MINIMUM: Magical Leaf -> Roselia
+  MINIMUM: Vine Whip -> Roselia
+  MINIMUM: Acid Armor -> Roselia
+  MINIMUM: Hyper Voice -> Roselia
+  MINIMUM: Acid Armor -> Gulpin
+  MINIMUM: Megahorn -> Gulpin
+  MINIMUM: Mega Kick -> Gulpin
+  MINIMUM: Hyper Voice -> Gulpin
+  MINIMUM: Acid Armor -> Swalot
+  MINIMUM: Megahorn -> Swalot
+  MINIMUM: Mega Kick -> Swalot
+  MINIMUM: Hyper Voice -> Swalot
+  MINIMUM: Feint Attack -> Carvanha
+  MINIMUM: Water Gun -> Carvanha
+  MINIMUM: Withdraw -> Carvanha
+  MINIMUM: Hydro Pump -> Sharpedo
+  MINIMUM: Water Gun -> Sharpedo
+  MINIMUM: Withdraw -> Sharpedo
+  MINIMUM: Water Gun -> Wailmer
+  MINIMUM: Withdraw -> Wailmer
+  MINIMUM: Megahorn -> Wailmer
+  MINIMUM: Water Gun -> Wailord
+  MINIMUM: Withdraw -> Wailord
+  MINIMUM: Megahorn -> Wailord
+  MINIMUM: Hyper Voice -> Numel
+  MINIMUM: Hydro Pump -> Numel
+  MINIMUM: Swift -> Numel
+  MINIMUM: Shock Wave -> Numel
+  MINIMUM: Hyper Voice -> Camerupt
+  MINIMUM: Hydro Pump -> Camerupt
+  MINIMUM: Swift -> Camerupt
+  MINIMUM: Megahorn -> Torkoal
+  MINIMUM: Mega Kick -> Torkoal
+  MINIMUM: Hyper Voice -> Torkoal
+  MINIMUM: Hydro Pump -> Torkoal
+  MINIMUM: Cosmic Power -> Spoink
+  MINIMUM: Calm Mind -> Spoink
+  MINIMUM: Amnesia -> Spoink
+  MINIMUM: Cosmic Power -> Grumpig
+  MINIMUM: Calm Mind -> Grumpig
+  MINIMUM: Amnesia -> Grumpig
+  MINIMUM: Mega Kick -> Spinda
+  MINIMUM: Strength -> Spinda
+  MINIMUM: Extreme Speed -> Spinda
+  MINIMUM: Megahorn -> Trapinch
+  MINIMUM: Mega Kick -> Trapinch
+  MINIMUM: Strength -> Trapinch
+  MINIMUM: Dragon Claw -> Vibrava
+  MINIMUM: Dragon Dance -> Vibrava
+  MINIMUM: Megahorn -> Vibrava
+  MINIMUM: Dragon Dance -> Flygon
+  MINIMUM: Megahorn -> Flygon
+  MINIMUM: Mega Kick -> Flygon
+  MINIMUM: Magical Leaf -> Cacnea
+  MINIMUM: Vine Whip -> Cacnea
+  MINIMUM: Megahorn -> Cacnea
+  MINIMUM: Mega Kick -> Cacnea
+  MINIMUM: Magical Leaf -> Cacturne
+  MINIMUM: Feint Attack -> Cacturne
+  MINIMUM: Vine Whip -> Cacturne
+  MINIMUM: Megahorn -> Cacturne
+  MINIMUM: Mega Kick -> Swablu
+  MINIMUM: Hyper Voice -> Swablu
+  MINIMUM: Strength -> Swablu
+  MINIMUM: Drill Peck -> Altaria
+  MINIMUM: Dragon Claw -> Altaria
+  MINIMUM: Wing Attack -> Altaria
+  MINIMUM: Aerial Ace -> Altaria
+  MINIMUM: Strength -> Zangoose
+  MINIMUM: Extreme Speed -> Zangoose
+  MINIMUM: Acid Armor -> Seviper
+  MINIMUM: Megahorn -> Seviper
+  MINIMUM: Mega Kick -> Seviper
+  MINIMUM: Hyper Voice -> Seviper
+  MINIMUM: Rock Throw -> Lunatone
+  MINIMUM: Calm Mind -> Lunatone
+  MINIMUM: Cosmic Power -> Lunatone
+  MINIMUM: Amnesia -> Lunatone
+  MINIMUM: Rock Throw -> Solrock
+  MINIMUM: Meditate -> Solrock
+  MINIMUM: Cosmic Power -> Solrock
+  MINIMUM: Barrier -> Solrock
+  MINIMUM: Water Gun -> Barboach
+  MINIMUM: Withdraw -> Barboach
+  MINIMUM: Megahorn -> Barboach
+  MINIMUM: Water Gun -> Whiscash
+  MINIMUM: Withdraw -> Whiscash
+  MINIMUM: Megahorn -> Whiscash
+  MINIMUM: Water Gun -> Corphish
+  MINIMUM: Withdraw -> Corphish
+  MINIMUM: Megahorn -> Corphish
+  MINIMUM: Feint Attack -> Crawdaunt
+  MINIMUM: Water Gun -> Crawdaunt
+  MINIMUM: Cosmic Power -> Baltoy
+  MINIMUM: Calm Mind -> Baltoy
+  MINIMUM: Amnesia -> Baltoy
+  MINIMUM: Barrier -> Baltoy
+  MINIMUM: Cosmic Power -> Claydol
+  MINIMUM: Calm Mind -> Claydol
+  MINIMUM: Barrier -> Claydol
+  MINIMUM: Magical Leaf -> Lileep
+  MINIMUM: Vine Whip -> Lileep
+  MINIMUM: Rock Throw -> Lileep
+  MINIMUM: Hyper Voice -> Lileep
+  MINIMUM: Magical Leaf -> Cradily
+  MINIMUM: Vine Whip -> Cradily
+  MINIMUM: Rock Throw -> Cradily
+  MINIMUM: Megahorn -> Cradily
+  MINIMUM: Megahorn -> Anorith
+  MINIMUM: Rock Throw -> Anorith
+  MINIMUM: Tail Glow -> Anorith
+  MINIMUM: Mega Kick -> Anorith
+  MINIMUM: Megahorn -> Armaldo
+  MINIMUM: Rock Throw -> Armaldo
+  MINIMUM: Tail Glow -> Armaldo
+  MINIMUM: Mega Kick -> Armaldo
+  MINIMUM: Water Gun -> Feebas
+  MINIMUM: Withdraw -> Feebas
+  MINIMUM: Megahorn -> Feebas
+  MINIMUM: Water Gun -> Milotic
+  MINIMUM: Withdraw -> Milotic
+  MINIMUM: Mega Kick -> Castform
+  MINIMUM: Strength -> Castform
+  MINIMUM: Extreme Speed -> Castform
+  MINIMUM: Megahorn -> CastformSun
+  MINIMUM: Mega Kick -> CastformSun
+  MINIMUM: Hyper Voice -> CastformSun
+  MINIMUM: Hydro Pump -> CastformSun
+  MINIMUM: Water Gun -> CastformRain
+  MINIMUM: Withdraw -> CastformRain
+  MINIMUM: Megahorn -> CastformH
+  MINIMUM: Mega Kick -> CastformH
+  MINIMUM: Hyper Voice -> CastformH
+  MINIMUM: Hydro Pump -> CastformH
+  MINIMUM: Mega Kick -> Kecleon
+  MINIMUM: Strength -> Kecleon
+  MINIMUM: Megahorn -> Shuppet
+  MINIMUM: Mega Kick -> Shuppet
+  MINIMUM: Megahorn -> Banette
+  MINIMUM: Mega Kick -> Banette
+  MINIMUM: Strength -> Banette
+  MINIMUM: Megahorn -> Duskull
+  MINIMUM: Mega Kick -> Duskull
+  MINIMUM: Strength -> Duskull
+  MINIMUM: Megahorn -> Dusclops
+  MINIMUM: Mega Kick -> Dusclops
+  MINIMUM: Strength -> Dusclops
+  MINIMUM: Magical Leaf -> Tropius
+  MINIMUM: Drill Peck -> Tropius
+  MINIMUM: Wing Attack -> Tropius
+  MINIMUM: Calm Mind -> Chimecho
+  MINIMUM: Cosmic Power -> Chimecho
+  MINIMUM: Amnesia -> Chimecho
+  MINIMUM: Barrier -> Chimecho
+  MINIMUM: Feint Attack -> Absol
+  MINIMUM: Megahorn -> Absol
+  MINIMUM: Mega Kick -> Absol
+  MINIMUM: Cosmic Power -> Wynaut
+  MINIMUM: Calm Mind -> Wynaut
+  MINIMUM: Barrier -> Wynaut
+  MINIMUM: Amnesia -> Wynaut
+  MINIMUM: Megahorn -> Snorunt
+  MINIMUM: Mega Kick -> Snorunt
+  MINIMUM: Hyper Voice -> Snorunt
+  MINIMUM: Megahorn -> Glalie
+  MINIMUM: Mega Kick -> Glalie
+  MINIMUM: Hyper Voice -> Glalie
+  MINIMUM: Water Gun -> Spheal
+  MINIMUM: Withdraw -> Spheal
+  MINIMUM: Hyper Voice -> Spheal
+  MINIMUM: Water Gun -> Sealeo
+  MINIMUM: Withdraw -> Sealeo
+  MINIMUM: Hyper Voice -> Sealeo
+  MINIMUM: Water Gun -> Walrein
+  MINIMUM: Withdraw -> Walrein
+  MINIMUM: Water Gun -> Clamperl
+  MINIMUM: Withdraw -> Clamperl
+  MINIMUM: Hyper Voice -> Clamperl
+  MINIMUM: Water Gun -> Huntail
+  MINIMUM: Withdraw -> Huntail
+  MINIMUM: Water Gun -> Gorebyss
+  MINIMUM: Withdraw -> Gorebyss
+  MINIMUM: Hyper Voice -> Gorebyss
+  MINIMUM: Rock Throw -> Relicanth
+  MINIMUM: Water Gun -> Relicanth
+  MINIMUM: Water Gun -> Luvdisc
+  MINIMUM: Withdraw -> Luvdisc
+  MINIMUM: Hyper Voice -> Luvdisc
+  MINIMUM: Dragon Dance -> Bagon
+  MINIMUM: Megahorn -> Bagon
+  MINIMUM: Mega Kick -> Bagon
+  MINIMUM: Dragon Dance -> Shelgon
+  MINIMUM: Megahorn -> Shelgon
+  MINIMUM: Mega Kick -> Shelgon
+  MINIMUM: Drill Peck -> Salamence
+  MINIMUM: Wing Attack -> Salamence
+  MINIMUM: Aerial Ace -> Salamence
+  MINIMUM: Iron Defense -> Beldum
+  MINIMUM: Cosmic Power -> Beldum
+  MINIMUM: Barrier -> Beldum
+  MINIMUM: Calm Mind -> Beldum
+  MINIMUM: Iron Defense -> Metang
+  MINIMUM: Cosmic Power -> Metang
+  MINIMUM: Barrier -> Metang
+  MINIMUM: Calm Mind -> Metang
+  MINIMUM: Meditate -> Metagross
+  MINIMUM: Iron Defense -> Metagross
+  MINIMUM: Barrier -> Metagross
+  MINIMUM: Rock Throw -> Regirock
+  MINIMUM: Megahorn -> Regirock
+  MINIMUM: Mega Kick -> Regirock
+  MINIMUM: Strength -> Regirock
+  MINIMUM: Hydro Pump -> Regice
+  MINIMUM: Swift -> Regice
+  MINIMUM: Shock Wave -> Regice
+  MINIMUM: Iron Defense -> Registeel
+  MINIMUM: Megahorn -> Registeel
+  MINIMUM: Mega Kick -> Registeel
+  MINIMUM: Hyper Voice -> Registeel
+  MINIMUM: Cosmic Power -> Latias
+  MINIMUM: Calm Mind -> Latias
+  MINIMUM: Amnesia -> Latias
+  MINIMUM: Dragon Claw -> Latios
+  MINIMUM: Calm Mind -> Latios
+  MINIMUM: Cosmic Power -> Latios
+  MINIMUM: Water Gun -> Kyogre
+  MINIMUM: Withdraw -> Kyogre
+  MINIMUM: Hyper Voice -> Kyogre
+  MINIMUM: Megahorn -> Groudon
+  MINIMUM: Mega Kick -> Groudon
+  MINIMUM: Strength -> Groudon
+  MINIMUM: Drill Peck -> Rayquaza
+  MINIMUM: Dragon Claw -> Rayquaza
+  MINIMUM: Aerial Ace -> Rayquaza
+  MINIMUM: Iron Defense -> Jirachi
+  MINIMUM: Cosmic Power -> Jirachi
+  MINIMUM: Calm Mind -> Jirachi
+  MINIMUM: Barrier -> Jirachi
+  MINIMUM: Calm Mind -> Deoxys
+  MINIMUM: Meditate -> Deoxys
+  MINIMUM: Cosmic Power -> Deoxys
+  MINIMUM: Calm Mind -> DeoxysAtk
+  MINIMUM: Agility -> DeoxysAtk
+  MINIMUM: Cosmic Power -> DeoxysAtk
+  MINIMUM: Cosmic Power -> DeoxysDef
+  MINIMUM: Calm Mind -> DeoxysDef
+  MINIMUM: Barrier -> DeoxysDef
+  MINIMUM: Agility -> DeoxysSpd
+  MINIMUM: Calm Mind -> DeoxysSpd
+  MINIMUM: Meditate -> DeoxysSpd

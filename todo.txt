@@ -40,3 +40,18 @@ I see that X cycles through actual/base/ev stats in the info state, but not Y. M
 Nono I think you're confused. We're not ready to actually build faithful movesets. We barely have 30 or so moves programmed. Every time we program a new kind of move, we need to go through every single move in pkmn_moves_1207.json and reconstruct pkmn_moves.json so it has all the legal moves, complete with any new parameters like "priority" which were not there already. Once we have a legal pkmn_moves.json, then we need to do something similar with the pokemon themselves. Go through every single pokemon in pkmn_stats_1207.json. Reconstruct pkmn_stats.json using that data and ONLY change the movesets. Every time we do this, we need to make sure (1) every pokemon has at least 4 moves in its learnset, (2) every move is learned by some pokemon, and (3) prefer giving moves to the pokemon of that type. We'll need to do that.​‌
 
 Two more things. Every time move data is drawn, we need to add a text string. For now, this is "note". Later on, we'll change "note" so that it's understandable to a player. Quick Attack might say "Often goes first," for example. The other thing is that we need to make the SPECIES_EDIT keep its sorting data every time you enter it. At some point, we'll want you to be able to sort by hp stat, attack stat, etc, and base state total. I added this to todo.txt
+
+Upgrade the move-data schema.
+Load descriptions and structured effects.
+Add battle-stage storage to Pokémon.
+Centralize effective-stat calculation.
+Connect actual damage, calculators, recommendations, and AI.
+Implement deterministic self-buffs.
+Emit authoritative stat-change events.
+Add battle messages.
+Add the generic buff animation.
+Add newly supported moves to the data builder.
+Test single-player, LAN, and online.
+Add debuffs.
+Add chance-based secondary effects.
+Add critical hits.

@@ -18,8 +18,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Acid Armor",
+                "Hyper Voice"
             ]
         },
         {
@@ -40,7 +40,7 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
+                "Acid Armor",
                 "Dragon Claw"
             ]
         },
@@ -62,8 +62,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Acid Armor",
+                "Hyper Voice"
             ]
         },
         {
@@ -147,8 +147,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -168,8 +168,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -189,8 +189,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -209,8 +209,8 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Mega Kick",
-                "Strength",
                 "Hyper Voice"
             ]
         },
@@ -230,9 +230,9 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Hydro Pump"
             ]
         },
         {
@@ -274,9 +274,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Acid Armor",
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -296,9 +296,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Acid Armor",
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -318,8 +318,8 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
+                "Tail Glow",
+                "Acid Armor",
                 "Hydro Pump"
             ]
         },
@@ -386,7 +386,7 @@
                 "Mega Kick",
                 "Strength",
                 "Extreme Speed",
-                "Drill Peck"
+                "Mega Punch"
             ]
         },
         {
@@ -471,8 +471,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Sharpen"
             ]
         },
         {
@@ -490,10 +490,10 @@
                 "Spd": 55
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -511,10 +511,10 @@
                 "Spd": 80
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -616,9 +616,9 @@
                 "Spd": 41
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
                 "Shadow Punch"
             ]
         },
@@ -637,9 +637,9 @@
                 "Spd": 56
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
                 "Shadow Punch"
             ]
         },
@@ -659,10 +659,10 @@
                 "Spd": 76
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -680,10 +680,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -701,9 +701,9 @@
                 "Spd": 65
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
                 "Dragon Claw"
             ]
         },
@@ -723,10 +723,10 @@
                 "Spd": 85
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -854,7 +854,7 @@
                 "Hyper Voice",
                 "Swift",
                 "Mega Kick",
-                "Strength"
+                "Scratch"
             ]
         },
         {
@@ -919,8 +919,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Acid Armor",
+                "Hyper Voice"
             ]
         },
         {
@@ -941,8 +941,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Acid Armor",
+                "Hyper Voice"
             ]
         },
         {
@@ -963,7 +963,7 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
+                "Acid Armor",
                 "Hydro Pump"
             ]
         },
@@ -1008,7 +1008,7 @@
                 "Megahorn",
                 "Vine Whip",
                 "Magical Leaf",
-                "Mega Kick"
+                "Tail Glow"
             ]
         },
         {
@@ -1028,9 +1028,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Acid Armor",
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -1050,9 +1050,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Tail Glow",
+                "Acid Armor",
+                "Hyper Voice"
             ]
         },
         {
@@ -1156,8 +1156,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -1177,7 +1177,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
+                "Withdraw",
                 "Dragon Claw"
             ]
         },
@@ -1198,7 +1198,7 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
+                "Bulk Up",
                 "Dragon Claw"
             ]
         },
@@ -1219,8 +1219,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -1282,8 +1282,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -1303,8 +1303,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -1344,9 +1344,9 @@
                 "Spd": 90
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
+                "Calm Mind",
+                "Agility",
+                "Cosmic Power",
                 "Shadow Punch"
             ]
         },
@@ -1365,10 +1365,10 @@
                 "Spd": 105
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Calm Mind",
+                "Agility",
+                "Cosmic Power",
+                "Amnesia"
             ]
         },
         {
@@ -1386,10 +1386,10 @@
                 "Spd": 120
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Calm Mind",
+                "Agility",
+                "Cosmic Power",
+                "Amnesia"
             ]
         },
         {
@@ -1409,8 +1409,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -1430,8 +1430,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -1473,7 +1473,7 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Megahorn",
+                "Acid Armor",
                 "Dragon Claw"
             ]
         },
@@ -1495,8 +1495,8 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Megahorn",
-                "Mega Kick"
+                "Acid Armor",
+                "Megahorn"
             ]
         },
         {
@@ -1517,8 +1517,8 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Megahorn",
-                "Mega Kick"
+                "Acid Armor",
+                "Megahorn"
             ]
         },
         {
@@ -1561,8 +1561,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Acid Armor",
+                "Withdraw"
             ]
         },
         {
@@ -1691,8 +1691,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Cosmic Power",
+                "Barrier"
             ]
         },
         {
@@ -1713,8 +1713,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Cosmic Power",
+                "Barrier"
             ]
         },
         {
@@ -1734,9 +1734,9 @@
             },
             "moves": [
                 "Shock Wave",
+                "Iron Defense",
                 "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Hydro Pump"
             ]
         },
         {
@@ -1756,8 +1756,8 @@
             },
             "moves": [
                 "Shock Wave",
+                "Iron Defense",
                 "Hyper Voice",
-                "Hydro Pump",
                 "Dragon Claw"
             ]
         },
@@ -1801,7 +1801,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Howl",
                 "Hydro Pump"
             ]
         },
@@ -1823,8 +1823,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
-                "Drill Peck"
+                "Horn Attack",
+                "Pound"
             ]
         },
         {
@@ -1844,8 +1844,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -1866,8 +1866,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -1885,10 +1885,10 @@
                 "Spd": 25
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -1906,9 +1906,9 @@
                 "Spd": 50
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
                 "Hydro Pump"
             ]
         },
@@ -1929,8 +1929,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -1951,8 +1951,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -1972,8 +1972,8 @@
             },
             "moves": [
                 "Shadow Punch",
+                "Acid Armor",
                 "Hyper Voice",
-                "Hydro Pump",
                 "Dragon Claw"
             ]
         },
@@ -1994,9 +1994,9 @@
             },
             "moves": [
                 "Shadow Punch",
+                "Acid Armor",
                 "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Hydro Pump"
             ]
         },
         {
@@ -2016,9 +2016,9 @@
             },
             "moves": [
                 "Shadow Punch",
+                "Acid Armor",
                 "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Hydro Pump"
             ]
         },
         {
@@ -2058,10 +2058,10 @@
                 "Spd": 42
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Cosmic Power",
+                "Calm Mind",
+                "Amnesia",
+                "Meditate"
             ]
         },
         {
@@ -2079,10 +2079,10 @@
                 "Spd": 67
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cosmic Power",
+                "Calm Mind",
+                "Amnesia",
+                "Meditate"
             ]
         },
         {
@@ -2102,8 +2102,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -2123,8 +2123,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -2187,7 +2187,7 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
+                "Cosmic Power",
                 "Dragon Claw"
             ]
         },
@@ -2209,8 +2209,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Calm Mind",
+                "Meditate"
             ]
         },
         {
@@ -2272,8 +2272,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -2293,8 +2293,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -2333,9 +2333,9 @@
                 "Spd": 35
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
                 "Shadow Punch"
             ]
         },
@@ -2354,10 +2354,10 @@
                 "Spd": 60
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -2463,7 +2463,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Quick Attack",
                 "Hyper Voice"
             ]
         },
@@ -2505,8 +2505,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -2526,8 +2526,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -2547,7 +2547,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
+                "Withdraw",
                 "Hyper Voice"
             ]
         },
@@ -2568,8 +2568,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -2590,8 +2590,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Agility",
+                "Calm Mind"
             ]
         },
         {
@@ -2610,10 +2610,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Cosmic Power",
+                "Calm Mind",
+                "Amnesia",
+                "Hyper Voice"
             ]
         },
         {
@@ -2654,10 +2654,10 @@
                 "Spd": 95
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Calm Mind",
+                "Cosmic Power",
+                "Amnesia",
+                "Agility"
             ]
         },
         {
@@ -2718,9 +2718,9 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -2761,8 +2761,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -2805,8 +2805,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -2868,8 +2868,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -2954,7 +2954,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Rock Throw",
-                "Hyper Voice"
+                "Withdraw"
             ]
         },
         {
@@ -2998,7 +2998,7 @@
                 "Rock Throw",
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -3020,7 +3020,7 @@
                 "Rock Throw",
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -3062,7 +3062,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Tackle",
                 "Hyper Voice"
             ]
         },
@@ -3148,8 +3148,8 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Dragon Dance",
                 "Megahorn",
-                "Mega Kick",
                 "Hyper Voice"
             ]
         },
@@ -3169,9 +3169,9 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Dragon Dance",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -3211,10 +3211,10 @@
                 "Spd": 130
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Calm Mind",
+                "Agility",
+                "Meditate",
+                "Cosmic Power"
             ]
         },
         {
@@ -3232,10 +3232,10 @@
                 "Spd": 100
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cosmic Power",
+                "Calm Mind",
+                "Barrier",
+                "Hyper Voice"
             ]
         },
         {
@@ -3381,8 +3381,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -3402,8 +3402,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -3423,8 +3423,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -3574,9 +3574,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Tail Glow",
+                "Acid Armor",
+                "Mega Kick"
             ]
         },
         {
@@ -3596,9 +3596,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Acid Armor",
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -3642,7 +3642,7 @@
                 "Hydro Pump",
                 "Shock Wave",
                 "Water Gun",
-                "Hyper Voice"
+                "Withdraw"
             ]
         },
         {
@@ -3664,7 +3664,7 @@
                 "Hydro Pump",
                 "Shock Wave",
                 "Water Gun",
-                "Hyper Voice"
+                "Withdraw"
             ]
         },
         {
@@ -3920,8 +3920,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -3942,8 +3942,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -3984,8 +3984,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -4157,8 +4157,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -4179,8 +4179,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -4198,10 +4198,10 @@
                 "Spd": 110
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Calm Mind",
+                "Agility",
+                "Cosmic Power",
+                "Amnesia"
             ]
         },
         {
@@ -4265,7 +4265,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
+                "Cosmic Power",
                 "Shadow Punch"
             ]
         },
@@ -4305,10 +4305,10 @@
                 "Spd": 48
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Calm Mind",
+                "Meditate",
+                "Cosmic Power",
+                "Barrier"
             ]
         },
         {
@@ -4326,10 +4326,10 @@
                 "Spd": 33
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cosmic Power",
+                "Calm Mind",
+                "Barrier",
+                "Amnesia"
             ]
         },
         {
@@ -4370,8 +4370,8 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Mega Kick",
-                "Strength",
                 "Shadow Punch"
             ]
         },
@@ -4392,9 +4392,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Iron Defense",
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -4456,10 +4456,10 @@
                 "Spd": 30
             },
             "moves": [
+                "Iron Defense",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -4522,8 +4522,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Acid Armor",
+                "Withdraw"
             ]
         },
         {
@@ -4543,9 +4543,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Iron Defense",
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -4566,8 +4566,8 @@
             "moves": [
                 "Megahorn",
                 "Rock Throw",
-                "Mega Kick",
-                "Hyper Voice"
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -4589,7 +4589,7 @@
                 "Megahorn",
                 "Vital Throw",
                 "Mach Punch",
-                "Mega Kick"
+                "Bulk Up"
             ]
         },
         {
@@ -4652,7 +4652,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Slam",
                 "Hyper Voice"
             ]
         },
@@ -4782,7 +4782,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
+                "Withdraw",
                 "Hyper Voice"
             ]
         },
@@ -4803,8 +4803,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -4936,7 +4936,7 @@
                 "Hydro Pump",
                 "Dragon Claw",
                 "Water Gun",
-                "Megahorn"
+                "Dragon Dance"
             ]
         },
         {
@@ -4999,7 +4999,7 @@
                 "Hyper Voice",
                 "Swift",
                 "Mega Kick",
-                "Strength"
+                "Growth"
             ]
         },
         {
@@ -5019,7 +5019,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -5061,8 +5061,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -5082,8 +5082,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -5102,9 +5102,9 @@
                 "Spd": 65
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
+                "Calm Mind",
+                "Cosmic Power",
+                "Amnesia",
                 "Dragon Claw"
             ]
         },
@@ -5167,8 +5167,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Harden"
             ]
         },
         {
@@ -5251,8 +5251,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -5340,7 +5340,7 @@
                 "Drill Peck",
                 "Wing Attack",
                 "Aerial Ace",
-                "Peck"
+                "Barrier"
             ]
         },
         {
@@ -5383,8 +5383,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Megahorn",
-                "Mega Kick"
+                "Cosmic Power",
+                "Calm Mind"
             ]
         },
         {
@@ -5489,8 +5489,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -5511,8 +5511,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -5532,8 +5532,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -5554,8 +5554,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -5576,7 +5576,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
+                "Withdraw",
                 "Dragon Claw"
             ]
         },
@@ -5680,8 +5680,8 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Mega Kick",
-                "Strength",
                 "Hydro Pump"
             ]
         },
@@ -5701,9 +5701,9 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -5725,7 +5725,7 @@
                 "Megahorn",
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace"
+                "Tail Glow"
             ]
         },
         {
@@ -5744,9 +5744,9 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -5766,8 +5766,8 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
+                "Acid Armor",
+                "Tail Glow",
                 "Hydro Pump"
             ]
         },
@@ -6006,10 +6006,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Calm Mind",
+                "Agility",
+                "Cosmic Power",
+                "Amnesia"
             ]
         },
         {
@@ -6028,10 +6028,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Calm Mind",
+                "Cosmic Power",
+                "Amnesia",
+                "Agility"
             ]
         },
         {
@@ -6050,10 +6050,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Calm Mind",
+                "Cosmic Power",
+                "Amnesia",
+                "Agility"
             ]
         },
         {
@@ -6075,7 +6075,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Megahorn",
-                "Hyper Voice"
+                "Tail Glow"
             ]
         },
         {
@@ -6097,7 +6097,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Megahorn",
-                "Hyper Voice"
+                "Tail Glow"
             ]
         },
         {
@@ -6202,17 +6202,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
-                "Egg Bomb",
-                "Mega Punch",
-                "Horn Attack",
-                "Slam",
-                "Vise Grip",
                 "Cut",
-                "Tackle",
-                "Scratch",
-                "Quick Attack",
-                "Pound",
                 "Hyper Voice"
             ]
         },
@@ -6233,8 +6223,8 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Mega Kick",
-                "Strength",
                 "Shadow Punch"
             ]
         },
@@ -6278,8 +6268,8 @@
             "moves": [
                 "Megahorn",
                 "Shadow Punch",
-                "Mega Kick",
-                "Strength"
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -6362,8 +6352,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -6383,8 +6373,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Bulk Up",
+                "Megahorn"
             ]
         },
         {
@@ -6406,7 +6396,7 @@
                 "Mega Kick",
                 "Hyper Voice",
                 "Strength",
-                "Extreme Speed"
+                "Swords Dance"
             ]
         },
         {
@@ -6510,10 +6500,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Iron Defense",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -6533,9 +6523,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Iron Defense",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -6555,7 +6545,7 @@
             },
             "moves": [
                 "Rock Throw",
-                "Megahorn",
+                "Iron Defense",
                 "Dragon Claw",
                 "Hyper Voice"
             ]
@@ -6577,9 +6567,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Iron Defense",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -6600,8 +6590,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Agility",
+                "Cosmic Power"
             ]
         },
         {
@@ -6622,8 +6612,8 @@
             "moves": [
                 "Vital Throw",
                 "Mach Punch",
-                "Megahorn",
-                "Mega Kick"
+                "Agility",
+                "Cosmic Power"
             ]
         },
         {
@@ -6726,9 +6716,9 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -6747,8 +6737,8 @@
             },
             "moves": [
                 "Megahorn",
+                "Tail Glow",
                 "Hyper Voice",
-                "Hydro Pump",
                 "Shadow Punch"
             ]
         },
@@ -6770,8 +6760,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Acid Armor",
+                "Hyper Voice"
             ]
         },
         {
@@ -6789,10 +6779,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Hyper Voice"
             ]
         },
         {
@@ -6810,10 +6800,10 @@
                 "Spd": 55
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Hyper Voice"
             ]
         },
         {
@@ -6835,7 +6825,7 @@
                 "Feint Attack",
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -6857,7 +6847,7 @@
                 "Feint Attack",
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -6877,8 +6867,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -6898,8 +6888,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -6982,10 +6972,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Cosmic Power",
+                "Calm Mind",
+                "Amnesia",
+                "Hyper Voice"
             ]
         },
         {
@@ -7003,10 +6993,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Cosmic Power",
+                "Calm Mind",
+                "Amnesia",
+                "Hyper Voice"
             ]
         },
         {
@@ -7068,8 +7058,8 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Dragon Dance",
                 "Megahorn",
-                "Mega Kick",
                 "Hyper Voice"
             ]
         },
@@ -7090,9 +7080,9 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Dragon Dance",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -7157,7 +7147,7 @@
                 "Mega Kick",
                 "Hyper Voice",
                 "Strength",
-                "Extreme Speed"
+                "Vise Grip"
             ]
         },
         {
@@ -7218,10 +7208,10 @@
                 "Spd": 65
             },
             "moves": [
+                "Acid Armor",
                 "Megahorn",
                 "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Hyper Voice"
             ]
         },
         {
@@ -7241,9 +7231,9 @@
             },
             "moves": [
                 "Rock Throw",
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Calm Mind",
+                "Cosmic Power",
+                "Amnesia"
             ]
         },
         {
@@ -7263,9 +7253,9 @@
             },
             "moves": [
                 "Rock Throw",
-                "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Meditate",
+                "Cosmic Power",
+                "Barrier"
             ]
         },
         {
@@ -7286,8 +7276,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -7308,8 +7298,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -7329,8 +7319,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -7371,10 +7361,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cosmic Power",
+                "Calm Mind",
+                "Amnesia",
+                "Barrier"
             ]
         },
         {
@@ -7393,10 +7383,10 @@
                 "Spd": 75
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cosmic Power",
+                "Calm Mind",
+                "Amnesia",
+                "Barrier"
             ]
         },
         {
@@ -7416,8 +7406,8 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Rock Throw",
                 "Vine Whip",
+                "Rock Throw",
                 "Hyper Voice"
             ]
         },
@@ -7438,8 +7428,8 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Rock Throw",
                 "Vine Whip",
+                "Rock Throw",
                 "Megahorn"
             ]
         },
@@ -7461,8 +7451,8 @@
             "moves": [
                 "Megahorn",
                 "Rock Throw",
-                "Mega Kick",
-                "Strength"
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -7483,8 +7473,8 @@
             "moves": [
                 "Megahorn",
                 "Rock Throw",
-                "Mega Kick",
-                "Strength"
+                "Tail Glow",
+                "Mega Kick"
             ]
         },
         {
@@ -7504,8 +7494,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
-                "Mega Kick"
+                "Withdraw",
+                "Megahorn"
             ]
         },
         {
@@ -7525,7 +7515,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
+                "Withdraw",
                 "Shadow Punch"
             ]
         },
@@ -7588,7 +7578,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
+                "Withdraw",
                 "Dragon Claw"
             ]
         },
@@ -7755,10 +7745,10 @@
                 "Spd": 65
             },
             "moves": [
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Calm Mind",
+                "Cosmic Power",
+                "Amnesia",
+                "Barrier"
             ]
         },
         {
@@ -7797,10 +7787,10 @@
                 "Spd": 23
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cosmic Power",
+                "Calm Mind",
+                "Barrier",
+                "Amnesia"
             ]
         },
         {
@@ -7863,8 +7853,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -7885,8 +7875,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -7907,7 +7897,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
+                "Withdraw",
                 "Dragon Claw"
             ]
         },
@@ -7928,8 +7918,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -7949,7 +7939,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Megahorn",
+                "Withdraw",
                 "Hyper Voice"
             ]
         },
@@ -7970,8 +7960,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -8013,8 +8003,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -8033,9 +8023,9 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Dragon Dance",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -8054,9 +8044,9 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Dragon Dance",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -8097,10 +8087,10 @@
                 "Spd": 30
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Iron Defense",
+                "Cosmic Power",
+                "Barrier",
+                "Calm Mind"
             ]
         },
         {
@@ -8119,10 +8109,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Iron Defense",
+                "Cosmic Power",
+                "Barrier",
+                "Calm Mind"
             ]
         },
         {
@@ -8141,10 +8131,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Meditate",
+                "Iron Defense",
+                "Cosmic Power",
+                "Barrier"
             ]
         },
         {
@@ -8204,10 +8194,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Iron Defense",
                 "Megahorn",
                 "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Hyper Voice"
             ]
         },
         {
@@ -8227,9 +8217,9 @@
             },
             "moves": [
                 "Dragon Claw",
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Cosmic Power",
+                "Calm Mind",
+                "Amnesia"
             ]
         },
         {
@@ -8249,9 +8239,9 @@
             },
             "moves": [
                 "Dragon Claw",
-                "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Calm Mind",
+                "Dragon Dance",
+                "Cosmic Power"
             ]
         },
         {
@@ -8271,8 +8261,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice",
-                "Swift"
+                "Withdraw",
+                "Hyper Voice"
             ]
         },
         {
@@ -8313,9 +8303,9 @@
             },
             "moves": [
                 "Drill Peck",
+                "Dragon Claw",
                 "Wing Attack",
-                "Aerial Ace",
-                "Peck"
+                "Aerial Ace"
             ]
         },
         {
@@ -8334,10 +8324,10 @@
                 "Spd": 100
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Iron Defense",
+                "Cosmic Power",
+                "Calm Mind",
+                "Barrier"
             ]
         },
         {
@@ -8355,10 +8345,10 @@
                 "Spd": 150
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Calm Mind",
+                "Agility",
+                "Meditate",
+                "Cosmic Power"
             ]
         },
         {
@@ -8376,10 +8366,10 @@
                 "Spd": 150
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Calm Mind",
+                "Meditate",
+                "Agility",
+                "Cosmic Power"
             ]
         },
         {
@@ -8397,9 +8387,9 @@
                 "Spd": 90
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
+                "Cosmic Power",
+                "Calm Mind",
+                "Barrier",
                 "Dragon Claw"
             ]
         },
@@ -8418,10 +8408,10 @@
                 "Spd": 180
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Agility",
+                "Calm Mind",
+                "Meditate",
+                "Hyper Voice"
             ]
         }
     ]
