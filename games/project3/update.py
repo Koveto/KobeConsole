@@ -404,33 +404,97 @@ def get_battle_move_animation(
 
     if (
         move.category
-        == "Status"
+        != "Status"
     ):
 
-        for effect in move.effects:
+        return None
 
-            if not isinstance(
-                effect,
-                dict
-            ):
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
 
-                continue
+    if not isinstance(
+        effects,
+        list
+    ):
 
-            if (
+        return None
+
+    has_self_boost = False
+    has_opponent_drop = False
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        if (
+            effect.get(
+                "effect"
+            )
+            != "STAT_STAGE"
+        ):
+
+            continue
+
+        effect_target = str(
+            effect.get(
+                "target",
+                ""
+            )
+        ).upper()
+
+        try:
+
+            stages = int(
                 effect.get(
-                    "effect"
+                    "stages",
+                    0
                 )
-                == "STAT_STAGE"
-                and
-                effect.get(
-                    "target"
-                )
-                == "SELF"
-            ):
+            )
 
-                return (
-                    "BUFF"
-                )
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            stages = 0
+
+        if (
+            effect_target
+            == "SELF"
+            and
+            stages > 0
+        ):
+
+            has_self_boost = True
+
+        if (
+            effect_target
+            == "OPPONENT"
+            and
+            stages < 0
+        ):
+
+            has_opponent_drop = True
+
+    if has_opponent_drop:
+
+        return (
+            "DEBUFF"
+        )
+
+    if has_self_boost:
+
+        return (
+            "BUFF"
+        )
 
     return None
 
@@ -1292,9 +1356,8 @@ def resolve_battle_move_events(
     #
     # STATUS MOVE PATH
     #
-    # The authority translates structured move effects into final,
-    # explicit battle events. Clients never calculate the new stage
-    # independently.
+    # Status accuracy is rolled exactly once by the authority.
+    # Both clients later present the same hit or miss result.
     #
 
     if (
@@ -1302,41 +1365,158 @@ def resolve_battle_move_events(
         == "Status"
     ):
 
+        accuracy_result = (
+            roll_battle_move_accuracy(
+                move
+            )
+        )
+
+        if not accuracy_result[
+            "hit"
+        ]:
+
+            events.append(
+                {
+                    "type": "MISS",
+                    "side": side,
+                    "target_side": opposing_side,
+                    "pokemon_index": attacker_index,
+                    "target_index": defender_index,
+                    "move_index": move_index,
+                    "move_name": move.name,
+                    "accuracy": (
+                        accuracy_result[
+                            "accuracy"
+                        ]
+                    ),
+                    "accuracy_roll": (
+                        accuracy_result[
+                            "accuracy_roll"
+                        ]
+                    )
+                }
+            )
+
+            return events
+
+        move_effects = getattr(
+            move,
+            "effects",
+            []
+        )
+
+        if not isinstance(
+            move_effects,
+            list
+        ):
+
+            return events
+
+        stage_events = []
+        animation_stats = []
+
         animation_name = (
             get_battle_move_animation(
                 move
             )
         )
 
-        if animation_name is not None:
+        animation_side = side
+        animation_pokemon_index = (
+            attacker_index
+        )
 
-            events.append(
-                {
-                    "type": "MOVE_ANIMATION",
-                    "side": side,
-                    "pokemon_index": attacker_index,
-                    "move_index": move_index,
-                    "move_name": move.name,
-                    "move_type": move.type,
-                    "category": move.category,
-                    "animation": animation_name
-                }
-            )
+        for effect in move_effects:
 
-        if not isinstance(
-            move.effects,
-            list
-        ):
+            if not isinstance(
+                effect,
+                dict
+            ):
 
-            return events
+                continue
 
-        for effect in move.effects:
+            if (
+                effect.get(
+                    "effect"
+                )
+                != "STAT_STAGE"
+            ):
+
+                continue
+
+            effect_target = str(
+                effect.get(
+                    "target",
+                    ""
+                )
+            ).upper()
+
+            stat_name = str(
+                effect.get(
+                    "stat",
+                    ""
+                )
+            ).upper()
+
+            if stat_name in (
+                "ATK",
+                "DEF",
+                "SPA",
+                "SPD",
+                "SPE"
+            ):
+
+                if stat_name not in animation_stats:
+
+                    animation_stats.append(
+                        stat_name
+                    )
+
+            if (
+                effect_target
+                == "SELF"
+            ):
+
+                target_side = (
+                    side
+                )
+
+                target_index = (
+                    attacker_index
+                )
+
+            elif (
+                effect_target
+                == "OPPONENT"
+            ):
+
+                target_side = (
+                    opposing_side
+                )
+
+                target_index = (
+                    defender_index
+                )
+
+                animation_side = (
+                    opposing_side
+                )
+
+                animation_pokemon_index = (
+                    defender_index
+                )
+
+            else:
+
+                continue
 
             stage_event = (
                 resolve_battle_stat_stage_effect(
-                    side=side,
-                    pokemon_index=(
-                        attacker_index
+                    target_side=(
+                        target_side
+                    ),
+                    target_index=(
+                        target_index
                     ),
                     move_index=(
                         move_index
@@ -1351,9 +1531,39 @@ def resolve_battle_move_events(
 
             if stage_event is not None:
 
-                events.append(
+                stage_events.append(
                     stage_event
                 )
+
+        if (
+            animation_name is not None
+            and
+            len(
+                stage_events
+            ) > 0
+        ):
+
+            events.append(
+                {
+                    "type": "MOVE_ANIMATION",
+                    "side": animation_side,
+                    "source_side": side,
+                    "pokemon_index": (
+                        animation_pokemon_index
+                    ),
+                    "source_index": attacker_index,
+                    "move_index": move_index,
+                    "move_name": move.name,
+                    "move_type": move.type,
+                    "category": move.category,
+                    "animation": animation_name,
+                    "stat_names": animation_stats
+                }
+            )
+
+        events.extend(
+            stage_events
+        )
 
         return events
 
@@ -1361,8 +1571,8 @@ def resolve_battle_move_events(
     # DAMAGING MOVE PATH
     #
     # Temporary shallow copies receive the authority's simulated
-    # stages. This allows an earlier stat change in the same turn
-    # to affect later damage without modifying the live Pokemon.
+    # stages. Earlier changes in the same resolved turn therefore
+    # affect later damage without mutating live Pokemon early.
     #
 
     attacker_side_modifiers = (
@@ -2088,8 +2298,8 @@ def build_simulated_battle_pokemon(
     return simulated_pokemon
 
 def resolve_battle_stat_stage_effect(
-    side,
-    pokemon_index,
+    target_side,
+    target_index,
     move_index,
     move,
     effect,
@@ -2108,15 +2318,6 @@ def resolve_battle_stat_stage_effect(
             "effect"
         )
         != "STAT_STAGE"
-    ):
-
-        return None
-
-    if (
-        effect.get(
-            "target"
-        )
-        != "SELF"
     ):
 
         return None
@@ -2184,10 +2385,10 @@ def resolve_battle_stat_stage_effect(
     )
 
     #
-    # This first implementation supports only deterministic effects.
+    # This milestone supports deterministic stat effects only.
     #
-    # Chance-based secondary effects will be resolved by the authority
-    # later and included explicitly in the shared turn resolution.
+    # Chance-based secondary effects will be rolled once by the
+    # authority in a later mechanic milestone.
     #
 
     if chance < 100:
@@ -2196,7 +2397,7 @@ def resolve_battle_stat_stage_effect(
 
     side_modifiers = (
         simulated_stat_modifiers.get(
-            side
+            target_side
         )
     )
 
@@ -2209,7 +2410,7 @@ def resolve_battle_stat_stage_effect(
 
     if not (
         0
-        <= pokemon_index
+        <= target_index
         < len(
             side_modifiers
         )
@@ -2219,7 +2420,7 @@ def resolve_battle_stat_stage_effect(
 
     pokemon_modifiers = (
         side_modifiers[
-            pokemon_index
+            target_index
         ]
     )
 
@@ -2276,8 +2477,8 @@ def resolve_battle_stat_stage_effect(
 
     return {
         "type": "STAT_STAGE_CHANGE",
-        "side": side,
-        "pokemon_index": pokemon_index,
+        "side": target_side,
+        "pokemon_index": target_index,
         "move_index": move_index,
         "move_name": move.name,
         "stat": stat_name,
@@ -2357,11 +2558,14 @@ def update_BATTLE_MOVE_ANIMATION():
 
         elif (
             animation_name
-            == "BUFF"
+            in (
+                "BUFF",
+                "DEBUFF"
+            )
         ):
 
             app.BATTLE_animation_phase = (
-                "BUFF"
+                animation_name
             )
 
             app.BATTLE_flash_alpha = 0
@@ -2559,7 +2763,10 @@ def update_BATTLE_MOVE_ANIMATION():
 
     if (
         animation_name
-        == "BUFF"
+        in (
+            "BUFF",
+            "DEBUFF"
+        )
     ):
 
         total_duration = (
@@ -2589,6 +2796,61 @@ def update_BATTLE_MOVE_ANIMATION():
     app.BATTLE_event_start_time = 0
 
     advance_battle_turn_event()
+
+def roll_battle_move_accuracy(
+    move
+):
+
+    try:
+
+        accuracy = int(
+            move.accuracy
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        accuracy = 100
+
+    accuracy = max(
+        0,
+        min(
+            100,
+            accuracy
+        )
+    )
+
+    #
+    # An accuracy value of zero means that the move skips the
+    # normal accuracy check and always succeeds.
+    #
+
+    if accuracy == 0:
+
+        return {
+            "hit": True,
+            "accuracy": 0,
+            "accuracy_roll": None
+        }
+
+    accuracy_roll = (
+        random.randint(
+            1,
+            100
+        )
+    )
+
+    return {
+        "hit": (
+            accuracy_roll
+            <= accuracy
+        ),
+        "accuracy": accuracy,
+        "accuracy_roll": accuracy_roll
+    }
 
 def update_BATTLE_DAMAGE():
 

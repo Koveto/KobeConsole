@@ -94,6 +94,57 @@
             "power": 40,
             "note": ""
         },
+        "Tail Whip": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-1 defense",
+            "description": "Lowers Defense 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "DEF",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
+        },
+        "Leer": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-1 defense",
+            "description": "Lowers Defense 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "DEF",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
+        },
+        "Growl": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-1 attack",
+            "description": "Lowers Attack 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ATK",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
+        },
         "Water Gun": {
             "type": "Water",
             "category": "Special",
@@ -194,13 +245,22 @@
                 }
             ]
         },
-        "Quick Attack": {
+        "Screech": {
             "type": "Normal",
-            "category": "Physical",
-            "accuracy": 100,
-            "power": 40,
-            "note": "Priority +1",
-            "priority": 1
+            "category": "Status",
+            "accuracy": 85,
+            "power": 0,
+            "note": "-2 defense",
+            "description": "Lowers Defense 2 stages.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "DEF",
+                    "stages": -2,
+                    "chance": 100
+                }
+            ]
         },
         "Harden": {
             "type": "Normal",
@@ -225,7 +285,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 defense",
-            "description": "Raises Defense 1 stage.",
+            "description": "Raises Defense 1 stage..",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -318,13 +378,39 @@
                 }
             ]
         },
-        "Mach Punch": {
-            "type": "Fighting",
-            "category": "Physical",
+        "Cotton Spore": {
+            "type": "Grass",
+            "category": "Status",
             "accuracy": 100,
-            "power": 40,
-            "note": "Priority +1",
-            "priority": 1
+            "power": 0,
+            "note": "-2 speed",
+            "description": "Lowers Speed 2 stages.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPE",
+                    "stages": -2,
+                    "chance": 100
+                }
+            ]
+        },
+        "Scary Face": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-2 speed",
+            "description": "Lowers Speed 2 stages.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPE",
+                    "stages": -2,
+                    "chance": 100
+                }
+            ]
         },
         "Feint Attack": {
             "type": "Dark",
@@ -333,28 +419,29 @@
             "power": 60,
             "note": ""
         },
+        "Charm": {
+            "type": "Fairy",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-2 attack",
+            "description": "Lowers Attack 2 stages.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ATK",
+                    "stages": -2,
+                    "chance": 100
+                }
+            ]
+        },
         "Megahorn": {
             "type": "Bug",
             "category": "Physical",
             "accuracy": 85,
             "power": 120,
             "note": ""
-        },
-        "Vital Throw": {
-            "type": "Fighting",
-            "category": "Physical",
-            "accuracy": 0,
-            "power": 70,
-            "note": "Priority -1",
-            "priority": -1
-        },
-        "Extreme Speed": {
-            "type": "Normal",
-            "category": "Physical",
-            "accuracy": 100,
-            "power": 80,
-            "note": "Priority +2",
-            "priority": 2
         },
         "Tail Glow": {
             "type": "Bug",
@@ -373,12 +460,87 @@
                 }
             ]
         },
+        "Feather Dance": {
+            "type": "Flying",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-2 attack",
+            "description": "Lowers Attack 2 stages.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ATK",
+                    "stages": -2,
+                    "chance": 100
+                }
+            ]
+        },
         "Hyper Voice": {
             "type": "Normal",
             "category": "Special",
             "accuracy": 100,
             "power": 90,
             "note": ""
+        },
+        "Fake Tears": {
+            "type": "Dark",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-2 special defense",
+            "description": "Lowers Sp.Def. 2 stages.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPD",
+                    "stages": -2,
+                    "chance": 100
+                }
+            ]
+        },
+        "Metal Sound": {
+            "type": "Steel",
+            "category": "Status",
+            "accuracy": 85,
+            "power": 0,
+            "note": "-2 special defense",
+            "description": "Lowers Sp.Def. 2 stages.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPD",
+                    "stages": -2,
+                    "chance": 100
+                }
+            ]
+        },
+        "Tickle": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-1 attack -1 defense",
+            "description": "Lowers Atk. and Def.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ATK",
+                    "stages": -1,
+                    "chance": 100
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "DEF",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
         },
         "Cosmic Power": {
             "type": "Psychic",
@@ -459,60 +621,12 @@
             "power": 80,
             "note": ""
         },
-        "Bulk Up": {
-            "type": "Fighting",
-            "category": "Status",
-            "accuracy": 0,
-            "power": 0,
-            "note": "+1 attack +1 defense",
-            "description": "Raises Atk. and Def. 1 stage.",
-            "effects": [
-                {
-                    "effect": "STAT_STAGE",
-                    "target": "SELF",
-                    "stat": "ATK",
-                    "stages": 1,
-                    "chance": 100
-                },
-                {
-                    "effect": "STAT_STAGE",
-                    "target": "SELF",
-                    "stat": "DEF",
-                    "stages": 1,
-                    "chance": 100
-                }
-            ]
-        },
         "Magical Leaf": {
             "type": "Grass",
             "category": "Special",
             "accuracy": 0,
             "power": 60,
             "note": ""
-        },
-        "Calm Mind": {
-            "type": "Psychic",
-            "category": "Status",
-            "accuracy": 0,
-            "power": 0,
-            "note": "+1 special attack +1 special defense",
-            "description": "Raises Sp.Atk. and Sp.Def.",
-            "effects": [
-                {
-                    "effect": "STAT_STAGE",
-                    "target": "SELF",
-                    "stat": "SPA",
-                    "stages": 1,
-                    "chance": 100
-                },
-                {
-                    "effect": "STAT_STAGE",
-                    "target": "SELF",
-                    "stat": "SPD",
-                    "stages": 1,
-                    "chance": 100
-                }
-            ]
         },
         "Dragon Dance": {
             "type": "Dragon",

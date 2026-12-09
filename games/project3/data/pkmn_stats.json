@@ -19,7 +19,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Acid Armor",
-                "Hyper Voice"
+                "Cotton Spore"
             ]
         },
         {
@@ -341,7 +341,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Drill Peck",
                 "Hyper Voice"
             ]
         },
@@ -363,7 +363,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Drill Peck",
                 "Hyper Voice"
             ]
         },
@@ -385,8 +385,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
-                "Mega Punch"
+                "Mega Punch",
+                "Harden"
             ]
         },
         {
@@ -406,7 +406,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -427,8 +427,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Howl"
             ]
         },
         {
@@ -449,7 +449,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Drill Peck",
                 "Hyper Voice"
             ]
         },
@@ -471,8 +471,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Hyper Voice",
-                "Sharpen"
+                "Egg Bomb",
+                "Hyper Voice"
             ]
         },
         {
@@ -577,7 +577,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -598,7 +598,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -744,10 +744,10 @@
                 "Spd": 35
             },
             "moves": [
+                "Charm",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Swift"
             ]
         },
         {
@@ -765,10 +765,10 @@
                 "Spd": 60
             },
             "moves": [
+                "Charm",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Swift"
             ]
         },
         {
@@ -832,7 +832,7 @@
                 "Mega Kick",
                 "Hyper Voice",
                 "Strength",
-                "Extreme Speed"
+                "Egg Bomb"
             ]
         },
         {
@@ -920,7 +920,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Acid Armor",
-                "Hyper Voice"
+                "Cotton Spore"
             ]
         },
         {
@@ -942,7 +942,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Acid Armor",
-                "Hyper Voice"
+                "Cotton Spore"
             ]
         },
         {
@@ -1073,7 +1073,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -1135,7 +1135,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -1196,9 +1196,9 @@
                 "Spd": 70
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
                 "Dragon Claw"
             ]
         },
@@ -1217,10 +1217,10 @@
                 "Spd": 95
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
+                "Drill Peck"
             ]
         },
         {
@@ -1323,8 +1323,8 @@
                 "Spd": 70
             },
             "moves": [
-                "Vital Throw",
                 "Hydro Pump",
+                "Water Gun",
                 "Dragon Claw",
                 "Hyper Voice"
             ]
@@ -1344,9 +1344,9 @@
                 "Spd": 90
             },
             "moves": [
-                "Calm Mind",
                 "Agility",
                 "Cosmic Power",
+                "Amnesia",
                 "Shadow Punch"
             ]
         },
@@ -1365,10 +1365,10 @@
                 "Spd": 105
             },
             "moves": [
-                "Calm Mind",
                 "Agility",
                 "Cosmic Power",
-                "Amnesia"
+                "Amnesia",
+                "Meditate"
             ]
         },
         {
@@ -1386,10 +1386,10 @@
                 "Spd": 120
             },
             "moves": [
-                "Calm Mind",
                 "Agility",
                 "Cosmic Power",
-                "Amnesia"
+                "Amnesia",
+                "Meditate"
             ]
         },
         {
@@ -1407,10 +1407,10 @@
                 "Spd": 35
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
+                "Drill Peck"
             ]
         },
         {
@@ -1428,10 +1428,10 @@
                 "Spd": 45
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
+                "Drill Peck"
             ]
         },
         {
@@ -1449,8 +1449,8 @@
                 "Spd": 55
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
+                "Megahorn",
+                "Mega Kick",
                 "Dragon Claw",
                 "Shadow Punch"
             ]
@@ -1473,7 +1473,7 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Acid Armor",
+                "Cotton Spore",
                 "Dragon Claw"
             ]
         },
@@ -1495,8 +1495,8 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Acid Armor",
-                "Megahorn"
+                "Cotton Spore",
+                "Acid Armor"
             ]
         },
         {
@@ -1517,8 +1517,8 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Acid Armor",
-                "Megahorn"
+                "Cotton Spore",
+                "Acid Armor"
             ]
         },
         {
@@ -1649,7 +1649,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -1670,7 +1670,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -1735,7 +1735,7 @@
             "moves": [
                 "Shock Wave",
                 "Iron Defense",
-                "Hyper Voice",
+                "Metal Sound",
                 "Hydro Pump"
             ]
         },
@@ -1779,7 +1779,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Sharpen",
                 "Shadow Punch"
             ]
         },
@@ -1801,7 +1801,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Howl",
+                "Tickle",
                 "Hydro Pump"
             ]
         },
@@ -2059,9 +2059,9 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Amnesia",
-                "Meditate"
+                "Meditate",
+                "Barrier"
             ]
         },
         {
@@ -2080,9 +2080,9 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Amnesia",
-                "Meditate"
+                "Meditate",
+                "Barrier"
             ]
         },
         {
@@ -2209,8 +2209,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Calm Mind",
-                "Meditate"
+                "Meditate",
+                "Cosmic Power"
             ]
         },
         {
@@ -2231,7 +2231,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -2252,7 +2252,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -2270,10 +2270,10 @@
                 "Spd": 87
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
+                "Drill Peck"
             ]
         },
         {
@@ -2291,10 +2291,10 @@
                 "Spd": 76
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
+                "Drill Peck"
             ]
         },
         {
@@ -2442,8 +2442,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cotton Spore",
+                "Hyper Voice"
             ]
         },
         {
@@ -2463,8 +2463,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Quick Attack",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Growl"
             ]
         },
         {
@@ -2591,7 +2591,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Agility",
-                "Calm Mind"
+                "Cosmic Power"
             ]
         },
         {
@@ -2611,8 +2611,8 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Amnesia",
+                "Agility",
                 "Hyper Voice"
             ]
         },
@@ -2654,10 +2654,10 @@
                 "Spd": 95
             },
             "moves": [
-                "Calm Mind",
                 "Cosmic Power",
                 "Amnesia",
-                "Agility"
+                "Agility",
+                "Meditate"
             ]
         },
         {
@@ -2740,8 +2740,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Leer"
             ]
         },
         {
@@ -2847,7 +2847,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -2911,7 +2911,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -3129,7 +3129,7 @@
                 "Drill Peck",
                 "Wing Attack",
                 "Aerial Ace",
-                "Peck"
+                "Feather Dance"
             ]
         },
         {
@@ -3211,10 +3211,10 @@
                 "Spd": 130
             },
             "moves": [
-                "Calm Mind",
                 "Agility",
                 "Meditate",
-                "Cosmic Power"
+                "Cosmic Power",
+                "Barrier"
             ]
         },
         {
@@ -3233,8 +3233,8 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Barrier",
+                "Amnesia",
                 "Hyper Voice"
             ]
         },
@@ -3255,8 +3255,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Megahorn",
-                "Mega Kick"
+                "Cotton Spore",
+                "Megahorn"
             ]
         },
         {
@@ -3276,8 +3276,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cotton Spore",
+                "Hyper Voice"
             ]
         },
         {
@@ -3297,7 +3297,7 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
+                "Cotton Spore",
                 "Shadow Punch"
             ]
         },
@@ -3444,7 +3444,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -3465,7 +3465,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -3703,10 +3703,10 @@
                 "Spd": 15
             },
             "moves": [
+                "Charm",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Swift"
             ]
         },
         {
@@ -3746,9 +3746,9 @@
                 "Spd": 20
             },
             "moves": [
+                "Charm",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
                 "Shadow Punch"
             ]
         },
@@ -3898,8 +3898,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cotton Spore",
+                "Hyper Voice"
             ]
         },
         {
@@ -3921,7 +3921,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Withdraw",
-                "Megahorn"
+                "Charm"
             ]
         },
         {
@@ -3943,7 +3943,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Withdraw",
-                "Hyper Voice"
+                "Charm"
             ]
         },
         {
@@ -4071,7 +4071,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -4092,8 +4092,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Megahorn",
-                "Mega Kick"
+                "Cotton Spore",
+                "Megahorn"
             ]
         },
         {
@@ -4113,7 +4113,7 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
+                "Cotton Spore",
                 "Dragon Claw"
             ]
         },
@@ -4198,10 +4198,10 @@
                 "Spd": 110
             },
             "moves": [
-                "Calm Mind",
                 "Agility",
                 "Cosmic Power",
-                "Amnesia"
+                "Amnesia",
+                "Meditate"
             ]
         },
         {
@@ -4220,9 +4220,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Fake Tears",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -4305,10 +4305,10 @@
                 "Spd": 48
             },
             "moves": [
-                "Calm Mind",
                 "Meditate",
                 "Cosmic Power",
-                "Barrier"
+                "Barrier",
+                "Amnesia"
             ]
         },
         {
@@ -4327,9 +4327,9 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Barrier",
-                "Amnesia"
+                "Amnesia",
+                "Agility"
             ]
         },
         {
@@ -4394,7 +4394,7 @@
                 "Megahorn",
                 "Iron Defense",
                 "Tail Glow",
-                "Mega Kick"
+                "Metal Sound"
             ]
         },
         {
@@ -4414,7 +4414,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -4457,9 +4457,9 @@
             },
             "moves": [
                 "Iron Defense",
+                "Metal Sound",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -4477,9 +4477,9 @@
                 "Spd": 30
             },
             "moves": [
+                "Charm",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
                 "Hyper Voice"
             ]
         },
@@ -4498,10 +4498,10 @@
                 "Spd": 45
             },
             "moves": [
+                "Charm",
                 "Megahorn",
                 "Mega Kick",
-                "Strength",
-                "Extreme Speed"
+                "Strength"
             ]
         },
         {
@@ -4544,8 +4544,8 @@
             "moves": [
                 "Megahorn",
                 "Iron Defense",
-                "Tail Glow",
-                "Mega Kick"
+                "Metal Sound",
+                "Tail Glow"
             ]
         },
         {
@@ -4587,9 +4587,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up"
+                "Tail Glow",
+                "Mega Kick",
+                "Strength"
             ]
         },
         {
@@ -4609,9 +4609,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Fake Tears",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -4718,7 +4718,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -4890,9 +4890,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Fake Tears",
                 "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Hydro Pump"
             ]
         },
         {
@@ -4912,9 +4912,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Fake Tears",
                 "Hyper Voice",
-                "Hydro Pump",
-                "Swift"
+                "Hydro Pump"
             ]
         },
         {
@@ -4957,7 +4957,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -4978,7 +4978,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -5059,10 +5059,10 @@
                 "Spd": 35
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -5080,10 +5080,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
+                "Drill Peck"
             ]
         },
         {
@@ -5102,9 +5102,9 @@
                 "Spd": 65
             },
             "moves": [
-                "Calm Mind",
                 "Cosmic Power",
                 "Amnesia",
+                "Agility",
                 "Dragon Claw"
             ]
         },
@@ -5147,7 +5147,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -5168,7 +5168,7 @@
                 "Mega Kick",
                 "Strength",
                 "Hyper Voice",
-                "Harden"
+                "Tail Whip"
             ]
         },
         {
@@ -5231,7 +5231,7 @@
                 "Megahorn",
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed"
+                "Drill Peck"
             ]
         },
         {
@@ -5317,8 +5317,8 @@
             "moves": [
                 "Feint Attack",
                 "Rock Throw",
-                "Megahorn",
-                "Mega Kick"
+                "Fake Tears",
+                "Megahorn"
             ]
         },
         {
@@ -5383,8 +5383,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Cosmic Power",
-                "Calm Mind"
+                "Cotton Spore",
+                "Cosmic Power"
             ]
         },
         {
@@ -5404,8 +5404,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cotton Spore",
+                "Hyper Voice"
             ]
         },
         {
@@ -5425,8 +5425,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cotton Spore",
+                "Hyper Voice"
             ]
         },
         {
@@ -5446,8 +5446,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Cotton Spore",
+                "Hyper Voice"
             ]
         },
         {
@@ -5487,10 +5487,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -5509,10 +5509,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
+                "Drill Peck"
             ]
         },
         {
@@ -5596,9 +5596,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Fake Tears",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -5617,9 +5617,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Fake Tears",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Mega Kick"
             ]
         },
         {
@@ -5660,7 +5660,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -5854,8 +5854,8 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Megahorn",
-                "Mega Kick"
+                "Cotton Spore",
+                "Megahorn"
             ]
         },
         {
@@ -5877,7 +5877,7 @@
                 "Feint Attack",
                 "Vine Whip",
                 "Magical Leaf",
-                "Megahorn"
+                "Cotton Spore"
             ]
         },
         {
@@ -5899,7 +5899,7 @@
                 "Feint Attack",
                 "Vine Whip",
                 "Magical Leaf",
-                "Megahorn"
+                "Cotton Spore"
             ]
         },
         {
@@ -5942,8 +5942,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Scary Face"
             ]
         },
         {
@@ -6006,10 +6006,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Calm Mind",
                 "Agility",
                 "Cosmic Power",
-                "Amnesia"
+                "Amnesia",
+                "Charm"
             ]
         },
         {
@@ -6028,10 +6028,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Calm Mind",
                 "Cosmic Power",
                 "Amnesia",
-                "Agility"
+                "Agility",
+                "Charm"
             ]
         },
         {
@@ -6050,10 +6050,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Calm Mind",
                 "Cosmic Power",
                 "Amnesia",
-                "Agility"
+                "Agility",
+                "Charm"
             ]
         },
         {
@@ -6117,7 +6117,7 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Megahorn",
+                "Cotton Spore",
                 "Shadow Punch"
             ]
         },
@@ -6137,10 +6137,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Vital Throw",
                 "Vine Whip",
-                "Mach Punch",
-                "Magical Leaf"
+                "Magical Leaf",
+                "Cotton Spore",
+                "Megahorn"
             ]
         },
         {
@@ -6160,7 +6160,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -6181,8 +6181,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Screech"
             ]
         },
         {
@@ -6290,7 +6290,7 @@
                 "Mega Kick",
                 "Hyper Voice",
                 "Strength",
-                "Extreme Speed"
+                "Egg Bomb"
             ]
         },
         {
@@ -6311,7 +6311,7 @@
                 "Mega Kick",
                 "Hyper Voice",
                 "Strength",
-                "Extreme Speed"
+                "Egg Bomb"
             ]
         },
         {
@@ -6350,10 +6350,10 @@
                 "Spd": 25
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
+                "Drill Peck"
             ]
         },
         {
@@ -6371,10 +6371,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
-                "Bulk Up",
-                "Megahorn"
+                "Megahorn",
+                "Mega Kick",
+                "Strength",
+                "Drill Peck"
             ]
         },
         {
@@ -6437,7 +6437,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -6458,7 +6458,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -6480,7 +6480,7 @@
             "moves": [
                 "Shadow Punch",
                 "Feint Attack",
-                "Megahorn",
+                "Fake Tears",
                 "Hyper Voice"
             ]
         },
@@ -6501,9 +6501,9 @@
             },
             "moves": [
                 "Iron Defense",
-                "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Charm",
+                "Metal Sound",
+                "Megahorn"
             ]
         },
         {
@@ -6524,8 +6524,8 @@
             "moves": [
                 "Rock Throw",
                 "Iron Defense",
-                "Megahorn",
-                "Mega Kick"
+                "Metal Sound",
+                "Megahorn"
             ]
         },
         {
@@ -6568,8 +6568,8 @@
             "moves": [
                 "Rock Throw",
                 "Iron Defense",
-                "Megahorn",
-                "Mega Kick"
+                "Metal Sound",
+                "Megahorn"
             ]
         },
         {
@@ -6588,10 +6588,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
                 "Agility",
-                "Cosmic Power"
+                "Cosmic Power",
+                "Barrier",
+                "Amnesia"
             ]
         },
         {
@@ -6610,10 +6610,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Vital Throw",
-                "Mach Punch",
                 "Agility",
-                "Cosmic Power"
+                "Cosmic Power",
+                "Barrier",
+                "Amnesia"
             ]
         },
         {
@@ -6760,8 +6760,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Acid Armor",
-                "Hyper Voice"
+                "Cotton Spore",
+                "Acid Armor"
             ]
         },
         {
@@ -6825,7 +6825,7 @@
                 "Feint Attack",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw"
+                "Fake Tears"
             ]
         },
         {
@@ -6847,7 +6847,7 @@
                 "Feint Attack",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw"
+                "Fake Tears"
             ]
         },
         {
@@ -6973,8 +6973,8 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Amnesia",
+                "Agility",
                 "Hyper Voice"
             ]
         },
@@ -6994,8 +6994,8 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Amnesia",
+                "Agility",
                 "Hyper Voice"
             ]
         },
@@ -7017,7 +7017,7 @@
                 "Mega Kick",
                 "Hyper Voice",
                 "Strength",
-                "Extreme Speed"
+                "Egg Bomb"
             ]
         },
         {
@@ -7102,8 +7102,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Megahorn",
-                "Mega Kick"
+                "Cotton Spore",
+                "Megahorn"
             ]
         },
         {
@@ -7125,7 +7125,7 @@
                 "Magical Leaf",
                 "Feint Attack",
                 "Vine Whip",
-                "Megahorn"
+                "Fake Tears"
             ]
         },
         {
@@ -7189,7 +7189,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Extreme Speed",
+                "Egg Bomb",
                 "Hyper Voice"
             ]
         },
@@ -7231,9 +7231,9 @@
             },
             "moves": [
                 "Rock Throw",
-                "Calm Mind",
                 "Cosmic Power",
-                "Amnesia"
+                "Amnesia",
+                "Agility"
             ]
         },
         {
@@ -7362,9 +7362,9 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Amnesia",
-                "Barrier"
+                "Barrier",
+                "Agility"
             ]
         },
         {
@@ -7384,9 +7384,9 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Amnesia",
-                "Barrier"
+                "Barrier",
+                "Agility"
             ]
         },
         {
@@ -7408,7 +7408,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Rock Throw",
-                "Hyper Voice"
+                "Cotton Spore"
             ]
         },
         {
@@ -7430,7 +7430,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Rock Throw",
-                "Megahorn"
+                "Cotton Spore"
             ]
         },
         {
@@ -7537,7 +7537,7 @@
                 "Mega Kick",
                 "Hyper Voice",
                 "Strength",
-                "Extreme Speed"
+                "Egg Bomb"
             ]
         },
         {
@@ -7745,10 +7745,10 @@
                 "Spd": 65
             },
             "moves": [
-                "Calm Mind",
                 "Cosmic Power",
                 "Amnesia",
-                "Barrier"
+                "Barrier",
+                "Agility"
             ]
         },
         {
@@ -7767,8 +7767,8 @@
             },
             "moves": [
                 "Feint Attack",
+                "Fake Tears",
                 "Megahorn",
-                "Mega Kick",
                 "Shadow Punch"
             ]
         },
@@ -7788,9 +7788,9 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Barrier",
-                "Amnesia"
+                "Amnesia",
+                "Agility"
             ]
         },
         {
@@ -8090,7 +8090,7 @@
                 "Iron Defense",
                 "Cosmic Power",
                 "Barrier",
-                "Calm Mind"
+                "Metal Sound"
             ]
         },
         {
@@ -8112,7 +8112,7 @@
                 "Iron Defense",
                 "Cosmic Power",
                 "Barrier",
-                "Calm Mind"
+                "Metal Sound"
             ]
         },
         {
@@ -8194,10 +8194,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Metal Sound",
                 "Iron Defense",
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice"
+                "Mega Kick"
             ]
         },
         {
@@ -8218,8 +8218,8 @@
             "moves": [
                 "Dragon Claw",
                 "Cosmic Power",
-                "Calm Mind",
-                "Amnesia"
+                "Amnesia",
+                "Dragon Dance"
             ]
         },
         {
@@ -8239,9 +8239,9 @@
             },
             "moves": [
                 "Dragon Claw",
-                "Calm Mind",
                 "Dragon Dance",
-                "Cosmic Power"
+                "Cosmic Power",
+                "Amnesia"
             ]
         },
         {
@@ -8324,9 +8324,9 @@
                 "Spd": 100
             },
             "moves": [
+                "Metal Sound",
                 "Iron Defense",
                 "Cosmic Power",
-                "Calm Mind",
                 "Barrier"
             ]
         },
@@ -8345,10 +8345,10 @@
                 "Spd": 150
             },
             "moves": [
-                "Calm Mind",
                 "Agility",
                 "Meditate",
-                "Cosmic Power"
+                "Cosmic Power",
+                "Barrier"
             ]
         },
         {
@@ -8366,10 +8366,10 @@
                 "Spd": 150
             },
             "moves": [
-                "Calm Mind",
                 "Meditate",
                 "Agility",
-                "Cosmic Power"
+                "Cosmic Power",
+                "Barrier"
             ]
         },
         {
@@ -8388,8 +8388,8 @@
             },
             "moves": [
                 "Cosmic Power",
-                "Calm Mind",
                 "Barrier",
+                "Amnesia",
                 "Dragon Claw"
             ]
         },
@@ -8409,8 +8409,8 @@
             },
             "moves": [
                 "Agility",
-                "Calm Mind",
                 "Meditate",
+                "Cosmic Power",
                 "Hyper Voice"
             ]
         }

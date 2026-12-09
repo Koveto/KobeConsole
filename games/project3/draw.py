@@ -147,129 +147,26 @@ def get_battle_buff_stat_name(
 
         return "MIX"
 
-    side = (
+    stat_names = (
         event.get(
-            "side"
+            "stat_names",
+            []
         )
     )
 
-    team = (
-        get_battle_side_team(
-            side
-        )
-    )
-
-    try:
-
-        pokemon_index = int(
-            event.get(
-                "pokemon_index"
-            )
-        )
-
-        move_index = int(
-            event.get(
-                "move_index"
-            )
-        )
-
-    except (
-        TypeError,
-        ValueError
+    if not isinstance(
+        stat_names,
+        list
     ):
 
         return "MIX"
 
-    if not (
-        0
-        <= pokemon_index
-        < len(
-            team
-        )
-    ):
+    valid_stat_names = []
 
-        return "MIX"
-
-    pokemon = (
-        team[
-            pokemon_index
-        ]
-    )
-
-    if not (
-        0
-        <= move_index
-        < len(
-            pokemon.moves
-        )
-    ):
-
-        return "MIX"
-
-    move = (
-        pokemon.moves[
-            move_index
-        ]
-    )
-
-    buff_stats = []
-
-    for effect in getattr(
-        move,
-        "effects",
-        []
-    ):
-
-        if not isinstance(
-            effect,
-            dict
-        ):
-
-            continue
-
-        if (
-            effect.get(
-                "effect"
-            )
-            != "STAT_STAGE"
-        ):
-
-            continue
-
-        if (
-            effect.get(
-                "target"
-            )
-            != "SELF"
-        ):
-
-            continue
-
-        try:
-
-            stages = int(
-                effect.get(
-                    "stages",
-                    0
-                )
-            )
-
-        except (
-            TypeError,
-            ValueError
-        ):
-
-            stages = 0
-
-        if stages <= 0:
-
-            continue
+    for stat_name in stat_names:
 
         stat_name = str(
-            effect.get(
-                "stat",
-                ""
-            )
+            stat_name
         ).upper()
 
         if (
@@ -279,26 +176,21 @@ def get_battle_buff_stat_name(
 
             continue
 
-        if stat_name not in buff_stats:
+        if stat_name not in valid_stat_names:
 
-            buff_stats.append(
+            valid_stat_names.append(
                 stat_name
             )
 
     if len(
-        buff_stats
+        valid_stat_names
     ) == 1:
 
         return (
-            buff_stats[
+            valid_stat_names[
                 0
             ]
         )
-
-    #
-    # No recognized stat or more than one stat uses the leftmost
-    # multi-stat Mix cell.
-    #
 
     return "MIX"
 
@@ -517,40 +409,65 @@ def draw_battle_buff_animation(
         pygame.SRCALPHA
     )
 
-    #
-    # The first copy begins in the normal sprite position and moves
-    # upward. The second begins below it and follows upward, creating
-    # a continuous rising pattern.
-    #
-
-    rise_offset = int(
+    travel_offset = int(
         height
         * progress
     )
 
-    effect_surface.blit(
-        icon,
-        (
-            0,
-            -rise_offset
+    animation_name = (
+        event.get(
+            "animation"
         )
     )
 
-    effect_surface.blit(
-        icon,
-        (
-            0,
-            height
-            - rise_offset
-        )
-    )
+    if (
+        animation_name
+        == "DEBUFF"
+    ):
 
-    #
-    # Use the actual Pokémon sprite as a silhouette mask.
-    #
-    # Pixels outside the Pokémon's visible sprite are made fully
-    # transparent, eliminating the rectangular overlay.
-    #
+        #
+        # Debuffs flow downward.
+        #
+
+        effect_surface.blit(
+            icon,
+            (
+                0,
+                travel_offset
+            )
+        )
+
+        effect_surface.blit(
+            icon,
+            (
+                0,
+                travel_offset
+                - height
+            )
+        )
+
+    else:
+
+        #
+        # Buffs flow upward.
+        #
+
+        effect_surface.blit(
+            icon,
+            (
+                0,
+                -travel_offset
+            )
+        )
+
+        effect_surface.blit(
+            icon,
+            (
+                0,
+                height
+                - travel_offset
+            )
+        )
 
     pokemon_mask = (
         pygame.mask.from_surface(
@@ -585,11 +502,6 @@ def draw_battle_buff_animation(
             pygame.BLEND_RGBA_MULT
         )
     )
-
-    #
-    # The icon itself is already at 50% opacity. This additional
-    # alpha only creates a brief fade at the start and end.
-    #
 
     if progress < 0.15:
 
@@ -1926,7 +1838,6 @@ def draw_BATTLE_MOVE_TEXT():
             )
         )
 
-
 def draw_BATTLE_MOVE_ANIMATION():
 
     draw_resolved_battlefield()
@@ -1944,7 +1855,10 @@ def draw_BATTLE_MOVE_ANIMATION():
         event.get(
             "animation"
         )
-        == "BUFF"
+        in (
+            "BUFF",
+            "DEBUFF"
+        )
     ):
 
         draw_battle_buff_animation(

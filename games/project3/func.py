@@ -556,76 +556,7 @@ def choose_ai_battle_action():
         "move_index": selected_move_index
     }
 
-def get_ai_move_evaluation(
-    attacker,
-    defender,
-    move,
-    defender_hp=None
-):
 
-    if (
-        attacker is None
-        or
-        defender is None
-        or
-        move is None
-    ):
-
-        return {
-            "kind": "INVALID",
-            "min_percent": 0.0,
-            "max_percent": 0.0,
-            "average_percent": 0.0,
-            "expected_percent": 0.0,
-            "accuracy": 0,
-            "possible_ko": False,
-            "guaranteed_ko": False,
-            "weight": 0.0,
-            "applied_stages": 0
-        }
-
-    if (
-        move.category
-        == "Status"
-    ):
-
-        return (
-            get_ai_buff_move_evaluation(
-                attacker,
-                defender,
-                move
-            )
-        )
-
-    if (
-        move.category
-        not in (
-            "Physical",
-            "Special"
-        )
-    ):
-
-        return {
-            "kind": "UNSUPPORTED",
-            "min_percent": 0.0,
-            "max_percent": 0.0,
-            "average_percent": 0.0,
-            "expected_percent": 0.0,
-            "accuracy": 0,
-            "possible_ko": False,
-            "guaranteed_ko": False,
-            "weight": 0.01,
-            "applied_stages": 0
-        }
-
-    return (
-        get_ai_damage_move_evaluation(
-            attacker,
-            defender,
-            move,
-            defender_hp=defender_hp
-        )
-    )
 
 def get_ai_best_damage_evaluation(
     attacker,
@@ -705,6 +636,77 @@ def get_ai_best_damage_evaluation(
         "move_index": best_move_index,
         "evaluation": best_evaluation
     }
+
+def get_ai_move_evaluation(
+    attacker,
+    defender,
+    move,
+    defender_hp=None
+):
+
+    if (
+        attacker is None
+        or
+        defender is None
+        or
+        move is None
+    ):
+
+        return {
+            "kind": "INVALID",
+            "min_percent": 0.0,
+            "max_percent": 0.0,
+            "average_percent": 0.0,
+            "expected_percent": 0.0,
+            "accuracy": 0,
+            "possible_ko": False,
+            "guaranteed_ko": False,
+            "weight": 0.0,
+            "applied_stages": 0
+        }
+
+    if (
+        move.category
+        == "Status"
+    ):
+
+        return (
+            get_ai_stat_move_evaluation(
+                attacker,
+                defender,
+                move
+            )
+        )
+
+    if (
+        move.category
+        not in (
+            "Physical",
+            "Special"
+        )
+    ):
+
+        return {
+            "kind": "UNSUPPORTED",
+            "min_percent": 0.0,
+            "max_percent": 0.0,
+            "average_percent": 0.0,
+            "expected_percent": 0.0,
+            "accuracy": 0,
+            "possible_ko": False,
+            "guaranteed_ko": False,
+            "weight": 0.01,
+            "applied_stages": 0
+        }
+
+    return (
+        get_ai_damage_move_evaluation(
+            attacker,
+            defender,
+            move,
+            defender_hp=defender_hp
+        )
+    )
 
 def choose_weighted_ai_index(
     weighted_items
@@ -911,11 +913,16 @@ def get_ai_damage_move_evaluation(
         "applied_stages": 0
     }
 
-def get_ai_buff_move_evaluation(
+def get_ai_stat_move_evaluation(
     attacker,
     defender,
     move
 ):
+
+    #
+    # Create temporary Pokemon copies so the AI can evaluate the
+    # resulting battle position without changing live battle state.
+    #
 
     simulated_attacker = (
         copy.copy(
@@ -923,9 +930,17 @@ def get_ai_buff_move_evaluation(
         )
     )
 
+    simulated_defender = (
+        copy.copy(
+            defender
+        )
+    )
+
     applied_stage_total = 0
     useful_effect_count = 0
-    speed_stage_applied = 0
+
+    attacker_speed_changed = False
+    defender_speed_changed = False
 
     effects = getattr(
         move,
@@ -958,15 +973,6 @@ def get_ai_buff_move_evaluation(
 
             continue
 
-        if (
-            effect.get(
-                "target"
-            )
-            != "SELF"
-        ):
-
-            continue
-
         try:
 
             chance = int(
@@ -984,13 +990,21 @@ def get_ai_buff_move_evaluation(
             chance = 100
 
         #
-        # This AI pass evaluates only the deterministic self-buffs
-        # currently supported by the battle resolver.
+        # The current battle resolver supports deterministic effects
+        # only. Chance-based effects will be evaluated later, after
+        # that mechanic exists in authoritative turn resolution.
         #
 
         if chance != 100:
 
             continue
+
+        effect_target = str(
+            effect.get(
+                "target",
+                ""
+            )
+        ).upper()
 
         stat_name = str(
             effect.get(
@@ -1025,15 +1039,41 @@ def get_ai_buff_move_evaluation(
 
             requested_stages = 0
 
-        if requested_stages <= 0:
+        if requested_stages == 0:
 
             continue
 
-        old_stage = (
-            simulated_attacker.get_stat_modifier(
-                stat_name
+        if effect_target == "SELF":
+
+            target_pokemon = (
+                simulated_attacker
             )
-        )
+
+        elif effect_target == "OPPONENT":
+
+            target_pokemon = (
+                simulated_defender
+            )
+
+        else:
+
+            continue
+
+        try:
+
+            old_stage = (
+                target_pokemon.get_stat_modifier(
+                    stat_name
+                )
+            )
+
+        except (
+            AttributeError,
+            TypeError,
+            ValueError
+        ):
+
+            continue
 
         new_stage = max(
             -6,
@@ -1049,30 +1089,39 @@ def get_ai_buff_move_evaluation(
             - old_stage
         )
 
-        if applied_stages <= 0:
+        #
+        # This specific effect has no value if the affected stat is
+        # already at its appropriate stage limit.
+        #
+
+        if applied_stages == 0:
 
             continue
 
-        simulated_attacker.set_stat_modifier(
+        target_pokemon.set_stat_modifier(
             stat_name,
             new_stage
         )
 
         useful_effect_count += 1
 
-        applied_stage_total += (
+        applied_stage_total += abs(
             applied_stages
         )
 
         if stat_name == "SPE":
 
-            speed_stage_applied += (
-                applied_stages
-            )
+            if effect_target == "SELF":
+
+                attacker_speed_changed = True
+
+            elif effect_target == "OPPONENT":
+
+                defender_speed_changed = True
 
     #
-    # If every effect is already capped, the move has essentially
-    # no strategic value.
+    # If all effects are capped or unsupported, give the move only
+    # enough weight to remain a valid fallback choice.
     #
 
     if (
@@ -1082,12 +1131,16 @@ def get_ai_buff_move_evaluation(
     ):
 
         return {
-            "kind": "BUFF",
+            "kind": "STAT",
             "min_percent": 0.0,
             "max_percent": 0.0,
             "average_percent": 0.0,
             "expected_percent": 0.0,
-            "accuracy": 100,
+            "accuracy": (
+                get_ai_move_accuracy(
+                    move
+                )
+            ),
             "possible_ko": False,
             "guaranteed_ko": False,
             "weight": 0.01,
@@ -1095,8 +1148,14 @@ def get_ai_buff_move_evaluation(
         }
 
     #
-    # Compare the user's best immediate damage before and after
-    # applying the candidate buff.
+    # Compare the AI Pokemon's best immediate damage before and
+    # after the proposed stat changes.
+    #
+    # This naturally values:
+    #
+    # - Attack and Special Attack buffs;
+    # - Defense and Special Defense debuffs;
+    # - any future supported combination of those effects.
     #
 
     damage_before = (
@@ -1109,7 +1168,7 @@ def get_ai_buff_move_evaluation(
     damage_after = (
         get_ai_best_damage_evaluation(
             simulated_attacker,
-            defender
+            simulated_defender
         )
     )
 
@@ -1166,8 +1225,13 @@ def get_ai_buff_move_evaluation(
     )
 
     #
-    # Compare the opponent's expected incoming damage before and
-    # after defensive boosts.
+    # Compare the opponent's best expected damage before and after
+    # the proposed stat changes.
+    #
+    # This naturally values:
+    #
+    # - Defense and Special Defense buffs;
+    # - Attack and Special Attack debuffs.
     #
 
     threat_before = (
@@ -1179,7 +1243,7 @@ def get_ai_buff_move_evaluation(
 
     threat_after = (
         get_ai_best_damage_evaluation(
-            defender,
+            simulated_defender,
             simulated_attacker
         )
     )
@@ -1237,49 +1301,69 @@ def get_ai_buff_move_evaluation(
     )
 
     #
-    # A Speed boost gets extra value when it changes action order.
-    # This compares effective Speed, not raw Speed.
+    # Speed effects receive additional value when they reverse the
+    # current action order.
     #
 
     speed_order_gain = 0.0
 
-    if speed_stage_applied > 0:
+    if (
+        attacker_speed_changed
+        or
+        defender_speed_changed
+    ):
 
-        old_speed = (
+        old_attacker_speed = (
             attacker.get_effective_stat(
                 "SPE"
             )
         )
 
-        new_speed = (
-            simulated_attacker.get_effective_stat(
-                "SPE"
-            )
-        )
-
-        defender_speed = (
+        old_defender_speed = (
             defender.get_effective_stat(
                 "SPE"
             )
         )
 
+        new_attacker_speed = (
+            simulated_attacker.get_effective_stat(
+                "SPE"
+            )
+        )
+
+        new_defender_speed = (
+            simulated_defender.get_effective_stat(
+                "SPE"
+            )
+        )
+
         if (
-            old_speed <= defender_speed
+            old_attacker_speed
+            <= old_defender_speed
             and
-            new_speed > defender_speed
+            new_attacker_speed
+            > new_defender_speed
         ):
 
             speed_order_gain = 18.0
 
-        elif new_speed > old_speed:
+        elif (
+            new_attacker_speed
+            > old_attacker_speed
+            or
+            new_defender_speed
+            < old_defender_speed
+        ):
 
             speed_order_gain = 5.0
 
     #
-    # Basic setup value.
+    # A basic strategic score is built from:
     #
-    # Offensive and defensive improvements are grounded in the
-    # same damage functions used by actual battle calculations.
+    # - how many stages actually apply;
+    # - increased outgoing damage;
+    # - reduced incoming damage;
+    # - changed Speed order.
     #
 
     setup_score = (
@@ -1294,8 +1378,30 @@ def get_ai_buff_move_evaluation(
     )
 
     #
-    # Setup is risky when the user is likely to faint before gaining
-    # value from the new stages.
+    # Account for the Status move's accuracy.
+    #
+    # Growl receives its full strategic value at 100 accuracy.
+    # Screech and Metal Sound are discounted for their miss chance.
+    #
+
+    accuracy = (
+        get_ai_move_accuracy(
+            move
+        )
+    )
+
+    accuracy_multiplier = (
+        accuracy
+        / 100
+    )
+
+    setup_score *= (
+        accuracy_multiplier
+    )
+
+    #
+    # Spending a turn on a stat move is dangerous when the AI is
+    # likely to faint before benefiting from it.
     #
 
     if incoming_guaranteed_ko:
@@ -1315,8 +1421,8 @@ def get_ai_buff_move_evaluation(
         setup_score *= 0.75
 
     #
-    # If an immediate knockout is already available, attacking is
-    # normally preferable to spending the turn setting up.
+    # Prefer taking an available knockout rather than spending the
+    # turn improving a future position.
     #
 
     if immediate_guaranteed_ko:
@@ -1353,12 +1459,12 @@ def get_ai_buff_move_evaluation(
     )
 
     return {
-        "kind": "BUFF",
+        "kind": "STAT",
         "min_percent": 0.0,
         "max_percent": 0.0,
         "average_percent": 0.0,
         "expected_percent": setup_score,
-        "accuracy": 100,
+        "accuracy": accuracy,
         "possible_ko": False,
         "guaranteed_ko": False,
         "weight": setup_score,
