@@ -7,6 +7,15 @@
             "power": 40,
             "note": ""
         },
+        "Karate Chop": {
+            "type": "Fighting",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 50,
+            "note": "high crit",
+            "critical_stage": 1,
+            "always_critical": false
+        },
         "Mega Punch": {
             "type": "Normal",
             "category": "Physical",
@@ -79,6 +88,23 @@
             "accuracy": 75,
             "power": 120,
             "note": ""
+        },
+        "Sand Attack": {
+            "type": "Ground",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-1 accuracy",
+            "description": "Lowers Accuracy 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
         },
         "Horn Attack": {
             "type": "Normal",
@@ -204,6 +230,15 @@
                 }
             ]
         },
+        "Razor Leaf": {
+            "type": "Grass",
+            "category": "Physical",
+            "accuracy": 95,
+            "power": 55,
+            "note": "high crit",
+            "critical_stage": 1,
+            "always_critical": false
+        },
         "Rock Throw": {
             "type": "Rock",
             "category": "Physical",
@@ -262,6 +297,23 @@
                 }
             ]
         },
+        "Double Team": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 0,
+            "power": 0,
+            "note": "+1 evasion",
+            "description": "Raises Evasion 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "EVA",
+                    "stages": 1,
+                    "chance": 100
+                }
+            ]
+        },
         "Harden": {
             "type": "Normal",
             "category": "Status",
@@ -275,6 +327,23 @@
                     "target": "SELF",
                     "stat": "DEF",
                     "stages": 1,
+                    "chance": 100
+                }
+            ]
+        },
+        "Smokescreen": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-1 accuracy",
+            "description": "Lowers Accuracy 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
                     "chance": 100
                 }
             ]
@@ -344,6 +413,40 @@
                 }
             ]
         },
+        "Kinesis": {
+            "type": "Psychic",
+            "category": "Status",
+            "accuracy": 80,
+            "power": 0,
+            "note": "-1 accuracy",
+            "description": "Lowers Accuracy 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
+        },
+        "Flash": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-1 accuracy",
+            "description": "Lowers Accuracy 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
+        },
         "Acid Armor": {
             "type": "Poison",
             "category": "Status",
@@ -361,6 +464,15 @@
                 }
             ]
         },
+        "Crabhammer": {
+            "type": "Water",
+            "category": "Physical",
+            "accuracy": 90,
+            "power": 100,
+            "note": "high crit",
+            "critical_stage": 1,
+            "always_critical": false
+        },
         "Sharpen": {
             "type": "Normal",
             "category": "Status",
@@ -377,6 +489,24 @@
                     "chance": 100
                 }
             ]
+        },
+        "Slash": {
+            "type": "Normal",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 70,
+            "note": "high crit",
+            "critical_stage": 1,
+            "always_critical": false
+        },
+        "Aeroblast": {
+            "type": "Flying",
+            "category": "Special",
+            "accuracy": 95,
+            "power": 10,
+            "note": "high crit",
+            "critical_stage": 1,
+            "always_critical": false
         },
         "Cotton Spore": {
             "type": "Grass",
@@ -443,6 +573,32 @@
             "power": 120,
             "note": ""
         },
+        "Sweet Scent": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "-2 evasion",
+            "description": "Lowers Evasion 2 stages.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "EVA",
+                    "stages": -2,
+                    "chance": 100
+                }
+            ]
+        },
+        "Cross Chop": {
+            "type": "Fighting",
+            "category": "Physical",
+            "accuracy": 80,
+            "power": 100,
+            "note": "high crit",
+            "critical_stage": 1,
+            "always_critical": false
+        },
         "Tail Glow": {
             "type": "Bug",
             "category": "Status",
@@ -500,6 +656,15 @@
                     "chance": 100
                 }
             ]
+        },
+        "Air Cutter": {
+            "type": "Flying",
+            "category": "Special",
+            "accuracy": 95,
+            "power": 60,
+            "note": "high crit",
+            "critical_stage": 1,
+            "always_critical": false
         },
         "Metal Sound": {
             "type": "Steel",
@@ -627,6 +792,15 @@
             "accuracy": 0,
             "power": 60,
             "note": ""
+        },
+        "Leaf Blade": {
+            "type": "Grass",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 90,
+            "note": "high crit",
+            "critical_stage": 1,
+            "always_critical": false
         },
         "Dragon Dance": {
             "type": "Dragon",

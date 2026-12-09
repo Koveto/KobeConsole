@@ -88,6 +88,14 @@ def initialize_battle_result_text():
 
         return
 
+    if event_type == "CRITICAL_HIT":
+
+        start_battle_text(
+            "A CRITICAL HIT!"
+        )
+
+        return
+
     if event_type == "EFFECTIVENESS":
 
         try:
@@ -2462,131 +2470,97 @@ def initialize_battle_info_select():
         )
     )
 
-def get_battle_detail_stat_lines(
-    trainer_name,
-    pokemon
+def get_battle_stage_percentage(
+    stat_name,
+    stage
 ):
 
-    if pokemon is None:
+    stat_name = str(
+        stat_name
+    ).upper()
 
-        return []
-
-    trainer_name = str(
-        trainer_name
-        or "TRAINER"
-    ).strip().upper()
-
-    pokemon_name = str(
-        pokemon.nickname
-        or pokemon.species_name
-    ).strip().upper()
-
-    stat_names = (
-        (
-            "ATK",
-            "ATK"
-        ),
-        (
-            "DEF",
-            "DEF"
-        ),
-        (
-            "SPA",
-            "SPA"
-        ),
-        (
-            "SPD",
-            "SPD"
-        ),
-        (
-            "SPE",
-            "SPE"
+    stage = (
+        Pokemon.normalize_modifier(
+            stage
         )
     )
 
-    lines = []
+    #
+    # Accuracy and Evasion use thirds.
+    #
+    # Positive:
+    #   (3 + stage) / 3
+    #
+    # Negative:
+    #   3 / (3 + abs(stage))
+    #
 
-    for stat_name, display_name in stat_names:
+    if stat_name in (
+        "ACC",
+        "EVA"
+    ):
 
-        try:
+        if stage >= 0:
 
-            stage = int(
-                pokemon.get_stat_modifier(
-                    stat_name
+            multiplier = (
+                (
+                    3
+                    + stage
                 )
+                / 3
             )
-
-        except (
-            AttributeError,
-            TypeError,
-            ValueError
-        ):
-
-            stage = 0
-
-        if stage == 0:
-
-            continue
-
-        if stage > 0:
-
-            numerator = (
-                2
-                + stage
-            )
-
-            denominator = 2
 
         else:
 
-            numerator = 2
-
-            denominator = (
-                2
-                + abs(
-                    stage
+            multiplier = (
+                3
+                / (
+                    3
+                    + abs(
+                        stage
+                    )
                 )
             )
 
-        percentage = round(
-            numerator
-            / denominator
-            * 100
-        )
+    #
+    # Attack, Defense, Special Attack, Special Defense, and Speed
+    # use halves.
+    #
+    # Positive:
+    #   (2 + stage) / 2
+    #
+    # Negative:
+    #   2 / (2 + abs(stage))
+    #
 
-        suffix = (
-            f" {display_name} "
-            f"{percentage}%"
-        )
+    else:
 
-        available_name_characters = max(
-            1,
-            28
-            - len(
-                suffix
+        if stage >= 0:
+
+            multiplier = (
+                (
+                    2
+                    + stage
+                )
+                / 2
             )
-            - 1
-        )
 
-        combined_name = (
-            f"{trainer_name} "
-            f"{pokemon_name}"
-        )
+        else:
 
-        combined_name = (
-            combined_name[
-                :available_name_characters
-            ].rstrip()
-        )
-
-        lines.append(
-            (
-                f"{combined_name}"
-                f"{suffix}"
+            multiplier = (
+                2
+                / (
+                    2
+                    + abs(
+                        stage
+                    )
+                )
             )
-        )
 
-    return lines
+    return round(
+        multiplier
+        * 100
+    )
 
 def build_battle_details_lines(
     pokemon=None
@@ -2668,6 +2642,130 @@ def initialize_battle_details():
     app.BATTLE_DETAILS_index = 0
     app.BATTLE_DETAILS_scroll = 0
 
+def get_battle_detail_stat_lines(
+    trainer_name,
+    pokemon
+):
+
+    if pokemon is None:
+
+        return []
+
+    trainer_name = str(
+        trainer_name
+        or
+        "TRAINER"
+    ).strip().upper()
+
+    pokemon_name = str(
+        pokemon.nickname
+        or
+        pokemon.species_name
+    ).strip().upper()
+
+    stat_names = (
+        (
+            "ATK",
+            "ATK"
+        ),
+        (
+            "DEF",
+            "DEF"
+        ),
+        (
+            "SPA",
+            "SPA"
+        ),
+        (
+            "SPD",
+            "SPD"
+        ),
+        (
+            "SPE",
+            "SPE"
+        ),
+        (
+            "ACC",
+            "ACC"
+        ),
+        (
+            "EVA",
+            "EVA"
+        )
+    )
+
+    lines = []
+
+    for stat_name, display_name in stat_names:
+
+        try:
+
+            stage = int(
+                pokemon.get_stat_modifier(
+                    stat_name
+                )
+            )
+
+        except (
+            AttributeError,
+            TypeError,
+            ValueError
+        ):
+
+            stage = 0
+
+        if stage == 0:
+
+            continue
+
+        percentage = (
+            get_battle_stage_percentage(
+                stat_name,
+                stage
+            )
+        )
+
+        suffix = (
+            f" {display_name} "
+            f"{percentage}%"
+        )
+
+        #
+        # Battle Details uses a maximum of 28 characters.
+        #
+        # Preserve the stat and percentage at the end of the line.
+        # If necessary, shorten only the trainer/Pokémon portion.
+        #
+
+        available_name_characters = max(
+            1,
+            28
+            - len(
+                suffix
+            )
+            - 1
+        )
+
+        combined_name = (
+            f"{trainer_name} "
+            f"{pokemon_name}"
+        )
+
+        combined_name = (
+            combined_name[
+                :available_name_characters
+            ].rstrip()
+        )
+
+        lines.append(
+            (
+                f"{combined_name}"
+                f"{suffix}"
+            )
+        )
+
+    return lines
+
 def initialize_lan_join(
     old_state
 ):
@@ -2692,14 +2790,18 @@ def get_battle_stat_display_name(
         "DEF": "DEFENSE",
         "SPA": "SP. ATK",
         "SPD": "SP. DEF",
-        "SPE": "SPEED"
+        "SPE": "SPEED",
+        "ACC": "ACCURACY",
+        "EVA": "EVASION"
     }
+
+    stat_name = str(
+        stat_name
+    ).upper()
 
     return stat_names.get(
         stat_name,
-        str(
-            stat_name
-        ).upper()
+        stat_name
     )
 
 def get_battle_stat_change_text(

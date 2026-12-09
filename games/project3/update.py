@@ -297,20 +297,14 @@ def get_opposing_battle_side(
 
     return None
 
-def roll_battle_move_damage(
-    attacker,
-    defender,
-    move
+def get_battle_accuracy_stage_multiplier(
+    net_stage
 ):
-
-    accuracy = (
-        move.accuracy
-    )
 
     try:
 
-        accuracy = int(
-            accuracy
+        net_stage = int(
+            net_stage
         )
 
     except (
@@ -318,66 +312,186 @@ def roll_battle_move_damage(
         ValueError
     ):
 
-        accuracy = 100
+        net_stage = 0
 
-    accuracy = max(
-        0,
+    net_stage = max(
+        -6,
         min(
-            100,
-            accuracy
+            6,
+            net_stage
         )
     )
 
-    if accuracy == 0:
+    if net_stage >= 0:
 
-        accuracy_roll = None
+        return (
+            (
+                3
+                + net_stage
+            )
+            / 3
+        )
 
-    else:
+    return (
+        3
+        / (
+            3
+            + abs(
+                net_stage
+            )
+        )
+    )
 
-        accuracy_roll = (
-            random.randint(
-                1,
-                100
+def roll_battle_move_accuracy(
+    attacker,
+    defender,
+    move
+):
+
+    try:
+
+        base_accuracy = int(
+            move.accuracy
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        base_accuracy = 100
+
+    base_accuracy = max(
+        0,
+        min(
+            100,
+            base_accuracy
+        )
+    )
+
+    #
+    # An accuracy value of zero means that the move bypasses
+    # the standard accuracy check.
+    #
+    # This applies to self-targeted Status moves and damaging
+    # moves such as Swift, Aerial Ace, and Shock Wave.
+    #
+
+    if base_accuracy == 0:
+
+        return {
+            "hit": True,
+            "accuracy": 100,
+            "base_accuracy": 0,
+            "effective_accuracy": 100,
+            "accuracy_roll": None,
+            "accuracy_stage": 0,
+            "evasion_stage": 0,
+            "net_accuracy_stage": 0,
+            "accuracy_multiplier": 1.0
+        }
+
+    try:
+
+        accuracy_stage = int(
+            attacker.get_stat_modifier(
+                "ACC"
             )
         )
 
-        if accuracy_roll > accuracy:
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
 
-            return {
-                "hit": False,
-                "accuracy": accuracy,
-                "accuracy_roll": accuracy_roll,
-                "damage_roll": None,
-                "damage": 0
-            }
+        accuracy_stage = 0
 
-    damage_roll_percent = (
+    try:
+
+        evasion_stage = int(
+            defender.get_stat_modifier(
+                "EVA"
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        evasion_stage = 0
+
+    accuracy_stage = max(
+        -6,
+        min(
+            6,
+            accuracy_stage
+        )
+    )
+
+    evasion_stage = max(
+        -6,
+        min(
+            6,
+            evasion_stage
+        )
+    )
+
+    net_accuracy_stage = max(
+        -6,
+        min(
+            6,
+            accuracy_stage
+            - evasion_stage
+        )
+    )
+
+    accuracy_multiplier = (
+        get_battle_accuracy_stage_multiplier(
+            net_accuracy_stage
+        )
+    )
+
+    effective_accuracy = round(
+        base_accuracy
+        * accuracy_multiplier
+    )
+
+    effective_accuracy = max(
+        0,
+        min(
+            100,
+            effective_accuracy
+        )
+    )
+
+    accuracy_roll = (
         random.randint(
-            85,
+            1,
             100
         )
     )
 
-    random_multiplier = (
-        damage_roll_percent
-        / 100
-    )
-
-    damage = (
-        calculate_damage(
-            attacker,
-            defender,
-            move,
-            random_multiplier
-        )
-    )
-
     return {
-        "hit": True,
-        "accuracy": accuracy,
+        "hit": (
+            accuracy_roll
+            <= effective_accuracy
+        ),
+        "accuracy": effective_accuracy,
+        "base_accuracy": base_accuracy,
+        "effective_accuracy": effective_accuracy,
         "accuracy_roll": accuracy_roll,
-        "damage_roll": damage_roll_percent,
-        "damage": damage
+        "accuracy_stage": accuracy_stage,
+        "evasion_stage": evasion_stage,
+        "net_accuracy_stage": (
+            net_accuracy_stage
+        ),
+        "accuracy_multiplier": (
+            accuracy_multiplier
+        )
     }
 
 def get_battle_move_animation(
@@ -497,6 +611,833 @@ def get_battle_move_animation(
         )
 
     return None
+
+def resolve_battle_move_events(
+    side,
+    opposing_side,
+    attacker_index,
+    defender_index,
+    move_index,
+    attacker,
+    defender,
+    simulated_hp,
+    simulated_stat_modifiers,
+    unable_to_act_sides
+):
+
+    move = (
+        attacker.moves[
+            move_index
+        ]
+    )
+
+    events = [
+        {
+            "type": "MOVE_TEXT",
+            "side": side,
+            "pokemon_index": attacker_index,
+            "pokemon_name": attacker.nickname,
+            "move_index": move_index,
+            "move_name": move.name
+        }
+    ]
+
+    attacker_side_modifiers = (
+        simulated_stat_modifiers.get(
+            side,
+            []
+        )
+    )
+
+    defender_side_modifiers = (
+        simulated_stat_modifiers.get(
+            opposing_side,
+            []
+        )
+    )
+
+    if not (
+        0
+        <= attacker_index
+        < len(
+            attacker_side_modifiers
+        )
+        and
+        0
+        <= defender_index
+        < len(
+            defender_side_modifiers
+        )
+    ):
+
+        return events
+
+    simulated_attacker = (
+        build_simulated_battle_pokemon(
+            attacker,
+            attacker_side_modifiers[
+                attacker_index
+            ]
+        )
+    )
+
+    simulated_defender = (
+        build_simulated_battle_pokemon(
+            defender,
+            defender_side_modifiers[
+                defender_index
+            ]
+        )
+    )
+
+    #
+    # STATUS MOVE PATH
+    #
+    # Moves with only SELF effects bypass accuracy.
+    #
+    # Moves targeting the opponent perform one authoritative
+    # accuracy roll.
+    #
+
+    if (
+        move.category
+        == "Status"
+    ):
+
+        move_effects = getattr(
+            move,
+            "effects",
+            []
+        )
+
+        if not isinstance(
+            move_effects,
+            list
+        ):
+
+            return events
+
+        has_opponent_target = False
+
+        for effect in move_effects:
+
+            if not isinstance(
+                effect,
+                dict
+            ):
+
+                continue
+
+            if (
+                effect.get(
+                    "effect"
+                )
+                != "STAT_STAGE"
+            ):
+
+                continue
+
+            effect_target = str(
+                effect.get(
+                    "target",
+                    ""
+                )
+            ).upper()
+
+            if (
+                effect_target
+                == "OPPONENT"
+            ):
+
+                has_opponent_target = True
+
+                break
+
+        if has_opponent_target:
+
+            accuracy_result = (
+                roll_battle_move_accuracy(
+                    simulated_attacker,
+                    simulated_defender,
+                    move
+                )
+            )
+
+        else:
+
+            accuracy_result = {
+                "hit": True,
+                "accuracy": 100,
+                "base_accuracy": 0,
+                "effective_accuracy": 100,
+                "accuracy_roll": None,
+                "accuracy_stage": (
+                    simulated_attacker.get_stat_modifier(
+                        "ACC"
+                    )
+                ),
+                "evasion_stage": (
+                    simulated_defender.get_stat_modifier(
+                        "EVA"
+                    )
+                ),
+                "net_accuracy_stage": 0,
+                "accuracy_multiplier": 1.0
+            }
+
+        if not accuracy_result[
+            "hit"
+        ]:
+
+            events.append(
+                {
+                    "type": "MISS",
+                    "side": side,
+                    "target_side": opposing_side,
+                    "pokemon_index": attacker_index,
+                    "target_index": defender_index,
+                    "move_index": move_index,
+                    "move_name": move.name,
+                    "accuracy": (
+                        accuracy_result[
+                            "accuracy"
+                        ]
+                    ),
+                    "base_accuracy": (
+                        accuracy_result[
+                            "base_accuracy"
+                        ]
+                    ),
+                    "effective_accuracy": (
+                        accuracy_result[
+                            "effective_accuracy"
+                        ]
+                    ),
+                    "accuracy_roll": (
+                        accuracy_result[
+                            "accuracy_roll"
+                        ]
+                    ),
+                    "accuracy_stage": (
+                        accuracy_result[
+                            "accuracy_stage"
+                        ]
+                    ),
+                    "evasion_stage": (
+                        accuracy_result[
+                            "evasion_stage"
+                        ]
+                    ),
+                    "net_accuracy_stage": (
+                        accuracy_result[
+                            "net_accuracy_stage"
+                        ]
+                    ),
+                    "accuracy_multiplier": (
+                        accuracy_result[
+                            "accuracy_multiplier"
+                        ]
+                    )
+                }
+            )
+
+            return events
+
+        stage_events = []
+        animation_stats = []
+
+        animation_name = (
+            get_battle_move_animation(
+                move
+            )
+        )
+
+        animation_side = (
+            side
+        )
+
+        animation_pokemon_index = (
+            attacker_index
+        )
+
+        for effect in move_effects:
+
+            if not isinstance(
+                effect,
+                dict
+            ):
+
+                continue
+
+            if (
+                effect.get(
+                    "effect"
+                )
+                != "STAT_STAGE"
+            ):
+
+                continue
+
+            effect_target = str(
+                effect.get(
+                    "target",
+                    ""
+                )
+            ).upper()
+
+            stat_name = str(
+                effect.get(
+                    "stat",
+                    ""
+                )
+            ).upper()
+
+            if stat_name in (
+                "ATK",
+                "DEF",
+                "SPA",
+                "SPD",
+                "SPE",
+                "ACC",
+                "EVA"
+            ):
+
+                if (
+                    stat_name
+                    not in animation_stats
+                ):
+
+                    animation_stats.append(
+                        stat_name
+                    )
+
+            if (
+                effect_target
+                == "SELF"
+            ):
+
+                target_side = (
+                    side
+                )
+
+                target_index = (
+                    attacker_index
+                )
+
+            elif (
+                effect_target
+                == "OPPONENT"
+            ):
+
+                target_side = (
+                    opposing_side
+                )
+
+                target_index = (
+                    defender_index
+                )
+
+                animation_side = (
+                    opposing_side
+                )
+
+                animation_pokemon_index = (
+                    defender_index
+                )
+
+            else:
+
+                continue
+
+            stage_event = (
+                resolve_battle_stat_stage_effect(
+                    target_side=(
+                        target_side
+                    ),
+                    target_index=(
+                        target_index
+                    ),
+                    move_index=(
+                        move_index
+                    ),
+                    move=move,
+                    effect=effect,
+                    simulated_stat_modifiers=(
+                        simulated_stat_modifiers
+                    )
+                )
+            )
+
+            if stage_event is not None:
+
+                stage_events.append(
+                    stage_event
+                )
+
+        if (
+            animation_name is not None
+            and
+            len(
+                stage_events
+            )
+            > 0
+        ):
+
+            events.append(
+                {
+                    "type": "MOVE_ANIMATION",
+                    "side": animation_side,
+                    "source_side": side,
+                    "pokemon_index": (
+                        animation_pokemon_index
+                    ),
+                    "source_index": attacker_index,
+                    "move_index": move_index,
+                    "move_name": move.name,
+                    "move_type": move.type,
+                    "category": move.category,
+                    "animation": animation_name,
+                    "stat_names": animation_stats
+                }
+            )
+
+        events.extend(
+            stage_events
+        )
+
+        return events
+
+    #
+    # DAMAGING MOVE PATH
+    #
+
+    roll_result = (
+        roll_battle_move_damage(
+            simulated_attacker,
+            simulated_defender,
+            move
+        )
+    )
+
+    if not roll_result[
+        "hit"
+    ]:
+
+        events.append(
+            {
+                "type": "MISS",
+                "side": side,
+                "target_side": opposing_side,
+                "pokemon_index": attacker_index,
+                "target_index": defender_index,
+                "move_index": move_index,
+                "move_name": move.name,
+                "accuracy": (
+                    roll_result[
+                        "accuracy"
+                    ]
+                ),
+                "base_accuracy": (
+                    roll_result[
+                        "base_accuracy"
+                    ]
+                ),
+                "effective_accuracy": (
+                    roll_result[
+                        "effective_accuracy"
+                    ]
+                ),
+                "accuracy_roll": (
+                    roll_result[
+                        "accuracy_roll"
+                    ]
+                ),
+                "accuracy_stage": (
+                    roll_result[
+                        "accuracy_stage"
+                    ]
+                ),
+                "evasion_stage": (
+                    roll_result[
+                        "evasion_stage"
+                    ]
+                ),
+                "net_accuracy_stage": (
+                    roll_result[
+                        "net_accuracy_stage"
+                    ]
+                ),
+                "accuracy_multiplier": (
+                    roll_result[
+                        "accuracy_multiplier"
+                    ]
+                ),
+                "critical_roll": None,
+                "critical_hit": False
+            }
+        )
+
+        return events
+
+    effectiveness = (
+        combined_effectiveness(
+            move.type,
+            defender.species.types
+        )
+    )
+
+    animation_name = (
+        get_battle_move_animation(
+            move
+        )
+    )
+
+    if animation_name is not None:
+
+        events.append(
+            {
+                "type": "MOVE_ANIMATION",
+                "side": side,
+                "pokemon_index": attacker_index,
+                "move_index": move_index,
+                "move_name": move.name,
+                "move_type": move.type,
+                "category": move.category,
+                "animation": animation_name
+            }
+        )
+
+    hp_before = (
+        simulated_hp[
+            opposing_side
+        ][
+            defender_index
+        ]
+    )
+
+    damage = min(
+        hp_before,
+        roll_result[
+            "damage"
+        ]
+    )
+
+    hp_after = max(
+        0,
+        hp_before
+        - damage
+    )
+
+    simulated_hp[
+        opposing_side
+    ][
+        defender_index
+    ] = hp_after
+
+    if effectiveness != 0.0:
+
+        events.append(
+            {
+                "type": "DAMAGE",
+                "side": opposing_side,
+                "source_side": side,
+                "pokemon_index": defender_index,
+                "source_index": attacker_index,
+                "move_index": move_index,
+                "move_name": move.name,
+                "amount": damage,
+                "hp_before": hp_before,
+                "hp_after": hp_after,
+                "effectiveness": effectiveness,
+                "damage_roll": (
+                    roll_result[
+                        "damage_roll"
+                    ]
+                ),
+                "accuracy": (
+                    roll_result[
+                        "accuracy"
+                    ]
+                ),
+                "base_accuracy": (
+                    roll_result[
+                        "base_accuracy"
+                    ]
+                ),
+                "effective_accuracy": (
+                    roll_result[
+                        "effective_accuracy"
+                    ]
+                ),
+                "accuracy_roll": (
+                    roll_result[
+                        "accuracy_roll"
+                    ]
+                ),
+                "accuracy_stage": (
+                    roll_result[
+                        "accuracy_stage"
+                    ]
+                ),
+                "evasion_stage": (
+                    roll_result[
+                        "evasion_stage"
+                    ]
+                ),
+                "net_accuracy_stage": (
+                    roll_result[
+                        "net_accuracy_stage"
+                    ]
+                ),
+                "accuracy_multiplier": (
+                    roll_result[
+                        "accuracy_multiplier"
+                    ]
+                ),
+                "critical_roll": (
+                    roll_result[
+                        "critical_roll"
+                    ]
+                ),
+                "critical_hit": (
+                    roll_result[
+                        "critical_hit"
+                    ]
+                )
+            }
+        )
+
+        #
+        # Critical-hit text appears only after the HP bar has moved.
+        #
+        # This is its own confirm-required event so both players see
+        # and acknowledge the same authoritative result.
+        #
+
+        if roll_result[
+            "critical_hit"
+        ]:
+
+            events.append(
+                {
+                    "type": "CRITICAL_HIT",
+                    "side": side,
+                    "target_side": opposing_side,
+                    "pokemon_index": attacker_index,
+                    "target_index": defender_index,
+                    "move_index": move_index,
+                    "move_name": move.name,
+                    "critical_roll": (
+                        roll_result[
+                            "critical_roll"
+                        ]
+                    )
+                }
+            )
+
+    if effectiveness != 1.0:
+
+        events.append(
+            {
+                "type": "EFFECTIVENESS",
+                "side": side,
+                "target_side": opposing_side,
+                "pokemon_index": attacker_index,
+                "target_index": defender_index,
+                "move_index": move_index,
+                "move_name": move.name,
+                "effectiveness": effectiveness
+            }
+        )
+
+    if hp_after <= 0:
+
+        unable_to_act_sides.add(
+            opposing_side
+        )
+
+        events.append(
+            {
+                "type": "FAINT",
+                "side": opposing_side,
+                "pokemon_index": defender_index,
+                "pokemon_name": defender.nickname
+            }
+        )
+
+    return events
+
+def roll_battle_move_damage(
+    attacker,
+    defender,
+    move
+):
+
+    accuracy_result = (
+        roll_battle_move_accuracy(
+            attacker,
+            defender,
+            move
+        )
+    )
+
+    if not accuracy_result[
+        "hit"
+    ]:
+
+        return {
+            "hit": False,
+            "accuracy": (
+                accuracy_result[
+                    "accuracy"
+                ]
+            ),
+            "base_accuracy": (
+                accuracy_result[
+                    "base_accuracy"
+                ]
+            ),
+            "effective_accuracy": (
+                accuracy_result[
+                    "effective_accuracy"
+                ]
+            ),
+            "accuracy_roll": (
+                accuracy_result[
+                    "accuracy_roll"
+                ]
+            ),
+            "accuracy_stage": (
+                 accuracy_result[
+                    "accuracy_stage"
+                ]
+            ),
+            "evasion_stage": (
+                accuracy_result[
+                    "evasion_stage"
+                ]
+            ),
+            "net_accuracy_stage": (
+                accuracy_result[
+                    "net_accuracy_stage"
+                ]
+            ),
+            "accuracy_multiplier": (
+                accuracy_result[
+                    "accuracy_multiplier"
+                ]
+            ),
+            "critical_hit": False,
+            "critical_stage": 0,
+           "critical_chance": 0.0,
+            "critical_roll": None,
+            "critical_roll_max": None,
+            "damage_roll": None,
+            "damage": 0
+        }
+
+    critical_result = (
+        roll_battle_move_critical(
+            move
+        )
+    )
+
+    damage_roll = (
+        random.randint(
+            85,
+            100
+        )
+    )
+
+    random_multiplier = (
+        damage_roll
+        / 100
+    )
+
+    damage = (
+        calculate_damage(
+            attacker,
+            defender,
+            move,
+            random_multiplier,
+            critical_hit=(
+                critical_result[
+                    "critical_hit"
+                ]
+            )
+        )
+    )
+
+    return {
+        "hit": True,
+        "accuracy": (
+            accuracy_result[
+                "accuracy"
+            ]
+        ),
+        "base_accuracy": (
+            accuracy_result[
+                "base_accuracy"
+            ]
+        ),
+        "effective_accuracy": (
+            accuracy_result[
+                "effective_accuracy"
+            ]
+        ),
+        "accuracy_roll": (
+            accuracy_result[
+                "accuracy_roll"
+            ]
+        ),
+        "accuracy_stage": (
+            accuracy_result[
+                "accuracy_stage"
+            ]
+        ),
+        "evasion_stage": (
+            accuracy_result[
+                "evasion_stage"
+            ]
+        ),
+        "net_accuracy_stage": (
+            accuracy_result[
+                "net_accuracy_stage"
+            ]
+        ),
+        "accuracy_multiplier": (
+            accuracy_result[
+                "accuracy_multiplier"
+            ]
+        ),
+        "critical_hit": (
+            critical_result[
+                "critical_hit"
+            ]
+        ),
+        "critical_stage": (
+            critical_result[
+                "critical_stage"
+            ]
+        ),
+        "critical_chance": (
+            critical_result[
+                "critical_chance"
+            ]
+        ),
+        "critical_roll": (
+            critical_result[
+                "critical_roll"
+            ]
+        ),
+        "critical_roll_max": (
+            critical_result[
+                "critical_roll_max"
+            ]
+        ),
+        "damage_roll": damage_roll,
+        "damage": damage
+    }
 
 def resolve_battle_turn(
     turn_resolution
@@ -1267,9 +2208,14 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
         event_type
         in (
             "MISS",
+            "CRITICAL_HIT",
             "EFFECTIVENESS"
         )
     ):
+
+        app.BATTLE_current_event = (
+            event
+        )
 
         change_state(
             BATTLE_RESULT_TEXT
@@ -1323,456 +2269,37 @@ def update_BATTLE_MOVE_TEXT():
 
     update_battle_text()
 
-def resolve_battle_move_events(
-    side,
-    opposing_side,
-    attacker_index,
-    defender_index,
-    move_index,
-    attacker,
-    defender,
-    simulated_hp,
-    simulated_stat_modifiers,
-    unable_to_act_sides
+
+
+def get_battle_accuracy_stage_multiplier(
+    net_stage
 ):
 
-    move = (
-        attacker.moves[
-            move_index
-        ]
+    net_stage = (
+        Pokemon.normalize_modifier(
+            net_stage
+        )
     )
 
-    events = [
-        {
-            "type": "MOVE_TEXT",
-            "side": side,
-            "pokemon_index": attacker_index,
-            "pokemon_name": attacker.nickname,
-            "move_index": move_index,
-            "move_name": move.name
-        }
-    ]
+    if net_stage >= 0:
 
-    #
-    # STATUS MOVE PATH
-    #
-    # Status accuracy is rolled exactly once by the authority.
-    # Both clients later present the same hit or miss result.
-    #
+        return (
+            (
+                3
+                + net_stage
+            )
+            / 3
+        )
 
-    if (
-        move.category
-        == "Status"
-    ):
-
-        accuracy_result = (
-            roll_battle_move_accuracy(
-                move
+    return (
+        3
+        / (
+            3
+            + abs(
+                net_stage
             )
         )
-
-        if not accuracy_result[
-            "hit"
-        ]:
-
-            events.append(
-                {
-                    "type": "MISS",
-                    "side": side,
-                    "target_side": opposing_side,
-                    "pokemon_index": attacker_index,
-                    "target_index": defender_index,
-                    "move_index": move_index,
-                    "move_name": move.name,
-                    "accuracy": (
-                        accuracy_result[
-                            "accuracy"
-                        ]
-                    ),
-                    "accuracy_roll": (
-                        accuracy_result[
-                            "accuracy_roll"
-                        ]
-                    )
-                }
-            )
-
-            return events
-
-        move_effects = getattr(
-            move,
-            "effects",
-            []
-        )
-
-        if not isinstance(
-            move_effects,
-            list
-        ):
-
-            return events
-
-        stage_events = []
-        animation_stats = []
-
-        animation_name = (
-            get_battle_move_animation(
-                move
-            )
-        )
-
-        animation_side = side
-        animation_pokemon_index = (
-            attacker_index
-        )
-
-        for effect in move_effects:
-
-            if not isinstance(
-                effect,
-                dict
-            ):
-
-                continue
-
-            if (
-                effect.get(
-                    "effect"
-                )
-                != "STAT_STAGE"
-            ):
-
-                continue
-
-            effect_target = str(
-                effect.get(
-                    "target",
-                    ""
-                )
-            ).upper()
-
-            stat_name = str(
-                effect.get(
-                    "stat",
-                    ""
-                )
-            ).upper()
-
-            if stat_name in (
-                "ATK",
-                "DEF",
-                "SPA",
-                "SPD",
-                "SPE"
-            ):
-
-                if stat_name not in animation_stats:
-
-                    animation_stats.append(
-                        stat_name
-                    )
-
-            if (
-                effect_target
-                == "SELF"
-            ):
-
-                target_side = (
-                    side
-                )
-
-                target_index = (
-                    attacker_index
-                )
-
-            elif (
-                effect_target
-                == "OPPONENT"
-            ):
-
-                target_side = (
-                    opposing_side
-                )
-
-                target_index = (
-                    defender_index
-                )
-
-                animation_side = (
-                    opposing_side
-                )
-
-                animation_pokemon_index = (
-                    defender_index
-                )
-
-            else:
-
-                continue
-
-            stage_event = (
-                resolve_battle_stat_stage_effect(
-                    target_side=(
-                        target_side
-                    ),
-                    target_index=(
-                        target_index
-                    ),
-                    move_index=(
-                        move_index
-                    ),
-                    move=move,
-                    effect=effect,
-                    simulated_stat_modifiers=(
-                        simulated_stat_modifiers
-                    )
-                )
-            )
-
-            if stage_event is not None:
-
-                stage_events.append(
-                    stage_event
-                )
-
-        if (
-            animation_name is not None
-            and
-            len(
-                stage_events
-            ) > 0
-        ):
-
-            events.append(
-                {
-                    "type": "MOVE_ANIMATION",
-                    "side": animation_side,
-                    "source_side": side,
-                    "pokemon_index": (
-                        animation_pokemon_index
-                    ),
-                    "source_index": attacker_index,
-                    "move_index": move_index,
-                    "move_name": move.name,
-                    "move_type": move.type,
-                    "category": move.category,
-                    "animation": animation_name,
-                    "stat_names": animation_stats
-                }
-            )
-
-        events.extend(
-            stage_events
-        )
-
-        return events
-
-    #
-    # DAMAGING MOVE PATH
-    #
-    # Temporary shallow copies receive the authority's simulated
-    # stages. Earlier changes in the same resolved turn therefore
-    # affect later damage without mutating live Pokemon early.
-    #
-
-    attacker_side_modifiers = (
-        simulated_stat_modifiers.get(
-            side,
-            []
-        )
     )
-
-    defender_side_modifiers = (
-        simulated_stat_modifiers.get(
-            opposing_side,
-            []
-        )
-    )
-
-    if not (
-        0
-        <= attacker_index
-        < len(
-            attacker_side_modifiers
-        )
-        and
-        0
-        <= defender_index
-        < len(
-            defender_side_modifiers
-        )
-    ):
-
-        return events
-
-    simulated_attacker = (
-        build_simulated_battle_pokemon(
-            attacker,
-            attacker_side_modifiers[
-                attacker_index
-            ]
-        )
-    )
-
-    simulated_defender = (
-        build_simulated_battle_pokemon(
-            defender,
-            defender_side_modifiers[
-                defender_index
-            ]
-        )
-    )
-
-    roll_result = (
-        roll_battle_move_damage(
-            simulated_attacker,
-            simulated_defender,
-            move
-        )
-    )
-
-    if not roll_result[
-        "hit"
-    ]:
-
-        events.append(
-            {
-                "type": "MISS",
-                "side": side,
-                "target_side": opposing_side,
-                "pokemon_index": attacker_index,
-                "target_index": defender_index,
-                "move_index": move_index,
-                "move_name": move.name,
-                "accuracy": (
-                    roll_result[
-                        "accuracy"
-                    ]
-                ),
-                "accuracy_roll": (
-                    roll_result[
-                        "accuracy_roll"
-                    ]
-                )
-            }
-        )
-
-        return events
-
-    effectiveness = (
-        combined_effectiveness(
-            move.type,
-            defender.species.types
-        )
-    )
-
-    animation_name = (
-        get_battle_move_animation(
-            move
-        )
-    )
-
-    if animation_name is not None:
-
-        events.append(
-            {
-                "type": "MOVE_ANIMATION",
-                "side": side,
-                "pokemon_index": attacker_index,
-                "move_index": move_index,
-                "move_name": move.name,
-                "move_type": move.type,
-                "category": move.category,
-                "animation": animation_name
-            }
-        )
-
-    hp_before = (
-        simulated_hp[
-            opposing_side
-        ][
-            defender_index
-        ]
-    )
-
-    damage = min(
-        hp_before,
-        roll_result[
-            "damage"
-        ]
-    )
-
-    hp_after = max(
-        0,
-        hp_before
-        - damage
-    )
-
-    simulated_hp[
-        opposing_side
-    ][
-        defender_index
-    ] = hp_after
-
-    if effectiveness != 0.0:
-
-        events.append(
-            {
-                "type": "DAMAGE",
-                "side": opposing_side,
-                "source_side": side,
-                "pokemon_index": defender_index,
-                "source_index": attacker_index,
-                "move_index": move_index,
-                "move_name": move.name,
-                "amount": damage,
-                "hp_before": hp_before,
-                "hp_after": hp_after,
-                "effectiveness": effectiveness,
-                "damage_roll": (
-                    roll_result[
-                        "damage_roll"
-                    ]
-                ),
-                "accuracy_roll": (
-                    roll_result[
-                        "accuracy_roll"
-                    ]
-                )
-            }
-        )
-
-    if effectiveness != 1.0:
-
-        events.append(
-            {
-                "type": "EFFECTIVENESS",
-                "side": side,
-                "target_side": opposing_side,
-                "pokemon_index": attacker_index,
-                "target_index": defender_index,
-                "move_index": move_index,
-                "move_name": move.name,
-                "effectiveness": effectiveness
-            }
-        )
-
-    if hp_after <= 0:
-
-        unable_to_act_sides.add(
-            opposing_side
-        )
-
-        events.append(
-            {
-                "type": "FAINT",
-                "side": opposing_side,
-                "pokemon_index": defender_index,
-                "pokemon_name": defender.nickname
-            }
-        )
-
-    return events
 
 def update_BATTLE_DETAILS():
 
@@ -2151,7 +2678,9 @@ def get_pokemon_stat_modifier_snapshot(
             "DEF": 0,
             "SPA": 0,
             "SPD": 0,
-            "SPE": 0
+            "SPE": 0,
+            "ACC": 0,
+            "EVA": 0
         }
 
     return {
@@ -2179,6 +2708,16 @@ def get_pokemon_stat_modifier_snapshot(
             pokemon.get_stat_modifier(
                 "SPE"
             )
+        ),
+        "ACC": (
+            pokemon.get_stat_modifier(
+                "ACC"
+            )
+        ),
+        "EVA": (
+            pokemon.get_stat_modifier(
+                "EVA"
+            )
         )
     }
 
@@ -2201,7 +2740,6 @@ def build_simulated_battle_stat_modifiers(
             for pokemon in side_1_team
         ]
     }
-
 
 def reset_simulated_stat_modifiers(
     simulated_stat_modifiers,
@@ -2239,7 +2777,9 @@ def reset_simulated_stat_modifiers(
         "DEF": 0,
         "SPA": 0,
         "SPD": 0,
-        "SPE": 0
+        "SPE": 0,
+        "ACC": 0,
+        "EVA": 0
     }
 
 def build_simulated_battle_pokemon(
@@ -2260,38 +2800,66 @@ def build_simulated_battle_pokemon(
 
         simulated_modifiers = {}
 
-    simulated_pokemon.attack_modifier = int(
-        simulated_modifiers.get(
-            "ATK",
-            0
+    simulated_pokemon.attack_modifier = (
+        Pokemon.normalize_modifier(
+            simulated_modifiers.get(
+                "ATK",
+                0
+            )
         )
     )
 
-    simulated_pokemon.defense_modifier = int(
-        simulated_modifiers.get(
-            "DEF",
-            0
+    simulated_pokemon.defense_modifier = (
+        Pokemon.normalize_modifier(
+            simulated_modifiers.get(
+                "DEF",
+                0
+            )
         )
     )
 
-    simulated_pokemon.special_attack_modifier = int(
-        simulated_modifiers.get(
-            "SPA",
-            0
+    simulated_pokemon.special_attack_modifier = (
+        Pokemon.normalize_modifier(
+            simulated_modifiers.get(
+                "SPA",
+                0
+            )
         )
     )
 
-    simulated_pokemon.special_defense_modifier = int(
-        simulated_modifiers.get(
-            "SPD",
-            0
+    simulated_pokemon.special_defense_modifier = (
+        Pokemon.normalize_modifier(
+            simulated_modifiers.get(
+                "SPD",
+                0
+            )
         )
     )
 
-    simulated_pokemon.speed_modifier = int(
-        simulated_modifiers.get(
-            "SPE",
-            0
+    simulated_pokemon.speed_modifier = (
+        Pokemon.normalize_modifier(
+            simulated_modifiers.get(
+                "SPE",
+                0
+            )
+        )
+    )
+
+    simulated_pokemon.accuracy_modifier = (
+        Pokemon.normalize_modifier(
+            simulated_modifiers.get(
+                "ACC",
+                0
+            )
+        )
+    )
+
+    simulated_pokemon.evasion_modifier = (
+        Pokemon.normalize_modifier(
+            simulated_modifiers.get(
+                "EVA",
+                0
+            )
         )
     )
 
@@ -2334,7 +2902,9 @@ def resolve_battle_stat_stage_effect(
         "DEF",
         "SPA",
         "SPD",
-        "SPE"
+        "SPE",
+        "ACC",
+        "EVA"
     )
 
     if (
@@ -2797,60 +3367,50 @@ def update_BATTLE_MOVE_ANIMATION():
 
     advance_battle_turn_event()
 
-def roll_battle_move_accuracy(
-    move
+def get_battle_accuracy_stage_multiplier(
+    net_stage
 ):
 
     try:
 
-        accuracy = int(
-            move.accuracy
+        net_stage = int(
+            net_stage
         )
 
     except (
-        AttributeError,
         TypeError,
         ValueError
     ):
 
-        accuracy = 100
+        net_stage = 0
 
-    accuracy = max(
-        0,
+    net_stage = max(
+        -6,
         min(
-            100,
-            accuracy
+            6,
+            net_stage
         )
     )
 
-    #
-    # An accuracy value of zero means that the move skips the
-    # normal accuracy check and always succeeds.
-    #
+    if net_stage >= 0:
 
-    if accuracy == 0:
+        return (
+            (
+                3
+                + net_stage
+            )
+            / 3
+        )
 
-        return {
-            "hit": True,
-            "accuracy": 0,
-            "accuracy_roll": None
-        }
-
-    accuracy_roll = (
-        random.randint(
-            1,
-            100
+    return (
+        3
+        / (
+            3
+            + abs(
+                net_stage
+            )
         )
     )
-
-    return {
-        "hit": (
-            accuracy_roll
-            <= accuracy
-        ),
-        "accuracy": accuracy,
-        "accuracy_roll": accuracy_roll
-    }
 
 def update_BATTLE_DAMAGE():
 

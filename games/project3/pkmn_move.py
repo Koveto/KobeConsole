@@ -10,7 +10,9 @@ class Move:
         priority=0,
         note="",
         description="",
-        effects=None
+        effects=None,
+        critical_stage=0,
+        always_critical=False
     ):
 
         self.name = (
@@ -38,6 +40,14 @@ class Move:
 
             self.accuracy = 0
 
+        self.accuracy = max(
+            0,
+            min(
+                100,
+                self.accuracy
+            )
+        )
+
         try:
 
             self.power = int(
@@ -50,6 +60,11 @@ class Move:
         ):
 
             self.power = 0
+
+        self.power = max(
+            0,
+            self.power
+        )
 
         try:
 
@@ -89,3 +104,73 @@ class Move:
         else:
 
             self.effects = []
+
+        #
+        # Critical-hit metadata.
+        #
+        # Stage 0:
+        #   Ordinary critical-hit rate.
+        #
+        # Stage 1:
+        #   High-critical-ratio move.
+        #
+        # Stage 2:
+        #   Further increased critical-hit rate.
+        #
+        # Stage 3 or higher:
+        #   Guaranteed critical hit.
+        #
+
+        try:
+
+            critical_stage = int(
+                critical_stage
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            critical_stage = 0
+
+        self.critical_stage = max(
+            0,
+            min(
+                3,
+                critical_stage
+            )
+        )
+
+        #
+        # Avoid bool("False"), which would incorrectly produce True.
+        #
+
+        if isinstance(
+            always_critical,
+            bool
+        ):
+
+            self.always_critical = (
+                always_critical
+            )
+
+        elif isinstance(
+            always_critical,
+            str
+        ):
+
+            self.always_critical = (
+                always_critical.strip().lower()
+                in (
+                    "true",
+                    "1",
+                    "yes"
+                )
+            )
+
+        else:
+
+            self.always_critical = bool(
+                always_critical
+            )

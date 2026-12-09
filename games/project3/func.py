@@ -770,12 +770,18 @@ def choose_weighted_ai_index(
     )
 
 def get_ai_move_accuracy(
+    attacker,
+    defender,
     move
 ):
 
+    if move is None:
+
+        return 0
+
     try:
 
-        accuracy = int(
+        base_accuracy = int(
             move.accuracy
         )
 
@@ -785,144 +791,132 @@ def get_ai_move_accuracy(
         ValueError
     ):
 
-        accuracy = 100
+        base_accuracy = 100
 
-    accuracy = max(
+    base_accuracy = max(
         0,
         min(
             100,
-            accuracy
+            base_accuracy
         )
     )
 
     #
-    # An accuracy value of zero means that the move skips the
-    # normal accuracy check.
+    # An accuracy value of zero means that the move bypasses
+    # the standard accuracy calculation.
+    #
+    # This includes self-targeted Status moves such as buffs.
     #
 
-    if accuracy == 0:
+    if base_accuracy == 0:
 
         return 100
 
-    return accuracy
+    if (
+        attacker is None
+        or
+        defender is None
+    ):
 
-def get_ai_damage_move_evaluation(
-    attacker,
-    defender,
-    move,
-    defender_hp=None
-):
+        return base_accuracy
 
     try:
 
-        (
-            min_percent,
-            max_percent
-        ) = (
-            calculate_damage_percent_range(
-                attacker,
-                defender,
-                move
+        accuracy_stage = int(
+            attacker.get_stat_modifier(
+                "ACC"
             )
         )
 
-    except Exception:
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
 
-        min_percent = 0.0
-        max_percent = 0.0
+        accuracy_stage = 0
 
-    accuracy = (
-        get_ai_move_accuracy(
-            move
+    try:
+
+        evasion_stage = int(
+            defender.get_stat_modifier(
+                "EVA"
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        evasion_stage = 0
+
+    accuracy_stage = max(
+        -6,
+        min(
+            6,
+            accuracy_stage
         )
     )
 
-    accuracy_multiplier = (
-        accuracy
-        / 100
-    )
-
-    average_percent = (
-        (
-            min_percent
-            + max_percent
+    evasion_stage = max(
+        -6,
+        min(
+            6,
+            evasion_stage
         )
-        / 2
     )
 
-    expected_percent = (
-        average_percent
-        * accuracy_multiplier
-    )
-
-    if defender_hp is None:
-
-        defender_hp = (
-            defender.hp_current
+    net_stage = max(
+        -6,
+        min(
+            6,
+            accuracy_stage
+            - evasion_stage
         )
+    )
 
-    if defender.hp_max <= 0:
+    if net_stage >= 0:
 
-        remaining_hp_percent = 0.0
+        multiplier = (
+            (
+                3
+                + net_stage
+            )
+            / 3
+        )
 
     else:
 
-        remaining_hp_percent = (
-            defender_hp
-            / defender.hp_max
-            * 100
+        multiplier = (
+            3
+            / (
+                3
+                + abs(
+                    net_stage
+                )
+            )
         )
 
-    possible_ko = (
-        max_percent
-        >= remaining_hp_percent
+    effective_accuracy = round(
+        base_accuracy
+        * multiplier
     )
 
-    guaranteed_ko = (
-        min_percent
-        >= remaining_hp_percent
+    return max(
+        0,
+        min(
+            100,
+            effective_accuracy
+        )
     )
-
-    weight = max(
-        0.1,
-        expected_percent
-    )
-
-    if possible_ko:
-
-        weight *= 1.5
-
-    if guaranteed_ko:
-
-        weight *= 1.75
-
-    if accuracy >= 100:
-
-        weight *= 1.05
-
-    return {
-        "kind": "DAMAGE",
-        "min_percent": min_percent,
-        "max_percent": max_percent,
-        "average_percent": average_percent,
-        "expected_percent": expected_percent,
-        "accuracy": accuracy,
-        "possible_ko": possible_ko,
-        "guaranteed_ko": guaranteed_ko,
-        "weight": weight,
-        "applied_stages": 0
-    }
 
 def get_ai_stat_move_evaluation(
     attacker,
     defender,
     move
 ):
-
-    #
-    # Create temporary Pokemon copies so the AI can evaluate the
-    # resulting battle position without changing live battle state.
-    #
 
     simulated_attacker = (
         copy.copy(
@@ -941,6 +935,8 @@ def get_ai_stat_move_evaluation(
 
     attacker_speed_changed = False
     defender_speed_changed = False
+
+    accuracy_or_evasion_changed = False
 
     effects = getattr(
         move,
@@ -990,9 +986,8 @@ def get_ai_stat_move_evaluation(
             chance = 100
 
         #
-        # The current battle resolver supports deterministic effects
-        # only. Chance-based effects will be evaluated later, after
-        # that mechanic exists in authoritative turn resolution.
+        # The current battle resolver supports deterministic
+        # stat effects only.
         #
 
         if chance != 100:
@@ -1018,7 +1013,582 @@ def get_ai_stat_move_evaluation(
             "DEF",
             "SPA",
             "SPD",
-            "SPE"
+            "SPE",
+            "ACC",
+            "EVA"
+        ):
+
+            continue
+
+        try:
+
+            requested_stages = int(
+                effect.get(
+                    "stages",
+                    0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            requested_stages = 0
+
+        if requested_stages == 0:
+
+            continue
+
+        if effect_target == "SELF":
+
+            target_pokemon = (
+                simulated_attacker
+            )
+
+        elif effect_target == "OPPONENT":
+
+            target_pokemon = (
+                simulated_defender
+            )
+
+        else:
+
+            continue
+
+        try:
+
+            old_stage = int(
+                target_pokemon.get_stat_modifier(
+                    stat_name
+                )
+            )
+
+        except (
+            AttributeError,
+            TypeError,
+            ValueError
+        ):
+
+            continue
+
+        old_stage = max(
+            -6,
+            min(
+                6,
+                old_stage
+            )
+        )
+
+        new_stage = max(
+            -6,
+            min(
+                6,
+                old_stage
+                + requested_stages
+            )
+        )
+
+        applied_stages = (
+            new_stage
+            - old_stage
+        )
+
+        #
+        # If this stat is already at its applicable limit, this
+        # particular effect contributes no strategic value.
+        #
+
+        if applied_stages == 0:
+
+            continue
+
+        try:
+
+            target_pokemon.set_stat_modifier(
+                stat_name,
+                new_stage
+            )
+
+        except (
+            AttributeError,
+            TypeError,
+            ValueError
+        ):
+
+            continue
+
+        useful_effect_count += 1
+
+        applied_stage_total += abs(
+            applied_stages
+        )
+
+        if stat_name == "SPE":
+
+            if effect_target == "SELF":
+
+                attacker_speed_changed = True
+
+            else:
+
+                defender_speed_changed = True
+
+        if stat_name in (
+            "ACC",
+            "EVA"
+        ):
+
+            accuracy_or_evasion_changed = True
+
+    #
+    # If every effect is capped or unsupported, give the move only
+    # enough weight to remain a valid fallback.
+    #
+
+    if (
+        useful_effect_count == 0
+        or
+        applied_stage_total <= 0
+    ):
+
+        return {
+            "kind": "STAT",
+            "min_percent": 0.0,
+            "max_percent": 0.0,
+            "average_percent": 0.0,
+            "expected_percent": 0.0,
+            "accuracy": (
+                get_ai_move_accuracy(
+                    attacker,
+                    defender,
+                    move
+                )
+            ),
+            "possible_ko": False,
+            "guaranteed_ko": False,
+            "weight": 0.01,
+            "applied_stages": 0
+        }
+
+    #
+    # Compare the AI Pokemon's outgoing damage before and after
+    # applying the proposed stat effects.
+    #
+
+    damage_before = (
+        get_ai_best_damage_evaluation(
+            attacker,
+            defender
+        )
+    )
+
+    damage_after = (
+        get_ai_best_damage_evaluation(
+            simulated_attacker,
+            simulated_defender
+        )
+    )
+
+    if damage_before is None:
+
+        damage_before_percent = 0.0
+        immediate_possible_ko = False
+        immediate_guaranteed_ko = False
+
+    else:
+
+        damage_before_percent = (
+            damage_before[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+        immediate_possible_ko = (
+            damage_before[
+                "evaluation"
+            ][
+                "possible_ko"
+            ]
+        )
+
+        immediate_guaranteed_ko = (
+            damage_before[
+                "evaluation"
+            ][
+                "guaranteed_ko"
+            ]
+        )
+
+    if damage_after is None:
+
+        damage_after_percent = 0.0
+
+    else:
+
+        damage_after_percent = (
+            damage_after[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+    offensive_gain = max(
+        0.0,
+        damage_after_percent
+        - damage_before_percent
+    )
+
+    #
+    # Compare the opponent's incoming threat before and after
+    # applying the proposed stat effects.
+    #
+
+    threat_before = (
+        get_ai_best_damage_evaluation(
+            defender,
+            attacker
+        )
+    )
+
+    threat_after = (
+        get_ai_best_damage_evaluation(
+            simulated_defender,
+            simulated_attacker
+        )
+    )
+
+    if threat_before is None:
+
+        incoming_before_percent = 0.0
+        incoming_possible_ko = False
+        incoming_guaranteed_ko = False
+
+    else:
+
+        incoming_before_percent = (
+            threat_before[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+        incoming_possible_ko = (
+            threat_before[
+                "evaluation"
+            ][
+                "possible_ko"
+            ]
+        )
+
+        incoming_guaranteed_ko = (
+            threat_before[
+                "evaluation"
+            ][
+                "guaranteed_ko"
+            ]
+        )
+
+    if threat_after is None:
+
+        incoming_after_percent = 0.0
+
+    else:
+
+        incoming_after_percent = (
+            threat_after[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+    defensive_gain = max(
+        0.0,
+        incoming_before_percent
+        - incoming_after_percent
+    )
+
+    #
+    # Give Speed effects additional value when they reverse the
+    # current action order.
+    #
+
+    speed_order_gain = 0.0
+
+    if (
+        attacker_speed_changed
+        or
+        defender_speed_changed
+    ):
+
+        old_attacker_speed = (
+            attacker.get_effective_stat(
+                "SPE"
+            )
+        )
+
+        old_defender_speed = (
+            defender.get_effective_stat(
+                "SPE"
+            )
+        )
+
+        new_attacker_speed = (
+            simulated_attacker.get_effective_stat(
+                "SPE"
+            )
+        )
+
+        new_defender_speed = (
+            simulated_defender.get_effective_stat(
+                "SPE"
+            )
+        )
+
+        if (
+            old_attacker_speed
+            <= old_defender_speed
+            and
+            new_attacker_speed
+            > new_defender_speed
+        ):
+
+            speed_order_gain = 18.0
+
+        elif (
+            new_attacker_speed
+            > old_attacker_speed
+            or
+            new_defender_speed
+            < old_defender_speed
+        ):
+
+            speed_order_gain = 5.0
+
+    #
+    # Accuracy and Evasion changes already affect expected damage
+    # through get_ai_move_accuracy(). Give them a small direct bonus
+    # so they retain some value even with limited damaging options.
+    #
+
+    if accuracy_or_evasion_changed:
+
+        accuracy_evasion_bonus = (
+            applied_stage_total
+            * 2.0
+        )
+
+    else:
+
+        accuracy_evasion_bonus = 0.0
+
+    setup_score = (
+        4.0
+        + applied_stage_total
+        * 4.0
+        + offensive_gain
+        * 0.90
+        + defensive_gain
+        * 0.75
+        + speed_order_gain
+        + accuracy_evasion_bonus
+    )
+
+    #
+    # Self-targeted Status moves with accuracy zero evaluate at
+    # 100%. Opponent-targeted Status moves use the current effective
+    # Accuracy and Evasion values.
+    #
+
+    move_accuracy = (
+        get_ai_move_accuracy(
+            attacker,
+            defender,
+            move
+        )
+    )
+
+    setup_score *= (
+        move_accuracy
+        / 100
+    )
+
+    #
+    # Avoid spending a turn on a stat move when the AI is likely
+    # to faint before benefiting from it.
+    #
+
+    if incoming_guaranteed_ko:
+
+        setup_score *= 0.08
+
+    elif incoming_possible_ko:
+
+        setup_score *= 0.35
+
+    elif incoming_before_percent >= 70.0:
+
+        setup_score *= 0.55
+
+    elif incoming_before_percent >= 45.0:
+
+        setup_score *= 0.75
+
+    #
+    # Prefer an available knockout rather than spending the turn
+    # on setup or disruption.
+    #
+
+    if immediate_guaranteed_ko:
+
+        setup_score *= 0.08
+
+    elif immediate_possible_ko:
+
+        setup_score *= 0.35
+
+    if attacker.hp_max <= 0:
+
+        attacker_hp_percent = 0.0
+
+    else:
+
+        attacker_hp_percent = (
+            attacker.hp_current
+            / attacker.hp_max
+            * 100
+        )
+
+    if attacker_hp_percent <= 10.0:
+
+        setup_score *= 0.25
+
+    elif attacker_hp_percent <= 25.0:
+
+        setup_score *= 0.55
+
+    setup_score = max(
+        0.01,
+        setup_score
+    )
+
+    return {
+        "kind": "STAT",
+        "min_percent": 0.0,
+        "max_percent": 0.0,
+        "average_percent": 0.0,
+        "expected_percent": setup_score,
+        "accuracy": move_accuracy,
+        "possible_ko": False,
+        "guaranteed_ko": False,
+        "weight": setup_score,
+        "applied_stages": applied_stage_total
+    }
+
+def get_ai_stat_move_evaluation(
+    attacker,
+    defender,
+    move
+):
+
+    simulated_attacker = (
+        copy.copy(
+            attacker
+        )
+    )
+
+    simulated_defender = (
+        copy.copy(
+            defender
+        )
+    )
+
+    applied_stage_total = 0
+    useful_effect_count = 0
+
+    attacker_speed_changed = False
+    defender_speed_changed = False
+
+    accuracy_or_evasion_changed = False
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        effects = []
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        if (
+            effect.get(
+                "effect"
+            )
+            != "STAT_STAGE"
+        ):
+
+            continue
+
+        try:
+
+            chance = int(
+                effect.get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            chance = 100
+
+        if chance != 100:
+
+            continue
+
+        effect_target = str(
+            effect.get(
+                "target",
+                ""
+            )
+        ).upper()
+
+        stat_name = str(
+            effect.get(
+                "stat",
+                ""
+            )
+        ).upper()
+
+        if stat_name not in (
+            "ATK",
+            "DEF",
+            "SPA",
+            "SPD",
+            "SPE",
+            "ACC",
+            "EVA"
         ):
 
             continue
@@ -1089,11 +1659,6 @@ def get_ai_stat_move_evaluation(
             - old_stage
         )
 
-        #
-        # This specific effect has no value if the affected stat is
-        # already at its appropriate stage limit.
-        #
-
         if applied_stages == 0:
 
             continue
@@ -1115,14 +1680,16 @@ def get_ai_stat_move_evaluation(
 
                 attacker_speed_changed = True
 
-            elif effect_target == "OPPONENT":
+            else:
 
                 defender_speed_changed = True
 
-    #
-    # If all effects are capped or unsupported, give the move only
-    # enough weight to remain a valid fallback choice.
-    #
+        if stat_name in (
+            "ACC",
+            "EVA"
+        ):
+
+            accuracy_or_evasion_changed = True
 
     if (
         useful_effect_count == 0
@@ -1138,6 +1705,8 @@ def get_ai_stat_move_evaluation(
             "expected_percent": 0.0,
             "accuracy": (
                 get_ai_move_accuracy(
+                    attacker,
+                    defender,
                     move
                 )
             ),
@@ -1148,14 +1717,7 @@ def get_ai_stat_move_evaluation(
         }
 
     #
-    # Compare the AI Pokemon's best immediate damage before and
-    # after the proposed stat changes.
-    #
-    # This naturally values:
-    #
-    # - Attack and Special Attack buffs;
-    # - Defense and Special Defense debuffs;
-    # - any future supported combination of those effects.
+    # AI outgoing damage before and after the stat move.
     #
 
     damage_before = (
@@ -1225,13 +1787,7 @@ def get_ai_stat_move_evaluation(
     )
 
     #
-    # Compare the opponent's best expected damage before and after
-    # the proposed stat changes.
-    #
-    # This naturally values:
-    #
-    # - Defense and Special Defense buffs;
-    # - Attack and Special Attack debuffs.
+    # Opponent outgoing damage before and after the stat move.
     #
 
     threat_before = (
@@ -1301,8 +1857,7 @@ def get_ai_stat_move_evaluation(
     )
 
     #
-    # Speed effects receive additional value when they reverse the
-    # current action order.
+    # Speed-order value.
     #
 
     speed_order_gain = 0.0
@@ -1358,13 +1913,23 @@ def get_ai_stat_move_evaluation(
             speed_order_gain = 5.0
 
     #
-    # A basic strategic score is built from:
+    # Accuracy/Evasion value is already reflected in expected damage
+    # because damage evaluation now multiplies by effective accuracy.
     #
-    # - how many stages actually apply;
-    # - increased outgoing damage;
-    # - reduced incoming damage;
-    # - changed Speed order.
+    # Add a small direct bonus so an ACC/EVA move with no immediate
+    # damaging move still retains some strategic value.
     #
+
+    if accuracy_or_evasion_changed:
+
+        accuracy_evasion_bonus = (
+            applied_stage_total
+            * 2.0
+        )
+
+    else:
+
+        accuracy_evasion_bonus = 0.0
 
     setup_score = (
         4.0
@@ -1375,34 +1940,26 @@ def get_ai_stat_move_evaluation(
         + defensive_gain
         * 0.75
         + speed_order_gain
+        + accuracy_evasion_bonus
     )
 
     #
-    # Account for the Status move's accuracy.
-    #
-    # Growl receives its full strategic value at 100 accuracy.
-    # Screech and Metal Sound are discounted for their miss chance.
+    # Self-targeted Status moves with accuracy 0 always succeed.
+    # Opponent-targeted Status moves use the current ACC/EVA stages.
     #
 
-    accuracy = (
+    move_accuracy = (
         get_ai_move_accuracy(
+            attacker,
+            defender,
             move
         )
     )
 
-    accuracy_multiplier = (
-        accuracy
+    setup_score *= (
+        move_accuracy
         / 100
     )
-
-    setup_score *= (
-        accuracy_multiplier
-    )
-
-    #
-    # Spending a turn on a stat move is dangerous when the AI is
-    # likely to faint before benefiting from it.
-    #
 
     if incoming_guaranteed_ko:
 
@@ -1419,11 +1976,6 @@ def get_ai_stat_move_evaluation(
     elif incoming_before_percent >= 45.0:
 
         setup_score *= 0.75
-
-    #
-    # Prefer taking an available knockout rather than spending the
-    # turn improving a future position.
-    #
 
     if immediate_guaranteed_ko:
 
@@ -1464,11 +2016,403 @@ def get_ai_stat_move_evaluation(
         "max_percent": 0.0,
         "average_percent": 0.0,
         "expected_percent": setup_score,
-        "accuracy": accuracy,
+        "accuracy": move_accuracy,
         "possible_ko": False,
         "guaranteed_ko": False,
         "weight": setup_score,
         "applied_stages": applied_stage_total
+    }
+
+def get_damage_stat_with_critical_rules(
+    pokemon,
+    stat_name,
+    critical_hit,
+    attacker_stat
+):
+
+    stat_attributes = {
+        "ATK": "attack",
+        "DEF": "defense",
+        "SPA": "special_attack",
+        "SPD": "special_defense"
+    }
+
+    attribute_name = (
+        stat_attributes.get(
+            stat_name
+        )
+    )
+
+    if attribute_name is None:
+
+        raise ValueError(
+            (
+                "Invalid damage stat: "
+                f"{stat_name}"
+            )
+        )
+
+    base_value = int(
+        getattr(
+            pokemon,
+            attribute_name
+        )
+    )
+
+    try:
+
+        modifier = int(
+            pokemon.get_stat_modifier(
+                stat_name
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        modifier = 0
+
+    modifier = max(
+        -6,
+        min(
+            6,
+            modifier
+        )
+    )
+
+    #
+    # A critical hit ignores:
+    #
+    # - negative offensive stages on the attacker;
+    # - positive defensive stages on the defender.
+    #
+    # Beneficial offensive stages and harmful defensive stages
+    # continue to apply.
+    #
+
+    if critical_hit:
+
+        if (
+            attacker_stat
+            and
+            modifier < 0
+        ):
+
+            modifier = 0
+
+        elif (
+            not attacker_stat
+            and
+            modifier > 0
+        ):
+
+            modifier = 0
+
+    if modifier >= 0:
+
+        multiplier = (
+            (
+                2
+                + modifier
+            )
+            / 2
+        )
+
+    else:
+
+        multiplier = (
+            2
+            / (
+                2
+                + abs(
+                    modifier
+                )
+            )
+        )
+
+    return max(
+        1,
+        math.floor(
+            base_value
+            * multiplier
+        )
+    )
+
+def get_ai_damage_move_evaluation(
+    attacker,
+    defender,
+    move,
+    defender_hp=None
+):
+
+    #
+    # Calculate the ordinary damage range.
+    #
+
+    try:
+
+        min_damage = (
+            calculate_damage(
+                attacker,
+                defender,
+                move,
+                0.85,
+                critical_hit=False
+            )
+        )
+
+        max_damage = (
+            calculate_damage(
+                attacker,
+                defender,
+                move,
+                1.0,
+                critical_hit=False
+            )
+        )
+
+    except Exception:
+
+        min_damage = 0
+        max_damage = 0
+
+    #
+    # Calculate the critical-hit damage range separately.
+    #
+    # This uses the real critical-hit stage-bypass rules from the
+    # damage formula.
+    #
+
+    try:
+
+        critical_min_damage = (
+            calculate_damage(
+                attacker,
+                defender,
+                move,
+                0.85,
+                critical_hit=True
+            )
+        )
+
+        critical_max_damage = (
+            calculate_damage(
+                attacker,
+                defender,
+                move,
+                1.0,
+                critical_hit=True
+            )
+        )
+
+    except Exception:
+
+        critical_min_damage = 0
+        critical_max_damage = 0
+
+    if defender.hp_max <= 0:
+
+        min_percent = 0.0
+        max_percent = 0.0
+
+        critical_min_percent = 0.0
+        critical_max_percent = 0.0
+
+    else:
+
+        min_percent = (
+            min_damage
+            / defender.hp_max
+            * 100
+        )
+
+        max_percent = (
+            max_damage
+            / defender.hp_max
+            * 100
+        )
+
+        critical_min_percent = (
+            critical_min_damage
+            / defender.hp_max
+            * 100
+        )
+
+        critical_max_percent = (
+            critical_max_damage
+            / defender.hp_max
+            * 100
+        )
+
+    accuracy = (
+        get_ai_move_accuracy(
+            attacker,
+            defender,
+            move
+        )
+    )
+
+    accuracy_multiplier = (
+        accuracy
+        / 100
+    )
+
+    average_percent = (
+        (
+            min_percent
+            + max_percent
+        )
+        / 2
+    )
+
+    critical_average_percent = (
+        (
+            critical_min_percent
+            + critical_max_percent
+        )
+        / 2
+    )
+
+    critical_chance = (
+        get_ai_move_critical_chance(
+            move
+        )
+    )
+
+    normal_chance = max(
+        0.0,
+        1.0
+        - critical_chance
+    )
+
+    expected_on_hit_percent = (
+        average_percent
+        * normal_chance
+        + critical_average_percent
+        * critical_chance
+    )
+
+    expected_percent = (
+        expected_on_hit_percent
+        * accuracy_multiplier
+    )
+
+    if defender_hp is None:
+
+        defender_hp = (
+            defender.hp_current
+        )
+
+    defender_hp = max(
+        0,
+        defender_hp
+    )
+
+    if defender.hp_max <= 0:
+
+        remaining_hp_percent = 0.0
+
+    else:
+
+        remaining_hp_percent = (
+            defender_hp
+            / defender.hp_max
+            * 100
+        )
+
+    #
+    # If the move can land a critical hit, its critical maximum
+    # damage can make a knockout possible.
+    #
+
+    if critical_chance > 0.0:
+
+        possible_max_percent = max(
+            max_percent,
+            critical_max_percent
+        )
+
+    else:
+
+        possible_max_percent = (
+            max_percent
+        )
+
+    possible_ko = (
+        accuracy > 0
+        and
+        possible_max_percent
+        >= remaining_hp_percent
+    )
+
+    #
+    # A guaranteed-critical move uses its critical minimum damage
+    # when determining whether the knockout is guaranteed.
+    #
+    # Other moves must guarantee the knockout with ordinary minimum
+    # damage because their critical hit is not certain.
+    #
+
+    if critical_chance >= 1.0:
+
+        guaranteed_damage_percent = (
+            critical_min_percent
+        )
+
+    else:
+
+        guaranteed_damage_percent = (
+            min_percent
+        )
+
+    guaranteed_ko = (
+        accuracy >= 100
+        and
+        guaranteed_damage_percent
+        >= remaining_hp_percent
+    )
+
+    weight = max(
+        0.1,
+        expected_percent
+    )
+
+    if possible_ko:
+
+        weight *= 1.5
+
+    if guaranteed_ko:
+
+        weight *= 1.75
+
+    if accuracy >= 100:
+
+        weight *= 1.05
+
+    return {
+        "kind": "DAMAGE",
+        "min_percent": min_percent,
+        "max_percent": max_percent,
+        "average_percent": average_percent,
+        "expected_percent": expected_percent,
+        "accuracy": accuracy,
+        "possible_ko": possible_ko,
+        "guaranteed_ko": guaranteed_ko,
+        "weight": weight,
+        "applied_stages": 0,
+        "critical_chance": critical_chance,
+        "critical_min_percent": (
+            critical_min_percent
+        ),
+        "critical_max_percent": (
+            critical_max_percent
+        ),
+        "critical_average_percent": (
+            critical_average_percent
+        )
     }
 
 def heal_battle_team(
@@ -2148,6 +3092,9 @@ def reset_battle_side_active_stat_modifiers(
         pokemon.special_attack_modifier = 0
         pokemon.special_defense_modifier = 0
         pokemon.speed_modifier = 0
+
+        pokemon.accuracy_modifier = 0
+        pokemon.evasion_modifier = 0
 
 def get_battle_action_priority(
     side,
@@ -3818,7 +4765,6 @@ def generate_list_names_dex_numbers():
 
 MOVE_DATA = {}
 
-
 def load_moves():
 
     global MOVE_DATA
@@ -3896,8 +4842,190 @@ def load_moves():
                     "effects",
                     []
                 )
+            ),
+            critical_stage=(
+                move_data.get(
+                    "critical_stage",
+                    0
+                )
+            ),
+            always_critical=(
+                move_data.get(
+                    "always_critical",
+                    False
+                )
             )
         )
+
+def roll_battle_move_critical(
+    move
+):
+
+    try:
+
+        critical_stage = int(
+            getattr(
+                move,
+                "critical_stage",
+                0
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        critical_stage = 0
+
+    critical_stage = max(
+        0,
+        min(
+            3,
+            critical_stage
+        )
+    )
+
+    always_critical = bool(
+        getattr(
+            move,
+            "always_critical",
+            False
+        )
+    )
+
+    #
+    # Guaranteed-critical moves bypass the random roll.
+    #
+
+    if (
+        always_critical
+        or
+        critical_stage >= 3
+    ):
+
+        return {
+            "critical_hit": True,
+            "critical_stage": critical_stage,
+            "critical_chance": 1.0,
+            "critical_roll": None,
+            "critical_roll_max": None
+        }
+
+    #
+    # Modern critical-hit stages:
+    #
+    # Stage 0: 1 in 24
+    # Stage 1: 1 in 8
+    # Stage 2: 1 in 2
+    #
+
+    critical_roll_maximums = {
+        0: 24,
+        1: 8,
+        2: 2
+    }
+
+    critical_roll_max = (
+        critical_roll_maximums.get(
+            critical_stage,
+            24
+        )
+    )
+
+    critical_roll = (
+        random.randint(
+            1,
+            critical_roll_max
+        )
+    )
+
+    return {
+        "critical_hit": (
+            critical_roll
+            == 1
+        ),
+        "critical_stage": critical_stage,
+        "critical_chance": (
+            1
+            / critical_roll_max
+        ),
+        "critical_roll": critical_roll,
+        "critical_roll_max": (
+            critical_roll_max
+        )
+    }
+
+def get_ai_move_critical_chance(
+    move
+):
+
+    if move is None:
+
+        return 0.0
+
+    always_critical = bool(
+        getattr(
+            move,
+            "always_critical",
+            False
+        )
+    )
+
+    if always_critical:
+
+        return 1.0
+
+    try:
+
+        critical_stage = int(
+            getattr(
+                move,
+                "critical_stage",
+                0
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        critical_stage = 0
+
+    critical_stage = max(
+        0,
+        min(
+            3,
+            critical_stage
+        )
+    )
+
+    if critical_stage >= 3:
+
+        return 1.0
+
+    critical_chances = {
+        0: (
+            1
+            / 24
+        ),
+        1: (
+            1
+            / 8
+        ),
+        2: (
+            1
+            / 2
+        )
+    }
+
+    return (
+        critical_chances.get(
+            critical_stage,
+            1 / 24
+        )
+    )
 
 def get_move_note_text(
     move
@@ -4349,7 +5477,8 @@ def calculate_damage(
     attacker,
     defender,
     move,
-    random_multiplier
+    random_multiplier,
+    critical_hit=False
 ):
 
     if (
@@ -4368,14 +5497,20 @@ def calculate_damage(
     ):
 
         attack_stat = (
-            attacker.get_effective_stat(
-                "ATK"
+            get_damage_stat_with_critical_rules(
+                pokemon=attacker,
+                stat_name="ATK",
+                critical_hit=critical_hit,
+                attacker_stat=True
             )
         )
 
         defense_stat = (
-            defender.get_effective_stat(
-                "DEF"
+            get_damage_stat_with_critical_rules(
+                pokemon=defender,
+                stat_name="DEF",
+                critical_hit=critical_hit,
+                attacker_stat=False
             )
         )
 
@@ -4385,14 +5520,20 @@ def calculate_damage(
     ):
 
         attack_stat = (
-            attacker.get_effective_stat(
-                "SPA"
+            get_damage_stat_with_critical_rules(
+                pokemon=attacker,
+                stat_name="SPA",
+                critical_hit=critical_hit,
+                attacker_stat=True
             )
         )
 
         defense_stat = (
-            defender.get_effective_stat(
-                "SPD"
+            get_damage_stat_with_critical_rules(
+                pokemon=defender,
+                stat_name="SPD",
+                critical_hit=critical_hit,
+                attacker_stat=False
             )
         )
 
@@ -4420,6 +5561,14 @@ def calculate_damage(
             defender.species.types
         )
     )
+
+    if critical_hit:
+
+        critical_multiplier = 1.5
+
+    else:
+
+        critical_multiplier = 1.0
 
     base_damage = (
         2
@@ -4449,6 +5598,7 @@ def calculate_damage(
         base_damage
         * stab
         * effectiveness
+        * critical_multiplier
         * random_multiplier
     )
 

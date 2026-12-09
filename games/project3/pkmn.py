@@ -714,6 +714,9 @@ class Pokemon:
         self.special_defense_modifier = 0
         self.speed_modifier = 0
 
+        self.accuracy_modifier = 0
+        self.evasion_modifier = 0
+
         if (
             is_shiny
             not in (
@@ -1325,18 +1328,23 @@ class Pokemon:
             )
         )
 
-
     def get_stat_modifier(
         self,
         stat_name
     ):
+
+        stat_name = str(
+            stat_name
+        ).upper()
 
         modifier_attributes = {
             "ATK": "attack_modifier",
             "DEF": "defense_modifier",
             "SPA": "special_attack_modifier",
             "SPD": "special_defense_modifier",
-            "SPE": "speed_modifier"
+            "SPE": "speed_modifier",
+            "ACC": "accuracy_modifier",
+            "EVA": "evasion_modifier"
         }
 
         attribute_name = (
@@ -1357,19 +1365,24 @@ class Pokemon:
             )
         )
 
-
     def set_stat_modifier(
         self,
         stat_name,
         modifier
     ):
 
+        stat_name = str(
+            stat_name
+        ).upper()
+
         modifier_attributes = {
             "ATK": "attack_modifier",
             "DEF": "defense_modifier",
             "SPA": "special_attack_modifier",
             "SPD": "special_defense_modifier",
-            "SPE": "speed_modifier"
+            "SPE": "speed_modifier",
+            "ACC": "accuracy_modifier",
+            "EVA": "evasion_modifier"
         }
 
         attribute_name = (
@@ -1401,12 +1414,15 @@ class Pokemon:
 
         return normalized_modifier
 
-
     def change_stat_modifier(
         self,
         stat_name,
         stages
     ):
+
+        stat_name = str(
+            stat_name
+        ).upper()
 
         try:
 
@@ -1447,12 +1463,8 @@ class Pokemon:
         return {
             "stat": stat_name,
             "old_stage": old_modifier,
-            "requested_stages": (
-                requested_stages
-            ),
-            "applied_stages": (
-                applied_stages
-            ),
+            "requested_stages": requested_stages,
+            "applied_stages": applied_stages,
             "new_stage": new_modifier
         }
 
@@ -1466,6 +1478,9 @@ class Pokemon:
         self.special_attack_modifier = 0
         self.special_defense_modifier = 0
         self.speed_modifier = 0
+
+        self.accuracy_modifier = 0
+        self.evasion_modifier = 0
 
 
     def get_effective_stat(

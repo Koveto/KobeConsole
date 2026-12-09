@@ -17,9 +17,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Acid Armor",
-                "Cotton Spore"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -39,8 +39,8 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Acid Armor",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Dragon Claw"
             ]
         },
@@ -61,8 +61,8 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Acid Armor",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Hyper Voice"
             ]
         },
@@ -83,8 +83,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -104,8 +104,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -124,10 +124,10 @@
                 "Spd": 100
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace",
-                "Peck"
+                "Wing Attack"
             ]
         },
         {
@@ -147,8 +147,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -168,8 +168,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -189,7 +189,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
+                "Crabhammer",
                 "Hyper Voice"
             ]
         },
@@ -210,7 +210,7 @@
             "moves": [
                 "Megahorn",
                 "Tail Glow",
-                "Mega Kick",
+                "Leaf Blade",
                 "Hyper Voice"
             ]
         },
@@ -251,10 +251,10 @@
                 "Spd": 70
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Megahorn",
-                "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace"
+                "Drill Peck"
             ]
         },
         {
@@ -276,7 +276,7 @@
                 "Megahorn",
                 "Acid Armor",
                 "Tail Glow",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -298,7 +298,7 @@
                 "Megahorn",
                 "Acid Armor",
                 "Tail Glow",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -341,8 +341,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Drill Peck",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Double Team"
             ]
         },
         {
@@ -363,8 +363,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Drill Peck",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Smokescreen"
             ]
         },
         {
@@ -406,8 +406,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Flash"
             ]
         },
         {
@@ -428,7 +428,7 @@
                 "Mega Kick",
                 "Strength",
                 "Hyper Voice",
-                "Howl"
+                "Sweet Scent"
             ]
         },
         {
@@ -492,8 +492,8 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -513,8 +513,8 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -534,8 +534,8 @@
             "moves": [
                 "Shock Wave",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -555,8 +555,8 @@
             "moves": [
                 "Shock Wave",
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -574,10 +574,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -595,10 +595,10 @@
                 "Spd": 65
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -618,7 +618,7 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Shadow Punch"
             ]
         },
@@ -639,7 +639,7 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Shadow Punch"
             ]
         },
@@ -660,9 +660,9 @@
             },
             "moves": [
                 "Acid Armor",
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade"
             ]
         },
         {
@@ -682,8 +682,8 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -703,7 +703,7 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Dragon Claw"
             ]
         },
@@ -724,9 +724,9 @@
             },
             "moves": [
                 "Acid Armor",
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade"
             ]
         },
         {
@@ -747,7 +747,7 @@
                 "Charm",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -768,7 +768,7 @@
                 "Charm",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -788,8 +788,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -809,7 +809,7 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
+                "Air Cutter",
                 "Shadow Punch"
             ]
         },
@@ -875,7 +875,7 @@
             "moves": [
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace",
+                "Peck",
                 "Hyper Voice"
             ]
         },
@@ -897,7 +897,7 @@
             "moves": [
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace",
+                "Peck",
                 "Dragon Claw"
             ]
         },
@@ -918,9 +918,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Acid Armor",
-                "Cotton Spore"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -940,9 +940,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Acid Armor",
-                "Cotton Spore"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -962,8 +962,8 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Acid Armor",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Hydro Pump"
             ]
         },
@@ -984,7 +984,7 @@
             },
             "moves": [
                 "Megahorn",
-                "Vine Whip",
+                "Leaf Blade",
                 "Shadow Punch",
                 "Hyper Voice"
             ]
@@ -1006,9 +1006,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Vine Whip",
-                "Magical Leaf",
-                "Tail Glow"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -1030,7 +1030,7 @@
                 "Megahorn",
                 "Acid Armor",
                 "Tail Glow",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -1070,10 +1070,10 @@
                 "Spd": 95
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -1091,9 +1091,9 @@
                 "Spd": 120
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
+                "Leaf Blade",
                 "Hydro Pump"
             ]
         },
@@ -1156,8 +1156,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -1177,7 +1177,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
+                "Crabhammer",
                 "Dragon Claw"
             ]
         },
@@ -1196,9 +1196,9 @@
                 "Spd": 70
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
                 "Dragon Claw"
             ]
         },
@@ -1217,10 +1217,10 @@
                 "Spd": 95
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade"
             ]
         },
         {
@@ -1239,7 +1239,7 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Hydro Pump",
                 "Dragon Claw"
             ]
@@ -1260,7 +1260,7 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Shadow Punch",
                 "Hydro Pump"
             ]
@@ -1280,10 +1280,10 @@
                 "Spd": 90
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -1301,10 +1301,10 @@
                 "Spd": 90
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -1323,8 +1323,8 @@
                 "Spd": 70
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
-                "Water Gun",
                 "Dragon Claw",
                 "Hyper Voice"
             ]
@@ -1368,7 +1368,7 @@
                 "Agility",
                 "Cosmic Power",
                 "Amnesia",
-                "Meditate"
+                "Kinesis"
             ]
         },
         {
@@ -1407,10 +1407,10 @@
                 "Spd": 35
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade"
             ]
         },
         {
@@ -1428,10 +1428,10 @@
                 "Spd": 45
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade"
             ]
         },
         {
@@ -1449,8 +1449,8 @@
                 "Spd": 55
             },
             "moves": [
-                "Megahorn",
-                "Mega Kick",
+                "Cross Chop",
+                "Karate Chop",
                 "Dragon Claw",
                 "Shadow Punch"
             ]
@@ -1471,9 +1471,9 @@
                 "Spd": 40
             },
             "moves": [
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Magical Leaf",
-                "Cotton Spore",
                 "Dragon Claw"
             ]
         },
@@ -1493,10 +1493,10 @@
                 "Spd": 55
             },
             "moves": [
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Magical Leaf",
-                "Cotton Spore",
-                "Acid Armor"
+                "Magical Leaf"
             ]
         },
         {
@@ -1515,10 +1515,10 @@
                 "Spd": 70
             },
             "moves": [
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Magical Leaf",
-                "Cotton Spore",
-                "Acid Armor"
+                "Magical Leaf"
             ]
         },
         {
@@ -1561,8 +1561,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Acid Armor",
-                "Withdraw"
+                "Crabhammer",
+                "Acid Armor"
             ]
         },
         {
@@ -1582,9 +1582,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade"
             ]
         },
         {
@@ -1604,7 +1604,7 @@
             },
             "moves": [
                 "Rock Throw",
-                "Megahorn",
+                "Sand Attack",
                 "Dragon Claw",
                 "Shadow Punch"
             ]
@@ -1626,9 +1626,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade"
             ]
         },
         {
@@ -1647,9 +1647,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer",
+                "Mega Kick"
             ]
         },
         {
@@ -1668,9 +1668,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer",
+                "Mega Kick"
             ]
         },
         {
@@ -1689,10 +1689,10 @@
                 "Spd": 15
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Cosmic Power",
-                "Barrier"
+                "Cosmic Power"
             ]
         },
         {
@@ -1713,8 +1713,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Cosmic Power",
-                "Barrier"
+                "Crabhammer",
+                "Cosmic Power"
             ]
         },
         {
@@ -1801,7 +1801,7 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Tickle",
+                "Slash",
                 "Hydro Pump"
             ]
         },
@@ -1842,10 +1842,10 @@
                 "Spd": 45
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -1864,10 +1864,10 @@
                 "Spd": 45
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -1887,8 +1887,8 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -1908,7 +1908,7 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Hydro Pump"
             ]
         },
@@ -1927,10 +1927,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -1949,10 +1949,10 @@
                 "Spd": 70
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -2038,9 +2038,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade"
             ]
         },
         {
@@ -2100,10 +2100,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -2121,10 +2121,10 @@
                 "Spd": 75
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -2145,7 +2145,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -2166,7 +2166,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -2186,8 +2186,8 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cosmic Power",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Dragon Claw"
             ]
         },
@@ -2208,9 +2208,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Meditate",
-                "Cosmic Power"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -2228,10 +2228,10 @@
                 "Spd": 35
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -2249,10 +2249,10 @@
                 "Spd": 45
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -2270,10 +2270,10 @@
                 "Spd": 87
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade"
             ]
         },
         {
@@ -2291,10 +2291,10 @@
                 "Spd": 76
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade"
             ]
         },
         {
@@ -2335,7 +2335,7 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Shadow Punch"
             ]
         },
@@ -2356,8 +2356,8 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -2377,9 +2377,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade"
             ]
         },
         {
@@ -2399,8 +2399,8 @@
             },
             "moves": [
                 "Rock Throw",
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
                 "Shadow Punch"
             ]
         },
@@ -2441,9 +2441,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cotton Spore",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -2505,8 +2505,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -2524,10 +2524,10 @@
                 "Spd": 63
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -2545,9 +2545,9 @@
                 "Spd": 68
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
                 "Hyper Voice"
             ]
         },
@@ -2568,7 +2568,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
+                "Crabhammer",
                 "Hyper Voice"
             ]
         },
@@ -2590,8 +2590,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Agility",
-                "Cosmic Power"
+                "Crabhammer",
+                "Agility"
             ]
         },
         {
@@ -2635,7 +2635,7 @@
                 "Megahorn",
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace"
+                "Peck"
             ]
         },
         {
@@ -2678,7 +2678,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -2698,8 +2698,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -2719,8 +2719,8 @@
             "moves": [
                 "Megahorn",
                 "Tail Glow",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -2761,8 +2761,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -2781,9 +2781,9 @@
                 "Spd": 81
             },
             "moves": [
+                "Crabhammer",
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace",
                 "Hydro Pump"
             ]
         },
@@ -2803,10 +2803,10 @@
                 "Spd": 60
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -2868,8 +2868,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -2890,7 +2890,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -2909,9 +2909,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer",
+                "Mega Kick"
             ]
         },
         {
@@ -2953,7 +2953,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Rock Throw",
+                "Crabhammer",
                 "Withdraw"
             ]
         },
@@ -2975,7 +2975,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Rock Throw",
+                "Crabhammer",
                 "Hyper Voice"
             ]
         },
@@ -2995,10 +2995,10 @@
                 "Spd": 55
             },
             "moves": [
+                "Crabhammer",
                 "Rock Throw",
                 "Hydro Pump",
-                "Water Gun",
-                "Withdraw"
+                "Water Gun"
             ]
         },
         {
@@ -3017,10 +3017,10 @@
                 "Spd": 80
             },
             "moves": [
+                "Crabhammer",
                 "Rock Throw",
                 "Hydro Pump",
-                "Water Gun",
-                "Withdraw"
+                "Water Gun"
             ]
         },
         {
@@ -3041,7 +3041,7 @@
             "moves": [
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace",
+                "Rock Throw",
                 "Hydro Pump"
             ]
         },
@@ -3082,10 +3082,10 @@
                 "Spd": 85
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace",
-                "Peck"
+                "Feather Dance"
             ]
         },
         {
@@ -3104,9 +3104,9 @@
                 "Spd": 100
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Shock Wave",
-                "Drill Peck",
-                "Wing Attack",
                 "Dragon Claw"
             ]
         },
@@ -3126,10 +3126,10 @@
                 "Spd": 90
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace",
-                "Feather Dance"
+                "Wing Attack"
             ]
         },
         {
@@ -3171,7 +3171,7 @@
                 "Dragon Claw",
                 "Dragon Dance",
                 "Megahorn",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -3193,7 +3193,7 @@
                 "Drill Peck",
                 "Dragon Claw",
                 "Wing Attack",
-                "Aerial Ace"
+                "Peck"
             ]
         },
         {
@@ -3253,10 +3253,10 @@
                 "Spd": 45
             },
             "moves": [
-                "Magical Leaf",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Cotton Spore",
-                "Megahorn"
+                "Magical Leaf"
             ]
         },
         {
@@ -3275,9 +3275,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cotton Spore",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -3296,8 +3296,8 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cotton Spore",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Shadow Punch"
             ]
         },
@@ -3318,8 +3318,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -3339,8 +3339,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -3360,8 +3360,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -3379,10 +3379,10 @@
                 "Spd": 43
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -3400,10 +3400,10 @@
                 "Spd": 58
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -3421,10 +3421,10 @@
                 "Spd": 78
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -3465,8 +3465,8 @@
             "moves": [
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Tickle"
             ]
         },
         {
@@ -3486,9 +3486,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Swift",
-                "Mega Kick",
-                "Strength"
+                "Air Cutter",
+                "Aeroblast",
+                "Swift"
             ]
         },
         {
@@ -3508,9 +3508,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Swift",
-                "Mega Kick",
-                "Strength"
+                "Air Cutter",
+                "Aeroblast",
+                "Swift"
             ]
         },
         {
@@ -3529,10 +3529,10 @@
                 "Spd": 55
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Megahorn",
-                "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace"
+                "Drill Peck"
             ]
         },
         {
@@ -3551,10 +3551,10 @@
                 "Spd": 85
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Megahorn",
-                "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace"
+                "Drill Peck"
             ]
         },
         {
@@ -3576,7 +3576,7 @@
                 "Megahorn",
                 "Tail Glow",
                 "Acid Armor",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -3598,7 +3598,7 @@
                 "Megahorn",
                 "Acid Armor",
                 "Tail Glow",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -3619,7 +3619,7 @@
             "moves": [
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace",
+                "Peck",
                 "Shadow Punch"
             ]
         },
@@ -3640,9 +3640,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Shock Wave",
                 "Water Gun",
-                "Withdraw"
+                "Shock Wave",
+                "Crabhammer"
             ]
         },
         {
@@ -3662,9 +3662,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Shock Wave",
                 "Water Gun",
-                "Withdraw"
+                "Shock Wave",
+                "Crabhammer"
             ]
         },
         {
@@ -3684,8 +3684,8 @@
             "moves": [
                 "Shock Wave",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -3706,7 +3706,7 @@
                 "Charm",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -3768,10 +3768,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace",
-                "Peck"
+                "Wing Attack"
             ]
         },
         {
@@ -3790,10 +3790,10 @@
                 "Spd": 70
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace",
-                "Peck"
+                "Wing Attack"
             ]
         },
         {
@@ -3812,10 +3812,10 @@
                 "Spd": 95
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace",
-                "Peck"
+                "Wing Attack"
             ]
         },
         {
@@ -3836,7 +3836,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -3857,7 +3857,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -3878,7 +3878,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -3897,9 +3897,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cotton Spore",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -3918,10 +3918,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Charm"
+                "Withdraw"
             ]
         },
         {
@@ -3942,8 +3942,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Charm"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -3963,8 +3963,8 @@
             "moves": [
                 "Rock Throw",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -3984,7 +3984,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
+                "Crabhammer",
                 "Hyper Voice"
             ]
         },
@@ -4004,10 +4004,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Leaf Blade",
                 "Drill Peck",
                 "Wing Attack",
-                "Magical Leaf",
-                "Aerial Ace"
+                "Air Cutter"
             ]
         },
         {
@@ -4026,8 +4026,8 @@
                 "Spd": 80
             },
             "moves": [
+                "Leaf Blade",
                 "Drill Peck",
-                "Wing Attack",
                 "Hyper Voice",
                 "Hydro Pump"
             ]
@@ -4048,8 +4048,8 @@
                 "Spd": 110
             },
             "moves": [
+                "Leaf Blade",
                 "Drill Peck",
-                "Wing Attack",
                 "Hyper Voice",
                 "Shadow Punch"
             ]
@@ -4090,10 +4090,10 @@
                 "Spd": 30
             },
             "moves": [
-                "Magical Leaf",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Cotton Spore",
-                "Megahorn"
+                "Magical Leaf"
             ]
         },
         {
@@ -4112,8 +4112,8 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cotton Spore",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Dragon Claw"
             ]
         },
@@ -4133,10 +4133,10 @@
                 "Spd": 95
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Megahorn",
-                "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace"
+                "Drill Peck"
             ]
         },
         {
@@ -4155,10 +4155,10 @@
                 "Spd": 15
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -4177,10 +4177,10 @@
                 "Spd": 35
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -4222,7 +4222,7 @@
                 "Feint Attack",
                 "Fake Tears",
                 "Megahorn",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -4265,7 +4265,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Cosmic Power",
+                "Crabhammer",
                 "Shadow Punch"
             ]
         },
@@ -4287,7 +4287,7 @@
                 "Shadow Punch",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -4371,7 +4371,7 @@
             "moves": [
                 "Megahorn",
                 "Tail Glow",
-                "Mega Kick",
+                "Leaf Blade",
                 "Shadow Punch"
             ]
         },
@@ -4436,8 +4436,8 @@
             "moves": [
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace",
-                "Peck"
+                "Peck",
+                "Aerial Ace"
             ]
         },
         {
@@ -4458,8 +4458,8 @@
             "moves": [
                 "Iron Defense",
                 "Metal Sound",
-                "Megahorn",
-                "Mega Kick"
+                "Sand Attack",
+                "Megahorn"
             ]
         },
         {
@@ -4479,7 +4479,7 @@
             "moves": [
                 "Charm",
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Hyper Voice"
             ]
         },
@@ -4500,8 +4500,8 @@
             "moves": [
                 "Charm",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -4520,10 +4520,10 @@
                 "Spd": 85
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Acid Armor",
-                "Withdraw"
+                "Acid Armor"
             ]
         },
         {
@@ -4567,7 +4567,7 @@
                 "Megahorn",
                 "Rock Throw",
                 "Tail Glow",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -4587,9 +4587,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Tail Glow",
-                "Mega Kick",
-                "Strength"
+                "Cross Chop",
+                "Karate Chop",
+                "Tail Glow"
             ]
         },
         {
@@ -4611,7 +4611,7 @@
                 "Feint Attack",
                 "Fake Tears",
                 "Megahorn",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -4673,8 +4673,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -4696,7 +4696,7 @@
                 "Rock Throw",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -4715,10 +4715,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -4737,9 +4737,9 @@
                 "Spd": 50
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
+                "Leaf Blade",
                 "Shadow Punch"
             ]
         },
@@ -4761,7 +4761,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Rock Throw",
+                "Crabhammer",
                 "Hyper Voice"
             ]
         },
@@ -4780,9 +4780,9 @@
                 "Spd": 65
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
                 "Hyper Voice"
             ]
         },
@@ -4801,10 +4801,10 @@
                 "Spd": 45
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -4823,9 +4823,9 @@
                 "Spd": 75
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Drill Peck",
-                "Wing Attack",
-                "Aerial Ace",
                 "Hydro Pump"
             ]
         },
@@ -4846,9 +4846,9 @@
             },
             "moves": [
                 "Hydro Pump",
+                "Air Cutter",
                 "Water Gun",
-                "Drill Peck",
-                "Wing Attack"
+                "Aeroblast"
             ]
         },
         {
@@ -4869,8 +4869,8 @@
             "moves": [
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace",
-                "Peck"
+                "Peck",
+                "Aerial Ace"
             ]
         },
         {
@@ -4933,10 +4933,10 @@
                 "Spd": 85
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Dragon Claw",
-                "Water Gun",
-                "Dragon Dance"
+                "Water Gun"
             ]
         },
         {
@@ -4954,10 +4954,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -4975,10 +4975,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -5059,10 +5059,10 @@
                 "Spd": 35
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Leaf Blade"
             ]
         },
         {
@@ -5080,10 +5080,10 @@
                 "Spd": 70
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade"
             ]
         },
         {
@@ -5126,7 +5126,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -5145,9 +5145,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer",
+                "Mega Kick"
             ]
         },
         {
@@ -5210,7 +5210,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -5229,9 +5229,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade",
+                "Crabhammer",
+                "Mega Kick"
             ]
         },
         {
@@ -5251,8 +5251,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -5272,9 +5272,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade"
             ]
         },
         {
@@ -5294,9 +5294,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade"
             ]
         },
         {
@@ -5315,8 +5315,8 @@
                 "Spd": 61
             },
             "moves": [
-                "Feint Attack",
                 "Rock Throw",
+                "Feint Attack",
                 "Fake Tears",
                 "Megahorn"
             ]
@@ -5339,7 +5339,7 @@
             "moves": [
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace",
+                "Air Cutter",
                 "Barrier"
             ]
         },
@@ -5361,8 +5361,8 @@
             "moves": [
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace",
-                "Peck"
+                "Peck",
+                "Aerial Ace"
             ]
         },
         {
@@ -5381,10 +5381,10 @@
                 "Spd": 100
             },
             "moves": [
-                "Magical Leaf",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Cotton Spore",
-                "Cosmic Power"
+                "Magical Leaf"
             ]
         },
         {
@@ -5403,9 +5403,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cotton Spore",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -5424,9 +5424,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cotton Spore",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -5445,9 +5445,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cotton Spore",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Cotton Spore"
             ]
         },
         {
@@ -5467,8 +5467,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -5487,10 +5487,10 @@
                 "Spd": 55
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Leaf Blade"
             ]
         },
         {
@@ -5509,10 +5509,10 @@
                 "Spd": 80
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade"
             ]
         },
         {
@@ -5530,10 +5530,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -5552,10 +5552,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -5574,9 +5574,9 @@
                 "Spd": 60
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
                 "Dragon Claw"
             ]
         },
@@ -5598,7 +5598,7 @@
                 "Feint Attack",
                 "Fake Tears",
                 "Megahorn",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -5619,7 +5619,7 @@
                 "Feint Attack",
                 "Fake Tears",
                 "Megahorn",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -5681,7 +5681,7 @@
             "moves": [
                 "Megahorn",
                 "Tail Glow",
-                "Mega Kick",
+                "Leaf Blade",
                 "Hydro Pump"
             ]
         },
@@ -5702,8 +5702,8 @@
             "moves": [
                 "Megahorn",
                 "Tail Glow",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -5722,9 +5722,9 @@
                 "Spd": 65
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Megahorn",
-                "Drill Peck",
-                "Wing Attack",
                 "Tail Glow"
             ]
         },
@@ -5745,8 +5745,8 @@
             "moves": [
                 "Megahorn",
                 "Tail Glow",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -5788,9 +5788,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Magical Leaf",
                 "Water Gun",
-                "Vine Whip"
+                "Magical Leaf",
+                "Leaf Blade"
             ]
         },
         {
@@ -5810,9 +5810,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Magical Leaf",
                 "Water Gun",
-                "Vine Whip"
+                "Magical Leaf",
+                "Leaf Blade"
             ]
         },
         {
@@ -5832,9 +5832,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Magical Leaf",
                 "Water Gun",
-                "Vine Whip"
+                "Magical Leaf",
+                "Leaf Blade"
             ]
         },
         {
@@ -5852,10 +5852,10 @@
                 "Spd": 30
             },
             "moves": [
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Magical Leaf",
-                "Cotton Spore",
-                "Megahorn"
+                "Magical Leaf"
             ]
         },
         {
@@ -5874,10 +5874,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Feint Attack",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Magical Leaf",
-                "Cotton Spore"
+                "Feint Attack"
             ]
         },
         {
@@ -5896,10 +5896,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Feint Attack",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Magical Leaf",
-                "Cotton Spore"
+                "Feint Attack"
             ]
         },
         {
@@ -5963,8 +5963,8 @@
             },
             "moves": [
                 "Hydro Pump",
+                "Air Cutter",
                 "Water Gun",
-                "Drill Peck",
                 "Dragon Claw"
             ]
         },
@@ -5985,9 +5985,9 @@
             },
             "moves": [
                 "Hydro Pump",
+                "Air Cutter",
                 "Water Gun",
-                "Drill Peck",
-                "Wing Attack"
+                "Aeroblast"
             ]
         },
         {
@@ -6075,7 +6075,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Megahorn",
-                "Tail Glow"
+                "Crabhammer"
             ]
         },
         {
@@ -6097,7 +6097,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Megahorn",
-                "Tail Glow"
+                "Crabhammer"
             ]
         },
         {
@@ -6115,9 +6115,9 @@
                 "Spd": 35
             },
             "moves": [
-                "Magical Leaf",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Cotton Spore",
                 "Shadow Punch"
             ]
         },
@@ -6137,10 +6137,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Vine Whip",
-                "Magical Leaf",
-                "Cotton Spore",
-                "Megahorn"
+                "Leaf Blade",
+                "Cross Chop",
+                "Razor Leaf",
+                "Karate Chop"
             ]
         },
         {
@@ -6224,7 +6224,7 @@
             "moves": [
                 "Megahorn",
                 "Tail Glow",
-                "Mega Kick",
+                "Sand Attack",
                 "Shadow Punch"
             ]
         },
@@ -6269,7 +6269,7 @@
                 "Megahorn",
                 "Shadow Punch",
                 "Tail Glow",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -6311,7 +6311,7 @@
                 "Mega Kick",
                 "Hyper Voice",
                 "Strength",
-                "Egg Bomb"
+                "Howl"
             ]
         },
         {
@@ -6350,10 +6350,10 @@
                 "Spd": 25
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade"
             ]
         },
         {
@@ -6371,10 +6371,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
-                "Drill Peck"
+                "Leaf Blade"
             ]
         },
         {
@@ -6416,7 +6416,7 @@
             "moves": [
                 "Rock Throw",
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Shadow Punch"
             ]
         },
@@ -6588,10 +6588,10 @@
                 "Spd": 60
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Agility",
-                "Cosmic Power",
-                "Barrier",
-                "Amnesia"
+                "Cosmic Power"
             ]
         },
         {
@@ -6610,10 +6610,10 @@
                 "Spd": 80
             },
             "moves": [
+                "Cross Chop",
+                "Karate Chop",
                 "Agility",
-                "Cosmic Power",
-                "Barrier",
-                "Amnesia"
+                "Cosmic Power"
             ]
         },
         {
@@ -6697,7 +6697,7 @@
                 "Shock Wave",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift"
+                "Air Cutter"
             ]
         },
         {
@@ -6717,8 +6717,8 @@
             "moves": [
                 "Megahorn",
                 "Tail Glow",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -6759,9 +6759,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Cotton Spore",
-                "Acid Armor"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -6781,8 +6781,8 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -6802,8 +6802,8 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -6822,10 +6822,10 @@
                 "Spd": 65
             },
             "moves": [
+                "Crabhammer",
                 "Feint Attack",
                 "Hydro Pump",
-                "Water Gun",
-                "Fake Tears"
+                "Water Gun"
             ]
         },
         {
@@ -6844,10 +6844,10 @@
                 "Spd": 95
             },
             "moves": [
+                "Crabhammer",
                 "Feint Attack",
                 "Hydro Pump",
-                "Water Gun",
-                "Fake Tears"
+                "Water Gun"
             ]
         },
         {
@@ -6865,10 +6865,10 @@
                 "Spd": 60
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -6886,10 +6886,10 @@
                 "Spd": 60
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -6908,10 +6908,10 @@
                 "Spd": 35
             },
             "moves": [
+                "Sand Attack",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter"
             ]
         },
         {
@@ -6930,9 +6930,9 @@
                 "Spd": 40
             },
             "moves": [
+                "Sand Attack",
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
                 "Shadow Punch"
             ]
         },
@@ -6952,9 +6952,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Leaf Blade",
+                "Crabhammer",
+                "Mega Kick"
             ]
         },
         {
@@ -7035,9 +7035,9 @@
                 "Spd": 10
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
+                "Leaf Blade",
                 "Dragon Claw"
             ]
         },
@@ -7059,7 +7059,7 @@
             "moves": [
                 "Dragon Claw",
                 "Dragon Dance",
-                "Megahorn",
+                "Sand Attack",
                 "Hyper Voice"
             ]
         },
@@ -7081,8 +7081,8 @@
             "moves": [
                 "Dragon Claw",
                 "Dragon Dance",
-                "Megahorn",
-                "Mega Kick"
+                "Sand Attack",
+                "Megahorn"
             ]
         },
         {
@@ -7100,10 +7100,10 @@
                 "Spd": 35
             },
             "moves": [
-                "Magical Leaf",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Cotton Spore",
-                "Megahorn"
+                "Magical Leaf"
             ]
         },
         {
@@ -7122,10 +7122,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Magical Leaf",
-                "Feint Attack",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Fake Tears"
+                "Magical Leaf"
             ]
         },
         {
@@ -7169,7 +7169,7 @@
                 "Drill Peck",
                 "Dragon Claw",
                 "Wing Attack",
-                "Aerial Ace"
+                "Air Cutter"
             ]
         },
         {
@@ -7210,8 +7210,8 @@
             "moves": [
                 "Acid Armor",
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -7274,10 +7274,10 @@
                 "Spd": 60
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -7296,10 +7296,10 @@
                 "Spd": 60
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -7317,10 +7317,10 @@
                 "Spd": 35
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -7339,9 +7339,9 @@
                 "Spd": 55
             },
             "moves": [
+                "Crabhammer",
                 "Feint Attack",
                 "Hydro Pump",
-                "Water Gun",
                 "Dragon Claw"
             ]
         },
@@ -7406,9 +7406,9 @@
             },
             "moves": [
                 "Magical Leaf",
-                "Vine Whip",
-                "Rock Throw",
-                "Cotton Spore"
+                "Leaf Blade",
+                "Razor Leaf",
+                "Vine Whip"
             ]
         },
         {
@@ -7427,10 +7427,10 @@
                 "Spd": 43
             },
             "moves": [
-                "Magical Leaf",
+                "Leaf Blade",
+                "Razor Leaf",
                 "Vine Whip",
-                "Rock Throw",
-                "Cotton Spore"
+                "Rock Throw"
             ]
         },
         {
@@ -7452,7 +7452,7 @@
                 "Megahorn",
                 "Rock Throw",
                 "Tail Glow",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -7474,7 +7474,7 @@
                 "Megahorn",
                 "Rock Throw",
                 "Tail Glow",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -7492,10 +7492,10 @@
                 "Spd": 80
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Megahorn"
+                "Withdraw"
             ]
         },
         {
@@ -7515,7 +7515,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
+                "Crabhammer",
                 "Shadow Punch"
             ]
         },
@@ -7556,9 +7556,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Leaf Blade",
+                "Crabhammer",
+                "Mega Kick"
             ]
         },
         {
@@ -7576,9 +7576,9 @@
                 "Spd": 70
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
                 "Dragon Claw"
             ]
         },
@@ -7598,9 +7598,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
-                "Hydro Pump"
+                "Leaf Blade",
+                "Crabhammer",
+                "Mega Kick"
             ]
         },
         {
@@ -7641,7 +7641,7 @@
             "moves": [
                 "Shadow Punch",
                 "Megahorn",
-                "Mega Kick",
+                "Leaf Blade",
                 "Hydro Pump"
             ]
         },
@@ -7662,8 +7662,8 @@
             "moves": [
                 "Shadow Punch",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -7683,8 +7683,8 @@
             "moves": [
                 "Shadow Punch",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -7704,8 +7704,8 @@
             "moves": [
                 "Shadow Punch",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -7724,9 +7724,9 @@
                 "Spd": 51
             },
             "moves": [
+                "Air Cutter",
+                "Aeroblast",
                 "Magical Leaf",
-                "Drill Peck",
-                "Wing Attack",
                 "Hydro Pump"
             ]
         },
@@ -7809,8 +7809,8 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
+                "Leaf Blade",
+                "Crabhammer",
                 "Hydro Pump"
             ]
         },
@@ -7830,8 +7830,8 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Hyper Voice",
+                "Leaf Blade",
+                "Crabhammer",
                 "Hydro Pump"
             ]
         },
@@ -7853,8 +7853,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -7875,8 +7875,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -7897,7 +7897,7 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
+                "Crabhammer",
                 "Dragon Claw"
             ]
         },
@@ -7918,8 +7918,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -7937,9 +7937,9 @@
                 "Spd": 52
             },
             "moves": [
+                "Crabhammer",
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
                 "Hyper Voice"
             ]
         },
@@ -7960,8 +7960,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -7980,9 +7980,9 @@
                 "Spd": 55
             },
             "moves": [
+                "Crabhammer",
                 "Rock Throw",
                 "Hydro Pump",
-                "Water Gun",
                 "Hyper Voice"
             ]
         },
@@ -8003,8 +8003,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -8025,7 +8025,7 @@
                 "Dragon Claw",
                 "Dragon Dance",
                 "Megahorn",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -8046,7 +8046,7 @@
                 "Dragon Claw",
                 "Dragon Dance",
                 "Megahorn",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -8068,7 +8068,7 @@
                 "Drill Peck",
                 "Dragon Claw",
                 "Wing Attack",
-                "Aerial Ace"
+                "Peck"
             ]
         },
         {
@@ -8154,8 +8154,8 @@
             "moves": [
                 "Rock Throw",
                 "Megahorn",
-                "Mega Kick",
-                "Strength"
+                "Leaf Blade",
+                "Crabhammer"
             ]
         },
         {
@@ -8175,8 +8175,8 @@
             "moves": [
                 "Hyper Voice",
                 "Hydro Pump",
-                "Swift",
-                "Shock Wave"
+                "Air Cutter",
+                "Water Gun"
             ]
         },
         {
@@ -8197,7 +8197,7 @@
                 "Metal Sound",
                 "Iron Defense",
                 "Megahorn",
-                "Mega Kick"
+                "Leaf Blade"
             ]
         },
         {
@@ -8261,8 +8261,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Withdraw",
-                "Hyper Voice"
+                "Crabhammer",
+                "Withdraw"
             ]
         },
         {
@@ -8280,9 +8280,9 @@
                 "Spd": 90
             },
             "moves": [
+                "Sand Attack",
                 "Megahorn",
-                "Mega Kick",
-                "Strength",
+                "Leaf Blade",
                 "Shadow Punch"
             ]
         },
@@ -8305,7 +8305,7 @@
                 "Drill Peck",
                 "Dragon Claw",
                 "Wing Attack",
-                "Aerial Ace"
+                "Air Cutter"
             ]
         },
         {

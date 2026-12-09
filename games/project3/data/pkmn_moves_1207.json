@@ -204,7 +204,17 @@
             "category": "Status",
             "accuracy": 100,
             "power": 0,
-            "note": "-1 accuracy"
+            "note": "-1 accuracy",
+            "description": "Lowers Accuracy 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
         },
         "Headbutt": {
             "type": "Normal",
@@ -814,7 +824,17 @@
             "category": "Status",
             "accuracy": 0,
             "power": 0,
-            "note": "+2 evasion"
+            "note": "+1 evasion",
+            "description": "Raises Evasion 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "EVA",
+                    "stages": 1,
+                    "chance": 100
+                }
+            ]
         },
         "Recover": {
             "type": "Normal",
@@ -852,7 +872,17 @@
             "category": "Status",
             "accuracy": 100,
             "power": 0,
-            "note": "-1 accuracy"
+            "note": "-1 accuracy",
+            "description": "Lowers Accuracy 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
         },
         "Confuse Ray": {
             "type": "Ghost",
@@ -1064,7 +1094,17 @@
             "category": "Status",
             "accuracy": 80,
             "power": 0,
-            "note": "-1 accuracy"
+            "note": "-1 accuracy",
+            "description": "Lowers Accuracy 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
         },
         "Soft-Boiled": {
             "type": "Normal",
@@ -1162,7 +1202,17 @@
             "category": "Status",
             "accuracy": 100,
             "power": 0,
-            "note": "-1 accuracy"
+            "note": "-1 accuracy",
+            "description": "Lowers Accuracy 1 stage.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 100
+                }
+            ]
         },
         "Psywave": {
             "type": "Psychic",
@@ -1787,7 +1837,17 @@
             "category": "Status",
             "accuracy": 100,
             "power": 0,
-            "note": "-1 evasion"
+            "note": "-2 evasion",
+            "description": "Lowers Evasion 2 stages.",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "EVA",
+                    "stages": -2,
+                    "chance": 100
+                }
+            ]
         },
         "Iron Tail": {
             "type": "Steel",
