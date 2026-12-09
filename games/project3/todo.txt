@@ -1,0 +1,221 @@
+PROJECT3 TODO
+Last revised after deterministic self-buffs, Battle Details, move descriptions, and buff-animation work.
+
+CORE MULTIPLAYER RULE
+- There is one authoritative result for every battle turn.
+- The authority determines action order, accuracy, damage rolls, final stat stages, fainting, and all future random outcomes.
+- LAN and online clients must present and apply the same resolved event list. Never reroll or independently reinterpret a resolved outcome on the other client.
+- Future random mechanics such as critical hits, secondary effects, multi-hit counts, confusion, and Metronome's selected move must be included explicitly in the authoritative resolution.
+
+CURRENT BATTLE COMMAND DESIGN
+- FIGHT: 2x2 move menu. Move information uses text for PHYSICAL, SPECIAL, or STATUS, not category icons.
+- PKMN: party-selection popup used for voluntary switching.
+- INFO: defaults to BATTLE DETAILS, then permits browsing both teams and opening Pokemon information.
+- CALC: battle-aware, editable damage calculator.
+- Multiplayer action submission enters WAITING FOR OPPONENT until the authority has both actions and resolves the turn.
+
+NEXT BATTLE-MECHANIC WORK
+1. Deterministic opponent debuffs
+   - Add pure Status moves that lower an opponent's ATK, DEF, SPA, SPD, or SPE.
+   - Add Status-move accuracy handling.
+   - Add structured effects with target OPPONENT.
+   - Add a generic debuff animation.
+   - Emit authoritative STAT_STAGE_CHANGE events with exact old, requested, applied, and new stages.
+   - Update AI evaluation so useful debuffs are considered and capped/useless debuffs are avoided.
+   - Rebuild pkmn_moves.json and pkmn_stats.json after this mechanic family is supported.
+
+2. Accuracy and evasion stages
+   - Add ACC and EVA temporary stages.
+   - Apply them to hit calculations everywhere.
+   - Add relevant Battle Details lines.
+   - Add appropriate buff/debuff animation colors from buff.png.
+   - Add compatible moves only after mechanics, AI, calculators, and multiplayer resolution are ready.
+
+3. Damaging moves with secondary effects
+   - Support damage followed by deterministic or chance-based stat changes/status effects.
+   - Authority rolls secondary-effect chances once and communicates the result.
+   - Ensure event order is MOVE_TEXT, MOVE_ANIMATION, DAMAGE, effectiveness/fainting as appropriate, then secondary effects when valid.
+
+4. Critical hits
+   - Add authoritative critical-hit rolls and resolved-event data.
+   - Apply the chosen critical-hit multiplier consistently to actual damage and any appropriate presentation.
+   - Handle interactions with stat stages correctly.
+   - Do not include critical hits in ordinary projected MAX damage unless a separate crit projection is intentionally added.
+   - Add critical-hit battle text and animation feedback.
+
+5. Additional move families
+   - Multi-hit moves, with the hit count selected by the authority.
+   - Recoil and drain.
+   - Healing moves.
+   - Major status conditions and their turn logic.
+   - Flinching and priority-related effects.
+   - Multi-turn and recharge moves.
+   - Weather, screens, hazards, and other timed effects.
+   - Metronome and similar random move selection, with the selected move included in the resolved turn.
+   - Abilities.
+   - Held and usable items.
+   - Doubles battles.
+
+MOVE DATA AND LEARNSET PIPELINE
+- pkmn_moves_1207.json is the complete researched source catalog.
+- pkmn_moves.json contains only moves whose mechanics are currently implemented.
+- Whenever a new mechanic family is implemented:
+  1. Review every move in pkmn_moves_1207.json.
+  2. Add every newly supported move with all required structured parameters.
+  3. Rebuild pkmn_moves.json.
+  4. Copy pkmn_stats_1207.json and change only each Pokemon's moves list.
+  5. Rebuild pkmn_stats.json.
+  6. Verify every Pokemon has at least four moves.
+  7. Verify every implemented move is learned by at least one Pokemon.
+  8. Prefer assigning moves to Pokemon sharing the move's type.
+  9. Preserve reasonable existing assignments whenever possible.
+  10. Run single-player, LAN, and online regression tests before activation.
+- Keep internal mechanic classification separate from player-facing text:
+  - note: concise research/generator classification.
+  - description: player-facing move information.
+  - effects: machine-readable battle mechanics.
+- Player-facing move descriptions have a hard 28-character limit, stay on one line, and must fit every move-information screen.
+- Continue revising descriptions as new mechanics are added.
+
+BATTLE DETAILS
+- Continue expanding the BATTLE DETAILS scrolling list.
+- Current entries identify trainer, active Pokemon, stat, and effective percentage.
+- Add future temporary information here:
+  - Weather and turns remaining.
+  - Reflect, Light Screen, and turns remaining.
+  - Hazards and layers.
+  - Temporary move effects.
+  - Other field, side, and Pokemon conditions.
+- Keep entries short enough for the 240x160 logical screen.
+- Rebuild the list whenever the state opens so switches and effect changes are current.
+
+MOVE INFORMATION AND DAMAGE PROJECTIONS
+- Preserve the 28-character, single-line move-description layout across:
+  - Team Builder Pokemon INFO.
+  - Learnset selection.
+  - Assigned move slots.
+  - Standalone calculator.
+  - Battle calculator.
+  - Battle move-details view.
+- Continue checking presentation as new effects require more data.
+- For damaging moves, preserve MIN/MAX projected damage in battle move details.
+- For Status moves, display the player-facing description instead of meaningless damage projections.
+
+NON-OMNISCIENT INFORMATION SYSTEM
+- Build a robust persistent revealed-information model for the entire battle.
+- At battle start, the enemy species is known but unrevealed training and moves remain hidden.
+- Reveal an enemy Pokemon only when appropriate for the battle presentation.
+- Reveal enemy moves only when used.
+- Clearly distinguish moves known for certain from hypothetical moves available in the species' supported learnset.
+- When the player uses a Physical move, reveal/simplify knowledge related to enemy HP and DEF.
+- When the player uses a Special move, reveal/simplify knowledge related to enemy HP and SPD.
+- When the enemy uses a Physical move, reveal/simplify knowledge related to enemy ATK.
+- When the enemy uses a Special move, reveal/simplify knowledge related to enemy SPA.
+- Preserve revealed information for the remainder of the battle.
+- Exact inference from damage ranges can be simplified initially. A future advanced version may track possible ranges rather than exact values.
+- INFO must show only revealed enemy information when omniscience is off. Unknown values should be visibly unknown rather than silently replaced with incorrect defaults.
+- Damage projections when omniscience is off:
+  - Use the player's true information.
+  - Use known enemy information when revealed.
+  - For unknown defensive values, compute a plausible maximum-damage bound from minimum defensive investment and a plausible minimum-damage bound from maximum defensive investment.
+  - Once HP or the relevant defense is revealed, narrow the estimate accordingly.
+  - Do not include critical hits in ordinary MAX.
+- Battle CALC when omniscience is off:
+  - Allow importing any of the twelve battle Pokemon.
+  - Import only definitely known enemy information.
+  - Make unknown or user-assumed values visually distinct.
+  - Allow free editing for what-if calculations.
+  - No save button is needed in battle calculator mode.
+
+BATTLE INFO AND TEAM BROWSING
+- Continue refining INFO navigation and presentation.
+- All twelve team slots remain browsable, but unrevealed opponent slots/Pokemon must remain concealed when omniscience is off.
+- The player's entire team information is always available.
+- Revealed opponent information must respect the revealed-information system.
+- Consider shoulder-button navigation between Pokemon in all relevant INFO/edit states:
+  - L/ZL: previous Pokemon where meaningful.
+  - R/ZR: next Pokemon where meaningful.
+  - Do nothing where source navigation is not valid.
+- Preserve BATTLE DETAILS as the default INFO selection.
+
+AI
+- Continue testing buff-aware AI and tune weighting when flaws appear.
+- Add debuff-aware logic with the debuff mechanic family.
+- Make AI account for all temporary stat stages in damage, survival, Speed order, switching, and move choice.
+- Continue fixing single-player AI flaws as encountered.
+- Add trainer AI personalities:
+  - Default/balanced.
+  - Never switches.
+  - Counter-pick personality that knows the selected opposing action.
+  - Accuracy-agnostic personality.
+- Assign personalities to trainers.
+- Ensure AI decisions select actions only; the authority still resolves all outcomes.
+
+TRAINERS AND CONTENT
+- Populate trainers.json with at least one trainer for every trainer sprite.
+- Give each trainer six logical Pokemon.
+- Give trainer Pokemon distinct, logical training and supported movesets.
+- Revisit trainer teams whenever supported moves or learnsets change.
+
+INPUT AND CONTROLLERS
+- Keep keyboard/controller labels dynamic through input_manager.
+- Verify full wired-controller support throughout the game.
+- Ensure controller inputs can mute and skip songs.
+- Plus/Minus should map consistently with N/M; do not use those inputs for state-specific sorting because music controls are global.
+- B should not be treated as a generic Minus action.
+- Map backtick to the left-stick button.
+- X and Y should cycle INFO stat modes in opposite directions where appropriate.
+- Add hold-both-X/Y-for-five-seconds save-reset behavior in SINGLE_MENU, followed by confirmation.
+- Display the correct keyboard keys or controller buttons for save reset.
+- When more controllers are available, extend input_manager to distinguish and read multiple controllers.
+
+SPECIES EDIT
+- Preserve ordering, type filter, cursor, scroll, and related state when leaving and returning.
+- Ordering control never removes Pokemon:
+  - DEXNO, NAME, HP, ATK, DEF, SPA, SPD, SPE, BST.
+- Type filtering may remove Pokemon:
+  - ALL and each available type.
+- C/V or X/Y opens Dex-number entry.
+- Continue checking layout and sorting behavior as data grows.
+
+BATTLE FLOW AND REGRESSION
+- Keep documenting battle event paths as complexity grows.
+- Current important path:
+  MOVE_TEXT -> MOVE_ANIMATION -> DAMAGE/effect events -> result text -> FAINT/SWITCH as needed -> TURN_COMPLETE.
+- Current stat path:
+  MOVE_TEXT -> BUFF animation -> authoritative STAT_STAGE_CHANGE -> BATTLE_STAT_CHANGE_TEXT.
+- Verify every new mechanic in:
+  - Single player.
+  - LAN with PC authoritative.
+  - LAN with Pi authoritative.
+  - Online with PC authoritative.
+  - Online with Pi authoritative.
+- Regression checks:
+  - Priority before Speed.
+  - Fainted Pokemon do not act.
+  - Forced replacements happen consistently.
+  - Switches reset temporary stat stages.
+  - Damage, HP, stages, lead indices, and event progress remain synchronized.
+  - Move declaration text remains until replaced.
+  - Battle text requires confirm input.
+  - Effectiveness text appears after HP movement.
+
+AUDIO AND MUSIC
+- Walk through batch loudness normalization in CapCut.
+- Continue checking mute, previous/next/skip, shuffle, and persistence with keyboard and controller.
+
+CODE QUALITY AND DOCUMENTATION
+- Continue incremental cleanup without disrupting the explicit state architecture.
+- Prefer dedicated states when a battle phase has its own lifecycle, drawing, update, and input behavior.
+- Document each state transition and authoritative event path near the relevant code.
+- Avoid circular imports and preserve existing dependency direction.
+- Keep complete generated-data reports and validation checks.
+- Add targeted comments explaining multiplayer-authority boundaries and where random outcomes are finalized.
+- Remove obsolete fields/helpers only after confirming no remaining call sites.
+
+LATER LARGE FEATURES
+- Abilities and all associated battle/network logic.
+- Items.
+- Doubles.
+- Additional and move-specific animations.
+- More controllers and local multiplayer input separation.

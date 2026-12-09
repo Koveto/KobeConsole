@@ -34,7 +34,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+2 attack",
-            "description": "Raises Attack by two stages.",
+            "description": "Raises Attack 2 stages.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -135,7 +135,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 attack +1 special attack",
-            "description": "Raises Attack and Sp. Atk by one stage.",
+            "description": "Raises Atk. and Sp.Atk.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -166,7 +166,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 attack",
-            "description": "Raises Attack by one stage.",
+            "description": "Raises Attack 1 stage.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -183,7 +183,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+2 speed",
-            "description": "Raises Speed by two stages.",
+            "description": "Raises Speed 2 stages.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -199,7 +199,7 @@
             "category": "Physical",
             "accuracy": 100,
             "power": 40,
-            "note": "+1 priority",
+            "note": "Priority +1",
             "priority": 1
         },
         "Harden": {
@@ -208,7 +208,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 defense",
-            "description": "Raises Defense by one stage.",
+            "description": "Raises Defense 1 stage.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -225,7 +225,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 defense",
-            "description": "Raises Defense by one stage.",
+            "description": "Raises Defense 1 stage.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -242,7 +242,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+2 defense",
-            "description": "Raises Defense by two stages.",
+            "description": "Raises Defense 2 stages.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -273,7 +273,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+2 special defense",
-            "description": "Raises Sp. Def by two stages.",
+            "description": "Raises Sp.Def. 2 stages.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -290,7 +290,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+2 defense",
-            "description": "Raises Defense by two stages.",
+            "description": "Raises Defense 2 stages.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -307,7 +307,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 attack",
-            "description": "Raises Attack by one stage.",
+            "description": "Raises Attack 1 stage.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -323,7 +323,7 @@
             "category": "Physical",
             "accuracy": 100,
             "power": 40,
-            "note": "+1 priority",
+            "note": "Priority +1",
             "priority": 1
         },
         "Feint Attack": {
@@ -345,7 +345,7 @@
             "category": "Physical",
             "accuracy": 0,
             "power": 70,
-            "note": "-1 priority",
+            "note": "Priority -1",
             "priority": -1
         },
         "Extreme Speed": {
@@ -353,7 +353,7 @@
             "category": "Physical",
             "accuracy": 100,
             "power": 80,
-            "note": "+2 priority",
+            "note": "Priority +2",
             "priority": 2
         },
         "Tail Glow": {
@@ -362,7 +362,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+3 special attack",
-            "description": "Raises Sp. Atk by three stages.",
+            "description": "Raises Sp.Atk. 3 stages.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -386,7 +386,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 defense +1 special defense",
-            "description": "Raises Defense and Sp. Def by one stage.",
+            "description": "Raises Def. and Sp.Def.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -424,7 +424,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+2 defense",
-            "description": "Raises Defense by two stages.",
+            "description": "Raises Defense 2 stages.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -441,7 +441,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 attack",
-            "description": "Raises Attack by one stage.",
+            "description": "Raises Attack 1 stage.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -465,7 +465,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 attack +1 defense",
-            "description": "Raises Attack and Defense by one stage.",
+            "description": "Raises Atk. and Def. 1 stage.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -496,7 +496,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 special attack +1 special defense",
-            "description": "Raises Sp. Atk and Sp. Def by one stage.",
+            "description": "Raises Sp.Atk. and Sp.Def.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",
@@ -520,7 +520,7 @@
             "accuracy": 0,
             "power": 0,
             "note": "+1 attack +1 speed",
-            "description": "Raises Attack and Speed by one stage.",
+            "description": "Raises Atk. and Speed.",
             "effects": [
                 {
                     "effect": "STAT_STAGE",

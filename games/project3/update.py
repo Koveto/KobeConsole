@@ -2361,14 +2361,10 @@ def update_BATTLE_MOVE_ANIMATION():
         ):
 
             app.BATTLE_animation_phase = (
-                "RISE"
+                "BUFF"
             )
 
-            app.BATTLE_flash_color = (
-                COLOR_YELLOW
-            )
-
-            app.BATTLE_flash_alpha = 120
+            app.BATTLE_flash_alpha = 0
 
         else:
 
@@ -2523,6 +2519,9 @@ def update_BATTLE_MOVE_ANIMATION():
         app.BATTLE_opponent_offset_x = 0
         app.BATTLE_opponent_offset_y = 0
 
+        app.BATTLE_animation_phase = None
+        app.BATTLE_event_start_time = 0
+
         advance_battle_turn_event()
 
         return
@@ -2563,121 +2562,19 @@ def update_BATTLE_MOVE_ANIMATION():
         == "BUFF"
     ):
 
-        side = (
-            event.get(
-                "side"
-            )
+        total_duration = (
+            NUM_BATTLE_BUFF_RISE_DURATION
+            + NUM_BATTLE_BUFF_RETURN_DURATION
         )
 
-        if (
-            app.BATTLE_animation_phase
-            == "RISE"
-        ):
-
-            progress = min(
-                1.0,
-                elapsed_time
-                / NUM_BATTLE_BUFF_RISE_DURATION
-            )
-
-            offset_y = int(
-                -10
-                * progress
-            )
-
-            if (
-                side
-                == TEXT_BATTLE_SIDE_0
-            ):
-
-                app.BATTLE_player_offset_y = (
-                    offset_y
-                )
-
-            elif (
-                side
-                == TEXT_BATTLE_SIDE_1
-            ):
-
-                app.BATTLE_opponent_offset_y = (
-                    offset_y
-                )
-
-            app.BATTLE_flash_alpha = int(
-                120
-                * (
-                    1.0
-                    - progress
-                )
-            )
-
-            if progress < 1.0:
-
-                return
-
-            app.BATTLE_animation_phase = (
-                "RETURN"
-            )
-
-            app.BATTLE_event_start_time = (
-                current_time
-            )
+        if elapsed_time < total_duration:
 
             return
 
-        if (
-            app.BATTLE_animation_phase
-            == "RETURN"
-        ):
-
-            progress = min(
-                1.0,
-                elapsed_time
-                / NUM_BATTLE_BUFF_RETURN_DURATION
-            )
-
-            offset_y = int(
-                -10
-                * (
-                    1.0
-                    - progress
-                )
-            )
-
-            if (
-                side
-                == TEXT_BATTLE_SIDE_0
-            ):
-
-                app.BATTLE_player_offset_y = (
-                    offset_y
-                )
-
-            elif (
-                side
-                == TEXT_BATTLE_SIDE_1
-            ):
-
-                app.BATTLE_opponent_offset_y = (
-                    offset_y
-                )
-
-            if progress < 1.0:
-
-                return
-
-            app.BATTLE_player_offset_y = 0
-            app.BATTLE_opponent_offset_y = 0
-
-            app.BATTLE_flash_alpha = 0
-            app.BATTLE_animation_phase = None
-            app.BATTLE_event_start_time = 0
-
-            advance_battle_turn_event()
-
-            return
-
+        app.BATTLE_player_offset_x = 0
         app.BATTLE_player_offset_y = 0
+
+        app.BATTLE_opponent_offset_x = 0
         app.BATTLE_opponent_offset_y = 0
 
         app.BATTLE_flash_alpha = 0
@@ -2688,8 +2585,10 @@ def update_BATTLE_MOVE_ANIMATION():
 
         return
 
-    advance_battle_turn_event()
+    app.BATTLE_animation_phase = None
+    app.BATTLE_event_start_time = 0
 
+    advance_battle_turn_event()
 
 def update_BATTLE_DAMAGE():
 

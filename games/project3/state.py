@@ -2463,6 +2463,7 @@ def initialize_battle_info_select():
     )
 
 def get_battle_detail_stat_lines(
+    trainer_name,
     pokemon
 ):
 
@@ -2470,26 +2471,36 @@ def get_battle_detail_stat_lines(
 
         return []
 
+    trainer_name = str(
+        trainer_name
+        or "TRAINER"
+    ).strip().upper()
+
+    pokemon_name = str(
+        pokemon.nickname
+        or pokemon.species_name
+    ).strip().upper()
+
     stat_names = (
         (
             "ATK",
-            "ATTACK"
+            "ATK"
         ),
         (
             "DEF",
-            "DEFENSE"
+            "DEF"
         ),
         (
             "SPA",
-            "SP. ATK"
+            "SPA"
         ),
         (
             "SPD",
-            "SP. DEF"
+            "SPD"
         ),
         (
             "SPE",
-            "SPEED"
+            "SPE"
         )
     )
 
@@ -2517,40 +2528,125 @@ def get_battle_detail_stat_lines(
 
             continue
 
+        if stage > 0:
+
+            numerator = (
+                2
+                + stage
+            )
+
+            denominator = 2
+
+        else:
+
+            numerator = 2
+
+            denominator = (
+                2
+                + abs(
+                    stage
+                )
+            )
+
+        percentage = round(
+            numerator
+            / denominator
+            * 100
+        )
+
+        suffix = (
+            f" {display_name} "
+            f"{percentage}%"
+        )
+
+        available_name_characters = max(
+            1,
+            28
+            - len(
+                suffix
+            )
+            - 1
+        )
+
+        combined_name = (
+            f"{trainer_name} "
+            f"{pokemon_name}"
+        )
+
+        combined_name = (
+            combined_name[
+                :available_name_characters
+            ].rstrip()
+        )
+
         lines.append(
             (
-                f"{display_name} "
-                f"{stage:+d}"
+                f"{combined_name}"
+                f"{suffix}"
             )
         )
 
     return lines
 
 def build_battle_details_lines(
-    pokemon
+    pokemon=None
 ):
 
     lines = []
 
     #
-    # Pokemon-specific temporary conditions.
+    # Battlefield-wide temporary conditions will eventually be
+    # added here.
     #
+    # Examples:
+    #
+    # lines.append("RAIN 3 TURNS")
+    # lines.append("SUN 4 TURNS")
+    #
+
+    opponent_pokemon = (
+        get_battle_side_active_pokemon(
+            TEXT_BATTLE_SIDE_1
+        )
+    )
+
+    opponent_name = str(
+        app.opponent_name
+        or "OPPONENT"
+    ).strip().upper()
 
     lines.extend(
         get_battle_detail_stat_lines(
-            pokemon
+            trainer_name=opponent_name,
+            pokemon=opponent_pokemon
+        )
+    )
+
+    player_pokemon = (
+        get_battle_side_active_pokemon(
+            TEXT_BATTLE_SIDE_0
+        )
+    )
+
+    player_name = str(
+        app.player_name
+        or "PLAYER"
+    ).strip().upper()
+
+    lines.extend(
+        get_battle_detail_stat_lines(
+            trainer_name=player_name,
+            pokemon=player_pokemon
         )
     )
 
     #
-    # Future temporary battle conditions belong here.
+    # Future side-specific conditions belong here.
     #
     # Examples:
     #
-    # lines.append("RAIN: 3 TURNS")
-    # lines.append("REFLECT: 4 TURNS")
-    # lines.append("LIGHT SCREEN: 2 TURNS")
-    # lines.append("SPIKES: 2 LAYERS")
+    # lines.append("OPPONENT REFLECT 4 TURNS")
+    # lines.append("PLAYER LIGHT SCREEN 2 TURNS")
     #
 
     if len(
@@ -2565,109 +2661,8 @@ def build_battle_details_lines(
 
 def initialize_battle_details():
 
-    side = (
-        app.BATTLE_DETAILS_side
-    )
-
-    if (
-        side
-        not in (
-            TEXT_BATTLE_SIDE_0,
-            TEXT_BATTLE_SIDE_1
-        )
-    ):
-
-        side = (
-            TEXT_BATTLE_SIDE_0
-        )
-
-        app.BATTLE_DETAILS_side = (
-            side
-        )
-
-    team = (
-        get_battle_side_team(
-            side
-        )
-    )
-
-    try:
-
-        pokemon_index = int(
-            app.BATTLE_DETAILS_pokemon_index
-        )
-
-    except (
-        TypeError,
-        ValueError
-    ):
-
-        pokemon_index = 0
-
-    if not (
-        0
-        <= pokemon_index
-        < len(
-            team
-        )
-    ):
-
-        if (
-            side
-            == TEXT_BATTLE_SIDE_0
-        ):
-
-            pokemon_index = (
-                app.player_lead
-            )
-
-        else:
-
-            pokemon_index = (
-                app.opponent_lead
-            )
-
-        if pokemon_index is None:
-
-            pokemon_index = 0
-
-    pokemon_index = max(
-        0,
-        min(
-            max(
-                0,
-                len(
-                    team
-                ) - 1
-            ),
-            pokemon_index
-        )
-    )
-
-    app.BATTLE_DETAILS_pokemon_index = (
-        pokemon_index
-    )
-
-    pokemon = None
-
-    if (
-        0
-        <= pokemon_index
-        < len(
-            team
-        )
-    ):
-
-        pokemon = (
-            team[
-                pokemon_index
-            ]
-        )
-
     app.BATTLE_DETAILS_lines = (
-        build_battle_details_lines(
-            pokemon
-        )
+        build_battle_details_lines()
     )
 
     app.BATTLE_DETAILS_index = 0

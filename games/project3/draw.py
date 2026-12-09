@@ -15,6 +15,624 @@ battle_opponent_hp_box = None
 battle_hp_fill = None
 battle_hp_font = None
 
+BATTLE_BUFF_SHEET = None
+BATTLE_BUFF_ICON_CACHE = {}
+
+BATTLE_BUFF_ICON_SIZE = 32
+BATTLE_BUFF_ICON_Y = 24
+BATTLE_BUFF_ICON_START_X = 8
+BATTLE_BUFF_ICON_SPACING = 40
+
+BATTLE_BUFF_STAT_COLUMNS = {
+    "MIX": 0,
+    "ATK": 1,
+    "DEF": 2,
+    "SPE": 3,
+    "SPA": 4,
+    "SPD": 5,
+    "ACC": 6,
+    "EVA": 7
+}
+
+def load_battle_buff_sheet():
+
+    global BATTLE_BUFF_SHEET
+
+    if BATTLE_BUFF_SHEET is not None:
+
+        return
+
+    filepath = os.path.join(
+        TEXT_ROOT,
+        "sprites",
+        "buff.png"
+    )
+
+    BATTLE_BUFF_SHEET = (
+        pygame.image.load(
+            filepath
+        ).convert()
+    )
+
+    background_color = (
+        BATTLE_BUFF_SHEET.get_at(
+            (
+                0,
+                0
+            )
+        )
+    )
+
+    BATTLE_BUFF_SHEET.set_colorkey(
+        background_color
+    )
+
+def get_battle_buff_icon(
+    stat_name,
+    width,
+    height
+):
+
+    load_battle_buff_sheet()
+
+    cache_key = (
+        stat_name,
+        width,
+        height
+    )
+
+    if (
+        cache_key
+        in BATTLE_BUFF_ICON_CACHE
+    ):
+
+        return (
+            BATTLE_BUFF_ICON_CACHE[
+                cache_key
+            ]
+        )
+
+    column = (
+        BATTLE_BUFF_STAT_COLUMNS.get(
+            stat_name,
+            0
+        )
+    )
+
+    source_x = (
+        BATTLE_BUFF_ICON_START_X
+        + column
+        * BATTLE_BUFF_ICON_SPACING
+    )
+
+    source_rect = pygame.Rect(
+        source_x,
+        BATTLE_BUFF_ICON_Y,
+        BATTLE_BUFF_ICON_SIZE,
+        BATTLE_BUFF_ICON_SIZE
+    )
+
+    icon = (
+        BATTLE_BUFF_SHEET.subsurface(
+            source_rect
+        ).copy()
+    )
+
+    icon = pygame.transform.scale(
+        icon,
+        (
+            width,
+            height
+        )
+    )
+
+    icon.set_alpha(
+        128
+    )
+
+    BATTLE_BUFF_ICON_CACHE[
+        cache_key
+    ] = icon
+
+    return icon
+
+def get_battle_buff_stat_name(
+    event
+):
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        return "MIX"
+
+    side = (
+        event.get(
+            "side"
+        )
+    )
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    try:
+
+        pokemon_index = int(
+            event.get(
+                "pokemon_index"
+            )
+        )
+
+        move_index = int(
+            event.get(
+                "move_index"
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return "MIX"
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            team
+        )
+    ):
+
+        return "MIX"
+
+    pokemon = (
+        team[
+            pokemon_index
+        ]
+    )
+
+    if not (
+        0
+        <= move_index
+        < len(
+            pokemon.moves
+        )
+    ):
+
+        return "MIX"
+
+    move = (
+        pokemon.moves[
+            move_index
+        ]
+    )
+
+    buff_stats = []
+
+    for effect in getattr(
+        move,
+        "effects",
+        []
+    ):
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        if (
+            effect.get(
+                "effect"
+            )
+            != "STAT_STAGE"
+        ):
+
+            continue
+
+        if (
+            effect.get(
+                "target"
+            )
+            != "SELF"
+        ):
+
+            continue
+
+        try:
+
+            stages = int(
+                effect.get(
+                    "stages",
+                    0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            stages = 0
+
+        if stages <= 0:
+
+            continue
+
+        stat_name = str(
+            effect.get(
+                "stat",
+                ""
+            )
+        ).upper()
+
+        if (
+            stat_name
+            not in BATTLE_BUFF_STAT_COLUMNS
+        ):
+
+            continue
+
+        if stat_name not in buff_stats:
+
+            buff_stats.append(
+                stat_name
+            )
+
+    if len(
+        buff_stats
+    ) == 1:
+
+        return (
+            buff_stats[
+                0
+            ]
+        )
+
+    #
+    # No recognized stat or more than one stat uses the leftmost
+    # multi-stat Mix cell.
+    #
+
+    return "MIX"
+
+def get_battle_buff_sprite_data(
+    event
+):
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        return None
+
+    side = (
+        event.get(
+            "side"
+        )
+    )
+
+    try:
+
+        pokemon_index = int(
+            event.get(
+                "pokemon_index"
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return None
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            team
+        )
+    ):
+
+        return None
+
+    pokemon = (
+        team[
+            pokemon_index
+        ]
+    )
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        sprite = (
+            pokemon.back_sprite
+        )
+
+        x = (
+            X_BATTLE_INTRO_PLAYER_POKEMON
+            + app.BATTLE_player_offset_x
+        )
+
+        y = (
+            Y_BATTLE_INTRO_PLAYER_POKEMON_END
+            + app.BATTLE_player_offset_y
+        )
+
+    elif (
+        side
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        if app.option_pkmn_animation:
+
+            sprite = (
+                pokemon.front_sprite_anim
+            )
+
+        else:
+
+            sprite = (
+                pokemon.front_sprite
+            )
+
+        x = (
+            X_BATTLE_INTRO_OPPONENT_POKEMON
+            + app.BATTLE_opponent_offset_x
+        )
+
+        y = (
+            Y_BATTLE_INTRO_OPPONENT_POKEMON
+            + app.BATTLE_opponent_offset_y
+        )
+
+    else:
+
+        return None
+
+    return {
+        "sprite": sprite,
+        "x": x,
+        "y": y
+    }
+
+def draw_battle_buff_animation(
+    event
+):
+
+    sprite_data = (
+        get_battle_buff_sprite_data(
+            event
+        )
+    )
+
+    if sprite_data is None:
+
+        return
+
+    sprite = (
+        sprite_data[
+            "sprite"
+        ]
+    )
+
+    sprite_x = (
+        sprite_data[
+            "x"
+        ]
+    )
+
+    sprite_y = (
+        sprite_data[
+            "y"
+        ]
+    )
+
+    if sprite is None:
+
+        return
+
+    width = (
+        sprite.get_width()
+    )
+
+    height = (
+        sprite.get_height()
+    )
+
+    if (
+        width <= 0
+        or
+        height <= 0
+    ):
+
+        return
+
+    start_time = (
+        app.BATTLE_event_start_time
+    )
+
+    if start_time <= 0:
+
+        return
+
+    total_duration = (
+        NUM_BATTLE_BUFF_RISE_DURATION
+        + NUM_BATTLE_BUFF_RETURN_DURATION
+    )
+
+    if total_duration <= 0:
+
+        return
+
+    elapsed_time = (
+        pygame.time.get_ticks()
+        - start_time
+    )
+
+    progress = max(
+        0.0,
+        min(
+            1.0,
+            elapsed_time
+            / total_duration
+        )
+    )
+
+    stat_name = (
+        get_battle_buff_stat_name(
+            event
+        )
+    )
+
+    icon = (
+        get_battle_buff_icon(
+            stat_name,
+            width,
+            height
+        )
+    )
+
+    effect_surface = pygame.Surface(
+        (
+            width,
+            height
+        ),
+        pygame.SRCALPHA
+    )
+
+    #
+    # The first copy begins in the normal sprite position and moves
+    # upward. The second begins below it and follows upward, creating
+    # a continuous rising pattern.
+    #
+
+    rise_offset = int(
+        height
+        * progress
+    )
+
+    effect_surface.blit(
+        icon,
+        (
+            0,
+            -rise_offset
+        )
+    )
+
+    effect_surface.blit(
+        icon,
+        (
+            0,
+            height
+            - rise_offset
+        )
+    )
+
+    #
+    # Use the actual Pokémon sprite as a silhouette mask.
+    #
+    # Pixels outside the Pokémon's visible sprite are made fully
+    # transparent, eliminating the rectangular overlay.
+    #
+
+    pokemon_mask = (
+        pygame.mask.from_surface(
+            sprite
+        )
+    )
+
+    mask_surface = (
+        pokemon_mask.to_surface(
+            setcolor=(
+                255,
+                255,
+                255,
+                255
+            ),
+            unsetcolor=(
+                0,
+                0,
+                0,
+                0
+            )
+        ).convert_alpha()
+    )
+
+    effect_surface.blit(
+        mask_surface,
+        (
+            0,
+            0
+        ),
+        special_flags=(
+            pygame.BLEND_RGBA_MULT
+        )
+    )
+
+    #
+    # The icon itself is already at 50% opacity. This additional
+    # alpha only creates a brief fade at the start and end.
+    #
+
+    if progress < 0.15:
+
+        fade = (
+            progress
+            / 0.15
+        )
+
+    elif progress > 0.85:
+
+        fade = (
+            (
+                1.0
+                - progress
+            )
+            / 0.15
+        )
+
+    else:
+
+        fade = 1.0
+
+    effect_surface.set_alpha(
+        int(
+            255
+            * max(
+                0.0,
+                min(
+                    1.0,
+                    fade
+                )
+            )
+        )
+    )
+
+    app.screen.blit(
+        effect_surface,
+        (
+            sprite_x,
+            sprite_y
+        )
+    )
+
 def init_draw():
 
     global cursor
@@ -1313,8 +1931,27 @@ def draw_BATTLE_MOVE_ANIMATION():
 
     draw_resolved_battlefield()
 
-    draw_battle_text()
+    event = (
+        app.BATTLE_current_event
+    )
 
+    if (
+        isinstance(
+            event,
+            dict
+        )
+        and
+        event.get(
+            "animation"
+        )
+        == "BUFF"
+    ):
+
+        draw_battle_buff_animation(
+            event
+        )
+
+    draw_battle_text()
 
 def draw_BATTLE_DAMAGE():
 
@@ -3854,7 +4491,7 @@ def draw_PKMN_INFO_species(
             )
         )
 
-        visible_count = 8
+        visible_count = 7
 
         visible_start = max(
             0,
@@ -3886,7 +4523,9 @@ def draw_PKMN_INFO_species(
             )
 
             y = (
-                30 + row * 14
+                30
+                + row
+                * 14
             )
 
             if (
@@ -3943,7 +4582,10 @@ def draw_PKMN_INFO_species(
 
         app.font0.draw_text(
             app.screen,
-            f"PWR {selected_move.power}",
+            (
+                f"PWR "
+                f"{selected_move.power}"
+            ),
             150,
             70
         )
@@ -3958,13 +4600,11 @@ def draw_PKMN_INFO_species(
             88
         )
 
-        app.font0.draw_text(
-            app.screen,
-            get_move_note_text(
-                selected_move
-            ),
-            150,
-            106
+        draw_move_description_line(
+            move=selected_move,
+            x=8,
+            y=129,
+            width=224
         )
 
         app.font0.draw_text(
@@ -3974,7 +4614,7 @@ def draw_PKMN_INFO_species(
                 f"/{learnset_size}"
             ),
             190,
-            124
+            112
         )
 
         app.font0.draw_text(
@@ -4020,7 +4660,9 @@ def draw_PKMN_INFO_species(
                 pokemon_type
             ),
             (
-                10 + type_index * 32,
+                10
+                + type_index
+                * 32,
                 26
             )
         )
@@ -4101,7 +4743,9 @@ def draw_PKMN_INFO_species(
             app.screen,
             "?",
             11,
-            102 + move_index * 13
+            102
+            + move_index
+            * 13
         )
 
     app.font0.draw_text(
@@ -4293,21 +4937,12 @@ def draw_PKMN_INFO_moves(
             24
         )
 
-        app.font0.draw_text(
-            app.screen,
-            get_move_note_text(
-                selected_move
-            ),
-            145,
-            24
-        )
-
-        visible_count = 8
+        visible_count = 6
 
         visible_start = max(
             0,
             min(
-                app.PKMN_INFO_learnset_index - 3,
+                app.PKMN_INFO_learnset_index - 2,
                 max(
                     0,
                     learnset_size - visible_count
@@ -4334,7 +4969,9 @@ def draw_PKMN_INFO_moves(
             )
 
             y = (
-                40 + row * 14
+                40
+                + row
+                * 14
             )
 
             if (
@@ -4385,7 +5022,10 @@ def draw_PKMN_INFO_moves(
 
         app.font0.draw_text(
             app.screen,
-            f"PWR {selected_move.power}",
+            (
+                f"PWR "
+                f"{selected_move.power}"
+            ),
             150,
             80
         )
@@ -4407,7 +5047,14 @@ def draw_PKMN_INFO_moves(
                 f"/{learnset_size}"
             ),
             190,
-            115
+            112
+        )
+
+        draw_move_description_line(
+            move=selected_move,
+            x=8,
+            y=129,
+            width=224
         )
 
         if (
@@ -4420,9 +5067,9 @@ def draw_PKMN_INFO_moves(
                 COLOR_WHITE,
                 (
                     102,
-                    112,
-                    145,
-                    17
+                    111,
+                    135,
+                    15
                 )
             )
 
@@ -4430,7 +5077,7 @@ def draw_PKMN_INFO_moves(
                 app.screen,
                 app.PKMN_INFO_error,
                 105,
-                115
+                113
             )
 
         if app.PKMN_INFO_editable:
@@ -4445,14 +5092,14 @@ def draw_PKMN_INFO_moves(
             app.font0.draw_text(
                 app.screen,
                 confirm_hint,
-                145,
-                132
+                85,
+                146
             )
 
         app.font0.draw_text(
             app.screen,
             cancel_hint,
-            145,
+            165,
             146
         )
 
@@ -4496,7 +5143,9 @@ def draw_PKMN_INFO_moves(
     ):
 
         y = (
-            30 + index * 24
+            30
+            + index
+            * 22
         )
 
         if (
@@ -4522,7 +5171,9 @@ def draw_PKMN_INFO_moves(
 
         else:
 
-            move_name = move.name
+            move_name = (
+                move.name
+            )
 
         app.font0.draw_text(
             app.screen,
@@ -4576,7 +5227,10 @@ def draw_PKMN_INFO_moves(
 
         app.font0.draw_text(
             app.screen,
-            f"PWR {selected_move.power}",
+            (
+                f"PWR "
+                f"{selected_move.power}"
+            ),
             150,
             70
         )
@@ -4612,17 +5266,15 @@ def draw_PKMN_INFO_moves(
             app.font0.draw_text(
                 app.screen,
                 "READ ONLY",
-                175,
+                165,
                 108
             )
 
-        app.font0.draw_text(
-            app.screen,
-            get_move_note_text(
-                selected_move
-            ),
-            145,
-            124
+        draw_move_description_line(
+            move=selected_move,
+            x=8,
+            y=123,
+            width=224
         )
 
     elif (
@@ -4647,9 +5299,9 @@ def draw_PKMN_INFO_moves(
             COLOR_BLACK,
             (
                 7,
-                137,
+                141,
                 62,
-                18
+                17
             ),
             1
         )
@@ -4658,7 +5310,7 @@ def draw_PKMN_INFO_moves(
         app.screen,
         "BACK",
         10,
-        140
+        144
     )
 
 def draw_PKMN_INFO():
@@ -5323,7 +5975,8 @@ def draw_DAMAGE_CALCULATOR():
 
         y = (
             108
-            + index * 15
+            + index
+            * 15
         )
 
         if (
@@ -5361,7 +6014,8 @@ def draw_DAMAGE_CALCULATOR():
 
             y = (
                 30
-                + index * 15
+                + index
+                * 15
             )
 
             if (
@@ -5397,7 +6051,8 @@ def draw_DAMAGE_CALCULATOR():
 
         y = (
             108
-            + index * 15
+            + index
+            * 15
         )
 
         if (
@@ -5450,13 +6105,11 @@ def draw_DAMAGE_CALCULATOR():
 
     if selected_move is not None:
 
-        app.font0.draw_text(
-            app.screen,
-            get_move_note_text(
-                selected_move
-            ),
-            60,
-            98
+        draw_move_description_line(
+            move=selected_move,
+            x=8,
+            y=96,
+            width=224
         )
 
         if (
@@ -5470,7 +6123,7 @@ def draw_DAMAGE_CALCULATOR():
                 ),
                 (
                     60,
-                    110
+                    112
                 )
             )
 
@@ -5478,7 +6131,7 @@ def draw_DAMAGE_CALCULATOR():
             app.screen,
             selected_move.category.upper(),
             95,
-            113
+            115
         )
 
         app.font0.draw_text(
@@ -5488,7 +6141,7 @@ def draw_DAMAGE_CALCULATOR():
                 f"{selected_move.power}"
             ),
             60,
-            130
+            132
         )
 
         app.font0.draw_text(
@@ -5498,7 +6151,7 @@ def draw_DAMAGE_CALCULATOR():
                 f"{get_move_accuracy_text(selected_move)}"
             ),
             120,
-            130
+            132
         )
 
     if (
@@ -5525,7 +6178,7 @@ def draw_DAMAGE_CALCULATOR():
                 f"{min_percent:.1f}%"
             ),
             60,
-            145
+            144
         )
 
         app.font0.draw_text(
@@ -5535,7 +6188,7 @@ def draw_DAMAGE_CALCULATOR():
                 f"{max_percent:.1f}%"
             ),
             120,
-            145
+            144
         )
 
 def get_recommended_battle_move_index(
@@ -5989,18 +6642,9 @@ def draw_BATTLE_MOVE_SELECT():
 
         app.font0.draw_text(
             app.screen,
-            get_move_note_text(
-                selected_move
-            ),
-            145,
-            118
-        )
-
-        app.font0.draw_text(
-            app.screen,
             selected_move.category.upper(),
             8,
-            130
+            131
         )
 
         app.font0.draw_text(
@@ -6010,7 +6654,7 @@ def draw_BATTLE_MOVE_SELECT():
                 f"{selected_move.power}"
             ),
             72,
-            130
+            131
         )
 
         app.font0.draw_text(
@@ -6020,7 +6664,7 @@ def draw_BATTLE_MOVE_SELECT():
                 f"{get_move_accuracy_text(selected_move)}"
             ),
             124,
-            130
+            131
         )
 
         if (
@@ -6034,11 +6678,23 @@ def draw_BATTLE_MOVE_SELECT():
                 ),
                 (
                     198,
-                    127
+                    128
                 )
             )
 
         if (
+            selected_move.category
+            == "Status"
+        ):
+
+            draw_move_description_line(
+                move=selected_move,
+                x=8,
+                y=145,
+                width=224
+            )
+
+        elif (
             app.option_omniscient
             and
             opponent_pokemon is not None
@@ -6062,7 +6718,7 @@ def draw_BATTLE_MOVE_SELECT():
                     f"{min_percent:.1f}%"
                 ),
                 8,
-                143
+                144
             )
 
             app.font0.draw_text(
@@ -6072,7 +6728,7 @@ def draw_BATTLE_MOVE_SELECT():
                     f"{max_percent:.1f}%"
                 ),
                 102,
-                143
+                144
             )
 
         else:
@@ -6081,14 +6737,14 @@ def draw_BATTLE_MOVE_SELECT():
                 app.screen,
                 "MIN ???",
                 8,
-                143
+                144
             )
 
             app.font0.draw_text(
                 app.screen,
                 "MAX ???",
                 102,
-                143
+                144
             )
 
         return
@@ -6186,6 +6842,99 @@ def draw_BATTLE_MOVE_SELECT():
             move_x,
             move_y
         )
+
+MOVE_DESCRIPTION_MAX_CHARACTERS = 28
+
+
+def get_move_description_text(
+    move
+):
+
+    if move is None:
+
+        return ""
+
+    description = str(
+        getattr(
+            move,
+            "description",
+            ""
+        )
+    ).strip()
+
+    if description == "":
+
+        description = str(
+            getattr(
+                move,
+                "note",
+                ""
+            )
+        ).strip()
+
+    if description == "":
+
+        return "-"
+
+    description = (
+        description.upper()
+    )
+
+    return (
+        description[
+            :MOVE_DESCRIPTION_MAX_CHARACTERS
+        ]
+    )
+
+
+def draw_move_description_line(
+    move,
+    x=8,
+    y=0,
+    width=224
+):
+
+    description = (
+        get_move_description_text(
+            move
+        )
+    )
+
+    pygame.draw.rect(
+        app.screen,
+        COLOR_WHITE,
+        (
+            x - 2,
+            y - 2,
+            width + 4,
+            15
+        )
+    )
+
+    previous_clip = (
+        app.screen.get_clip()
+    )
+
+    app.screen.set_clip(
+        pygame.Rect(
+            x,
+            y - 1,
+            width,
+            14
+        )
+    )
+
+    app.font0.draw_text(
+        app.screen,
+        description,
+        x,
+        y
+    )
+
+    app.screen.set_clip(
+        previous_clip
+    )
+
 
 def draw_BATTLE_AI_SELECT_ACTION():
 
