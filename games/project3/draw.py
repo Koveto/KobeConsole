@@ -1654,7 +1654,6 @@ def draw_battle_hud():
             y=33
         )
 
-
 def draw_SPECIES_EDIT_preview(
     pokemon,
     species,
@@ -1693,6 +1692,67 @@ def draw_SPECIES_EDIT_preview(
             y
         )
     )
+
+    #
+    # When sorting by a stat, show the value used for the sort.
+    #
+    # DEXNO and NAME do not need a value badge.
+    #
+
+    stat_sort = (
+        app.SPECIES_EDIT_stat_sort
+    )
+
+    if stat_sort is not None:
+
+        stat_value = (
+            get_species_edit_stat_value(
+                species,
+                stat_sort
+            )
+        )
+
+        stat_text = (
+            f"{stat_sort} "
+            f"{stat_value}"
+        )
+
+        stat_text_width = (
+            len(
+                stat_text
+            )
+            * app.font0.spacing
+        )
+
+        stat_plate_width = min(
+            cell_width - 4,
+            stat_text_width + 4
+        )
+
+        stat_plate_x = (
+            x
+            + cell_width
+            - stat_plate_width
+            - 2
+        )
+
+        pygame.draw.rect(
+            app.screen,
+            COLOR_WHITE,
+            (
+                stat_plate_x,
+                y + 2,
+                stat_plate_width,
+                13
+            )
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            stat_text,
+            stat_plate_x + 2,
+            y + 3
+        )
 
     name_text = (
         species.name
@@ -1744,7 +1804,6 @@ def draw_SPECIES_EDIT_preview(
         text_x,
         y + 57
     )
-
 
 def draw_BATTLE_INFO_pokemon_slot(
     pokemon,
@@ -2988,55 +3047,27 @@ def draw_ONLINE_JOIN():
 
 def draw_SPECIES_EDIT_controls():
 
-    sort_hint = (
-        get_input_hint(
-            INPUT_BUTTON_X,
-            "SORT"
+    button_x_label = (
+        get_input_label(
+            INPUT_BUTTON_X
+        )
+    )
+
+    button_y_label = (
+        get_input_label(
+            INPUT_BUTTON_Y
         )
     )
 
     dex_hint = (
-        get_input_hint(
-            INPUT_BUTTON_Y,
-            "DEX"
-        )
-    )
-
-    previous_type_label = (
-        get_input_label(
-            INPUT_LEFT_SHOULDER_BACK
-        )
-    )
-
-    next_type_label = (
-        get_input_label(
-            INPUT_RIGHT_SHOULDER_BACK
-        )
-    )
-
-    type_hint = (
-        f"{previous_type_label}/"
-        f"{next_type_label}:TYPE"
-    )
-
-    app.font0.draw_text(
-        app.screen,
-        sort_hint,
-        57,
-        147
+        f"{button_x_label}/"
+        f"{button_y_label}:DEX"
     )
 
     app.font0.draw_text(
         app.screen,
         dex_hint,
-        106,
-        147
-    )
-
-    app.font0.draw_text(
-        app.screen,
-        type_hint,
-        151,
+        57,
         147
     )
 
@@ -3046,6 +3077,40 @@ def draw_SPECIES_EDIT():
     app.screen.fill(
         COLOR_WHITE
     )
+
+    #
+    # Determine the active ordering.
+    #
+    # DEXNO and NAME do not remove species.
+    # Stat ordering also retains every species in the current
+    # type-filtered list.
+    #
+
+    if (
+        app.SPECIES_EDIT_stat_sort
+        is None
+    ):
+
+        if (
+            app.SPECIES_EDIT_sort_mode
+            == "NAME"
+        ):
+
+            ordering_text = "NAME"
+
+        else:
+
+            ordering_text = "DEXNO"
+
+    else:
+
+        ordering_text = (
+            app.SPECIES_EDIT_stat_sort
+        )
+
+    #
+    # Determine the active type filter.
+    #
 
     if (
         app.SPECIES_EDIT_type_filter
@@ -3060,52 +3125,98 @@ def draw_SPECIES_EDIT():
             app.SPECIES_EDIT_type_filter
         )
 
-    if (
-        app.SPECIES_EDIT_stat_sort
-        is None
-    ):
+    #
+    # Input-aware ordering labels.
+    #
+    # Keyboard:
+    # A/S
+    #
+    # Controller:
+    # L/R
+    #
 
-        ordering_text = (
-            app.SPECIES_EDIT_sort_mode
-        )
-
-    else:
-
-        ordering_text = (
-            app.SPECIES_EDIT_stat_sort
-        )
-
-    minus_label = (
+    previous_order_label = (
         get_input_label(
-            INPUT_MINUS
+            INPUT_LEFT_SHOULDER_FRONT
         )
     )
 
-    plus_label = (
+    next_order_label = (
         get_input_label(
-            INPUT_PLUS
+            INPUT_RIGHT_SHOULDER_FRONT
         )
     )
 
-    stat_hint = (
-        f"{minus_label}/"
-        f"{plus_label}:STAT"
+    order_hint = (
+        f"{previous_order_label}/"
+        f"{next_order_label}:"
+        f"{ordering_text}"
     )
+
+    #
+    # Input-aware filtering labels.
+    #
+    # Keyboard:
+    # D/F
+    #
+    # Controller:
+    # ZL/ZR
+    #
+
+    previous_filter_label = (
+        get_input_label(
+            INPUT_LEFT_SHOULDER_BACK
+        )
+    )
+
+    next_filter_label = (
+        get_input_label(
+            INPUT_RIGHT_SHOULDER_BACK
+        )
+    )
+
+    filter_hint = (
+        f"{previous_filter_label}/"
+        f"{next_filter_label}:"
+        f"{filter_text}"
+    )
+
+    #
+    # Draw the ordering text on the left.
+    #
 
     app.font0.draw_text(
         app.screen,
-        stat_hint,
+        order_hint,
         5,
         2
     )
 
+    #
+    # Right-align the filter text.
+    #
+
+    filter_hint_width = (
+        len(
+            filter_hint
+        )
+        * app.font0.spacing
+    )
+
+    filter_hint_x = (
+        235
+        - filter_hint_width
+    )
+
+    filter_hint_x = max(
+        125,
+        filter_hint_x
+    )
+
     app.font0.draw_text(
         app.screen,
-        (
-            f"{ordering_text} "
-            f"{filter_text}"
-        ),
-        145,
+        filter_hint,
+        filter_hint_x,
         2
     )
 
@@ -3116,6 +3227,11 @@ def draw_SPECIES_EDIT():
     preview_pokemon = (
         app.SPECIES_EDIT_preview_pokemon
     )
+
+    #
+    # Keep both active controls visible even if the current type
+    # filter produces an empty list.
+    #
 
     if len(
         species_list
@@ -3128,31 +3244,23 @@ def draw_SPECIES_EDIT():
             40
         )
 
-        previous_type_label = (
-            get_input_label(
-                INPUT_LEFT_SHOULDER_BACK
-            )
-        )
-
-        next_type_label = (
-            get_input_label(
-                INPUT_RIGHT_SHOULDER_BACK
-            )
-        )
-
-        type_hint = (
-            f"{previous_type_label}/"
-            f"{next_type_label}:TYPE"
-        )
-
-        app.font0.draw_text(
-            app.screen,
-            type_hint,
-            145,
-            147
-        )
+        draw_SPECIES_EDIT_controls()
 
         return
+
+    #
+    # Keep the selection valid before using it.
+    #
+
+    app.SPECIES_EDIT_index = max(
+        0,
+        min(
+            app.SPECIES_EDIT_index,
+            len(
+                species_list
+            ) - 1
+        )
+    )
 
     columns = (
         app.SPECIES_EDIT_columns
@@ -3193,12 +3301,14 @@ def draw_SPECIES_EDIT():
 
         x = (
             5
-            + column * 79
+            + column
+            * 79
         )
 
         y = (
             14
-            + row * 66
+            + row
+            * 66
         )
 
         species = (
@@ -3227,7 +3337,8 @@ def draw_SPECIES_EDIT():
     app.font0.draw_text(
         app.screen,
         (
-            f"NO.{selected_species.no:03d}"
+            f"NO."
+            f"{selected_species.no:03d}"
         ),
         5,
         147
@@ -3261,6 +3372,10 @@ def draw_SPECIES_EDIT():
     if not app.SPECIES_EDIT_dex_mode:
 
         return
+
+    #
+    # DEX-number entry popup.
+    #
 
     pygame.draw.rect(
         app.screen,
@@ -3518,9 +3633,21 @@ def draw_PKMN_INFO_species(
 
         app.font0.draw_text(
             app.screen,
-            f"ACC {selected_move.accuracy}",
+            (
+                f"ACC "
+                f"{get_move_accuracy_text(selected_move)}"
+            ),
             150,
             88
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            get_move_note_text(
+                selected_move
+            ),
+            150,
+            106
         )
 
         app.font0.draw_text(
@@ -3530,7 +3657,7 @@ def draw_PKMN_INFO_species(
                 f"/{learnset_size}"
             ),
             190,
-            112
+            124
         )
 
         app.font0.draw_text(
@@ -3833,6 +3960,12 @@ def draw_PKMN_INFO_moves(
             )
         )
 
+        selected_move = (
+            pokemon.learnset[
+                app.PKMN_INFO_learnset_index
+            ]
+        )
+
         app.font0.draw_text(
             app.screen,
             (
@@ -3840,6 +3973,15 @@ def draw_PKMN_INFO_moves(
                 f"{app.PKMN_INFO_move_index + 1}"
             ),
             10,
+            24
+        )
+
+        app.font0.draw_text(
+            app.screen,
+            get_move_note_text(
+                selected_move
+            ),
+            145,
             24
         )
 
@@ -3902,12 +4044,6 @@ def draw_PKMN_INFO_moves(
                 y
             )
 
-        selected_move = (
-            pokemon.learnset[
-                app.PKMN_INFO_learnset_index
-            ]
-        )
-
         if (
             selected_move.type
             in TYPE_POSITIONS
@@ -3939,7 +4075,10 @@ def draw_PKMN_INFO_moves(
 
         app.font0.draw_text(
             app.screen,
-            f"ACC {selected_move.accuracy}",
+            (
+                f"ACC "
+                f"{get_move_accuracy_text(selected_move)}"
+            ),
             150,
             98
         )
@@ -4127,7 +4266,10 @@ def draw_PKMN_INFO_moves(
 
         app.font0.draw_text(
             app.screen,
-            f"ACC {selected_move.accuracy}",
+            (
+                f"ACC "
+                f"{get_move_accuracy_text(selected_move)}"
+            ),
             150,
             88
         )
@@ -4145,7 +4287,7 @@ def draw_PKMN_INFO_moves(
                 app.screen,
                 confirm_hint,
                 145,
-                112
+                108
             )
 
         else:
@@ -4154,8 +4296,17 @@ def draw_PKMN_INFO_moves(
                 app.screen,
                 "READ ONLY",
                 175,
-                112
+                108
             )
+
+        app.font0.draw_text(
+            app.screen,
+            get_move_note_text(
+                selected_move
+            ),
+            145,
+            124
+        )
 
     elif (
         app.PKMN_INFO_move_index
@@ -4982,6 +5133,15 @@ def draw_DAMAGE_CALCULATOR():
 
     if selected_move is not None:
 
+        app.font0.draw_text(
+            app.screen,
+            get_move_note_text(
+                selected_move
+            ),
+            60,
+            98
+        )
+
         if (
             selected_move.type
             in TYPE_POSITIONS
@@ -5018,7 +5178,7 @@ def draw_DAMAGE_CALCULATOR():
             app.screen,
             (
                 f"ACC "
-                f"{selected_move.accuracy}"
+                f"{get_move_accuracy_text(selected_move)}"
             ),
             120,
             130
@@ -5060,7 +5220,6 @@ def draw_DAMAGE_CALCULATOR():
             120,
             145
         )
-
 
 def get_recommended_battle_move_index(
     player_pokemon,
@@ -5513,6 +5672,15 @@ def draw_BATTLE_MOVE_SELECT():
 
         app.font0.draw_text(
             app.screen,
+            get_move_note_text(
+                selected_move
+            ),
+            145,
+            118
+        )
+
+        app.font0.draw_text(
+            app.screen,
             selected_move.category.upper(),
             8,
             130
@@ -5532,7 +5700,7 @@ def draw_BATTLE_MOVE_SELECT():
             app.screen,
             (
                 f"ACC "
-                f"{selected_move.accuracy}"
+                f"{get_move_accuracy_text(selected_move)}"
             ),
             124,
             130

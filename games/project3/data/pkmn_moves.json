@@ -67,7 +67,8 @@
             "type": "Normal",
             "category": "Physical",
             "accuracy": 100,
-            "power": 65
+            "power": 65,
+            "note": ""
         },
         "Tackle": {
             "type": "Normal",
@@ -86,8 +87,8 @@
         "Hydro Pump": {
             "type": "Water",
             "category": "Special",
-            "accuracy": 70,
-            "power": 40,
+            "accuracy": 80,
+            "power": 110,
             "note": ""
         },
         "Peck": {
@@ -118,6 +119,14 @@
             "power": 50,
             "note": ""
         },
+        "Quick Attack": {
+            "type": "Normal",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 40,
+            "note": "+1 priority",
+            "priority": 1
+        },
         "Egg Bomb": {
             "type": "Normal",
             "category": "Physical",
@@ -132,6 +141,14 @@
             "power": 60,
             "note": ""
         },
+        "Mach Punch": {
+            "type": "Fighting",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 40,
+            "note": "+1 priority",
+            "priority": 1
+        },
         "Feint Attack": {
             "type": "Dark",
             "category": "Physical",
@@ -145,6 +162,22 @@
             "accuracy": 85,
             "power": 120,
             "note": ""
+        },
+        "Vital Throw": {
+            "type": "Fighting",
+            "category": "Physical",
+            "accuracy": 0,
+            "power": 70,
+            "note": "-1 priority",
+            "priority": -1
+        },
+        "Extreme Speed": {
+            "type": "Normal",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 80,
+            "note": "+2 priority",
+            "priority": 2
         },
         "Hyper Voice": {
             "type": "Normal",

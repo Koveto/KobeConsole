@@ -19,7 +19,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -38,10 +38,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Dragon Claw",
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Dragon Claw"
             ]
         },
         {
@@ -60,10 +60,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Hyper Voice",
                 "Magical Leaf",
                 "Vine Whip",
-                "Swift"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -82,9 +82,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -102,10 +102,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Hydro Pump",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -148,7 +148,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -169,7 +169,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -188,8 +188,8 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Hyper Voice",
                 "Water Gun",
+                "Hyper Voice",
                 "Swift"
             ]
         },
@@ -208,10 +208,10 @@
                 "Spd": 45
             },
             "moves": [
-                "Hyper Voice",
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Strength",
+                "Hyper Voice"
             ]
         },
         {
@@ -231,8 +231,8 @@
             "moves": [
                 "Megahorn",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -275,8 +275,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -297,8 +297,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -317,10 +317,10 @@
                 "Spd": 75
             },
             "moves": [
-                "Hydro Pump",
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Strength",
+                "Hydro Pump"
             ]
         },
         {
@@ -339,10 +339,10 @@
                 "Spd": 56
             },
             "moves": [
-                "Hyper Voice",
-                "Drill Peck",
                 "Mega Kick",
-                "Strength"
+                "Strength",
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -361,10 +361,10 @@
                 "Spd": 71
             },
             "moves": [
-                "Hyper Voice",
-                "Drill Peck",
                 "Mega Kick",
-                "Strength"
+                "Strength",
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -384,9 +384,9 @@
             },
             "moves": [
                 "Mega Kick",
-                "Drill Peck",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Drill Peck"
             ]
         },
         {
@@ -404,10 +404,10 @@
                 "Spd": 72
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -425,10 +425,10 @@
                 "Spd": 97
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -447,10 +447,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Hyper Voice",
-                "Drill Peck",
                 "Mega Kick",
-                "Strength"
+                "Strength",
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -469,10 +469,10 @@
                 "Spd": 100
             },
             "moves": [
-                "Hyper Voice",
-                "Drill Peck",
                 "Mega Kick",
-                "Strength"
+                "Strength",
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -490,10 +490,10 @@
                 "Spd": 55
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -511,10 +511,10 @@
                 "Spd": 80
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -533,9 +533,9 @@
             },
             "moves": [
                 "Shock Wave",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -554,9 +554,9 @@
             },
             "moves": [
                 "Shock Wave",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Hyper Voice"
             ]
         },
         {
@@ -574,10 +574,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -595,10 +595,10 @@
                 "Spd": 65
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -616,10 +616,10 @@
                 "Spd": 41
             },
             "moves": [
-                "Shadow Punch",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Shadow Punch"
             ]
         },
         {
@@ -637,10 +637,10 @@
                 "Spd": 56
             },
             "moves": [
-                "Shadow Punch",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Shadow Punch"
             ]
         },
         {
@@ -659,10 +659,10 @@
                 "Spd": 76
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -680,10 +680,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -701,10 +701,10 @@
                 "Spd": 65
             },
             "moves": [
-                "Dragon Claw",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Dragon Claw"
             ]
         },
         {
@@ -723,10 +723,10 @@
                 "Spd": 85
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -745,9 +745,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -766,9 +766,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -787,9 +787,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -807,10 +807,10 @@
                 "Spd": 100
             },
             "moves": [
-                "Shadow Punch",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift",
+                "Shadow Punch"
             ]
         },
         {
@@ -829,10 +829,10 @@
                 "Spd": 20
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
+                "Hyper Voice",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed"
             ]
         },
         {
@@ -873,10 +873,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Hyper Voice",
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace"
+                "Aerial Ace",
+                "Hyper Voice"
             ]
         },
         {
@@ -895,10 +895,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Dragon Claw",
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace"
+                "Aerial Ace",
+                "Dragon Claw"
             ]
         },
         {
@@ -920,7 +920,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -942,7 +942,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -961,10 +961,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Hydro Pump",
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -983,10 +983,10 @@
                 "Spd": 25
             },
             "moves": [
-                "Hyper Voice",
-                "Shadow Punch",
                 "Megahorn",
-                "Vine Whip"
+                "Vine Whip",
+                "Shadow Punch",
+                "Hyper Voice"
             ]
         },
         {
@@ -1029,8 +1029,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -1051,8 +1051,8 @@
             "moves": [
                 "Megahorn",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -1070,10 +1070,10 @@
                 "Spd": 95
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -1091,10 +1091,10 @@
                 "Spd": 120
             },
             "moves": [
-                "Hydro Pump",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Hydro Pump"
             ]
         },
         {
@@ -1133,10 +1133,10 @@
                 "Spd": 115
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -1157,7 +1157,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -1176,9 +1176,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Dragon Claw",
                 "Water Gun",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Dragon Claw"
             ]
         },
         {
@@ -1196,10 +1196,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Dragon Claw",
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Dragon Claw"
             ]
         },
         {
@@ -1217,10 +1217,10 @@
                 "Spd": 95
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1238,10 +1238,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Dragon Claw",
-                "Hydro Pump",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Hydro Pump",
+                "Dragon Claw"
             ]
         },
         {
@@ -1259,10 +1259,10 @@
                 "Spd": 95
             },
             "moves": [
-                "Shadow Punch",
-                "Hydro Pump",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Shadow Punch",
+                "Hydro Pump"
             ]
         },
         {
@@ -1282,8 +1282,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1303,8 +1303,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1323,10 +1323,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Hyper Voice",
+                "Vital Throw",
                 "Hydro Pump",
                 "Dragon Claw",
-                "Water Gun"
+                "Hyper Voice"
             ]
         },
         {
@@ -1344,10 +1344,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Shadow Punch",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift",
+                "Shadow Punch"
             ]
         },
         {
@@ -1366,9 +1366,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -1387,9 +1387,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -1407,10 +1407,10 @@
                 "Spd": 35
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1428,10 +1428,10 @@
                 "Spd": 45
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1449,10 +1449,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Shadow Punch",
+                "Vital Throw",
+                "Mach Punch",
                 "Dragon Claw",
-                "Mega Kick",
-                "Rock Throw"
+                "Shadow Punch"
             ]
         },
         {
@@ -1471,10 +1471,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Dragon Claw",
                 "Vine Whip",
                 "Magical Leaf",
-                "Mega Kick"
+                "Megahorn",
+                "Dragon Claw"
             ]
         },
         {
@@ -1495,8 +1495,8 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1517,8 +1517,8 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1537,10 +1537,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Hyper Voice",
-                "Shadow Punch",
+                "Hydro Pump",
                 "Water Gun",
-                "Hydro Pump"
+                "Hyper Voice",
+                "Shadow Punch"
             ]
         },
         {
@@ -1562,7 +1562,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -1582,9 +1582,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -1603,10 +1603,10 @@
                 "Spd": 35
             },
             "moves": [
-                "Dragon Claw",
-                "Shadow Punch",
                 "Rock Throw",
-                "Mega Kick"
+                "Megahorn",
+                "Dragon Claw",
+                "Shadow Punch"
             ]
         },
         {
@@ -1626,9 +1626,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -1646,10 +1646,10 @@
                 "Spd": 90
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -1667,10 +1667,10 @@
                 "Spd": 105
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -1691,8 +1691,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1711,10 +1711,10 @@
                 "Spd": 30
             },
             "moves": [
-                "Water Gun",
                 "Hydro Pump",
+                "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -1733,10 +1733,10 @@
                 "Spd": 45
             },
             "moves": [
-                "Hydro Pump",
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -1755,10 +1755,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Hyper Voice",
-                "Dragon Claw",
                 "Shock Wave",
-                "Swift"
+                "Hyper Voice",
+                "Hydro Pump",
+                "Dragon Claw"
             ]
         },
         {
@@ -1777,10 +1777,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Shadow Punch",
                 "Mega Kick",
-                "Drill Peck",
-                "Strength"
+                "Strength",
+                "Extreme Speed",
+                "Shadow Punch"
             ]
         },
         {
@@ -1799,10 +1799,10 @@
                 "Spd": 75
             },
             "moves": [
-                "Hydro Pump",
                 "Mega Kick",
-                "Drill Peck",
-                "Strength"
+                "Strength",
+                "Extreme Speed",
+                "Hydro Pump"
             ]
         },
         {
@@ -1822,9 +1822,9 @@
             },
             "moves": [
                 "Mega Kick",
-                "Drill Peck",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Drill Peck"
             ]
         },
         {
@@ -1844,8 +1844,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1866,8 +1866,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1885,10 +1885,10 @@
                 "Spd": 25
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -1906,10 +1906,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Hydro Pump",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Hydro Pump"
             ]
         },
         {
@@ -1929,8 +1929,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1951,8 +1951,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -1971,10 +1971,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Dragon Claw",
                 "Shadow Punch",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump",
+                "Dragon Claw"
             ]
         },
         {
@@ -1995,8 +1995,8 @@
             "moves": [
                 "Shadow Punch",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -2017,8 +2017,8 @@
             "moves": [
                 "Shadow Punch",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -2038,9 +2038,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -2058,10 +2058,10 @@
                 "Spd": 42
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -2079,10 +2079,10 @@
                 "Spd": 67
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -2102,8 +2102,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -2123,8 +2123,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -2144,8 +2144,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -2165,8 +2165,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -2185,10 +2185,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Dragon Claw",
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Dragon Claw"
             ]
         },
         {
@@ -2210,7 +2210,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -2228,10 +2228,10 @@
                 "Spd": 35
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -2249,10 +2249,10 @@
                 "Spd": 45
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -2270,10 +2270,10 @@
                 "Spd": 87
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -2291,10 +2291,10 @@
                 "Spd": 76
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -2333,10 +2333,10 @@
                 "Spd": 35
             },
             "moves": [
-                "Shadow Punch",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Shadow Punch"
             ]
         },
         {
@@ -2354,10 +2354,10 @@
                 "Spd": 60
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -2377,9 +2377,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -2398,10 +2398,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Shadow Punch",
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack"
+                "Shadow Punch"
             ]
         },
         {
@@ -2443,7 +2443,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -2461,10 +2461,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -2483,8 +2483,8 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Dragon Claw",
                 "Hyper Voice",
+                "Dragon Claw",
                 "Shadow Punch"
             ]
         },
@@ -2506,7 +2506,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -2526,8 +2526,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -2546,9 +2546,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Hyper Voice",
                 "Water Gun",
-                "Mega Kick"
+                "Megahorn",
+                "Hyper Voice"
             ]
         },
         {
@@ -2566,9 +2566,9 @@
                 "Spd": 85
             },
             "moves": [
-                "Hyper Voice",
                 "Hydro Pump",
                 "Water Gun",
+                "Hyper Voice",
                 "Swift"
             ]
         },
@@ -2591,7 +2591,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -2611,9 +2611,9 @@
             },
             "moves": [
                 "Hyper Voice",
+                "Hydro Pump",
                 "Swift",
-                "Rock Throw",
-                "Feint Attack"
+                "Shock Wave"
             ]
         },
         {
@@ -2655,9 +2655,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -2677,8 +2677,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -2697,9 +2697,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -2719,8 +2719,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -2738,10 +2738,10 @@
                 "Spd": 110
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -2762,7 +2762,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -2781,10 +2781,10 @@
                 "Spd": 81
             },
             "moves": [
-                "Hydro Pump",
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace"
+                "Aerial Ace",
+                "Hydro Pump"
             ]
         },
         {
@@ -2805,8 +2805,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -2824,10 +2824,10 @@
                 "Spd": 48
             },
             "moves": [
+                "Mega Kick",
                 "Hyper Voice",
-                "Dragon Claw",
                 "Hydro Pump",
-                "Mega Kick"
+                "Dragon Claw"
             ]
         },
         {
@@ -2845,10 +2845,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -2869,7 +2869,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -2889,8 +2889,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -2908,10 +2908,10 @@
                 "Spd": 65
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -2929,10 +2929,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Shadow Punch",
                 "Hyper Voice",
+                "Swift",
                 "Hydro Pump",
-                "Swift"
+                "Shadow Punch"
             ]
         },
         {
@@ -2951,9 +2951,9 @@
                 "Spd": 35
             },
             "moves": [
-                "Rock Throw",
-                "Water Gun",
                 "Hydro Pump",
+                "Water Gun",
+                "Rock Throw",
                 "Hyper Voice"
             ]
         },
@@ -2973,10 +2973,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Hyper Voice",
                 "Hydro Pump",
+                "Water Gun",
                 "Rock Throw",
-                "Water Gun"
+                "Hyper Voice"
             ]
         },
         {
@@ -2996,9 +2996,9 @@
             },
             "moves": [
                 "Rock Throw",
-                "Water Gun",
                 "Hydro Pump",
-                "Mega Kick"
+                "Water Gun",
+                "Megahorn"
             ]
         },
         {
@@ -3017,10 +3017,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Hydro Pump",
                 "Rock Throw",
+                "Hydro Pump",
                 "Water Gun",
-                "Mega Kick"
+                "Megahorn"
             ]
         },
         {
@@ -3039,10 +3039,10 @@
                 "Spd": 130
             },
             "moves": [
-                "Hydro Pump",
-                "Rock Throw",
                 "Drill Peck",
-                "Wing Attack"
+                "Wing Attack",
+                "Aerial Ace",
+                "Hydro Pump"
             ]
         },
         {
@@ -3060,10 +3060,10 @@
                 "Spd": 30
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -3104,10 +3104,10 @@
                 "Spd": 100
             },
             "moves": [
-                "Dragon Claw",
                 "Shock Wave",
                 "Drill Peck",
-                "Wing Attack"
+                "Wing Attack",
+                "Dragon Claw"
             ]
         },
         {
@@ -3148,9 +3148,9 @@
             },
             "moves": [
                 "Dragon Claw",
-                "Hyper Voice",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Hyper Voice"
             ]
         },
         {
@@ -3169,9 +3169,9 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -3190,8 +3190,8 @@
                 "Spd": 80
             },
             "moves": [
-                "Dragon Claw",
                 "Drill Peck",
+                "Dragon Claw",
                 "Wing Attack",
                 "Aerial Ace"
             ]
@@ -3212,9 +3212,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -3232,10 +3232,10 @@
                 "Spd": 100
             },
             "moves": [
-                "Hyper Voice",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -3255,8 +3255,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -3277,7 +3277,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -3295,10 +3295,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Shadow Punch",
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Shadow Punch"
             ]
         },
         {
@@ -3317,9 +3317,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -3338,9 +3338,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -3359,9 +3359,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -3381,8 +3381,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -3402,8 +3402,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -3423,8 +3423,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -3442,10 +3442,10 @@
                 "Spd": 20
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -3463,10 +3463,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -3486,9 +3486,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Drill Peck",
                 "Swift",
-                "Mega Kick"
+                "Mega Kick",
+                "Strength"
             ]
         },
         {
@@ -3508,9 +3508,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Drill Peck",
                 "Swift",
-                "Mega Kick"
+                "Mega Kick",
+                "Strength"
             ]
         },
         {
@@ -3575,8 +3575,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -3597,8 +3597,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -3617,10 +3617,10 @@
                 "Spd": 130
             },
             "moves": [
-                "Shadow Punch",
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace"
+                "Aerial Ace",
+                "Shadow Punch"
             ]
         },
         {
@@ -3639,9 +3639,9 @@
                 "Spd": 67
             },
             "moves": [
-                "Water Gun",
-                "Shock Wave",
                 "Hydro Pump",
+                "Shock Wave",
+                "Water Gun",
                 "Hyper Voice"
             ]
         },
@@ -3683,9 +3683,9 @@
             },
             "moves": [
                 "Shock Wave",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -3704,9 +3704,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -3746,10 +3746,10 @@
                 "Spd": 20
             },
             "moves": [
-                "Shadow Punch",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift",
+                "Shadow Punch"
             ]
         },
         {
@@ -3835,8 +3835,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -3856,8 +3856,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -3877,8 +3877,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -3899,7 +3899,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -3920,8 +3920,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -3940,10 +3940,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Water Gun",
                 "Hydro Pump",
+                "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -3962,9 +3962,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -3983,8 +3983,8 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Hyper Voice",
                 "Water Gun",
+                "Hyper Voice",
                 "Swift"
             ]
         },
@@ -4004,9 +4004,9 @@
                 "Spd": 50
             },
             "moves": [
-                "Magical Leaf",
                 "Drill Peck",
                 "Wing Attack",
+                "Magical Leaf",
                 "Aerial Ace"
             ]
         },
@@ -4026,10 +4026,10 @@
                 "Spd": 80
             },
             "moves": [
+                "Drill Peck",
+                "Wing Attack",
                 "Hyper Voice",
-                "Hydro Pump",
-                "Magical Leaf",
-                "Drill Peck"
+                "Hydro Pump"
             ]
         },
         {
@@ -4048,10 +4048,10 @@
                 "Spd": 110
             },
             "moves": [
-                "Shadow Punch",
+                "Drill Peck",
+                "Wing Attack",
                 "Hyper Voice",
-                "Magical Leaf",
-                "Drill Peck"
+                "Shadow Punch"
             ]
         },
         {
@@ -4069,10 +4069,10 @@
                 "Spd": 85
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -4092,8 +4092,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -4111,10 +4111,10 @@
                 "Spd": 30
             },
             "moves": [
-                "Dragon Claw",
                 "Magical Leaf",
                 "Vine Whip",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Dragon Claw"
             ]
         },
         {
@@ -4157,8 +4157,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -4179,8 +4179,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -4199,9 +4199,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -4220,9 +4220,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -4241,10 +4241,10 @@
                 "Spd": 91
             },
             "moves": [
+                "Drill Peck",
+                "Wing Attack",
                 "Hydro Pump",
-                "Shadow Punch",
-                "Feint Attack",
-                "Drill Peck"
+                "Shadow Punch"
             ]
         },
         {
@@ -4263,10 +4263,10 @@
                 "Spd": 30
             },
             "moves": [
-                "Shadow Punch",
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Shadow Punch"
             ]
         },
         {
@@ -4286,8 +4286,8 @@
             "moves": [
                 "Shadow Punch",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -4305,10 +4305,10 @@
                 "Spd": 48
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -4326,10 +4326,10 @@
                 "Spd": 33
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -4369,10 +4369,10 @@
                 "Spd": 15
             },
             "moves": [
-                "Shadow Punch",
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Strength",
+                "Shadow Punch"
             ]
         },
         {
@@ -4393,8 +4393,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -4412,10 +4412,10 @@
                 "Spd": 45
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -4456,10 +4456,10 @@
                 "Spd": 30
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -4477,10 +4477,10 @@
                 "Spd": 30
             },
             "moves": [
-                "Hyper Voice",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Hyper Voice"
             ]
         },
         {
@@ -4498,10 +4498,10 @@
                 "Spd": 45
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -4520,10 +4520,10 @@
                 "Spd": 85
             },
             "moves": [
-                "Water Gun",
                 "Hydro Pump",
-                "Mega Kick",
-                "Rock Throw"
+                "Water Gun",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -4544,8 +4544,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -4567,7 +4567,7 @@
                 "Megahorn",
                 "Rock Throw",
                 "Mega Kick",
-                "Feint Attack"
+                "Hyper Voice"
             ]
         },
         {
@@ -4587,9 +4587,9 @@
             },
             "moves": [
                 "Megahorn",
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Vital Throw",
+                "Mach Punch",
+                "Mega Kick"
             ]
         },
         {
@@ -4609,9 +4609,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -4629,10 +4629,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Hyper Voice",
-                "Dragon Claw",
                 "Mega Kick",
-                "Strength"
+                "Strength",
+                "Hyper Voice",
+                "Dragon Claw"
             ]
         },
         {
@@ -4650,10 +4650,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -4672,9 +4672,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -4695,8 +4695,8 @@
             "moves": [
                 "Rock Throw",
                 "Hyper Voice",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -4715,10 +4715,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -4737,10 +4737,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Shadow Punch",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Shadow Punch"
             ]
         },
         {
@@ -4760,9 +4760,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Hyper Voice",
+                "Water Gun",
                 "Rock Throw",
-                "Water Gun"
+                "Hyper Voice"
             ]
         },
         {
@@ -4781,9 +4781,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Hyper Voice",
                 "Water Gun",
-                "Mega Kick"
+                "Megahorn",
+                "Hyper Voice"
             ]
         },
         {
@@ -4803,8 +4803,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -4823,10 +4823,10 @@
                 "Spd": 75
             },
             "moves": [
-                "Hydro Pump",
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace"
+                "Aerial Ace",
+                "Hydro Pump"
             ]
         },
         {
@@ -4846,8 +4846,8 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Drill Peck",
                 "Water Gun",
+                "Drill Peck",
                 "Wing Attack"
             ]
         },
@@ -4891,8 +4891,8 @@
             "moves": [
                 "Feint Attack",
                 "Hyper Voice",
-                "Rock Throw",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -4911,10 +4911,10 @@
                 "Spd": 95
             },
             "moves": [
-                "Hydro Pump",
                 "Feint Attack",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -4933,10 +4933,10 @@
                 "Spd": 85
             },
             "moves": [
+                "Hydro Pump",
                 "Dragon Claw",
                 "Water Gun",
-                "Hydro Pump",
-                "Mega Kick"
+                "Megahorn"
             ]
         },
         {
@@ -4954,10 +4954,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -4975,10 +4975,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -5017,10 +5017,10 @@
                 "Spd": 85
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -5038,10 +5038,10 @@
                 "Spd": 75
             },
             "moves": [
-                "Shadow Punch",
-                "Hyper Voice",
                 "Mega Kick",
-                "Strength"
+                "Hyper Voice",
+                "Strength",
+                "Shadow Punch"
             ]
         },
         {
@@ -5059,10 +5059,10 @@
                 "Spd": 35
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -5080,10 +5080,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -5102,10 +5102,10 @@
                 "Spd": 65
             },
             "moves": [
-                "Dragon Claw",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift",
+                "Dragon Claw"
             ]
         },
         {
@@ -5125,8 +5125,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -5144,10 +5144,10 @@
                 "Spd": 83
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -5165,10 +5165,10 @@
                 "Spd": 100
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -5209,8 +5209,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -5228,10 +5228,10 @@
                 "Spd": 100
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -5252,7 +5252,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -5272,9 +5272,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -5294,9 +5294,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -5315,10 +5315,10 @@
                 "Spd": 61
             },
             "moves": [
-                "Rock Throw",
                 "Feint Attack",
-                "Mega Kick",
-                "Shadow Punch"
+                "Rock Throw",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -5383,8 +5383,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -5405,7 +5405,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -5426,7 +5426,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -5447,7 +5447,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -5466,9 +5466,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -5487,10 +5487,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -5509,10 +5509,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -5532,8 +5532,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -5554,8 +5554,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -5574,10 +5574,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Dragon Claw",
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick"
+                "Megahorn",
+                "Dragon Claw"
             ]
         },
         {
@@ -5596,9 +5596,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -5617,9 +5617,9 @@
             },
             "moves": [
                 "Feint Attack",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -5637,10 +5637,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Hyper Voice",
-                "Dragon Claw",
                 "Mega Kick",
-                "Strength"
+                "Hyper Voice",
+                "Strength",
+                "Dragon Claw"
             ]
         },
         {
@@ -5658,10 +5658,10 @@
                 "Spd": 100
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -5679,10 +5679,10 @@
                 "Spd": 20
             },
             "moves": [
-                "Hydro Pump",
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Strength",
+                "Hydro Pump"
             ]
         },
         {
@@ -5702,8 +5702,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -5745,8 +5745,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -5765,10 +5765,10 @@
                 "Spd": 65
             },
             "moves": [
-                "Hydro Pump",
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -5787,9 +5787,9 @@
                 "Spd": 30
             },
             "moves": [
-                "Water Gun",
-                "Magical Leaf",
                 "Hydro Pump",
+                "Magical Leaf",
+                "Water Gun",
                 "Vine Whip"
             ]
         },
@@ -5854,8 +5854,8 @@
             "moves": [
                 "Vine Whip",
                 "Magical Leaf",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -5874,10 +5874,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Vine Whip",
                 "Feint Attack",
+                "Vine Whip",
                 "Magical Leaf",
-                "Mega Kick"
+                "Megahorn"
             ]
         },
         {
@@ -5896,10 +5896,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Vine Whip",
                 "Feint Attack",
+                "Vine Whip",
                 "Magical Leaf",
-                "Mega Kick"
+                "Megahorn"
             ]
         },
         {
@@ -5918,10 +5918,10 @@
                 "Spd": 85
             },
             "moves": [
+                "Mega Kick",
+                "Strength",
                 "Hyper Voice",
-                "Dragon Claw",
-                "Drill Peck",
-                "Mega Kick"
+                "Dragon Claw"
             ]
         },
         {
@@ -5940,10 +5940,10 @@
                 "Spd": 125
             },
             "moves": [
-                "Hyper Voice",
-                "Drill Peck",
                 "Mega Kick",
-                "Strength"
+                "Strength",
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -5963,9 +5963,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Dragon Claw",
+                "Water Gun",
                 "Drill Peck",
-                "Water Gun"
+                "Dragon Claw"
             ]
         },
         {
@@ -5984,9 +5984,9 @@
                 "Spd": 65
             },
             "moves": [
+                "Hydro Pump",
                 "Water Gun",
                 "Drill Peck",
-                "Hydro Pump",
                 "Wing Attack"
             ]
         },
@@ -6007,9 +6007,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -6029,9 +6029,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -6051,9 +6051,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -6073,8 +6073,8 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Megahorn",
                 "Water Gun",
+                "Megahorn",
                 "Hyper Voice"
             ]
         },
@@ -6095,8 +6095,8 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Megahorn",
                 "Water Gun",
+                "Megahorn",
                 "Hyper Voice"
             ]
         },
@@ -6115,10 +6115,10 @@
                 "Spd": 35
             },
             "moves": [
-                "Shadow Punch",
                 "Magical Leaf",
                 "Vine Whip",
-                "Mega Kick"
+                "Megahorn",
+                "Shadow Punch"
             ]
         },
         {
@@ -6137,10 +6137,10 @@
                 "Spd": 70
             },
             "moves": [
+                "Vital Throw",
                 "Vine Whip",
-                "Magical Leaf",
-                "Mega Kick",
-                "Rock Throw"
+                "Mach Punch",
+                "Magical Leaf"
             ]
         },
         {
@@ -6158,10 +6158,10 @@
                 "Spd": 30
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -6179,10 +6179,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -6200,10 +6200,20 @@
                 "Spd": 100
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Egg Bomb",
+                "Mega Punch",
+                "Horn Attack",
+                "Slam",
+                "Vise Grip",
+                "Cut",
+                "Tackle",
+                "Scratch",
+                "Quick Attack",
+                "Pound",
+                "Hyper Voice"
             ]
         },
         {
@@ -6222,10 +6232,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Shadow Punch",
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Strength",
+                "Shadow Punch"
             ]
         },
         {
@@ -6244,10 +6254,10 @@
                 "Spd": 160
             },
             "moves": [
-                "Hyper Voice",
-                "Shadow Punch",
                 "Megahorn",
-                "Drill Peck"
+                "Drill Peck",
+                "Shadow Punch",
+                "Hyper Voice"
             ]
         },
         {
@@ -6269,7 +6279,7 @@
                 "Megahorn",
                 "Shadow Punch",
                 "Mega Kick",
-                "Rock Throw"
+                "Strength"
             ]
         },
         {
@@ -6287,10 +6297,10 @@
                 "Spd": 28
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
+                "Hyper Voice",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed"
             ]
         },
         {
@@ -6308,10 +6318,10 @@
                 "Spd": 48
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
+                "Hyper Voice",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed"
             ]
         },
         {
@@ -6329,10 +6339,10 @@
                 "Spd": 68
             },
             "moves": [
-                "Hyper Voice",
-                "Shadow Punch",
                 "Mega Kick",
-                "Strength"
+                "Hyper Voice",
+                "Strength",
+                "Shadow Punch"
             ]
         },
         {
@@ -6350,10 +6360,10 @@
                 "Spd": 25
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -6371,10 +6381,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -6396,7 +6406,7 @@
                 "Mega Kick",
                 "Hyper Voice",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed"
             ]
         },
         {
@@ -6414,10 +6424,10 @@
                 "Spd": 30
             },
             "moves": [
-                "Shadow Punch",
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack"
+                "Shadow Punch"
             ]
         },
         {
@@ -6435,10 +6445,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -6456,10 +6466,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -6478,10 +6488,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Hyper Voice",
-                "Feint Attack",
                 "Shadow Punch",
-                "Mega Kick"
+                "Feint Attack",
+                "Megahorn",
+                "Hyper Voice"
             ]
         },
         {
@@ -6500,10 +6510,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -6523,9 +6533,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -6544,10 +6554,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Hyper Voice",
-                "Dragon Claw",
                 "Rock Throw",
-                "Mega Kick"
+                "Megahorn",
+                "Dragon Claw",
+                "Hyper Voice"
             ]
         },
         {
@@ -6567,9 +6577,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -6588,10 +6598,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -6610,10 +6620,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Vital Throw",
+                "Mach Punch",
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -6631,10 +6641,10 @@
                 "Spd": 65
             },
             "moves": [
-                "Shadow Punch",
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump",
+                "Shadow Punch"
             ]
         },
         {
@@ -6652,10 +6662,10 @@
                 "Spd": 105
             },
             "moves": [
-                "Shadow Punch",
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump",
+                "Shadow Punch"
             ]
         },
         {
@@ -6673,10 +6683,10 @@
                 "Spd": 95
             },
             "moves": [
-                "Dragon Claw",
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump",
+                "Dragon Claw"
             ]
         },
         {
@@ -6696,8 +6706,8 @@
             "moves": [
                 "Shock Wave",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -6717,8 +6727,8 @@
             "moves": [
                 "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -6736,10 +6746,10 @@
                 "Spd": 85
             },
             "moves": [
-                "Shadow Punch",
                 "Megahorn",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump",
+                "Shadow Punch"
             ]
         },
         {
@@ -6761,7 +6771,7 @@
                 "Magical Leaf",
                 "Vine Whip",
                 "Hyper Voice",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -6779,10 +6789,10 @@
                 "Spd": 40
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -6800,10 +6810,10 @@
                 "Spd": 55
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -6822,10 +6832,10 @@
                 "Spd": 65
             },
             "moves": [
-                "Hydro Pump",
                 "Feint Attack",
+                "Hydro Pump",
                 "Water Gun",
-                "Mega Kick"
+                "Megahorn"
             ]
         },
         {
@@ -6844,10 +6854,10 @@
                 "Spd": 95
             },
             "moves": [
-                "Water Gun",
                 "Feint Attack",
                 "Hydro Pump",
-                "Mega Kick"
+                "Water Gun",
+                "Megahorn"
             ]
         },
         {
@@ -6867,8 +6877,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -6888,8 +6898,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -6909,9 +6919,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -6930,10 +6940,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Shadow Punch",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift",
+                "Shadow Punch"
             ]
         },
         {
@@ -6951,10 +6961,10 @@
                 "Spd": 20
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -6973,9 +6983,9 @@
             },
             "moves": [
                 "Hyper Voice",
+                "Hydro Pump",
                 "Swift",
-                "Rock Throw",
-                "Feint Attack"
+                "Shock Wave"
             ]
         },
         {
@@ -6994,9 +7004,9 @@
             },
             "moves": [
                 "Hyper Voice",
+                "Hydro Pump",
                 "Swift",
-                "Rock Throw",
-                "Feint Attack"
+                "Shock Wave"
             ]
         },
         {
@@ -7014,10 +7024,10 @@
                 "Spd": 60
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
+                "Hyper Voice",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed"
             ]
         },
         {
@@ -7035,10 +7045,10 @@
                 "Spd": 10
             },
             "moves": [
-                "Dragon Claw",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Dragon Claw"
             ]
         },
         {
@@ -7057,10 +7067,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Hyper Voice",
                 "Dragon Claw",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Hyper Voice"
             ]
         },
         {
@@ -7080,9 +7090,9 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -7102,8 +7112,8 @@
             "moves": [
                 "Magical Leaf",
                 "Vine Whip",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -7125,7 +7135,7 @@
                 "Magical Leaf",
                 "Feint Attack",
                 "Vine Whip",
-                "Mega Kick"
+                "Megahorn"
             ]
         },
         {
@@ -7145,9 +7155,9 @@
             },
             "moves": [
                 "Mega Kick",
-                "Drill Peck",
                 "Hyper Voice",
-                "Strength"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -7166,8 +7176,8 @@
                 "Spd": 80
             },
             "moves": [
-                "Dragon Claw",
                 "Drill Peck",
+                "Dragon Claw",
                 "Wing Attack",
                 "Aerial Ace"
             ]
@@ -7187,10 +7197,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed",
+                "Hyper Voice"
             ]
         },
         {
@@ -7208,10 +7218,10 @@
                 "Spd": 65
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -7232,8 +7242,8 @@
             "moves": [
                 "Rock Throw",
                 "Hyper Voice",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -7253,9 +7263,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -7276,8 +7286,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -7298,8 +7308,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -7319,8 +7329,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -7339,10 +7349,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Hydro Pump",
-                "Dragon Claw",
                 "Feint Attack",
-                "Water Gun"
+                "Hydro Pump",
+                "Water Gun",
+                "Dragon Claw"
             ]
         },
         {
@@ -7361,10 +7371,10 @@
                 "Spd": 55
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -7383,10 +7393,10 @@
                 "Spd": 75
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -7405,8 +7415,8 @@
                 "Spd": 23
             },
             "moves": [
-                "Rock Throw",
                 "Magical Leaf",
+                "Rock Throw",
                 "Vine Whip",
                 "Hyper Voice"
             ]
@@ -7427,10 +7437,10 @@
                 "Spd": 43
             },
             "moves": [
-                "Rock Throw",
                 "Magical Leaf",
+                "Rock Throw",
                 "Vine Whip",
-                "Mega Kick"
+                "Megahorn"
             ]
         },
         {
@@ -7449,10 +7459,10 @@
                 "Spd": 75
             },
             "moves": [
-                "Rock Throw",
                 "Megahorn",
+                "Rock Throw",
                 "Mega Kick",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -7471,10 +7481,10 @@
                 "Spd": 45
             },
             "moves": [
-                "Rock Throw",
                 "Megahorn",
+                "Rock Throw",
                 "Mega Kick",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -7494,8 +7504,8 @@
             "moves": [
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick",
-                "Rock Throw"
+                "Megahorn",
+                "Mega Kick"
             ]
         },
         {
@@ -7514,9 +7524,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Shadow Punch",
                 "Water Gun",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Shadow Punch"
             ]
         },
         {
@@ -7534,10 +7544,10 @@
                 "Spd": 70
             },
             "moves": [
-                "Hyper Voice",
                 "Mega Kick",
+                "Hyper Voice",
                 "Strength",
-                "Egg Bomb"
+                "Extreme Speed"
             ]
         },
         {
@@ -7555,10 +7565,10 @@
                 "Spd": 70
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -7577,9 +7587,9 @@
             },
             "moves": [
                 "Hydro Pump",
-                "Dragon Claw",
                 "Water Gun",
-                "Mega Kick"
+                "Megahorn",
+                "Dragon Claw"
             ]
         },
         {
@@ -7597,10 +7607,10 @@
                 "Spd": 70
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -7618,10 +7628,10 @@
                 "Spd": 40
             },
             "moves": [
-                "Hyper Voice",
-                "Dragon Claw",
                 "Mega Kick",
-                "Strength"
+                "Strength",
+                "Hyper Voice",
+                "Dragon Claw"
             ]
         },
         {
@@ -7639,10 +7649,10 @@
                 "Spd": 45
             },
             "moves": [
-                "Hydro Pump",
                 "Shadow Punch",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Hydro Pump"
             ]
         },
         {
@@ -7661,9 +7671,9 @@
             },
             "moves": [
                 "Shadow Punch",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -7682,9 +7692,9 @@
             },
             "moves": [
                 "Shadow Punch",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -7703,9 +7713,9 @@
             },
             "moves": [
                 "Shadow Punch",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -7724,10 +7734,10 @@
                 "Spd": 51
             },
             "moves": [
-                "Hydro Pump",
                 "Magical Leaf",
                 "Drill Peck",
-                "Wing Attack"
+                "Wing Attack",
+                "Hydro Pump"
             ]
         },
         {
@@ -7746,9 +7756,9 @@
             },
             "moves": [
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hydro Pump",
+                "Swift",
+                "Shock Wave"
             ]
         },
         {
@@ -7766,10 +7776,10 @@
                 "Spd": 75
             },
             "moves": [
-                "Shadow Punch",
                 "Feint Attack",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw"
+                "Shadow Punch"
             ]
         },
         {
@@ -7787,10 +7797,10 @@
                 "Spd": 23
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -7808,10 +7818,10 @@
                 "Spd": 50
             },
             "moves": [
-                "Hydro Pump",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -7829,10 +7839,10 @@
                 "Spd": 80
             },
             "moves": [
-                "Hydro Pump",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -7854,7 +7864,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -7876,7 +7886,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -7895,10 +7905,10 @@
                 "Spd": 65
             },
             "moves": [
-                "Dragon Claw",
                 "Hydro Pump",
                 "Water Gun",
-                "Hyper Voice"
+                "Hyper Voice",
+                "Dragon Claw"
             ]
         },
         {
@@ -7919,7 +7929,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -7937,10 +7947,10 @@
                 "Spd": 52
             },
             "moves": [
-                "Hyper Voice",
                 "Hydro Pump",
                 "Water Gun",
-                "Mega Kick"
+                "Megahorn",
+                "Hyper Voice"
             ]
         },
         {
@@ -7961,7 +7971,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -7980,10 +7990,10 @@
                 "Spd": 55
             },
             "moves": [
-                "Hydro Pump",
-                "Hyper Voice",
                 "Rock Throw",
-                "Water Gun"
+                "Hydro Pump",
+                "Water Gun",
+                "Hyper Voice"
             ]
         },
         {
@@ -8004,7 +8014,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -8023,9 +8033,9 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -8044,9 +8054,9 @@
             },
             "moves": [
                 "Dragon Claw",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength"
             ]
         },
         {
@@ -8065,8 +8075,8 @@
                 "Spd": 100
             },
             "moves": [
-                "Dragon Claw",
                 "Drill Peck",
+                "Dragon Claw",
                 "Wing Attack",
                 "Aerial Ace"
             ]
@@ -8087,10 +8097,10 @@
                 "Spd": 30
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -8109,10 +8119,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -8131,10 +8141,10 @@
                 "Spd": 70
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength",
+                "Extreme Speed"
             ]
         },
         {
@@ -8153,9 +8163,9 @@
             },
             "moves": [
                 "Rock Throw",
+                "Megahorn",
                 "Mega Kick",
-                "Feint Attack",
-                "Shadow Punch"
+                "Strength"
             ]
         },
         {
@@ -8174,9 +8184,9 @@
             },
             "moves": [
                 "Hyper Voice",
+                "Hydro Pump",
                 "Swift",
-                "Rock Throw",
-                "Feint Attack"
+                "Shock Wave"
             ]
         },
         {
@@ -8194,10 +8204,10 @@
                 "Spd": 50
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -8218,8 +8228,8 @@
             "moves": [
                 "Dragon Claw",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -8240,8 +8250,8 @@
             "moves": [
                 "Dragon Claw",
                 "Hyper Voice",
-                "Rock Throw",
-                "Feint Attack"
+                "Hydro Pump",
+                "Swift"
             ]
         },
         {
@@ -8262,7 +8272,7 @@
                 "Hydro Pump",
                 "Water Gun",
                 "Hyper Voice",
-                "Rock Throw"
+                "Swift"
             ]
         },
         {
@@ -8280,10 +8290,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Shadow Punch",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Strength",
+                "Shadow Punch"
             ]
         },
         {
@@ -8302,10 +8312,10 @@
                 "Spd": 95
             },
             "moves": [
-                "Dragon Claw",
                 "Drill Peck",
                 "Wing Attack",
-                "Aerial Ace"
+                "Aerial Ace",
+                "Peck"
             ]
         },
         {
@@ -8324,10 +8334,10 @@
                 "Spd": 100
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -8345,10 +8355,10 @@
                 "Spd": 150
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -8366,10 +8376,10 @@
                 "Spd": 150
             },
             "moves": [
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack",
-                "Shadow Punch"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         },
         {
@@ -8387,10 +8397,10 @@
                 "Spd": 90
             },
             "moves": [
-                "Dragon Claw",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Hyper Voice",
+                "Dragon Claw"
             ]
         },
         {
@@ -8408,10 +8418,10 @@
                 "Spd": 180
             },
             "moves": [
-                "Hyper Voice",
+                "Megahorn",
                 "Mega Kick",
-                "Rock Throw",
-                "Feint Attack"
+                "Hyper Voice",
+                "Hydro Pump"
             ]
         }
     ]

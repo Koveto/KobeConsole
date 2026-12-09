@@ -1186,23 +1186,51 @@ def initialize_species_edit():
     )
 
     if not entered_with_request:
+
         return
 
     load_species()
 
-    app.SPECIES_EDIT_species_list = sorted(
-        SPECIES.values(),
-        key=lambda species: species.no
+    already_initialized = (
+        len(
+            app.SPECIES_EDIT_species_list
+        )
+        > 0
     )
 
-    app.SPECIES_EDIT_sort_mode = (
-        "DEXNO"
-    )
+    #
+    # Only create the default ordering on the first visit.
+    #
+    # Later visits preserve:
+    #
+    # - species list order
+    # - sort mode
+    # - stat sort
+    # - type filter
+    # - cursor index
+    # - scroll row
+    #
 
-    app.SPECIES_EDIT_type_filter = None
-    app.SPECIES_EDIT_stat_sort = None
+    if not already_initialized:
 
-    app.SPECIES_EDIT_scroll_row = 0
+        app.SPECIES_EDIT_species_list = sorted(
+            SPECIES.values(),
+            key=lambda species: species.no
+        )
+
+        app.SPECIES_EDIT_sort_mode = (
+            "DEXNO"
+        )
+
+        app.SPECIES_EDIT_type_filter = None
+        app.SPECIES_EDIT_stat_sort = None
+
+        app.SPECIES_EDIT_scroll_row = 0
+
+    #
+    # These are temporary interaction states. They should reset
+    # whenever Species Edit is opened.
+    #
 
     app.SPECIES_EDIT_dex_mode = False
     app.SPECIES_EDIT_dex_digit_index = 0
@@ -1213,51 +1241,149 @@ def initialize_species_edit():
     app.SPECIES_EDIT_hold_start_time = 0
     app.SPECIES_EDIT_repeat_time = 0
 
+    species_list = (
+        app.SPECIES_EDIT_species_list
+    )
+
     pokemon = (
         app.SPECIES_EDIT_pokemon
     )
 
-    selected_index = 0
+    #
+    # If the preserved list is empty because a filter produced no
+    # results, there is no valid selection to synchronize.
+    #
 
-    if pokemon is not None:
+    if len(
+        species_list
+    ) == 0:
 
-        for index, species in enumerate(
-            app.SPECIES_EDIT_species_list
-        ):
+        app.SPECIES_EDIT_index = 0
+        app.SPECIES_EDIT_scroll_row = 0
 
-            if (
-                species.no
-                == pokemon.species_no
+        app.SPECIES_EDIT_dex_digits = [
+            0,
+            0,
+            1
+        ]
+
+        rebuild_species_edit_preview()
+
+        return
+
+    #
+    # On the first visit, synchronize the cursor to the Pokémon's
+    # current species.
+    #
+    # On later visits, preserve the existing cursor and scroll
+    # position. This keeps the user's place in the sorted or
+    # filtered list.
+    #
+
+    if not already_initialized:
+
+        selected_index = 0
+
+        if pokemon is not None:
+
+            for index, species in enumerate(
+                species_list
             ):
 
-                selected_index = index
+                if (
+                    species.no
+                    == pokemon.species_no
+                ):
 
-                break
+                    selected_index = index
 
-    app.SPECIES_EDIT_index = (
-        selected_index
+                    break
+
+        app.SPECIES_EDIT_index = (
+            selected_index
+        )
+
+        columns = (
+            app.SPECIES_EDIT_columns
+        )
+
+        visible_rows = (
+            app.SPECIES_EDIT_visible_rows
+        )
+
+        selected_row = (
+            selected_index
+            // columns
+        )
+
+        app.SPECIES_EDIT_scroll_row = max(
+            0,
+            selected_row
+            - visible_rows
+            + 1
+        )
+
+    else:
+
+        app.SPECIES_EDIT_index = max(
+            0,
+            min(
+                app.SPECIES_EDIT_index,
+                len(
+                    species_list
+                ) - 1
+            )
+        )
+
+        columns = (
+            app.SPECIES_EDIT_columns
+        )
+
+        visible_rows = (
+            app.SPECIES_EDIT_visible_rows
+        )
+
+        total_rows = (
+            (
+                len(
+                    species_list
+                )
+                + columns
+                - 1
+            )
+            // columns
+        )
+
+        maximum_scroll_row = max(
+            0,
+            total_rows
+            - visible_rows
+        )
+
+        app.SPECIES_EDIT_scroll_row = max(
+            0,
+            min(
+                app.SPECIES_EDIT_scroll_row,
+                maximum_scroll_row
+            )
+        )
+
+    #
+    # Keep the DEX-number entry initialized to the currently
+    # selected species without entering DEX mode.
+    #
+
+    selected_species = (
+        species_list[
+            app.SPECIES_EDIT_index
+        ]
     )
-
-    species_number = 1
-
-    if (
-        len(
-            app.SPECIES_EDIT_species_list
-        )
-        > 0
-    ):
-
-        species_number = (
-            app.SPECIES_EDIT_species_list[
-                selected_index
-            ].no
-        )
 
     species_number = max(
         0,
         min(
             999,
-            species_number
+            selected_species.no
         )
     )
 
@@ -1269,26 +1395,6 @@ def initialize_species_edit():
         ) % 10,
         species_number % 10
     ]
-
-    columns = (
-        app.SPECIES_EDIT_columns
-    )
-
-    visible_rows = (
-        app.SPECIES_EDIT_visible_rows
-    )
-
-    selected_row = (
-        selected_index
-        // columns
-    )
-
-    app.SPECIES_EDIT_scroll_row = max(
-        0,
-        selected_row
-        - visible_rows
-        + 1
-    )
 
     rebuild_species_edit_preview()
 

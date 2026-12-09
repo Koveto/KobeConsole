@@ -1461,6 +1461,118 @@ def get_battle_action_order_speed(
         pokemon.speed
     )
 
+def get_battle_action_priority(
+    side,
+    action
+):
+
+    if not isinstance(
+        action,
+        dict
+    ):
+
+        return 0
+
+    if (
+        action.get(
+            "type"
+        )
+        != "MOVE"
+    ):
+
+        return 0
+
+    try:
+
+        pokemon_index = int(
+            action.get(
+                "pokemon_index"
+            )
+        )
+
+        move_index = int(
+            action.get(
+                "move_index"
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return 0
+
+    if (
+        side
+        == TEXT_BATTLE_SIDE_0
+    ):
+
+        team = (
+            app.player_team
+            or []
+        )
+
+    elif (
+        side
+        == TEXT_BATTLE_SIDE_1
+    ):
+
+        team = (
+            app.opponent_team
+            or []
+        )
+
+    else:
+
+        return 0
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            team
+        )
+    ):
+
+        return 0
+
+    pokemon = (
+        team[
+            pokemon_index
+        ]
+    )
+
+    if not (
+        0
+        <= move_index
+        < len(
+            pokemon.moves
+        )
+    ):
+
+        return 0
+
+    move = (
+        pokemon.moves[
+            move_index
+        ]
+    )
+
+    try:
+
+        return int(
+            move.priority
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        return 0
+
 def order_battle_turn_actions(
     side_0_action,
     side_1_action
@@ -1468,24 +1580,40 @@ def order_battle_turn_actions(
 
     actions = [
         {
-            "side": TEXT_BATTLE_SIDE_0,
-            "action": side_0_action
+            "side": (
+                TEXT_BATTLE_SIDE_0
+            ),
+            "action": (
+                side_0_action
+            )
         },
         {
-            "side": TEXT_BATTLE_SIDE_1,
-            "action": side_1_action
+            "side": (
+                TEXT_BATTLE_SIDE_1
+            ),
+            "action": (
+                side_1_action
+            )
         }
     ]
 
     side_0_is_switch = (
-        side_0_action["type"]
+        side_0_action[
+            "type"
+        ]
         == "SWITCH"
     )
 
     side_1_is_switch = (
-        side_1_action["type"]
+        side_1_action[
+            "type"
+        ]
         == "SWITCH"
     )
+
+    #
+    # A voluntary switch occurs before an attack.
+    #
 
     if (
         side_0_is_switch
@@ -1494,8 +1622,12 @@ def order_battle_turn_actions(
     ):
 
         return [
-            actions[0],
-            actions[1]
+            actions[
+                0
+            ],
+            actions[
+                1
+            ]
         ]
 
     if (
@@ -1505,9 +1637,71 @@ def order_battle_turn_actions(
     ):
 
         return [
-            actions[1],
-            actions[0]
+            actions[
+                1
+            ],
+            actions[
+                0
+            ]
         ]
+
+    #
+    # When both actions are moves, compare move priority before
+    # comparing the Pokemon's Speed.
+    #
+
+    if (
+        not side_0_is_switch
+        and
+        not side_1_is_switch
+    ):
+
+        side_0_priority = (
+            get_battle_action_priority(
+                TEXT_BATTLE_SIDE_0,
+                side_0_action
+            )
+        )
+
+        side_1_priority = (
+            get_battle_action_priority(
+                TEXT_BATTLE_SIDE_1,
+                side_1_action
+            )
+        )
+
+        if (
+            side_0_priority
+            > side_1_priority
+        ):
+
+            return [
+                actions[
+                    0
+                ],
+                actions[
+                    1
+                ]
+            ]
+
+        if (
+            side_1_priority
+            > side_0_priority
+        ):
+
+            return [
+                actions[
+                    1
+                ],
+                actions[
+                    0
+                ]
+            ]
+
+    #
+    # Equal-priority moves and two simultaneous switches use
+    # Speed. An exact tie is randomized once by the authority.
+    #
 
     side_0_speed = (
         get_battle_action_order_speed(
@@ -1521,18 +1715,32 @@ def order_battle_turn_actions(
         )
     )
 
-    if side_0_speed > side_1_speed:
+    if (
+        side_0_speed
+        > side_1_speed
+    ):
 
         return [
-            actions[0],
-            actions[1]
+            actions[
+                0
+            ],
+            actions[
+                1
+            ]
         ]
 
-    if side_1_speed > side_0_speed:
+    if (
+        side_1_speed
+        > side_0_speed
+    ):
 
         return [
-            actions[1],
-            actions[0]
+            actions[
+                1
+            ],
+            actions[
+                0
+            ]
         ]
 
     random.shuffle(
@@ -2402,6 +2610,32 @@ def receive_multiplayer_packets():
 
     return recv_packets()
 
+def get_move_accuracy_text(
+    move
+):
+
+    try:
+
+        accuracy = int(
+            move.accuracy
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        return "?"
+
+    if accuracy == 0:
+
+        return "YES"
+
+    return str(
+        accuracy
+    )
+
 def get_expected_connection_packet_types():
 
     common_packet_types = {
@@ -2894,31 +3128,96 @@ def generate_list_names_dex_numbers():
         print(f"PKMN_{species.name.upper().replace(' ', '_')} = {species.no}")
 
 MOVE_DATA = {}
+
+
 def load_moves():
+
     global MOVE_DATA
+
     if MOVE_DATA:
+
         return
+
     filepath = os.path.join(
         TEXT_ROOT,
         "data",
         "pkmn_moves.json"
     )
+
     with open(
         filepath,
         "r",
         encoding="utf-8"
     ) as infile:
-        data = json.load(
-            infile
-        )["moves"]
-    for name, move_data in data.items():
-        MOVE_DATA[name] = Move(
-            name=name,
-            move_type=move_data["type"],
-            category=move_data["category"],
-            accuracy=move_data["accuracy"],
-            power=move_data["power"]
+
+        data = (
+            json.load(
+                infile
+            )[
+                "moves"
+            ]
         )
+
+    for name, move_data in data.items():
+
+        MOVE_DATA[
+            name
+        ] = Move(
+            name=name,
+            move_type=(
+                move_data[
+                    "type"
+                ]
+            ),
+            category=(
+                move_data[
+                    "category"
+                ]
+            ),
+            accuracy=(
+                move_data[
+                    "accuracy"
+                ]
+            ),
+                        power=(
+                move_data[
+                    "power"
+                ]
+            ),
+            priority=(
+                move_data.get(
+                    "priority",
+                    0
+                )
+            ),
+            note=(
+                move_data.get(
+                    "note",
+                    ""
+                )
+            )
+        )
+
+def get_move_note_text(
+    move
+):
+
+    try:
+
+        note = str(
+            move.note
+        ).strip()
+
+    except AttributeError:
+
+        return "-"
+
+    if note == "":
+
+        return "-"
+
+    return note.upper()
+
 def get_move(name):
     load_moves()
     return MOVE_DATA.get(name)

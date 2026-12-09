@@ -236,7 +236,8 @@
     "type": "Normal",
     "category": "Physical",
     "accuracy": 100,
-    "power": 65
+    "power": 65,
+    "note": ""
     },
 
     "Fury Attack": {
@@ -442,8 +443,8 @@
     "Hydro Pump": {
     "type": "Water",
     "category": "Special",
-    "accuracy": 70,
-    "power": 40,
+    "accuracy": 80,
+    "power": 110,
     "note": ""
     },
 
@@ -471,7 +472,7 @@
     "note": "10% freeze"
     },
 
-    "Psybean": {
+    "Psybeam": {
     "type": "Psychic",
     "category": "Special",
     "accuracy": 100,
@@ -881,10 +882,10 @@
 
     "Defense Curl": {
     "type": "Normal",
-    "category": "Special",
-    "accuracy": 100,
-    "power": 40,
-    "note": "drain 50%"
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+1 defense"
     },
 
     "Barrier": {

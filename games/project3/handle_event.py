@@ -940,14 +940,15 @@ def cycle_species_edit_type_filter(
 def get_species_edit_stat_sorts():
 
     return [
-        None,
-        "BST",
+        "DEXNO",
+        "NAME",
         "HP",
         "ATK",
         "DEF",
         "SPA",
         "SPD",
-        "SPE"
+        "SPE",
+        "BST"
     ]
 
 
@@ -990,38 +991,15 @@ def cycle_species_edit_stat_sort(
     direction
 ):
 
-    stat_sorts = (
+    sort_options = (
         get_species_edit_stat_sorts()
     )
 
     if len(
-        stat_sorts
+        sort_options
     ) == 0:
 
         return
-
-    current_stat_sort = (
-        app.SPECIES_EDIT_stat_sort
-    )
-
-    if current_stat_sort in stat_sorts:
-
-        current_index = (
-            stat_sorts.index(
-                current_stat_sort
-            )
-        )
-
-    else:
-
-        current_index = 0
-
-    new_index = (
-        current_index
-        + direction
-    ) % len(
-        stat_sorts
-    )
 
     preserve_species_number = None
 
@@ -1043,11 +1021,60 @@ def cycle_species_edit_stat_sort(
             ].no
         )
 
-    app.SPECIES_EDIT_stat_sort = (
-        stat_sorts[
+    if (
+        app.SPECIES_EDIT_stat_sort
+        is not None
+    ):
+
+        current_sort = (
+            app.SPECIES_EDIT_stat_sort
+        )
+
+    else:
+
+        current_sort = (
+            app.SPECIES_EDIT_sort_mode
+        )
+
+    if current_sort not in sort_options:
+
+        current_sort = "DEXNO"
+
+    current_index = (
+        sort_options.index(
+            current_sort
+        )
+    )
+
+    new_index = (
+        current_index
+        + direction
+    ) % len(
+        sort_options
+    )
+
+    new_sort = (
+        sort_options[
             new_index
         ]
     )
+
+    if new_sort in (
+        "DEXNO",
+        "NAME"
+    ):
+
+        app.SPECIES_EDIT_sort_mode = (
+            new_sort
+        )
+
+        app.SPECIES_EDIT_stat_sort = None
+
+    else:
+
+        app.SPECIES_EDIT_stat_sort = (
+            new_sort
+        )
 
     apply_species_edit_sort(
         app.SPECIES_EDIT_sort_mode,
@@ -1555,6 +1582,36 @@ def handle_event_SPECIES_EDIT(
 
         return
 
+    #
+    # L/R or keyboard A/S:
+    # Cycle the complete ordering list.
+    #
+
+    if is_left_shoulder_front(
+        event
+    ):
+
+        cycle_species_edit_stat_sort(
+            -1
+        )
+
+        return
+
+    if is_right_shoulder_front(
+        event
+    ):
+
+        cycle_species_edit_stat_sort(
+            1
+        )
+
+        return
+
+    #
+    # ZL/ZR or keyboard D/F:
+    # Cycle type filtering.
+    #
+
     if is_left_shoulder_back(
         event
     ):
@@ -1575,22 +1632,6 @@ def handle_event_SPECIES_EDIT(
 
         return
 
-    if is_minus(event):
-
-        cycle_species_edit_stat_sort(
-            -1
-        )
-
-        return
-
-    if is_plus(event):
-
-        cycle_species_edit_stat_sort(
-            1
-        )
-
-        return
-
     species_list = (
         app.SPECIES_EDIT_species_list
     )
@@ -1599,19 +1640,24 @@ def handle_event_SPECIES_EDIT(
         species_list
     ) == 0:
 
-        if is_cancel(event):
+        if is_cancel(
+            event
+        ):
 
             close_species_edit()
 
         return
 
-    if is_cx(event):
+    #
+    # Both X and Y face-button actions open DEX-number entry.
+    #
+    # Keyboard: C or V
+    # Controller: X or Y
+    #
 
-        cycle_species_edit_sort()
-
-        return
-
-    if is_vy(event):
+    if is_cvxy(
+        event
+    ):
 
         sync_species_edit_dex_to_selection()
 
@@ -1629,31 +1675,41 @@ def handle_event_SPECIES_EDIT(
 
         return
 
-    if is_left(event):
+    if is_left(
+        event
+    ):
 
         move_species_edit_selection(
             "LEFT"
         )
 
-    elif is_right(event):
+    elif is_right(
+        event
+    ):
 
         move_species_edit_selection(
             "RIGHT"
         )
 
-    elif is_up(event):
+    elif is_up(
+        event
+    ):
 
         move_species_edit_selection(
             "UP"
         )
 
-    elif is_down(event):
+    elif is_down(
+        event
+    ):
 
         move_species_edit_selection(
             "DOWN"
         )
 
-    elif is_confirm(event):
+    elif is_confirm(
+        event
+    ):
 
         pokemon = (
             app.SPECIES_EDIT_pokemon
@@ -1701,7 +1757,9 @@ def handle_event_SPECIES_EDIT(
 
         return
 
-    elif is_cancel(event):
+    elif is_cancel(
+        event
+    ):
 
         close_species_edit()
 

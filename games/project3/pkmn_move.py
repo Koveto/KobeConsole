@@ -6,14 +6,44 @@ class Move:
         move_type,
         category,
         accuracy,
-        power
+        power,
+        priority=0,
+        note=""
     ):
-        self.name = name
 
-        self.type = move_type
+        self.name = (
+            name
+        )
 
-        self.category = category
+        self.type = (
+            move_type
+        )
 
-        self.accuracy = accuracy
+        self.category = (
+            category
+        )
 
-        self.power = power
+        self.accuracy = (
+            accuracy
+        )
+
+        self.power = (
+            power
+        )
+
+        try:
+
+            self.priority = int(
+                priority
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            self.priority = 0
+
+        self.note = str(
+            note
+        )
