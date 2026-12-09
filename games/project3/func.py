@@ -231,18 +231,38 @@ def choose_ai_battle_action():
         move_choices,
         key=lambda choice: (
             choice[
-                "evaluation"
-            ][
-                "expected_percent"
+                "weight"
             ]
         )
     )
 
-    best_move_evaluation = (
-        best_move_choice[
-            "evaluation"
-        ]
+    #
+    # Switch decisions must use the active Pokemon's best damaging
+    # move, not the strategic score of a Status move.
+    #
+
+    best_damage_choice = (
+        get_ai_best_damage_evaluation(
+            opponent_pokemon,
+            player_pokemon
+        )
     )
+
+    if best_damage_choice is None:
+
+        best_damage_evaluation = {
+            "expected_percent": 0.0,
+            "possible_ko": False,
+            "guaranteed_ko": False
+        }
+
+    else:
+
+        best_damage_evaluation = (
+            best_damage_choice[
+                "evaluation"
+            ]
+        )
 
     player_threat = (
         get_ai_best_damage_evaluation(
@@ -325,11 +345,6 @@ def choose_ai_battle_action():
             }
         )
 
-    #
-    # If at least one candidate is not guaranteed to faint from
-    # the anticipated incoming attack, exclude guaranteed losses.
-    #
-
     non_losing_candidates = [
         candidate
         for candidate
@@ -346,11 +361,6 @@ def choose_ai_battle_action():
         switch_candidates = (
             non_losing_candidates
         )
-
-    #
-    # If at least one candidate is expected to survive on average,
-    # exclude candidates whose expected remaining HP is zero or less.
-    #
 
     expected_survivors = [
         candidate
@@ -387,7 +397,7 @@ def choose_ai_battle_action():
     switch_probability = 0.03
 
     if (
-        best_move_evaluation[
+        best_damage_evaluation[
             "expected_percent"
         ]
         < 15.0
@@ -396,7 +406,7 @@ def choose_ai_battle_action():
         switch_probability += 0.18
 
     if (
-        best_move_evaluation[
+        best_damage_evaluation[
             "expected_percent"
         ]
         < 8.0
@@ -405,20 +415,16 @@ def choose_ai_battle_action():
         switch_probability += 0.12
 
     if (
-        opponent_pokemon.speed
+        opponent_pokemon.get_effective_stat(
+            "SPE"
+        )
         <
-        player_pokemon.speed
+        player_pokemon.get_effective_stat(
+            "SPE"
+        )
     ):
 
         switch_probability += 0.08
-
-    #
-    # A healthy Pokemon threatened with a knockout may preserve
-    # itself by switching. At critically low HP, however, switching
-    # is discouraged because allowing the active Pokemon to faint
-    # can give the trainer a free replacement without exposing a
-    # healthy teammate to switch-in damage.
-    #
 
     if opponent_hp_percent > 50.0:
 
@@ -480,13 +486,8 @@ def choose_ai_battle_action():
 
         switch_probability *= 0.35
 
-    #
-    # If the AI can knock out the player, attacking is usually
-    # preferable to switching.
-    #
-
     if (
-        best_move_evaluation[
+        best_damage_evaluation[
             "guaranteed_ko"
         ]
     ):
@@ -494,7 +495,7 @@ def choose_ai_battle_action():
         switch_probability *= 0.15
 
     elif (
-        best_move_evaluation[
+        best_damage_evaluation[
             "possible_ko"
         ]
     ):
@@ -571,6 +572,7 @@ def get_ai_move_evaluation(
     ):
 
         return {
+            "kind": "INVALID",
             "min_percent": 0.0,
             "max_percent": 0.0,
             "average_percent": 0.0,
@@ -578,121 +580,52 @@ def get_ai_move_evaluation(
             "accuracy": 0,
             "possible_ko": False,
             "guaranteed_ko": False,
-            "weight": 0.0
+            "weight": 0.0,
+            "applied_stages": 0
         }
 
-    try:
+    if (
+        move.category
+        == "Status"
+    ):
 
-        (
-            min_percent,
-            max_percent
-        ) = (
-            calculate_damage_percent_range(
+        return (
+            get_ai_buff_move_evaluation(
                 attacker,
                 defender,
                 move
             )
         )
 
-    except Exception:
-
-        min_percent = 0.0
-        max_percent = 0.0
-
-    try:
-
-        accuracy = int(
-            move.accuracy
+    if (
+        move.category
+        not in (
+            "Physical",
+            "Special"
         )
-
-    except (
-        TypeError,
-        ValueError
     ):
 
-        accuracy = 100
+        return {
+            "kind": "UNSUPPORTED",
+            "min_percent": 0.0,
+            "max_percent": 0.0,
+            "average_percent": 0.0,
+            "expected_percent": 0.0,
+            "accuracy": 0,
+            "possible_ko": False,
+            "guaranteed_ko": False,
+            "weight": 0.01,
+            "applied_stages": 0
+        }
 
-    accuracy = max(
-        0,
-        min(
-            100,
-            accuracy
+    return (
+        get_ai_damage_move_evaluation(
+            attacker,
+            defender,
+            move,
+            defender_hp=defender_hp
         )
     )
-
-    accuracy_multiplier = (
-        accuracy
-        / 100
-    )
-
-    average_percent = (
-        (
-            min_percent
-            + max_percent
-        )
-        / 2
-    )
-
-    expected_percent = (
-        average_percent
-        * accuracy_multiplier
-    )
-
-    if defender_hp is None:
-
-        defender_hp = (
-            defender.hp_current
-        )
-
-    if defender.hp_max <= 0:
-
-        remaining_hp_percent = 0.0
-
-    else:
-
-        remaining_hp_percent = (
-            defender_hp
-            / defender.hp_max
-            * 100
-        )
-
-    possible_ko = (
-        max_percent
-        >= remaining_hp_percent
-    )
-
-    guaranteed_ko = (
-        min_percent
-        >= remaining_hp_percent
-    )
-
-    weight = max(
-        0.1,
-        expected_percent
-    )
-
-    if possible_ko:
-
-        weight *= 1.5
-
-    if guaranteed_ko:
-
-        weight *= 1.75
-
-    if accuracy >= 100:
-
-        weight *= 1.05
-
-    return {
-        "min_percent": min_percent,
-        "max_percent": max_percent,
-        "average_percent": average_percent,
-        "expected_percent": expected_percent,
-        "accuracy": accuracy,
-        "possible_ko": possible_ko,
-        "guaranteed_ko": guaranteed_ko,
-        "weight": weight
-    }
 
 def get_ai_best_damage_evaluation(
     attacker,
@@ -726,8 +659,18 @@ def get_ai_best_damage_evaluation(
         moves
     ):
 
+        if (
+            move.category
+            not in (
+                "Physical",
+                "Special"
+            )
+        ):
+
+            continue
+
         evaluation = (
-            get_ai_move_evaluation(
+            get_ai_damage_move_evaluation(
                 attacker,
                 defender,
                 move
@@ -823,6 +766,604 @@ def choose_weighted_ai_index(
             "index"
         ]
     )
+
+def get_ai_move_accuracy(
+    move
+):
+
+    try:
+
+        accuracy = int(
+            move.accuracy
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        accuracy = 100
+
+    accuracy = max(
+        0,
+        min(
+            100,
+            accuracy
+        )
+    )
+
+    #
+    # An accuracy value of zero means that the move skips the
+    # normal accuracy check.
+    #
+
+    if accuracy == 0:
+
+        return 100
+
+    return accuracy
+
+def get_ai_damage_move_evaluation(
+    attacker,
+    defender,
+    move,
+    defender_hp=None
+):
+
+    try:
+
+        (
+            min_percent,
+            max_percent
+        ) = (
+            calculate_damage_percent_range(
+                attacker,
+                defender,
+                move
+            )
+        )
+
+    except Exception:
+
+        min_percent = 0.0
+        max_percent = 0.0
+
+    accuracy = (
+        get_ai_move_accuracy(
+            move
+        )
+    )
+
+    accuracy_multiplier = (
+        accuracy
+        / 100
+    )
+
+    average_percent = (
+        (
+            min_percent
+            + max_percent
+        )
+        / 2
+    )
+
+    expected_percent = (
+        average_percent
+        * accuracy_multiplier
+    )
+
+    if defender_hp is None:
+
+        defender_hp = (
+            defender.hp_current
+        )
+
+    if defender.hp_max <= 0:
+
+        remaining_hp_percent = 0.0
+
+    else:
+
+        remaining_hp_percent = (
+            defender_hp
+            / defender.hp_max
+            * 100
+        )
+
+    possible_ko = (
+        max_percent
+        >= remaining_hp_percent
+    )
+
+    guaranteed_ko = (
+        min_percent
+        >= remaining_hp_percent
+    )
+
+    weight = max(
+        0.1,
+        expected_percent
+    )
+
+    if possible_ko:
+
+        weight *= 1.5
+
+    if guaranteed_ko:
+
+        weight *= 1.75
+
+    if accuracy >= 100:
+
+        weight *= 1.05
+
+    return {
+        "kind": "DAMAGE",
+        "min_percent": min_percent,
+        "max_percent": max_percent,
+        "average_percent": average_percent,
+        "expected_percent": expected_percent,
+        "accuracy": accuracy,
+        "possible_ko": possible_ko,
+        "guaranteed_ko": guaranteed_ko,
+        "weight": weight,
+        "applied_stages": 0
+    }
+
+def get_ai_buff_move_evaluation(
+    attacker,
+    defender,
+    move
+):
+
+    simulated_attacker = (
+        copy.copy(
+            attacker
+        )
+    )
+
+    applied_stage_total = 0
+    useful_effect_count = 0
+    speed_stage_applied = 0
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        effects = []
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        if (
+            effect.get(
+                "effect"
+            )
+            != "STAT_STAGE"
+        ):
+
+            continue
+
+        if (
+            effect.get(
+                "target"
+            )
+            != "SELF"
+        ):
+
+            continue
+
+        try:
+
+            chance = int(
+                effect.get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            chance = 100
+
+        #
+        # This AI pass evaluates only the deterministic self-buffs
+        # currently supported by the battle resolver.
+        #
+
+        if chance != 100:
+
+            continue
+
+        stat_name = str(
+            effect.get(
+                "stat",
+                ""
+            )
+        ).upper()
+
+        if stat_name not in (
+            "ATK",
+            "DEF",
+            "SPA",
+            "SPD",
+            "SPE"
+        ):
+
+            continue
+
+        try:
+
+            requested_stages = int(
+                effect.get(
+                    "stages",
+                    0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            requested_stages = 0
+
+        if requested_stages <= 0:
+
+            continue
+
+        old_stage = (
+            simulated_attacker.get_stat_modifier(
+                stat_name
+            )
+        )
+
+        new_stage = max(
+            -6,
+            min(
+                6,
+                old_stage
+                + requested_stages
+            )
+        )
+
+        applied_stages = (
+            new_stage
+            - old_stage
+        )
+
+        if applied_stages <= 0:
+
+            continue
+
+        simulated_attacker.set_stat_modifier(
+            stat_name,
+            new_stage
+        )
+
+        useful_effect_count += 1
+
+        applied_stage_total += (
+            applied_stages
+        )
+
+        if stat_name == "SPE":
+
+            speed_stage_applied += (
+                applied_stages
+            )
+
+    #
+    # If every effect is already capped, the move has essentially
+    # no strategic value.
+    #
+
+    if (
+        useful_effect_count == 0
+        or
+        applied_stage_total <= 0
+    ):
+
+        return {
+            "kind": "BUFF",
+            "min_percent": 0.0,
+            "max_percent": 0.0,
+            "average_percent": 0.0,
+            "expected_percent": 0.0,
+            "accuracy": 100,
+            "possible_ko": False,
+            "guaranteed_ko": False,
+            "weight": 0.01,
+            "applied_stages": 0
+        }
+
+    #
+    # Compare the user's best immediate damage before and after
+    # applying the candidate buff.
+    #
+
+    damage_before = (
+        get_ai_best_damage_evaluation(
+            attacker,
+            defender
+        )
+    )
+
+    damage_after = (
+        get_ai_best_damage_evaluation(
+            simulated_attacker,
+            defender
+        )
+    )
+
+    if damage_before is None:
+
+        damage_before_percent = 0.0
+        immediate_possible_ko = False
+        immediate_guaranteed_ko = False
+
+    else:
+
+        damage_before_percent = (
+            damage_before[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+        immediate_possible_ko = (
+            damage_before[
+                "evaluation"
+            ][
+                "possible_ko"
+            ]
+        )
+
+        immediate_guaranteed_ko = (
+            damage_before[
+                "evaluation"
+            ][
+                "guaranteed_ko"
+            ]
+        )
+
+    if damage_after is None:
+
+        damage_after_percent = 0.0
+
+    else:
+
+        damage_after_percent = (
+            damage_after[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+    offensive_gain = max(
+        0.0,
+        damage_after_percent
+        - damage_before_percent
+    )
+
+    #
+    # Compare the opponent's expected incoming damage before and
+    # after defensive boosts.
+    #
+
+    threat_before = (
+        get_ai_best_damage_evaluation(
+            defender,
+            attacker
+        )
+    )
+
+    threat_after = (
+        get_ai_best_damage_evaluation(
+            defender,
+            simulated_attacker
+        )
+    )
+
+    if threat_before is None:
+
+        incoming_before_percent = 0.0
+        incoming_possible_ko = False
+        incoming_guaranteed_ko = False
+
+    else:
+
+        incoming_before_percent = (
+            threat_before[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+        incoming_possible_ko = (
+            threat_before[
+                "evaluation"
+            ][
+                "possible_ko"
+            ]
+        )
+
+        incoming_guaranteed_ko = (
+            threat_before[
+                "evaluation"
+            ][
+                "guaranteed_ko"
+            ]
+        )
+
+    if threat_after is None:
+
+        incoming_after_percent = 0.0
+
+    else:
+
+        incoming_after_percent = (
+            threat_after[
+                "evaluation"
+            ][
+                "expected_percent"
+            ]
+        )
+
+    defensive_gain = max(
+        0.0,
+        incoming_before_percent
+        - incoming_after_percent
+    )
+
+    #
+    # A Speed boost gets extra value when it changes action order.
+    # This compares effective Speed, not raw Speed.
+    #
+
+    speed_order_gain = 0.0
+
+    if speed_stage_applied > 0:
+
+        old_speed = (
+            attacker.get_effective_stat(
+                "SPE"
+            )
+        )
+
+        new_speed = (
+            simulated_attacker.get_effective_stat(
+                "SPE"
+            )
+        )
+
+        defender_speed = (
+            defender.get_effective_stat(
+                "SPE"
+            )
+        )
+
+        if (
+            old_speed <= defender_speed
+            and
+            new_speed > defender_speed
+        ):
+
+            speed_order_gain = 18.0
+
+        elif new_speed > old_speed:
+
+            speed_order_gain = 5.0
+
+    #
+    # Basic setup value.
+    #
+    # Offensive and defensive improvements are grounded in the
+    # same damage functions used by actual battle calculations.
+    #
+
+    setup_score = (
+        4.0
+        + applied_stage_total
+        * 4.0
+        + offensive_gain
+        * 0.90
+        + defensive_gain
+        * 0.75
+        + speed_order_gain
+    )
+
+    #
+    # Setup is risky when the user is likely to faint before gaining
+    # value from the new stages.
+    #
+
+    if incoming_guaranteed_ko:
+
+        setup_score *= 0.08
+
+    elif incoming_possible_ko:
+
+        setup_score *= 0.35
+
+    elif incoming_before_percent >= 70.0:
+
+        setup_score *= 0.55
+
+    elif incoming_before_percent >= 45.0:
+
+        setup_score *= 0.75
+
+    #
+    # If an immediate knockout is already available, attacking is
+    # normally preferable to spending the turn setting up.
+    #
+
+    if immediate_guaranteed_ko:
+
+        setup_score *= 0.08
+
+    elif immediate_possible_ko:
+
+        setup_score *= 0.35
+
+    if attacker.hp_max <= 0:
+
+        attacker_hp_percent = 0.0
+
+    else:
+
+        attacker_hp_percent = (
+            attacker.hp_current
+            / attacker.hp_max
+            * 100
+        )
+
+    if attacker_hp_percent <= 10.0:
+
+        setup_score *= 0.25
+
+    elif attacker_hp_percent <= 25.0:
+
+        setup_score *= 0.55
+
+    setup_score = max(
+        0.01,
+        setup_score
+    )
+
+    return {
+        "kind": "BUFF",
+        "min_percent": 0.0,
+        "max_percent": 0.0,
+        "average_percent": 0.0,
+        "expected_percent": setup_score,
+        "accuracy": 100,
+        "possible_ko": False,
+        "guaranteed_ko": False,
+        "weight": setup_score,
+        "applied_stages": applied_stage_total
+    }
 
 def heal_battle_team(
     team

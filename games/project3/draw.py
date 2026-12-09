@@ -457,6 +457,10 @@ def draw():
 
         draw_BATTLE_OUTCOME_TEXT()
 
+    elif app.state == BATTLE_DETAILS:
+
+        draw_BATTLE_DETAILS()
+
     elif app.state == LAN_HOST_JOIN:
 
         draw_LAN_HOST_JOIN()
@@ -642,6 +646,186 @@ def draw():
     ):
 
         draw_BATTLE_STAT_CHANGE_TEXT()
+
+def draw_BATTLE_DETAILS():
+
+    app.screen.fill(
+        COLOR_WHITE
+    )
+
+    side = (
+        app.BATTLE_DETAILS_side
+    )
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    pokemon_index = (
+        app.BATTLE_DETAILS_pokemon_index
+    )
+
+    pokemon = None
+
+    if (
+        0
+        <= pokemon_index
+        < len(
+            team
+        )
+    ):
+
+        pokemon = (
+            team[
+                pokemon_index
+            ]
+        )
+
+    app.font0.draw_text(
+        app.screen,
+        "BATTLE DETAILS",
+        8,
+        5
+    )
+
+    if pokemon is not None:
+
+        app.font0.draw_text(
+            app.screen,
+            pokemon.nickname,
+            130,
+            5
+        )
+
+    pygame.draw.line(
+        app.screen,
+        COLOR_BLACK,
+        (
+            0,
+            20
+        ),
+        (
+            W_SCREEN_LOGICAL,
+            20
+        )
+    )
+
+    lines = (
+        app.BATTLE_DETAILS_lines
+        or []
+    )
+
+    visible_count = (
+        app.BATTLE_DETAILS_visible_count
+    )
+
+    maximum_index = max(
+        0,
+        len(
+            lines
+        ) - 1
+    )
+
+    app.BATTLE_DETAILS_index = max(
+        0,
+        min(
+            app.BATTLE_DETAILS_index,
+            maximum_index
+        )
+    )
+
+    maximum_scroll = max(
+        0,
+        len(
+            lines
+        )
+        - visible_count
+    )
+
+    app.BATTLE_DETAILS_scroll = max(
+        0,
+        min(
+            app.BATTLE_DETAILS_scroll,
+            maximum_scroll
+        )
+    )
+
+    visible_start = (
+        app.BATTLE_DETAILS_scroll
+    )
+
+    visible_end = min(
+        len(
+            lines
+        ),
+        visible_start
+        + visible_count
+    )
+
+    for visible_row, line_index in enumerate(
+        range(
+            visible_start,
+            visible_end
+        )
+    ):
+
+        y = (
+            29
+            + visible_row
+            * 15
+        )
+
+        if (
+            line_index
+            == app.BATTLE_DETAILS_index
+        ):
+
+            app.screen.blit(
+                cursor,
+                (
+                    5,
+                    y
+                )
+            )
+
+        app.font0.draw_text(
+            app.screen,
+            lines[
+                line_index
+            ],
+            18,
+            y
+        )
+
+    if len(
+        lines
+    ) > visible_count:
+
+        app.font0.draw_text(
+            app.screen,
+            (
+                f"{app.BATTLE_DETAILS_index + 1}"
+                f"/{len(lines)}"
+            ),
+            185,
+            132
+        )
+
+    cancel_hint = (
+        get_input_hint(
+            INPUT_CANCEL,
+            "BACK"
+        )
+    )
+
+    app.font0.draw_text(
+        app.screen,
+        cancel_hint,
+        170,
+        146
+    )
 
 def draw_BATTLE_STAT_CHANGE_TEXT():
 
@@ -2160,18 +2344,54 @@ def draw_BATTLE_INFO_SELECT():
         COLOR_WHITE
     )
 
+    details_selected = (
+        app.BATTLE_INFO_SELECT_section
+        == "DETAILS"
+    )
+
+    team_selected = (
+        app.BATTLE_INFO_SELECT_section
+        == "TEAM"
+    )
+
+    #
+    # BATTLE DETAILS is a separate default option above the team
+    # grid. Confirming it opens the temporary-condition list.
+    #
+
+    if details_selected:
+
+        pygame.draw.rect(
+            app.screen,
+            COLOR_BLACK,
+            (
+                70,
+                1,
+                100,
+                14
+            ),
+            1
+        )
+
+    app.font0.draw_text(
+        app.screen,
+        "BATTLE DETAILS",
+        74,
+        3
+    )
+
     app.font0.draw_text(
         app.screen,
         "YOUR TEAM",
         8,
-        3
+        17
     )
 
     app.font0.draw_text(
         app.screen,
         "OPPONENT",
         145,
-        3
+        17
     )
 
     player_team = (
@@ -2197,8 +2417,8 @@ def draw_BATTLE_INFO_SELECT():
     )
 
     y_positions = (
-        18,
-        68
+        29,
+        79
     )
 
     selected_column = (
@@ -2212,6 +2432,10 @@ def draw_BATTLE_INFO_SELECT():
     player_lead = (
         app.player_lead
     )
+
+    if player_lead is None:
+
+        player_lead = 0
 
     opponent_lead = (
         app.opponent_lead
@@ -2253,6 +2477,8 @@ def draw_BATTLE_INFO_SELECT():
             )
 
         player_selected = (
+            team_selected
+            and
             selected_column
             == column
             and
@@ -2262,9 +2488,7 @@ def draw_BATTLE_INFO_SELECT():
 
         slots_to_draw.append(
             {
-                "pokemon": (
-                    player_pokemon
-                ),
+                "pokemon": player_pokemon,
                 "x": (
                     player_x_positions[
                         column
@@ -2275,9 +2499,7 @@ def draw_BATTLE_INFO_SELECT():
                         row
                     ]
                 ),
-                "selected": (
-                    player_selected
-                ),
+                "selected": player_selected,
                 "active": (
                     team_index
                     == player_lead
@@ -2319,6 +2541,8 @@ def draw_BATTLE_INFO_SELECT():
                 opponent_concealed = True
 
         opponent_selected = (
+            team_selected
+            and
             selected_column
             == column + 3
             and
@@ -2328,9 +2552,7 @@ def draw_BATTLE_INFO_SELECT():
 
         slots_to_draw.append(
             {
-                "pokemon": (
-                    opponent_pokemon
-                ),
+                "pokemon": opponent_pokemon,
                 "x": (
                     opponent_x_positions[
                         column
@@ -2341,9 +2563,7 @@ def draw_BATTLE_INFO_SELECT():
                         row
                     ]
                 ),
-                "selected": (
-                    opponent_selected
-                ),
+                "selected": opponent_selected,
                 "active": (
                     team_index
                     == opponent_lead
@@ -2351,9 +2571,7 @@ def draw_BATTLE_INFO_SELECT():
                     opponent_pokemon
                     is not None
                 ),
-                "concealed": (
-                    opponent_concealed
-                ),
+                "concealed": opponent_concealed,
                 "known": (
                     opponent_pokemon
                     is not None
@@ -2362,71 +2580,166 @@ def draw_BATTLE_INFO_SELECT():
         )
 
     #
-    # Draw concealed and empty slots first so their boxes
-    # remain behind overlapping known Pokemon sprites.
+    # Unknown and empty slots are drawn first.
     #
 
     for slot in slots_to_draw:
 
-        if slot["selected"]:
+        if slot[
+            "selected"
+        ]:
 
             continue
 
-        if slot["known"]:
+        if slot[
+            "known"
+        ]:
 
             continue
 
         draw_BATTLE_INFO_pokemon_slot(
-            pokemon=slot["pokemon"],
-            x=slot["x"],
-            y=slot["y"],
+            pokemon=slot[
+                "pokemon"
+            ],
+            x=slot[
+                "x"
+            ],
+            y=slot[
+                "y"
+            ],
             selected=False,
-            active=slot["active"],
-            concealed=slot["concealed"]
+            active=slot[
+                "active"
+            ],
+            concealed=slot[
+                "concealed"
+            ]
         )
 
     #
-    # Draw all known Pokemon above concealed and empty boxes.
+    # Known Pokemon are drawn above empty backgrounds.
     #
 
     for slot in slots_to_draw:
 
-        if slot["selected"]:
+        if slot[
+            "selected"
+        ]:
 
             continue
 
-        if not slot["known"]:
+        if not slot[
+            "known"
+        ]:
 
             continue
 
         draw_BATTLE_INFO_pokemon_slot(
-            pokemon=slot["pokemon"],
-            x=slot["x"],
-            y=slot["y"],
+            pokemon=slot[
+                "pokemon"
+            ],
+            x=slot[
+                "x"
+            ],
+            y=slot[
+                "y"
+            ],
             selected=False,
-            active=slot["active"],
+            active=slot[
+                "active"
+            ],
             concealed=False
         )
 
     #
-    # Draw the selected slot last so its sprite or question box
-    # and selection outline remain unmistakable.
+    # The selected team slot is drawn last.
     #
 
     for slot in slots_to_draw:
 
-        if not slot["selected"]:
+        if not slot[
+            "selected"
+        ]:
 
             continue
 
         draw_BATTLE_INFO_pokemon_slot(
-            pokemon=slot["pokemon"],
-            x=slot["x"],
-            y=slot["y"],
+            pokemon=slot[
+                "pokemon"
+            ],
+            x=slot[
+                "x"
+            ],
+            y=slot[
+                "y"
+            ],
             selected=True,
-            active=slot["active"],
-            concealed=slot["concealed"]
+            active=slot[
+                "active"
+            ],
+            concealed=slot[
+                "concealed"
+            ]
         )
+
+    pygame.draw.rect(
+        app.screen,
+        COLOR_WHITE,
+        (
+            0,
+            129,
+            W_SCREEN_LOGICAL,
+            31
+        )
+    )
+
+    pygame.draw.line(
+        app.screen,
+        COLOR_BLACK,
+        (
+            0,
+            128
+        ),
+        (
+            W_SCREEN_LOGICAL,
+            128
+        )
+    )
+
+    if details_selected:
+
+        player_pokemon = (
+            get_battle_side_active_pokemon(
+                TEXT_BATTLE_SIDE_0
+            )
+        )
+
+        if player_pokemon is None:
+
+            app.font0.draw_text(
+                app.screen,
+                "NO ACTIVE POKEMON",
+                8,
+                135
+            )
+
+        else:
+
+            app.font0.draw_text(
+                app.screen,
+                player_pokemon.nickname,
+                8,
+                135
+            )
+
+            app.font0.draw_text(
+                app.screen,
+                "TEMPORARY CONDITIONS",
+                112,
+                135
+            )
+
+        return
 
     selected_team_index = (
         selected_row
@@ -2493,30 +2806,6 @@ def draw_BATTLE_INFO_SELECT():
         else:
 
             selected_is_empty = True
-
-    pygame.draw.rect(
-        app.screen,
-        COLOR_WHITE,
-        (
-            0,
-            129,
-            W_SCREEN_LOGICAL,
-            31
-        )
-    )
-
-    pygame.draw.line(
-        app.screen,
-        COLOR_BLACK,
-        (
-            0,
-            128
-        ),
-        (
-            W_SCREEN_LOGICAL,
-            128
-        )
-    )
 
     if (
         selected_pokemon

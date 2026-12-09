@@ -170,6 +170,10 @@ def update():
 
         update_BATTLE_STAT_CHANGE_TEXT()
 
+    elif app.state == BATTLE_DETAILS:
+
+        update_BATTLE_DETAILS()
+
 
 def update_BATTLE_STAT_CHANGE_TEXT():
 
@@ -1559,6 +1563,10 @@ def resolve_battle_move_events(
         )
 
     return events
+
+def update_BATTLE_DETAILS():
+
+    return
 
 def update_BATTLE_SWITCH():
 

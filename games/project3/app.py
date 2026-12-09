@@ -277,11 +277,7 @@ class App:
         self.BATTLE_damage_blink_visible = True
         self.BATTLE_damage_drain_start_time = 0
         self.BATTLE_damage_end_hold_start_time = 0
-
-        #
-        # Normal and forced switching
-        #
-
+        
         self.BATTLE_force_switch_side = None
         self.BATTLE_force_switch_fainted_index = None
 
@@ -343,6 +339,20 @@ class App:
 
         self.BATTLE_INFO_SELECT_row = 0
         self.BATTLE_INFO_SELECT_column = 0
+        self.BATTLE_INFO_SELECT_section = (
+            "DETAILS"
+        )
+
+        self.BATTLE_DETAILS_side = "SIDE_0"
+
+        self.BATTLE_DETAILS_pokemon_index = 0
+        self.BATTLE_DETAILS_lines = []
+
+        self.BATTLE_DETAILS_index = 0
+        self.BATTLE_DETAILS_scroll = 0
+        self.BATTLE_DETAILS_visible_count = 7
+
+        self.BATTLE_DETAILS_return_state = 32
         
         self.DAMAGE_CALCULATOR_battle_mode = False
         self.DAMAGE_CALCULATOR_return_state = None

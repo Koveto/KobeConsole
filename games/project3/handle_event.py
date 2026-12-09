@@ -11,6 +11,12 @@ def handle_event(
             event
         )
 
+    elif app.state == BATTLE_DETAILS:
+
+        handle_event_BATTLE_DETAILS(
+            event
+        )
+
     elif app.state == LAN_HOST_JOIN:
 
         handle_event_LAN_HOST_JOIN(
@@ -6967,9 +6973,58 @@ def handle_event_BATTLE_INFO_SELECT(
     event
 ):
 
+    section = (
+        app.BATTLE_INFO_SELECT_section
+    )
+
+    if is_up(
+        event
+    ):
+
+        if section == "DETAILS":
+
+            return
+
+        if (
+            app.BATTLE_INFO_SELECT_row
+            == 0
+        ):
+
+            app.BATTLE_INFO_SELECT_section = (
+                "DETAILS"
+            )
+
+        else:
+
+            app.BATTLE_INFO_SELECT_row = 0
+
+        return
+
+    if is_down(
+        event
+    ):
+
+        if section == "DETAILS":
+
+            app.BATTLE_INFO_SELECT_section = (
+                "TEAM"
+            )
+
+            app.BATTLE_INFO_SELECT_row = 0
+
+        else:
+
+            app.BATTLE_INFO_SELECT_row = 1
+
+        return
+
     if is_left(
         event
     ):
+
+        if section != "TEAM":
+
+            return
 
         app.BATTLE_INFO_SELECT_column = max(
             0,
@@ -6977,9 +7032,15 @@ def handle_event_BATTLE_INFO_SELECT(
             - 1
         )
 
-    elif is_right(
+        return
+
+    if is_right(
         event
     ):
+
+        if section != "TEAM":
+
+            return
 
         app.BATTLE_INFO_SELECT_column = min(
             5,
@@ -6987,21 +7048,39 @@ def handle_event_BATTLE_INFO_SELECT(
             + 1
         )
 
-    elif is_up(
+        return
+
+    if is_confirm(
         event
     ):
 
-        app.BATTLE_INFO_SELECT_row = 0
+        if section == "DETAILS":
 
-    elif is_down(
-        event
-    ):
+            player_lead = (
+                app.player_lead
+            )
 
-        app.BATTLE_INFO_SELECT_row = 1
+            if player_lead is None:
 
-    elif is_confirm(
-        event
-    ):
+                player_lead = 0
+
+            app.BATTLE_DETAILS_side = (
+                TEXT_BATTLE_SIDE_0
+            )
+
+            app.BATTLE_DETAILS_pokemon_index = (
+                player_lead
+            )
+
+            app.BATTLE_DETAILS_return_state = (
+                BATTLE_INFO_SELECT
+            )
+
+            change_state(
+                BATTLE_DETAILS
+            )
+
+            return
 
         selected_row = (
             app.BATTLE_INFO_SELECT_row
@@ -7095,12 +7174,86 @@ def handle_event_BATTLE_INFO_SELECT(
             species=False
         )
 
-    elif is_cancel(
+        return
+
+    if is_cancel(
         event
     ):
 
         change_state(
             BATTLE_COMMAND
+        )
+
+        return
+
+def handle_event_BATTLE_DETAILS(
+    event
+):
+
+    lines = (
+        app.BATTLE_DETAILS_lines
+        or []
+    )
+
+    if is_up(
+        event
+    ):
+
+        app.BATTLE_DETAILS_index = max(
+            0,
+            app.BATTLE_DETAILS_index
+            - 1
+        )
+
+    elif is_down(
+        event
+    ):
+
+        app.BATTLE_DETAILS_index = min(
+            max(
+                0,
+                len(
+                    lines
+                ) - 1
+            ),
+            app.BATTLE_DETAILS_index
+            + 1
+        )
+
+    elif is_cancel(
+        event
+    ):
+
+        change_state(
+            app.BATTLE_DETAILS_return_state
+        )
+
+        return
+
+    visible_count = (
+        app.BATTLE_DETAILS_visible_count
+    )
+
+    if (
+        app.BATTLE_DETAILS_index
+        < app.BATTLE_DETAILS_scroll
+    ):
+
+        app.BATTLE_DETAILS_scroll = (
+            app.BATTLE_DETAILS_index
+        )
+
+    elif (
+        app.BATTLE_DETAILS_index
+        >=
+        app.BATTLE_DETAILS_scroll
+        + visible_count
+    ):
+
+        app.BATTLE_DETAILS_scroll = (
+            app.BATTLE_DETAILS_index
+            - visible_count
+            + 1
         )
 
 def handle_event_BATTLE_POKEMON_SELECT(

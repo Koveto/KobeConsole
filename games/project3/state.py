@@ -2427,6 +2427,252 @@ def initialize_battle_outcome_text():
         "BATTLE OVER!"
     )
 
+def initialize_battle_info_select():
+
+    #
+    # BATTLE DETAILS is the default selection every time the
+    # player freshly enters the battle INFO menu.
+    #
+
+    if (
+        app.previous_state
+        != BATTLE_DETAILS
+        and
+        app.previous_state
+        != PKMN_INFO
+    ):
+
+        app.BATTLE_INFO_SELECT_section = (
+            "DETAILS"
+        )
+
+    app.BATTLE_INFO_SELECT_row = max(
+        0,
+        min(
+            1,
+            app.BATTLE_INFO_SELECT_row
+        )
+    )
+
+    app.BATTLE_INFO_SELECT_column = max(
+        0,
+        min(
+            5,
+            app.BATTLE_INFO_SELECT_column
+        )
+    )
+
+def get_battle_detail_stat_lines(
+    pokemon
+):
+
+    if pokemon is None:
+
+        return []
+
+    stat_names = (
+        (
+            "ATK",
+            "ATTACK"
+        ),
+        (
+            "DEF",
+            "DEFENSE"
+        ),
+        (
+            "SPA",
+            "SP. ATK"
+        ),
+        (
+            "SPD",
+            "SP. DEF"
+        ),
+        (
+            "SPE",
+            "SPEED"
+        )
+    )
+
+    lines = []
+
+    for stat_name, display_name in stat_names:
+
+        try:
+
+            stage = int(
+                pokemon.get_stat_modifier(
+                    stat_name
+                )
+            )
+
+        except (
+            AttributeError,
+            TypeError,
+            ValueError
+        ):
+
+            stage = 0
+
+        if stage == 0:
+
+            continue
+
+        lines.append(
+            (
+                f"{display_name} "
+                f"{stage:+d}"
+            )
+        )
+
+    return lines
+
+def build_battle_details_lines(
+    pokemon
+):
+
+    lines = []
+
+    #
+    # Pokemon-specific temporary conditions.
+    #
+
+    lines.extend(
+        get_battle_detail_stat_lines(
+            pokemon
+        )
+    )
+
+    #
+    # Future temporary battle conditions belong here.
+    #
+    # Examples:
+    #
+    # lines.append("RAIN: 3 TURNS")
+    # lines.append("REFLECT: 4 TURNS")
+    # lines.append("LIGHT SCREEN: 2 TURNS")
+    # lines.append("SPIKES: 2 LAYERS")
+    #
+
+    if len(
+        lines
+    ) == 0:
+
+        lines.append(
+            "NO TEMPORARY EFFECTS"
+        )
+
+    return lines
+
+def initialize_battle_details():
+
+    side = (
+        app.BATTLE_DETAILS_side
+    )
+
+    if (
+        side
+        not in (
+            TEXT_BATTLE_SIDE_0,
+            TEXT_BATTLE_SIDE_1
+        )
+    ):
+
+        side = (
+            TEXT_BATTLE_SIDE_0
+        )
+
+        app.BATTLE_DETAILS_side = (
+            side
+        )
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    try:
+
+        pokemon_index = int(
+            app.BATTLE_DETAILS_pokemon_index
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        pokemon_index = 0
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            team
+        )
+    ):
+
+        if (
+            side
+            == TEXT_BATTLE_SIDE_0
+        ):
+
+            pokemon_index = (
+                app.player_lead
+            )
+
+        else:
+
+            pokemon_index = (
+                app.opponent_lead
+            )
+
+        if pokemon_index is None:
+
+            pokemon_index = 0
+
+    pokemon_index = max(
+        0,
+        min(
+            max(
+                0,
+                len(
+                    team
+                ) - 1
+            ),
+            pokemon_index
+        )
+    )
+
+    app.BATTLE_DETAILS_pokemon_index = (
+        pokemon_index
+    )
+
+    pokemon = None
+
+    if (
+        0
+        <= pokemon_index
+        < len(
+            team
+        )
+    ):
+
+        pokemon = (
+            team[
+                pokemon_index
+            ]
+        )
+
+    app.BATTLE_DETAILS_lines = (
+        build_battle_details_lines(
+            pokemon
+        )
+    )
+
+    app.BATTLE_DETAILS_index = 0
+    app.BATTLE_DETAILS_scroll = 0
+
 def initialize_lan_join(
     old_state
 ):
@@ -2828,6 +3074,20 @@ def change_state(
     ):
 
         initialize_battle_stat_change_text()
+
+    elif (
+        new_state
+        == BATTLE_INFO_SELECT
+    ):
+
+        initialize_battle_info_select()
+
+    elif (
+        new_state
+        == BATTLE_DETAILS
+    ):
+
+        initialize_battle_details()
 
     update_music_for_state_change(
         old_state,
