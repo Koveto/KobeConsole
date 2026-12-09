@@ -6596,19 +6596,65 @@ def draw_BATTLE_MOVE_SELECT():
                 )
             )
 
-        if (
+        move_note = str(
+            getattr(
+                selected_move,
+                "note",
+                ""
+            )
+            or
+            ""
+        ).strip()
+
+        move_description = str(
+            getattr(
+                selected_move,
+                "description",
+                ""
+            )
+            or
+            ""
+        ).strip()
+
+        #
+        # A move's note communicates special battle behavior:
+        #
+        # - high critical-hit ratio;
+        # - guaranteed or chance-based stat effects;
+        # - priority;
+        # - other supported mechanics.
+        #
+        # The note takes priority over projected damage because the
+        # information panel has only one available bottom line.
+        #
+
+        if move_note:
+
+            app.font0.draw_text(
+                app.screen,
+                move_note.upper(),
+                8,
+                142
+            )
+
+        elif (
             selected_move.category
             == "Status"
+            and
+            move_description
         ):
 
             draw_move_description_line(
                 move=selected_move,
                 x=8,
-                y=145,
+                y=142,
                 width=224
             )
 
         elif (
+            selected_move.category
+            != "Status"
+            and
             app.option_omniscient
             and
             opponent_pokemon is not None
@@ -6632,7 +6678,7 @@ def draw_BATTLE_MOVE_SELECT():
                     f"{min_percent:.1f}%"
                 ),
                 8,
-                144
+                142
             )
 
             app.font0.draw_text(
@@ -6642,23 +6688,35 @@ def draw_BATTLE_MOVE_SELECT():
                     f"{max_percent:.1f}%"
                 ),
                 102,
-                144
+                142
             )
 
-        else:
+        elif (
+            selected_move.category
+            != "Status"
+        ):
 
             app.font0.draw_text(
                 app.screen,
                 "MIN ???",
                 8,
-                144
+                142
             )
 
             app.font0.draw_text(
                 app.screen,
                 "MAX ???",
                 102,
-                144
+                142
+            )
+
+        else:
+
+            app.font0.draw_text(
+                app.screen,
+                "NO ADDITIONAL EFFECT",
+                8,
+                142
             )
 
         return

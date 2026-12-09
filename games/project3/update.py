@@ -612,6 +612,192 @@ def get_battle_move_animation(
 
     return None
 
+def build_battle_stat_animation_events(
+    source_side,
+    source_index,
+    move_index,
+    move,
+    stage_events
+):
+
+    if not isinstance(
+        stage_events,
+        list
+    ):
+
+        return []
+
+    #
+    # Group successful stat changes by:
+    #
+    # - affected side;
+    # - affected Pokemon;
+    # - boost or drop direction.
+    #
+    # Ancient Power therefore produces one BUFF animation containing
+    # all five stats, while Superpower produces one DEBUFF animation
+    # containing ATK and DEF.
+    #
+
+    animation_groups = {}
+
+    for stage_event in stage_events:
+
+        if not isinstance(
+            stage_event,
+            dict
+        ):
+
+            continue
+
+        if (
+            stage_event.get(
+                "type"
+            )
+            != "STAT_STAGE_CHANGE"
+        ):
+
+            continue
+
+        try:
+
+            applied_stages = int(
+                stage_event.get(
+                    "applied_stages",
+                    0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            applied_stages = 0
+
+        #
+        # A capped stat still needs its text event:
+        #
+        #   ATTACK WON'T GO ANY HIGHER!
+        #
+        # But it should not play an animation because no stage
+        # actually changed.
+        #
+
+        if applied_stages == 0:
+
+            continue
+
+        if applied_stages > 0:
+
+            animation_name = (
+                "BUFF"
+            )
+
+        else:
+
+            animation_name = (
+                "DEBUFF"
+            )
+
+        target_side = (
+            stage_event.get(
+                "side"
+            )
+        )
+
+        try:
+
+            target_index = int(
+                stage_event.get(
+                    "pokemon_index"
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            continue
+
+        stat_name = str(
+            stage_event.get(
+                "stat",
+                ""
+            )
+        ).upper()
+
+        if stat_name not in (
+            "ATK",
+            "DEF",
+            "SPA",
+            "SPD",
+            "SPE",
+            "ACC",
+            "EVA"
+        ):
+
+            continue
+
+        group_key = (
+            target_side,
+            target_index,
+            animation_name
+        )
+
+        if (
+            group_key
+            not in animation_groups
+        ):
+
+            animation_groups[
+                group_key
+            ] = []
+
+        if (
+            stat_name
+            not in animation_groups[
+                group_key
+            ]
+        ):
+
+            animation_groups[
+                group_key
+            ].append(
+                stat_name
+            )
+
+    animation_events = []
+
+    for (
+        (
+            target_side,
+            target_index,
+            animation_name
+        ),
+        stat_names
+    ) in animation_groups.items():
+
+        animation_events.append(
+            {
+                "type": "MOVE_ANIMATION",
+                "side": target_side,
+                "source_side": source_side,
+                "pokemon_index": target_index,
+                "source_index": source_index,
+                "move_index": move_index,
+                "move_name": move.name,
+                "move_type": move.type,
+                "category": move.category,
+                "animation": animation_name,
+                "stat_names": stat_names,
+                "secondary_effect": True
+            }
+        )
+
+    return animation_events
+
 def resolve_battle_move_events(
     side,
     opposing_side,
@@ -693,11 +879,6 @@ def resolve_battle_move_events(
     #
     # STATUS MOVE PATH
     #
-    # Moves with only SELF effects bypass accuracy.
-    #
-    # Moves targeting the opponent perform one authoritative
-    # accuracy roll.
-    #
 
     if (
         move.category
@@ -717,41 +898,33 @@ def resolve_battle_move_events(
 
             return events
 
-        has_opponent_target = False
-
-        for effect in move_effects:
-
-            if not isinstance(
-                effect,
-                dict
-            ):
-
-                continue
-
-            if (
+        has_opponent_target = any(
+            (
+                isinstance(
+                    effect,
+                    dict
+                )
+                and
                 effect.get(
                     "effect"
                 )
-                != "STAT_STAGE"
-            ):
-
-                continue
-
-            effect_target = str(
-                effect.get(
-                    "target",
-                    ""
-                )
-            ).upper()
-
-            if (
-                effect_target
+                == "STAT_STAGE"
+                and
+                str(
+                    effect.get(
+                        "target",
+                        ""
+                    )
+                ).upper()
                 == "OPPONENT"
-            ):
+            )
+            for effect
+            in move_effects
+        )
 
-                has_opponent_target = True
-
-                break
+        #
+        # Self-targeted Status moves bypass accuracy.
+        #
 
         if has_opponent_target:
 
@@ -843,136 +1016,34 @@ def resolve_battle_move_events(
 
             return events
 
-        stage_events = []
-        animation_stats = []
+        stage_events = (
+            resolve_battle_move_stat_effects(
+                side=side,
+                opposing_side=(
+                    opposing_side
+                ),
+                attacker_index=(
+                    attacker_index
+                ),
+                defender_index=(
+                    defender_index
+                ),
+                move_index=(
+                    move_index
+                ),
+                move=move,
+                simulated_stat_modifiers=(
+                    simulated_stat_modifiers
+                ),
+                allow_opponent_effects=True
+            )
+        )
 
         animation_name = (
             get_battle_move_animation(
                 move
             )
         )
-
-        animation_side = (
-            side
-        )
-
-        animation_pokemon_index = (
-            attacker_index
-        )
-
-        for effect in move_effects:
-
-            if not isinstance(
-                effect,
-                dict
-            ):
-
-                continue
-
-            if (
-                effect.get(
-                    "effect"
-                )
-                != "STAT_STAGE"
-            ):
-
-                continue
-
-            effect_target = str(
-                effect.get(
-                    "target",
-                    ""
-                )
-            ).upper()
-
-            stat_name = str(
-                effect.get(
-                    "stat",
-                    ""
-                )
-            ).upper()
-
-            if stat_name in (
-                "ATK",
-                "DEF",
-                "SPA",
-                "SPD",
-                "SPE",
-                "ACC",
-                "EVA"
-            ):
-
-                if (
-                    stat_name
-                    not in animation_stats
-                ):
-
-                    animation_stats.append(
-                        stat_name
-                    )
-
-            if (
-                effect_target
-                == "SELF"
-            ):
-
-                target_side = (
-                    side
-                )
-
-                target_index = (
-                    attacker_index
-                )
-
-            elif (
-                effect_target
-                == "OPPONENT"
-            ):
-
-                target_side = (
-                    opposing_side
-                )
-
-                target_index = (
-                    defender_index
-                )
-
-                animation_side = (
-                    opposing_side
-                )
-
-                animation_pokemon_index = (
-                    defender_index
-                )
-
-            else:
-
-                continue
-
-            stage_event = (
-                resolve_battle_stat_stage_effect(
-                    target_side=(
-                        target_side
-                    ),
-                    target_index=(
-                        target_index
-                    ),
-                    move_index=(
-                        move_index
-                    ),
-                    move=move,
-                    effect=effect,
-                    simulated_stat_modifiers=(
-                        simulated_stat_modifiers
-                    )
-                )
-            )
-
-            if stage_event is not None:
-
-                stage_events.append(
-                    stage_event
-                )
 
         if (
             animation_name is not None
@@ -982,6 +1053,52 @@ def resolve_battle_move_events(
             )
             > 0
         ):
+
+            animation_side = (
+                side
+            )
+
+            animation_pokemon_index = (
+                attacker_index
+            )
+
+            stat_names = []
+
+            for stage_event in stage_events:
+
+                stage_event_side = (
+                    stage_event.get(
+                        "side"
+                    )
+                )
+
+                if (
+                    stage_event_side
+                    == opposing_side
+                ):
+
+                    animation_side = (
+                        opposing_side
+                    )
+
+                    animation_pokemon_index = (
+                        defender_index
+                    )
+
+                stat_name = (
+                    stage_event.get(
+                        "stat"
+                    )
+                )
+
+                if (
+                    stat_name
+                    not in stat_names
+                ):
+
+                    stat_names.append(
+                        stat_name
+                    )
 
             events.append(
                 {
@@ -997,7 +1114,7 @@ def resolve_battle_move_events(
                     "move_type": move.type,
                     "category": move.category,
                     "animation": animation_name,
-                    "stat_names": animation_stats
+                    "stat_names": stat_names
                 }
             )
 
@@ -1207,13 +1324,6 @@ def resolve_battle_move_events(
             }
         )
 
-        #
-        # Critical-hit text appears only after the HP bar has moved.
-        #
-        # This is its own confirm-required event so both players see
-        # and acknowledge the same authoritative result.
-        #
-
         if roll_result[
             "critical_hit"
         ]:
@@ -1248,6 +1358,67 @@ def resolve_battle_move_events(
                 "move_name": move.name,
                 "effectiveness": effectiveness
             }
+        )
+
+    #
+    # Resolve post-damage stat effects.
+    #
+    # Opponent-targeted effects do not apply after the opponent
+    # faints. Self-targeted effects still apply after a knockout.
+    #
+    # No secondary effects occur when type effectiveness is zero.
+    #
+
+    if effectiveness != 0.0:
+
+        stage_events = (
+            resolve_battle_move_stat_effects(
+                side=side,
+                opposing_side=(
+                    opposing_side
+                ),
+                attacker_index=(
+                    attacker_index
+                ),
+                defender_index=(
+                    defender_index
+                ),
+                move_index=(
+                    move_index
+                ),
+                move=move,
+                simulated_stat_modifiers=(
+                    simulated_stat_modifiers
+                ),
+                allow_opponent_effects=(
+                    hp_after
+                    > 0
+                )
+            )
+        )
+
+        stat_animation_events = (
+            build_battle_stat_animation_events(
+                source_side=side,
+                source_index=(
+                    attacker_index
+                ),
+                move_index=(
+                    move_index
+                ),
+                move=move,
+                stage_events=(
+                    stage_events
+                )
+            )
+        )
+
+        events.extend(
+            stat_animation_events
+        )
+
+        events.extend(
+            stage_events
         )
 
     if hp_after <= 0:
@@ -2930,6 +3101,10 @@ def resolve_battle_stat_stage_effect(
 
         requested_stages = 0
 
+    if requested_stages == 0:
+
+        return None
+
     try:
 
         chance = int(
@@ -2953,17 +3128,6 @@ def resolve_battle_stat_stage_effect(
             chance
         )
     )
-
-    #
-    # This milestone supports deterministic stat effects only.
-    #
-    # Chance-based secondary effects will be rolled once by the
-    # authority in a later mechanic milestone.
-    #
-
-    if chance < 100:
-
-        return None
 
     side_modifiers = (
         simulated_stat_modifiers.get(
@@ -3053,10 +3217,271 @@ def resolve_battle_stat_stage_effect(
         "move_name": move.name,
         "stat": stat_name,
         "old_stage": old_stage,
-        "requested_stages": requested_stages,
-        "applied_stages": applied_stages,
-        "new_stage": new_stage
+        "requested_stages": (
+            requested_stages
+        ),
+        "applied_stages": (
+            applied_stages
+        ),
+        "new_stage": new_stage,
+        "effect_chance": chance,
+        "effect_roll": (
+            effect.get(
+                "_resolved_roll"
+            )
+        ),
+        "effect_roll_group": (
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        )
     }
+
+def resolve_battle_move_stat_effects(
+    side,
+    opposing_side,
+    attacker_index,
+    defender_index,
+    move_index,
+    move,
+    simulated_stat_modifiers,
+    allow_opponent_effects=True
+):
+
+    move_effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        move_effects,
+        list
+    ):
+
+        return []
+
+    #
+    # Effects sharing a roll_group use one authoritative roll.
+    #
+    # This is important for bundled effects such as Ancient Power:
+    #
+    # - one 10% roll;
+    # - if successful, all five stat boosts apply.
+    #
+
+    effect_groups = {}
+
+    for effect in move_effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        if (
+            effect.get(
+                "effect"
+            )
+            != "STAT_STAGE"
+        ):
+
+            continue
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = (
+                "PRIMARY"
+            )
+
+        if (
+            roll_group
+            not in effect_groups
+        ):
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    resolved_events = []
+
+    for (
+        roll_group,
+        grouped_effects
+    ) in effect_groups.items():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        first_effect = (
+            grouped_effects[
+                0
+            ]
+        )
+
+        try:
+
+            effect_chance = int(
+                first_effect.get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        #
+        # A deterministic effect does not consume a random roll.
+        #
+
+        if effect_chance >= 100:
+
+            effect_roll = None
+            effect_succeeded = True
+
+        elif effect_chance <= 0:
+
+            effect_roll = None
+            effect_succeeded = False
+
+        else:
+
+            effect_roll = (
+                random.randint(
+                    1,
+                    100
+                )
+            )
+
+            effect_succeeded = (
+                effect_roll
+                <= effect_chance
+            )
+
+        if not effect_succeeded:
+
+            continue
+
+        for effect in grouped_effects:
+
+            effect_target = str(
+                effect.get(
+                    "target",
+                    ""
+                )
+            ).upper()
+
+            if effect_target == "SELF":
+
+                target_side = (
+                    side
+                )
+
+                target_index = (
+                    attacker_index
+                )
+
+            elif effect_target == "OPPONENT":
+
+                #
+                # Do not apply a target stat drop after that target
+                # has already fainted from the damaging move.
+                #
+                # Self-effects still apply after a knockout.
+                #
+
+                if not allow_opponent_effects:
+
+                    continue
+
+                target_side = (
+                    opposing_side
+                )
+
+                target_index = (
+                    defender_index
+                )
+
+            else:
+
+                continue
+
+            resolved_effect = (
+                effect.copy()
+            )
+
+            resolved_effect[
+                "_resolved_roll"
+            ] = (
+                effect_roll
+            )
+
+            resolved_effect[
+                "roll_group"
+            ] = (
+                roll_group
+            )
+
+            stage_event = (
+                resolve_battle_stat_stage_effect(
+                    target_side=(
+                        target_side
+                    ),
+                    target_index=(
+                        target_index
+                    ),
+                    move_index=(
+                        move_index
+                    ),
+                    move=move,
+                    effect=(
+                        resolved_effect
+                    ),
+                    simulated_stat_modifiers=(
+                        simulated_stat_modifiers
+                    )
+                )
+            )
+
+            if stage_event is not None:
+
+                resolved_events.append(
+                    stage_event
+                )
+
+    return resolved_events
 
 def update_BATTLE_MOVE_ANIMATION():
 

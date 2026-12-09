@@ -832,6 +832,520 @@
             "accuracy": 0,
             "power": 60,
             "note": ""
+        },
+        "Mud-Slap": {
+            "type": "Ground",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 20,
+            "note": "-1 accuracy",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Icy Wind": {
+            "type": "Ice",
+            "category": "Special",
+            "accuracy": 95,
+            "power": 55,
+            "note": "-1 speed",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPE",
+                    "stages": -1,
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Mud Shot": {
+            "type": "Ground",
+            "category": "Special",
+            "accuracy": 95,
+            "power": 55,
+            "note": "-1 speed",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPE",
+                    "stages": -1,
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Rock Tomb": {
+            "type": "Rock",
+            "category": "Physical",
+            "accuracy": 95,
+            "power": 60,
+            "note": "-1 speed",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPE",
+                    "stages": -1,
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Bubble": {
+            "type": "Water",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 40,
+            "note": "10% -1 speed",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPE",
+                    "stages": -1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Bubble Beam": {
+            "type": "Water",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 65,
+            "note": "10% -1 speed",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPE",
+                    "stages": -1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Constrict": {
+            "type": "Normal",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 10,
+            "note": "10% -1 speed",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPE",
+                    "stages": -1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Acid": {
+            "type": "Poison",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 40,
+            "note": "10% -1 special defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPD",
+                    "stages": -1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Psychic": {
+            "type": "Psychic",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 90,
+            "note": "10% -1 special defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPD",
+                    "stages": -1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Crunch": {
+            "type": "Dark",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 80,
+            "note": "20% -1 defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "DEF",
+                    "stages": -1,
+                    "chance": 20,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Shadow Ball": {
+            "type": "Ghost",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 80,
+            "note": "20% -1 special defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPD",
+                    "stages": -1,
+                    "chance": 20,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Muddy Water": {
+            "type": "Water",
+            "category": "Special",
+            "accuracy": 85,
+            "power": 90,
+            "note": "30% -1 accuracy",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Iron Tail": {
+            "type": "Steel",
+            "category": "Physical",
+            "accuracy": 75,
+            "power": 100,
+            "note": "30% -1 defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "DEF",
+                    "stages": -1,
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Crush Claw": {
+            "type": "Normal",
+            "category": "Physical",
+            "accuracy": 95,
+            "power": 75,
+            "note": "50% -1 defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "DEF",
+                    "stages": -1,
+                    "chance": 50,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Rock Smash": {
+            "type": "Fighting",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 40,
+            "note": "50% -1 defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "DEF",
+                    "stages": -1,
+                    "chance": 50,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Octazooka": {
+            "type": "Water",
+            "category": "Special",
+            "accuracy": 85,
+            "power": 65,
+            "note": "50% -1 accuracy",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "ACC",
+                    "stages": -1,
+                    "chance": 50,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Mist Ball": {
+            "type": "Psychic",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 95,
+            "note": "50% -1 special attack",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPA",
+                    "stages": -1,
+                    "chance": 50,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Luster Purge": {
+            "type": "Psychic",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 95,
+            "note": "50% -1 special defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "OPPONENT",
+                    "stat": "SPD",
+                    "stages": -1,
+                    "chance": 50,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Metal Claw": {
+            "type": "Steel",
+            "category": "Physical",
+            "accuracy": 95,
+            "power": 50,
+            "note": "10% +1 attack",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "ATK",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Steel Wing": {
+            "type": "Steel",
+            "category": "Physical",
+            "accuracy": 90,
+            "power": 70,
+            "note": "10% +1 defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "DEF",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Meteor Mash": {
+            "type": "Steel",
+            "category": "Physical",
+            "accuracy": 90,
+            "power": 90,
+            "note": "20% +1 attack",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "ATK",
+                    "stages": 1,
+                    "chance": 20,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Ancient Power": {
+            "type": "Rock",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 60,
+            "note": "10% +1 all stat",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "ATK",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "DEF",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "SPA",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "SPD",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "SPE",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Silver Wind": {
+            "type": "Bug",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 60,
+            "note": "10% +1 all stat",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "ATK",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "DEF",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "SPA",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "SPD",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "SPE",
+                    "stages": 1,
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Overheat": {
+            "type": "Fire",
+            "category": "Special",
+            "accuracy": 90,
+            "power": 130,
+            "note": "user -2 special attack",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "SPA",
+                    "stages": -2,
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Psycho Boost": {
+            "type": "Psychic",
+            "category": "Special",
+            "accuracy": 90,
+            "power": 140,
+            "note": "user -2 special attack",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "SPA",
+                    "stages": -2,
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Superpower": {
+            "type": "Fighting",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 120,
+            "note": "-1 user attack -1 user defense",
+            "effects": [
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "ATK",
+                    "stages": -1,
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                },
+                {
+                    "effect": "STAT_STAGE",
+                    "target": "SELF",
+                    "stat": "DEF",
+                    "stages": -1,
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
         }
     }
 }
