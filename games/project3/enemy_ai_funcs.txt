@@ -1,0 +1,100 @@
+def calculate_damage_percent_range(
+    attacker,
+    defender,
+    move
+):
+
+def combined_effectiveness(
+    attack_type,
+    defender_types
+):
+
+def calculate_damage(
+    attacker,
+    defender,
+    move,
+    random_multiplier,
+    critical_hit=False
+):
+
+def get_damage_stat_with_critical_rules(
+    pokemon,
+    stat_name,
+    critical_hit,
+    attacker_stat
+):
+
+def initialize_battle_start(
+    old_state
+):
+
+def update_BATTLE_PRE_TURN():
+
+def update_BATTLE_AI_FORCE_SWITCH():
+
+def update_BATTLE_AI_SELECT_ACTION():
+
+def get_ai_move_critical_chance(
+    move
+):
+
+def get_ai_damage_move_stat_effect_score(
+    attacker,
+    defender,
+    move,
+    guaranteed_ko,
+    accuracy
+):
+
+def get_ai_damage_move_evaluation(
+    attacker,
+    defender,
+    move,
+    defender_hp=None
+):
+
+def get_ai_stat_move_evaluation(
+    attacker,
+    defender,
+    move
+):
+
+def get_ai_move_accuracy(
+    attacker,
+    defender,
+    move
+):
+
+def choose_weighted_ai_index(
+    weighted_items
+):
+
+def get_ai_move_evaluation(
+    attacker,
+    defender,
+    move,
+    defender_hp=None
+):
+
+def get_ai_best_damage_evaluation(
+    attacker,
+    defender
+):
+
+def get_battle_replacement_indices(
+    side
+):
+
+def get_ai_switch_candidate_evaluation(
+    candidate,
+    player_pokemon
+):
+
+def evaluate_ai_switch_candidate(
+    candidate,
+    player_pokemon
+):
+
+def choose_ai_battle_action():
+
+def choose_ai_forced_replacement():

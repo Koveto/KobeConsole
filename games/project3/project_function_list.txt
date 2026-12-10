@@ -1,0 +1,1116 @@
+PROJECT FUNCTION LIST
+
+Python files scanned: 16
+
+Classes/functions/methods found: 523
+
+========================================================================
+app.py
+========================================================================
+Line     1  CLASS     App
+             class App
+Line     2  METHOD    App.__init__
+             def __init__(self)
+
+========================================================================
+constants.py
+========================================================================
+(No classes or functions found.)
+
+========================================================================
+draw.py
+========================================================================
+Line    37  FUNCTION  load_battle_buff_sheet
+             def load_battle_buff_sheet()
+Line    70  FUNCTION  get_battle_buff_icon
+             def get_battle_buff_icon(stat_name, width, height)
+Line   139  FUNCTION  get_battle_buff_stat_name
+             def get_battle_buff_stat_name(event)
+Line   197  FUNCTION  get_battle_buff_sprite_data
+             def get_battle_buff_sprite_data(event)
+Line   307  FUNCTION  draw_battle_buff_animation
+             def draw_battle_buff_animation(event)
+Line   548  FUNCTION  init_draw
+             def init_draw()
+Line   657  FUNCTION  load_battle_hud
+             def load_battle_hud()
+Line   740  FUNCTION  get_pokeball_sprite
+             def get_pokeball_sprite(row, column=NUM_POKEBALL_NORMAL_COLUMN)
+Line   793  FUNCTION  should_draw_flashing_cursor
+             def should_draw_flashing_cursor()
+Line   800  FUNCTION  get_battle_background
+             def get_battle_background(background_index)
+Line   853  FUNCTION  get_trainer_back_sprite
+             def get_trainer_back_sprite(player_sprite, display_column=NUM_TRAINER_BACK_DISPLAY_COLUMN)
+Line   911  FUNCTION  draw_battle_text
+             def draw_battle_text()
+Line   944  FUNCTION  get_display_sprite
+             def get_display_sprite(pokemon)
+Line   980  FUNCTION  draw
+             def draw()
+Line  1180  FUNCTION  draw_BATTLE_DETAILS
+             def draw_BATTLE_DETAILS()
+Line  1360  FUNCTION  draw_BATTLE_STAT_CHANGE_TEXT
+             def draw_BATTLE_STAT_CHANGE_TEXT()
+Line  1381  FUNCTION  draw_BATTLE_RESULT_TEXT
+             def draw_BATTLE_RESULT_TEXT()
+Line  1401  FUNCTION  draw_resolved_battlefield
+             def draw_resolved_battlefield()
+Line  1530  FUNCTION  draw_battle_switch_opponent_pokemon
+             def draw_battle_switch_opponent_pokemon()
+Line  1710  FUNCTION  draw_BATTLE_SWITCH
+             def draw_BATTLE_SWITCH()
+Line  1821  FUNCTION  draw_BATTLE_MOVE_TEXT
+             def draw_BATTLE_MOVE_TEXT()
+Line  1841  FUNCTION  draw_BATTLE_MOVE_ANIMATION
+             def draw_BATTLE_MOVE_ANIMATION()
+Line  1870  FUNCTION  draw_BATTLE_DAMAGE
+             def draw_BATTLE_DAMAGE()
+Line  1877  FUNCTION  draw_BATTLE_FAINT
+             def draw_BATTLE_FAINT()
+Line  1897  FUNCTION  draw_BATTLE_FORCE_SWITCH
+             def draw_BATTLE_FORCE_SWITCH()
+Line  2086  FUNCTION  draw_BATTLE_WAITING_FOR_OPPONENT
+             def draw_BATTLE_WAITING_FOR_OPPONENT()
+Line  2107  FUNCTION  draw_BATTLE_AI_FORCE_SWITCH
+             def draw_BATTLE_AI_FORCE_SWITCH()
+Line  2111  FUNCTION  draw_BATTLE_CALCULATOR_SELECT
+             def draw_BATTLE_CALCULATOR_SELECT()
+Line  2178  FUNCTION  draw_battle_hp_fill
+             def draw_battle_hp_fill(pokemon, displayed_hp, x, y)
+Line  2250  FUNCTION  draw_BATTLE_OUTCOME_TEXT
+             def draw_BATTLE_OUTCOME_TEXT()
+Line  2270  FUNCTION  draw_battle_hud
+             def draw_battle_hud()
+Line  2420  FUNCTION  draw_SPECIES_EDIT_preview
+             def draw_SPECIES_EDIT_preview(pokemon, species, x, y, selected)
+Line  2571  FUNCTION  draw_BATTLE_INFO_pokemon_slot
+             def draw_BATTLE_INFO_pokemon_slot(pokemon, x, y, selected, active, concealed=False)
+Line  2697  FUNCTION  draw_BATTLE_POKEMON_SELECT
+             def draw_BATTLE_POKEMON_SELECT()
+Line  2892  FUNCTION  draw_BATTLE_INFO_SELECT
+             def draw_BATTLE_INFO_SELECT()
+Line  3404  FUNCTION  draw_BATTLE_INTRO_POKEMON_APPEAR
+             def draw_BATTLE_INTRO_POKEMON_APPEAR()
+Line  3542  FUNCTION  draw_BATTLE_RESOLVE_TURN
+             def draw_BATTLE_RESOLVE_TURN()
+Line  3546  FUNCTION  draw_BATTLE_PRE_TURN
+             def draw_BATTLE_PRE_TURN()
+Line  3551  FUNCTION  draw_BATTLE_COMMAND
+             def draw_BATTLE_COMMAND()
+Line  3671  FUNCTION  draw_BATTLE_INTRO_POKEBALL_THROW
+             def draw_BATTLE_INTRO_POKEBALL_THROW()
+Line  3739  FUNCTION  draw_ONLINE_MENU
+             def draw_ONLINE_MENU()
+Line  3787  FUNCTION  draw_ONLINE_HOST
+             def draw_ONLINE_HOST()
+Line  3851  FUNCTION  draw_ONLINE_JOIN
+             def draw_ONLINE_JOIN()
+Line  3916  FUNCTION  draw_SPECIES_EDIT_controls
+             def draw_SPECIES_EDIT_controls()
+Line  3943  FUNCTION  draw_SPECIES_EDIT
+             def draw_SPECIES_EDIT()
+Line  4348  FUNCTION  draw_PKMN_INFO_species
+             def draw_PKMN_INFO_species(pokemon)
+Line  4713  FUNCTION  draw_small_bar
+             def draw_small_bar(x, y, value, max_value, width=36, height=6)
+Line  4767  FUNCTION  draw_PKMN_INFO_moves
+             def draw_PKMN_INFO_moves(pokemon)
+Line  5230  FUNCTION  draw_PKMN_INFO
+             def draw_PKMN_INFO()
+Line  5794  FUNCTION  draw_DAMAGE_CALCULATOR
+             def draw_DAMAGE_CALCULATOR()
+Line  6108  FUNCTION  get_recommended_battle_move_index
+             def get_recommended_battle_move_index(player_pokemon, opponent_pokemon)
+Line  6168  FUNCTION  draw_SINGLE_DEFEND_GYM
+             def draw_SINGLE_DEFEND_GYM()
+Line  6330  FUNCTION  draw_SINGLE_BRACKET
+             def draw_SINGLE_BRACKET()
+Line  6443  FUNCTION  draw_BATTLE_MOVE_SELECT
+             def draw_BATTLE_MOVE_SELECT()
+Line  6821  FUNCTION  get_move_description_text
+             def get_move_description_text(move)
+Line  6862  FUNCTION  draw_move_description_line
+             def draw_move_description_line(move, x=8, y=0, width=224)
+Line  6911  FUNCTION  draw_BATTLE_AI_SELECT_ACTION
+             def draw_BATTLE_AI_SELECT_ACTION()
+Line  6915  FUNCTION  draw_BATTLE_END
+             def draw_BATTLE_END()
+Line  6999  FUNCTION  draw_SINGLE_MENU_TRAINER
+             def draw_SINGLE_MENU_TRAINER()
+Line  7113  FUNCTION  draw_SINGLE_MENU
+             def draw_SINGLE_MENU()
+Line  7250  FUNCTION  draw_OPTIONS_MUSIC
+             def draw_OPTIONS_MUSIC()
+Line  7328  FUNCTION  draw_KEYBOARD
+             def draw_KEYBOARD()
+Line  7488  FUNCTION  draw_OPTIONS
+             def draw_OPTIONS()
+Line  7616  FUNCTION  draw_TEAM_SELECT
+             def draw_TEAM_SELECT()
+Line  7889  FUNCTION  draw_battle_background
+             def draw_battle_background()
+Line  7922  FUNCTION  draw_BATTLE_START
+             def draw_BATTLE_START()
+Line  8004  FUNCTION  draw_BATTLE_INTRO_PLAYERS_EXIT
+             def draw_BATTLE_INTRO_PLAYERS_EXIT()
+Line  8119  FUNCTION  draw_bar
+             def draw_bar(x, y, value, max_value)
+Line  8133  FUNCTION  draw_TEAM_PREVIEW
+             def draw_TEAM_PREVIEW()
+Line  8300  FUNCTION  draw_LAN_JOIN
+             def draw_LAN_JOIN()
+Line  8315  FUNCTION  draw_LAN_HOST
+             def draw_LAN_HOST()
+Line  8324  FUNCTION  draw_LAN_HOST_JOIN
+             def draw_LAN_HOST_JOIN()
+Line  8347  FUNCTION  draw_LAUNCHER_MENU
+             def draw_LAUNCHER_MENU()
+
+========================================================================
+font.py
+========================================================================
+Line     3  CLASS     Font
+             class Font
+Line     9  METHOD    Font.__init__
+             def __init__(self, filename, glyph_w, glyph_h, scale=4, spacing=None, row2=None)
+Line    31  METHOD    Font._slice_sheet
+             def _slice_sheet(self, sheet)
+Line    97  METHOD    Font.draw_text
+             def draw_text(self, screen, text, x, y)
+
+========================================================================
+func.py
+========================================================================
+Line     5  FUNCTION  choose_ai_forced_replacement
+             def choose_ai_forced_replacement()
+Line    66  FUNCTION  insert_forced_switch_event
+             def insert_forced_switch_event(side, from_index, to_index)
+Line   132  FUNCTION  choose_ai_battle_action
+             def choose_ai_battle_action()
+Line   561  FUNCTION  get_ai_best_damage_evaluation
+             def get_ai_best_damage_evaluation(attacker, defender)
+Line   640  FUNCTION  get_ai_move_evaluation
+             def get_ai_move_evaluation(attacker, defender, move, defender_hp=None)
+Line   711  FUNCTION  choose_weighted_ai_index
+             def choose_weighted_ai_index(weighted_items)
+Line   772  FUNCTION  get_ai_move_accuracy
+             def get_ai_move_accuracy(attacker, defender, move)
+Line   915  FUNCTION  get_ai_stat_move_evaluation
+             def get_ai_stat_move_evaluation(attacker, defender, move)
+Line  1493  FUNCTION  get_ai_stat_move_evaluation
+             def get_ai_stat_move_evaluation(attacker, defender, move)
+Line  2026  FUNCTION  get_damage_stat_with_critical_rules
+             def get_damage_stat_with_critical_rules(pokemon, stat_name, critical_hit, attacker_stat)
+Line  2144  FUNCTION  get_ai_damage_move_evaluation
+             def get_ai_damage_move_evaluation(attacker, defender, move, defender_hp=None)
+Line  2443  FUNCTION  get_ai_damage_move_stat_effect_score
+             def get_ai_damage_move_stat_effect_score(attacker, defender, move, guaranteed_ko, accuracy)
+Line  2821  FUNCTION  heal_battle_team
+             def heal_battle_team(team)
+Line  2839  FUNCTION  reset_battle_revealed_information
+             def reset_battle_revealed_information()
+Line  2848  FUNCTION  reveal_battle_opponent_pokemon
+             def reveal_battle_opponent_pokemon(pokemon_index)
+Line  2896  FUNCTION  reveal_battle_opponent_move
+             def reveal_battle_opponent_move(pokemon_index, move_index)
+Line  2962  FUNCTION  is_battle_opponent_pokemon_revealed
+             def is_battle_opponent_pokemon_revealed(pokemon_index)
+Line  2989  FUNCTION  get_revealed_battle_opponent_copy
+             def get_revealed_battle_opponent_copy(pokemon_index)
+Line  3081  FUNCTION  evaluate_ai_switch_candidate
+             def evaluate_ai_switch_candidate(candidate, player_pokemon)
+Line  3194  FUNCTION  get_battle_replacement_indices
+             def get_battle_replacement_indices(side)
+Line  3220  FUNCTION  get_battle_side_active_pokemon
+             def get_battle_side_active_pokemon(side)
+Line  3276  FUNCTION  normalize_battle_action
+             def normalize_battle_action(side, action)
+Line  3441  FUNCTION  get_battle_action_order_speed
+             def get_battle_action_order_speed(side)
+Line  3473  FUNCTION  reset_battle_side_active_stat_modifiers
+             def reset_battle_side_active_stat_modifiers(side)
+Line  3502  FUNCTION  get_battle_action_priority
+             def get_battle_action_priority(side, action)
+Line  3614  FUNCTION  order_battle_turn_actions
+             def order_battle_turn_actions(side_0_action, side_1_action)
+Line  3790  FUNCTION  build_battle_turn_resolution
+             def build_battle_turn_resolution(side_0_action, side_1_action)
+Line  3844  FUNCTION  get_active_player_pokemon
+             def get_active_player_pokemon()
+Line  3875  FUNCTION  get_active_opponent_pokemon
+             def get_active_opponent_pokemon()
+Line  3906  FUNCTION  battle_side_has_available_pokemon
+             def battle_side_has_available_pokemon(side)
+Line  3922  FUNCTION  get_battle_side_team
+             def get_battle_side_team(side)
+Line  3948  FUNCTION  get_selected_battle_trainer
+             def get_selected_battle_trainer()
+Line  3964  FUNCTION  get_battle_opponent_profile
+             def get_battle_opponent_profile()
+Line  4059  FUNCTION  is_multiplayer_battle
+             def is_multiplayer_battle()
+Line  4070  FUNCTION  is_battle_authority
+             def is_battle_authority()
+Line  4080  FUNCTION  load_trainers
+             def load_trainers()
+Line  4095  FUNCTION  play_music
+             def play_music(filename)
+Line  4110  FUNCTION  play_random_menu_music
+             def play_random_menu_music()
+Line  4123  FUNCTION  play_random_battle_music
+             def play_random_battle_music()
+Line  4135  FUNCTION  stop_music
+             def stop_music()
+Line  4153  FUNCTION  load_trainer_sheet
+             def load_trainer_sheet()
+Line  4168  FUNCTION  get_trainer_sprite
+             def get_trainer_sprite(sprite_number)
+Line  4259  FUNCTION  type_effectiveness
+             def type_effectiveness(attack_type, defense_type)
+Line  4263  FUNCTION  combined_effectiveness
+             def combined_effectiveness(attack_type, defender_types)
+Line  4269  FUNCTION  defensive_profile
+             def defensive_profile(pokemon)
+Line  4308  FUNCTION  get_affinities
+             def get_affinities(pokemon)
+Line  4324  FUNCTION  get_ai_switch_candidate_evaluation
+             def get_ai_switch_candidate_evaluation(candidate, player_pokemon)
+Line  4462  FUNCTION  disconnect
+             def disconnect()
+Line  4614  FUNCTION  is_multiplayer_connected
+             def is_multiplayer_connected()
+Line  4622  FUNCTION  is_lan_multiplayer
+             def is_lan_multiplayer()
+Line  4630  FUNCTION  is_online_multiplayer
+             def is_online_multiplayer()
+Line  4638  FUNCTION  send_multiplayer_packet
+             def send_multiplayer_packet(packet)
+Line  4647  FUNCTION  receive_multiplayer_packets
+             def receive_multiplayer_packets()
+Line  4651  FUNCTION  get_move_accuracy_text
+             def get_move_accuracy_text(move)
+Line  4677  FUNCTION  get_expected_connection_packet_types
+             def get_expected_connection_packet_types()
+Line  4731  FUNCTION  disconnect_multiplayer
+             def disconnect_multiplayer()
+Line  4735  FUNCTION  get_loaded_pokemon
+             def get_loaded_pokemon()
+Line  4740  METHOD    get_loaded_pokemon.add_pokemon
+             def add_pokemon(loaded_pokemon)
+Line  4762  METHOD    get_loaded_pokemon.add_team
+             def add_team(team)
+Line  4837  FUNCTION  load_type_sheet
+             def load_type_sheet()
+Line  4852  FUNCTION  get_type_icon
+             def get_type_icon(type_name)
+Line  4866  FUNCTION  send_packet
+             def send_packet(packet)
+Line  4919  FUNCTION  recv_packets
+             def recv_packets()
+Line  5123  FUNCTION  load_species
+             def load_species()
+Line  5160  FUNCTION  get_species
+             def get_species(pokedex_number)
+Line  5163  FUNCTION  generate_list_names_dex_numbers
+             def generate_list_names_dex_numbers()
+Line  5171  FUNCTION  load_moves
+             def load_moves()
+Line  5263  FUNCTION  roll_battle_move_critical
+             def roll_battle_move_critical(move)
+Line  5362  FUNCTION  get_ai_move_critical_chance
+             def get_ai_move_critical_chance(move)
+Line  5433  FUNCTION  get_move_note_text
+             def get_move_note_text(move)
+Line  5467  FUNCTION  get_move
+             def get_move(name)
+Line  5471  FUNCTION  get_local_ip
+             def get_local_ip()
+Line  5490  FUNCTION  broadcast_host
+             def broadcast_host()
+Line  5510  FUNCTION  listen_for_hosts
+             def listen_for_hosts()
+Line  5531  FUNCTION  create_server
+             def create_server(ip_address)
+Line  5579  FUNCTION  connect_to_server
+             def connect_to_server(host_ip)
+Line  5621  FUNCTION  flush_connection_send_buffer
+             def flush_connection_send_buffer()
+Line  5673  FUNCTION  connect_to_online_relay
+             def connect_to_online_relay()
+Line  5707  FUNCTION  create_online_room
+             def create_online_room()
+Line  5774  FUNCTION  join_online_room
+             def join_online_room(room_code)
+Line  5861  FUNCTION  load_gyms
+             def load_gyms()
+Line  5879  FUNCTION  calculate_damage
+             def calculate_damage(attacker, defender, move, random_multiplier, critical_hit=False)
+Line  6013  FUNCTION  calculate_damage_percent_range
+             def calculate_damage_percent_range(attacker, defender, move)
+
+========================================================================
+handle_event.py
+========================================================================
+Line     4  FUNCTION  handle_event
+             def handle_event(event)
+Line   232  FUNCTION  handle_event_BATTLE_STAT_CHANGE_TEXT
+             def handle_event_BATTLE_STAT_CHANGE_TEXT(event)
+Line   261  FUNCTION  handle_event_BATTLE_OUTCOME_TEXT
+             def handle_event_BATTLE_OUTCOME_TEXT(event)
+Line   299  FUNCTION  handle_event_BATTLE_RESULT_TEXT
+             def handle_event_BATTLE_RESULT_TEXT(event)
+Line   327  FUNCTION  handle_event_BATTLE_FORCE_SWITCH
+             def handle_event_BATTLE_FORCE_SWITCH(event)
+Line   556  FUNCTION  reset_options_music_hold
+             def reset_options_music_hold()
+Line   563  FUNCTION  move_options_music_selection
+             def move_options_music_selection(direction)
+Line   641  FUNCTION  handle_event_ONLINE_MENU
+             def handle_event_ONLINE_MENU(event)
+Line   693  FUNCTION  handle_event_ONLINE_HOST
+             def handle_event_ONLINE_HOST(event)
+Line   708  FUNCTION  handle_event_ONLINE_JOIN
+             def handle_event_ONLINE_JOIN(event)
+Line   763  FUNCTION  apply_species_edit_sort
+             def apply_species_edit_sort(sort_mode, preserve_species_number=None)
+Line   870  FUNCTION  cycle_species_edit_sort
+             def cycle_species_edit_sort()
+Line   912  FUNCTION  cycle_species_edit_type_filter
+             def cycle_species_edit_type_filter(direction)
+Line   984  FUNCTION  get_species_edit_stat_sorts
+             def get_species_edit_stat_sorts()
+Line   999  FUNCTION  get_species_edit_stat_value
+             def get_species_edit_stat_value(species, stat_sort)
+Line  1034  FUNCTION  cycle_species_edit_stat_sort
+             def cycle_species_edit_stat_sort(direction)
+Line  1130  FUNCTION  get_species_edit_type_filters
+             def get_species_edit_type_filters()
+Line  1149  FUNCTION  get_species_edit_base_list
+             def get_species_edit_base_list()
+Line  1169  FUNCTION  find_species_edit_index
+             def find_species_edit_index(species_number)
+Line  1187  FUNCTION  get_species_edit_dex_number
+             def get_species_edit_dex_number()
+Line  1206  FUNCTION  set_species_edit_dex_number
+             def set_species_edit_dex_number(species_number)
+Line  1228  FUNCTION  sync_species_edit_scroll
+             def sync_species_edit_scroll()
+Line  1330  FUNCTION  sync_species_edit_dex_to_selection
+             def sync_species_edit_dex_to_selection()
+Line  1357  FUNCTION  jump_species_edit_to_dex_number
+             def jump_species_edit_to_dex_number()
+Line  1425  FUNCTION  handle_species_edit_dex_mode
+             def handle_species_edit_dex_mode(event)
+Line  1505  FUNCTION  move_species_edit_selection
+             def move_species_edit_selection(direction)
+Line  1615  FUNCTION  handle_event_SPECIES_EDIT
+             def handle_event_SPECIES_EDIT(event)
+Line  1812  FUNCTION  get_pkmn_info_source_team
+             def get_pkmn_info_source_team()
+Line  1846  FUNCTION  load_pkmn_info_pokemon
+             def load_pkmn_info_pokemon(pokemon)
+Line  1868  FUNCTION  navigate_pkmn_info_battle_team
+             def navigate_pkmn_info_battle_team(direction)
+Line  1974  FUNCTION  navigate_pkmn_info_team
+             def navigate_pkmn_info_team(direction)
+Line  2185  FUNCTION  handle_event_PKMN_INFO_species
+             def handle_event_PKMN_INFO_species(event)
+Line  2299  FUNCTION  cycle_pkmn_info_info_mode_direction
+             def cycle_pkmn_info_info_mode_direction(direction)
+Line  2339  FUNCTION  handle_pkmn_info_cycle_input
+             def handle_pkmn_info_cycle_input(event)
+Line  2366  FUNCTION  handle_pkmn_info_source_navigation
+             def handle_pkmn_info_source_navigation(event)
+Line  2393  FUNCTION  switch_pkmn_info_calculator_side
+             def switch_pkmn_info_calculator_side()
+Line  2450  FUNCTION  navigate_pkmn_info_source
+             def navigate_pkmn_info_source(direction)
+Line  2491  FUNCTION  handle_event_DAMAGE_CALCULATOR_battle
+             def handle_event_DAMAGE_CALCULATOR_battle(event)
+Line  2676  FUNCTION  handle_event_current_damage_calculator
+             def handle_event_current_damage_calculator(event)
+Line  2694  FUNCTION  handle_event_PKMN_INFO_stats
+             def handle_event_PKMN_INFO_stats(event)
+Line  2860  FUNCTION  handle_event_PKMN_INFO_moves
+             def handle_event_PKMN_INFO_moves(event)
+Line  3071  FUNCTION  handle_event_PKMN_INFO_main
+             def handle_event_PKMN_INFO_main(event)
+Line  3314  FUNCTION  get_damage_calculator_save_pokemon
+             def get_damage_calculator_save_pokemon()
+Line  3337  FUNCTION  save_damage_calculator_pokemon_to_team
+             def save_damage_calculator_pokemon_to_team()
+Line  3408  FUNCTION  handle_event_TEAM_SELECT_save
+             def handle_event_TEAM_SELECT_save(event)
+Line  3489  FUNCTION  apply_battle_level_cap
+             def apply_battle_level_cap(team, level_cap)
+Line  3505  FUNCTION  cycle_pkmn_info_info_mode
+             def cycle_pkmn_info_info_mode()
+Line  3530  FUNCTION  adjust_pkmn_info_level
+             def adjust_pkmn_info_level(direction)
+Line  3558  FUNCTION  change_pkmn_info_nature
+             def change_pkmn_info_nature(direction)
+Line  3601  FUNCTION  adjust_pkmn_info_ev
+             def adjust_pkmn_info_ev(direction)
+Line  3698  FUNCTION  get_pkmn_info_evs
+             def get_pkmn_info_evs(pokemon)
+Line  3712  FUNCTION  set_pkmn_info_evs
+             def set_pkmn_info_evs(pokemon, evs)
+Line  3726  FUNCTION  save_pkmn_info_pokemon
+             def save_pkmn_info_pokemon()
+Line  3815  FUNCTION  handle_team_select_pokemon_navigation
+             def handle_team_select_pokemon_navigation(event)
+Line  3876  FUNCTION  handle_event_PKMN_INFO
+             def handle_event_PKMN_INFO(event)
+Line  3914  FUNCTION  generate_teambuilder_team
+             def generate_teambuilder_team()
+Line  3950  FUNCTION  complete_keyboard_entry
+             def complete_keyboard_entry()
+Line  4149  FUNCTION  handle_event_DAMAGE_CALCULATOR
+             def handle_event_DAMAGE_CALCULATOR(event)
+Line  4332  FUNCTION  ensure_gym_progress
+             def ensure_gym_progress()
+Line  4370  FUNCTION  generate_type_team
+             def generate_type_team(type_name)
+Line  4409  FUNCTION  team_matches_type
+             def team_matches_type(team, required_type)
+Line  4426  FUNCTION  get_num_completed_gyms
+             def get_num_completed_gyms()
+Line  4444  FUNCTION  handle_event_SINGLE_DEFEND_GYM
+             def handle_event_SINGLE_DEFEND_GYM(event)
+Line  4585  FUNCTION  start_tournament
+             def start_tournament()
+Line  4608  FUNCTION  handle_event_SINGLE_BRACKET
+             def handle_event_SINGLE_BRACKET(event)
+Line  4675  FUNCTION  start_next_endless_battle
+             def start_next_endless_battle()
+Line  4713  FUNCTION  handle_event_BATTLE_END
+             def handle_event_BATTLE_END(event)
+Line  4804  FUNCTION  handle_event_SINGLE_MENU_TRAINER
+             def handle_event_SINGLE_MENU_TRAINER(event)
+Line  4970  FUNCTION  generate_test_teams
+             def generate_test_teams()
+Line  5016  FUNCTION  handle_event_SINGLE_MENU
+             def handle_event_SINGLE_MENU(event)
+Line  5169  FUNCTION  clamp_keyboard_cursor
+             def clamp_keyboard_cursor()
+Line  5197  FUNCTION  handle_event_OPTIONS_MUSIC
+             def handle_event_OPTIONS_MUSIC(event)
+Line  5316  FUNCTION  handle_event_KEYBOARD
+             def handle_event_KEYBOARD(event)
+Line  5724  FUNCTION  handle_event_OPTIONS
+             def handle_event_OPTIONS(event)
+Line  5792  FUNCTION  handle_event_TEAM_SELECT
+             def handle_event_TEAM_SELECT(event)
+Line  6343  FUNCTION  handle_event_BATTLE_MOVE_TEXT
+             def handle_event_BATTLE_MOVE_TEXT(event)
+Line  6372  FUNCTION  handle_event_BATTLE_MOVE_SELECT
+             def handle_event_BATTLE_MOVE_SELECT(event)
+Line  6614  FUNCTION  handle_event_BATTLE_CALCULATOR_SELECT
+             def handle_event_BATTLE_CALCULATOR_SELECT(event)
+Line  6773  FUNCTION  handle_event_BATTLE_COMMAND
+             def handle_event_BATTLE_COMMAND(event)
+Line  6877  FUNCTION  submit_multiplayer_battle_action
+             def submit_multiplayer_battle_action(action)
+Line  6928  FUNCTION  handle_event_BATTLE_INTRO_POKEMON_APPEAR
+             def handle_event_BATTLE_INTRO_POKEMON_APPEAR(event)
+Line  6972  FUNCTION  handle_event_BATTLE_INFO_SELECT
+             def handle_event_BATTLE_INFO_SELECT(event)
+Line  7189  FUNCTION  handle_event_BATTLE_DETAILS
+             def handle_event_BATTLE_DETAILS(event)
+Line  7259  FUNCTION  handle_event_BATTLE_POKEMON_SELECT
+             def handle_event_BATTLE_POKEMON_SELECT(event)
+Line  7416  FUNCTION  skip_current_battle_text
+             def skip_current_battle_text(event)
+Line  7446  FUNCTION  handle_event_BATTLE_SWITCH
+             def handle_event_BATTLE_SWITCH(event)
+Line  7503  FUNCTION  handle_event_BATTLE_FAINT
+             def handle_event_BATTLE_FAINT(event)
+Line  7613  FUNCTION  handle_event_BATTLE_START
+             def handle_event_BATTLE_START(event)
+Line  7649  FUNCTION  handle_event_TEAM_PREVIEW
+             def handle_event_TEAM_PREVIEW(event)
+Line  7913  FUNCTION  handle_event_LAN_JOIN
+             def handle_event_LAN_JOIN(event)
+Line  7918  FUNCTION  handle_event_LAN_HOST
+             def handle_event_LAN_HOST(event)
+Line  7923  FUNCTION  handle_event_LAN_HOST_JOIN
+             def handle_event_LAN_HOST_JOIN(event)
+Line  7936  FUNCTION  handle_event_LAUNCHER_MENU
+             def handle_event_LAUNCHER_MENU(event)
+Line  8078  FUNCTION  handle_team_select_navigation
+             def handle_team_select_navigation(move_direction)
+
+========================================================================
+input_manager.py
+========================================================================
+Line   400  FUNCTION  set_active_input_device
+             def set_active_input_device(input_device)
+Line   418  FUNCTION  using_keyboard_labels
+             def using_keyboard_labels()
+Line   426  FUNCTION  using_controller_labels
+             def using_controller_labels()
+Line   435  FUNCTION  get_controller
+             def get_controller()
+Line   455  FUNCTION  get_controller_name
+             def get_controller_name()
+Line   465  FUNCTION  using_controller
+             def using_controller()
+Line   473  FUNCTION  get_input_label
+             def get_input_label(action)
+Line   495  FUNCTION  get_input_hint
+             def get_input_hint(action, description)
+Line   510  FUNCTION  get_launcher_text
+             def get_launcher_text()
+Line   547  FUNCTION  is_keyboard
+             def is_keyboard(event, key)
+Line   566  FUNCTION  is_window_toggle
+             def is_window_toggle(event)
+Line   583  FUNCTION  is_controller_button
+             def is_controller_button(event, button)
+Line   606  FUNCTION  is_controller_hat
+             def is_controller_hat(event, value)
+Line   625  FUNCTION  is_controller_axis_direction
+             def is_controller_axis_direction(event, axis, direction, state_name)
+Line   707  FUNCTION  is_controller_trigger
+             def is_controller_trigger(event, axis, state_name)
+Line   760  FUNCTION  is_controller_left_stick_left
+             def is_controller_left_stick_left(event)
+Line   772  FUNCTION  is_controller_left_stick_right
+             def is_controller_left_stick_right(event)
+Line   784  FUNCTION  is_controller_left_stick_up
+             def is_controller_left_stick_up(event)
+Line   796  FUNCTION  is_controller_left_stick_down
+             def is_controller_left_stick_down(event)
+Line   812  FUNCTION  is_controller_right_stick_left
+             def is_controller_right_stick_left(event)
+Line   824  FUNCTION  is_controller_right_stick_right
+             def is_controller_right_stick_right(event)
+Line   836  FUNCTION  is_controller_right_stick_up
+             def is_controller_right_stick_up(event)
+Line   848  FUNCTION  is_controller_right_stick_down
+             def is_controller_right_stick_down(event)
+Line   864  FUNCTION  is_controller_dpad_left
+             def is_controller_dpad_left(event)
+Line   881  FUNCTION  is_controller_dpad_right
+             def is_controller_dpad_right(event)
+Line   898  FUNCTION  is_controller_dpad_up
+             def is_controller_dpad_up(event)
+Line   915  FUNCTION  is_controller_dpad_down
+             def is_controller_dpad_down(event)
+Line   932  FUNCTION  is_controller_button_held
+             def is_controller_button_held(button)
+Line   963  FUNCTION  is_button_x_held
+             def is_button_x_held()
+Line   988  FUNCTION  is_button_y_held
+             def is_button_y_held()
+Line  1013  FUNCTION  is_reset_save_hold_active
+             def is_reset_save_hold_active()
+Line  1026  FUNCTION  is_up
+             def is_up(event)
+Line  1046  FUNCTION  is_down
+             def is_down(event)
+Line  1066  FUNCTION  is_left
+             def is_left(event)
+Line  1086  FUNCTION  is_right
+             def is_right(event)
+Line  1110  FUNCTION  is_confirm
+             def is_confirm(event)
+Line  1132  FUNCTION  is_cancel
+             def is_cancel(event)
+Line  1154  FUNCTION  is_cx
+             def is_cx(event)
+Line  1171  FUNCTION  is_vy
+             def is_vy(event)
+Line  1188  FUNCTION  is_cvxy
+             def is_cvxy(event)
+Line  1207  FUNCTION  is_left_shoulder_front
+             def is_left_shoulder_front(event)
+Line  1224  FUNCTION  is_right_shoulder_front
+             def is_right_shoulder_front(event)
+Line  1245  FUNCTION  is_left_shoulder_back
+             def is_left_shoulder_back(event)
+Line  1280  FUNCTION  is_right_shoulder_back
+             def is_right_shoulder_back(event)
+Line  1319  FUNCTION  is_plus
+             def is_plus(event)
+Line  1336  FUNCTION  is_minus
+             def is_minus(event)
+Line  1353  FUNCTION  is_left_stick_button
+             def is_left_stick_button(event)
+Line  1370  FUNCTION  is_right_stick_button
+             def is_right_stick_button(event)
+Line  1391  FUNCTION  is_right_stick_left
+             def is_right_stick_left(event)
+Line  1400  FUNCTION  is_right_stick_right
+             def is_right_stick_right(event)
+Line  1409  FUNCTION  is_right_stick_up
+             def is_right_stick_up(event)
+Line  1418  FUNCTION  is_right_stick_down
+             def is_right_stick_down(event)
+Line  1431  FUNCTION  is_quit
+             def is_quit(event)
+Line  1449  FUNCTION  is_mute_toggle
+             def is_mute_toggle(event)
+Line  1458  FUNCTION  is_skip_song
+             def is_skip_song(event)
+Line  1466  FUNCTION  is_previous_pokemon
+             def is_previous_pokemon(event)
+Line  1481  FUNCTION  is_next_pokemon
+             def is_next_pokemon(event)
+
+========================================================================
+main.py
+========================================================================
+Line    11  FUNCTION  main
+             def main()
+
+========================================================================
+nature.py
+========================================================================
+Line     1  CLASS     Nature
+             class Nature
+Line    11  METHOD    Nature.__init__
+             def __init__(self, name, boosted_stat, reduced_stat)
+
+========================================================================
+online_relay_server.py
+========================================================================
+Line    17  FUNCTION  encode_packet
+             def encode_packet(packet)
+Line    31  FUNCTION  get_packet_types_from_data
+             def get_packet_types_from_data(data)
+Line   106  FUNCTION  generate_room_code
+             def generate_room_code()
+Line   135  FUNCTION  configure_relay_socket
+             def configure_relay_socket(sock)
+Line   168  FUNCTION  send_relay_data
+             def send_relay_data(sock, data, send_lock, room_code, destination_name)
+Line   226  FUNCTION  send_relay_packet
+             def send_relay_packet(sock, packet, send_lock, room_code, destination_name)
+Line   257  FUNCTION  receive_first_packet
+             def receive_first_packet(request)
+Line   323  CLASS     RelayRoom
+             class RelayRoom
+Line   325  METHOD    RelayRoom.__init__
+             def __init__(self, room_code, host_socket)
+Line   352  CLASS     RelayRequestHandler
+             class RelayRequestHandler
+Line   356  METHOD    RelayRequestHandler.handle
+             def handle(self)
+Line   519  METHOD    RelayRequestHandler.create_room
+             def create_room(self)
+Line   594  METHOD    RelayRequestHandler.join_room
+             def join_room(self, room_code)
+Line   777  METHOD    RelayRequestHandler.get_peer_information
+             def get_peer_information(self, room, is_host)
+Line   797  METHOD    RelayRequestHandler.forward_data
+             def forward_data(self, room, is_host, data)
+Line   870  METHOD    RelayRequestHandler.forward_loop
+             def forward_loop(self, room, is_host)
+Line   950  METHOD    RelayRequestHandler.leave_room
+             def leave_room(self, room, is_host)
+Line  1048  CLASS     ThreadedRelayServer
+             class ThreadedRelayServer
+Line  1057  FUNCTION  main
+             def main()
+
+========================================================================
+pkmn.py
+========================================================================
+Line    19  FUNCTION  load_pokemon_sheet
+             def load_pokemon_sheet()
+Line    34  FUNCTION  get_sprite
+             def get_sprite(pokedex_number, column)
+Line    57  FUNCTION  load_fanart
+             def load_fanart(species_name, front=True)
+Line   136  FUNCTION  load_fanart_frame
+             def load_fanart_frame(species_name, front, frame)
+Line   180  CLASS     Pokemon
+             class Pokemon
+Line   190  METHOD    Pokemon.normalize_integer
+             def normalize_integer(value, minimum, maximum, default)
+Line   220  METHOD    Pokemon.normalize_level
+             def normalize_level(cls, level)
+Line   234  METHOD    Pokemon.normalize_stat_values
+             def normalize_stat_values(values, value_count, minimum, maximum, default_value=0, total_maximum=None)
+Line   324  METHOD    Pokemon.get_move_name
+             def get_move_name(move)
+Line   347  METHOD    Pokemon.resolve_move
+             def resolve_move(move)
+Line   367  METHOD    Pokemon.build_unique_move_list
+             def build_unique_move_list(moves)
+Line   414  METHOD    Pokemon.normalize_moveset
+             def normalize_moveset(moves, learnset)
+Line   505  METHOD    Pokemon.__init__
+             def __init__(self, species, level=100, nature=None, gender=None, nickname=None, moves=None, evs=None, ivs=None, is_shiny=None, front_sprite_number=None, back_sprite_number=None, status=None)
+Line   831  METHOD    Pokemon.calculate_hp
+             def calculate_hp(self)
+Line   834  METHOD    Pokemon.calculate_other_stat
+             def calculate_other_stat(self, base_stat, iv, ev, nature_multiplier)
+Line   843  METHOD    Pokemon.calculate_attack
+             def calculate_attack(self)
+Line   846  METHOD    Pokemon.calculate_defense
+             def calculate_defense(self)
+Line   849  METHOD    Pokemon.calculate_special_attack
+             def calculate_special_attack(self)
+Line   852  METHOD    Pokemon.calculate_special_defense
+             def calculate_special_defense(self)
+Line   855  METHOD    Pokemon.calculate_speed
+             def calculate_speed(self)
+Line   858  METHOD    Pokemon.update_sprites
+             def update_sprites(self)
+Line   877  METHOD    Pokemon.is_fainted
+             def is_fainted(self)
+Line   880  METHOD    Pokemon.heal
+             def heal(self)
+Line   883  METHOD    Pokemon.take_damage
+             def take_damage(self, amount)
+Line   889  METHOD    Pokemon.restore_hp
+             def restore_hp(self, amount)
+Line   896  METHOD    Pokemon.from_species_number
+             def from_species_number(cls, species_number, **kwargs)
+Line   909  METHOD    Pokemon.from_pokemon
+             def from_pokemon(cls, pokemon)
+Line   949  METHOD    Pokemon.nature_multiplier
+             def nature_multiplier(self, stat_name)
+Line   968  METHOD    Pokemon.modifier_multiplier
+             def modifier_multiplier(modifier)
+Line   977  METHOD    Pokemon.to_dict
+             def to_dict(self)
+Line  1008  METHOD    Pokemon.from_dict
+             def from_dict(cls, data)
+Line  1112  METHOD    Pokemon.animate_sprite
+             def animate_sprite(self)
+Line  1116  METHOD    Pokemon.set_shiny
+             def set_shiny(self, is_shiny)
+Line  1123  METHOD    Pokemon.set_front_sprite_number
+             def set_front_sprite_number(self, number)
+Line  1132  METHOD    Pokemon.set_back_sprite_number
+             def set_back_sprite_number(self, number)
+Line  1141  METHOD    Pokemon.nature_symbol
+             def nature_symbol(self, stat_name)
+Line  1151  METHOD    Pokemon.set_level
+             def set_level(self, level)
+Line  1201  METHOD    Pokemon.set_move
+             def set_move(self, moveslot, move)
+Line  1295  METHOD    Pokemon.knows_move
+             def knows_move(self, move_name)
+Line  1306  METHOD    Pokemon.normalize_modifier
+             def normalize_modifier(modifier)
+Line  1331  METHOD    Pokemon.get_stat_modifier
+             def get_stat_modifier(self, stat_name)
+Line  1368  METHOD    Pokemon.set_stat_modifier
+             def set_stat_modifier(self, stat_name, modifier)
+Line  1417  METHOD    Pokemon.change_stat_modifier
+             def change_stat_modifier(self, stat_name, stages)
+Line  1472  METHOD    Pokemon.reset_stat_modifiers
+             def reset_stat_modifiers(self)
+Line  1486  METHOD    Pokemon.get_effective_stat
+             def get_effective_stat(self, stat_name)
+Line  1541  METHOD    Pokemon.set_evs
+             def set_evs(self, evs)
+Line  1568  METHOD    Pokemon.set_species
+             def set_species(self, species)
+
+========================================================================
+pkmn_move.py
+========================================================================
+Line     1  CLASS     Move
+             class Move
+Line     3  METHOD    Move.__init__
+             def __init__(self, name, move_type, category, accuracy, power, priority=0, note='', description='', effects=None, critical_stage=0, always_critical=False)
+
+========================================================================
+pkmn_species.py
+========================================================================
+Line     1  CLASS     PokemonSpecies
+             class PokemonSpecies
+Line     3  METHOD    PokemonSpecies.__init__
+             def __init__(self, no, name, types, stats, moves)
+
+========================================================================
+save.py
+========================================================================
+Line    52  FUNCTION  load_save
+             def load_save()
+Line    97  FUNCTION  save_save
+             def save_save(save_data)
+Line   117  FUNCTION  load_player
+             def load_player()
+Line   124  FUNCTION  save_player
+             def save_player()
+Line   138  FUNCTION  load_options
+             def load_options()
+Line   144  FUNCTION  reset_save_preserving_music
+             def reset_save_preserving_music()
+Line   182  FUNCTION  save_options
+             def save_options()
+Line   207  FUNCTION  load_teams
+             def load_teams()
+Line   217  FUNCTION  save_teams
+             def save_teams(data)
+Line   229  FUNCTION  get_selected_team_index
+             def get_selected_team_index()
+Line   235  FUNCTION  set_selected_team_index
+             def set_selected_team_index(index)
+Line   247  FUNCTION  get_trainer_defeats
+             def get_trainer_defeats()
+Line   253  FUNCTION  save_trainer_defeat
+             def save_trainer_defeat(trainer_name)
+Line   268  FUNCTION  load_music_data
+             def load_music_data()
+Line   466  FUNCTION  save_music_data
+             def save_music_data(music_data)
+Line   480  FUNCTION  get_num_trainer_defeats
+             def get_num_trainer_defeats()
+Line   486  FUNCTION  reset_save
+             def reset_save()
+Line   494  FUNCTION  get_endless_record
+             def get_endless_record()
+Line   502  FUNCTION  save_endless_record
+             def save_endless_record(wins)
+Line   521  FUNCTION  get_num_titles
+             def get_num_titles()
+Line   529  FUNCTION  save_title
+             def save_title()
+Line   547  FUNCTION  get_gym_progress
+             def get_gym_progress()
+Line   555  FUNCTION  save_gym_progress
+             def save_gym_progress(gym_progress)
+Line   569  FUNCTION  load_damage_calculator
+             def load_damage_calculator()
+Line   577  FUNCTION  save_damage_calculator
+             def save_damage_calculator(attacker, defender)
+
+========================================================================
+state.py
+========================================================================
+Line    56  FUNCTION  initialize_battle_result_text
+             def initialize_battle_result_text()
+Line   145  FUNCTION  initialize_battle_faint
+             def initialize_battle_faint()
+Line   189  FUNCTION  initialize_battle_damage
+             def initialize_battle_damage()
+Line   323  FUNCTION  get_current_battle_turn_event
+             def get_current_battle_turn_event()
+Line   359  FUNCTION  advance_battle_turn_event
+             def advance_battle_turn_event()
+Line   369  FUNCTION  initialize_battle_move_text
+             def initialize_battle_move_text()
+Line   415  FUNCTION  update_music_for_state_change
+             def update_music_for_state_change(old_state, new_state)
+Line   522  FUNCTION  open_battle_damage_calculator
+             def open_battle_damage_calculator()
+Line   644  FUNCTION  handle_multiplayer_disconnect
+             def handle_multiplayer_disconnect()
+Line   652  FUNCTION  start_battle_text
+             def start_battle_text(text)
+Line   673  FUNCTION  initialize_battle_start
+             def initialize_battle_start(old_state)
+Line   937  FUNCTION  initialize_battle_revealed_information
+             def initialize_battle_revealed_information()
+Line   953  FUNCTION  initialize_online_menu
+             def initialize_online_menu()
+Line   966  FUNCTION  initialize_online_host
+             def initialize_online_host(old_state)
+Line   997  FUNCTION  initialize_online_join
+             def initialize_online_join(old_state)
+Line  1045  FUNCTION  close_species_edit
+             def close_species_edit()
+Line  1071  FUNCTION  reset_species_edit_hold
+             def reset_species_edit_hold()
+Line  1077  FUNCTION  rebuild_species_edit_preview
+             def rebuild_species_edit_preview()
+Line  1152  FUNCTION  consume_species_edit_request
+             def consume_species_edit_request()
+Line  1173  FUNCTION  open_species_edit
+             def open_species_edit(pokemon, return_state=PKMN_INFO)
+Line  1190  FUNCTION  initialize_species_edit
+             def initialize_species_edit()
+Line  1409  FUNCTION  consume_pkmn_info_request
+             def consume_pkmn_info_request()
+Line  1456  FUNCTION  open_pokemon_details
+             def open_pokemon_details(pokemon, editable, return_state, source=None, team_index=None, pokemon_index=None, species=False)
+Line  1483  FUNCTION  open_team_select
+             def open_team_select(mode, return_state, target=None)
+Line  1519  FUNCTION  consume_team_select_request
+             def consume_team_select_request(old_state)
+Line  1580  FUNCTION  load_team_select_data
+             def load_team_select_data()
+Line  1635  FUNCTION  restore_team_select_position
+             def restore_team_select_position()
+Line  1711  FUNCTION  load_team_select_preview
+             def load_team_select_preview()
+Line  1765  FUNCTION  initialize_team_select
+             def initialize_team_select(old_state)
+Line  1796  FUNCTION  initialize_team_preview
+             def initialize_team_preview(old_state)
+Line  1824  FUNCTION  initialize_pkmn_info
+             def initialize_pkmn_info(old_state)
+Line  1870  FUNCTION  initialize_keyboard
+             def initialize_keyboard()
+Line  1946  FUNCTION  initialize_options
+             def initialize_options()
+Line  1952  FUNCTION  initialize_options_music
+             def initialize_options_music()
+Line  1966  FUNCTION  initialize_battle_intro_players_exit
+             def initialize_battle_intro_players_exit()
+Line  2007  FUNCTION  initialize_battle_intro_pokeball_throw
+             def initialize_battle_intro_pokeball_throw()
+Line  2011  FUNCTION  initialize_single_menu
+             def initialize_single_menu()
+Line  2030  FUNCTION  initialize_single_menu_trainer
+             def initialize_single_menu_trainer()
+Line  2125  FUNCTION  initialize_lan_host_join
+             def initialize_lan_host_join()
+Line  2130  FUNCTION  initialize_lan_host
+             def initialize_lan_host(old_state)
+Line  2152  FUNCTION  initialize_battle_switch
+             def initialize_battle_switch()
+Line  2369  FUNCTION  initialize_battle_outcome_text
+             def initialize_battle_outcome_text()
+Line  2438  FUNCTION  initialize_battle_info_select
+             def initialize_battle_info_select()
+Line  2473  FUNCTION  get_battle_stage_percentage
+             def get_battle_stage_percentage(stat_name, stage)
+Line  2565  FUNCTION  build_battle_details_lines
+             def build_battle_details_lines(pokemon=None)
+Line  2636  FUNCTION  initialize_battle_details
+             def initialize_battle_details()
+Line  2645  FUNCTION  get_battle_detail_stat_lines
+             def get_battle_detail_stat_lines(trainer_name, pokemon)
+Line  2769  FUNCTION  initialize_lan_join
+             def initialize_lan_join(old_state)
+Line  2784  FUNCTION  get_battle_stat_display_name
+             def get_battle_stat_display_name(stat_name)
+Line  2807  FUNCTION  get_battle_stat_change_text
+             def get_battle_stat_change_text(event)
+Line  2914  FUNCTION  initialize_battle_stat_change_text
+             def initialize_battle_stat_change_text()
+Line  3021  FUNCTION  change_state
+             def change_state(new_state)
+
+========================================================================
+update.py
+========================================================================
+Line     7  FUNCTION  update
+             def update()
+Line   178  FUNCTION  update_BATTLE_STAT_CHANGE_TEXT
+             def update_BATTLE_STAT_CHANGE_TEXT()
+Line   182  FUNCTION  update_BATTLE_AI_SELECT_ACTION
+             def update_BATTLE_AI_SELECT_ACTION()
+Line   249  FUNCTION  get_battle_side_team
+             def get_battle_side_team(side)
+Line   276  FUNCTION  get_opposing_battle_side
+             def get_opposing_battle_side(side)
+Line   300  FUNCTION  get_battle_accuracy_stage_multiplier
+             def get_battle_accuracy_stage_multiplier(net_stage)
+Line   345  FUNCTION  roll_battle_move_accuracy
+             def roll_battle_move_accuracy(attacker, defender, move)
+Line   497  FUNCTION  get_battle_move_animation
+             def get_battle_move_animation(move)
+Line   615  FUNCTION  build_battle_stat_animation_events
+             def build_battle_stat_animation_events(source_side, source_index, move_index, move, stage_events)
+Line   801  FUNCTION  resolve_battle_move_events
+             def resolve_battle_move_events(side, opposing_side, attacker_index, defender_index, move_index, attacker, defender, simulated_hp, simulated_stat_modifiers, unable_to_act_sides)
+Line  1441  FUNCTION  roll_battle_move_damage
+             def roll_battle_move_damage(attacker, defender, move)
+Line  1613  FUNCTION  resolve_battle_turn
+             def resolve_battle_turn(turn_resolution)
+Line  2114  FUNCTION  update_BATTLE_RESOLVE_TURN
+             def update_BATTLE_RESOLVE_TURN()
+Line  2210  FUNCTION  update_BATTLE_PRESENT_NEXT_EVENT
+             def update_BATTLE_PRESENT_NEXT_EVENT()
+Line  2430  FUNCTION  update_BATTLE_OUTCOME_TEXT
+             def update_BATTLE_OUTCOME_TEXT()
+Line  2434  FUNCTION  update_BATTLE_RESULT_TEXT
+             def update_BATTLE_RESULT_TEXT()
+Line  2439  FUNCTION  update_BATTLE_MOVE_TEXT
+             def update_BATTLE_MOVE_TEXT()
+Line  2445  FUNCTION  get_battle_accuracy_stage_multiplier
+             def get_battle_accuracy_stage_multiplier(net_stage)
+Line  2475  FUNCTION  update_BATTLE_DETAILS
+             def update_BATTLE_DETAILS()
+Line  2479  FUNCTION  update_BATTLE_SWITCH
+             def update_BATTLE_SWITCH()
+Line  2841  FUNCTION  get_pokemon_stat_modifier_snapshot
+             def get_pokemon_stat_modifier_snapshot(pokemon)
+Line  2895  FUNCTION  build_simulated_battle_stat_modifiers
+             def build_simulated_battle_stat_modifiers(side_0_team, side_1_team)
+Line  2915  FUNCTION  reset_simulated_stat_modifiers
+             def reset_simulated_stat_modifiers(simulated_stat_modifiers, side, pokemon_index)
+Line  2956  FUNCTION  build_simulated_battle_pokemon
+             def build_simulated_battle_pokemon(pokemon, simulated_modifiers)
+Line  3039  FUNCTION  resolve_battle_stat_stage_effect
+             def resolve_battle_stat_stage_effect(target_side, target_index, move_index, move, effect, simulated_stat_modifiers)
+Line  3241  FUNCTION  resolve_battle_move_stat_effects
+             def resolve_battle_move_stat_effects(side, opposing_side, attacker_index, defender_index, move_index, move, simulated_stat_modifiers, allow_opponent_effects=True)
+Line  3486  FUNCTION  update_BATTLE_MOVE_ANIMATION
+             def update_BATTLE_MOVE_ANIMATION()
+Line  3795  FUNCTION  get_battle_accuracy_stage_multiplier
+             def get_battle_accuracy_stage_multiplier(net_stage)
+Line  3840  FUNCTION  update_BATTLE_DAMAGE
+             def update_BATTLE_DAMAGE()
+Line  3984  FUNCTION  update_BATTLE_FAINT
+             def update_BATTLE_FAINT()
+Line  3988  FUNCTION  update_BATTLE_FORCE_SWITCH
+             def update_BATTLE_FORCE_SWITCH()
+Line  3992  FUNCTION  update_BATTLE_AI_FORCE_SWITCH
+             def update_BATTLE_AI_FORCE_SWITCH()
+Line  4062  FUNCTION  update_BATTLE_WAITING_FOR_OPPONENT
+             def update_BATTLE_WAITING_FOR_OPPONENT()
+Line  4457  FUNCTION  update_battle_intro_player_ball
+             def update_battle_intro_player_ball()
+Line  4553  FUNCTION  update_BATTLE_INTRO_POKEBALL_THROW
+             def update_BATTLE_INTRO_POKEBALL_THROW()
+Line  4625  FUNCTION  update_BATTLE_INTRO_POKEMON_APPEAR
+             def update_BATTLE_INTRO_POKEMON_APPEAR()
+Line  4752  FUNCTION  swap_battle_resolution_side
+             def swap_battle_resolution_side(side)
+Line  4776  FUNCTION  mirror_battle_turn_resolution
+             def mirror_battle_turn_resolution(resolution)
+Line  4964  FUNCTION  update_BATTLE_PRE_TURN
+             def update_BATTLE_PRE_TURN()
+Line  5003  FUNCTION  update_BATTLE_INTRO_PLAYERS_EXIT
+             def update_BATTLE_INTRO_PLAYERS_EXIT()
+Line  5144  FUNCTION  get_options_music_hold_direction
+             def get_options_music_hold_direction()
+Line  5251  FUNCTION  update_OPTIONS_MUSIC
+             def update_OPTIONS_MUSIC()
+Line  5315  FUNCTION  update_battle_text
+             def update_battle_text()
+Line  5375  FUNCTION  initialize_received_battle
+             def initialize_received_battle(background_index)
+Line  5412  FUNCTION  process_online_packets
+             def process_online_packets()
+Line  5550  FUNCTION  update_ONLINE_HOST
+             def update_ONLINE_HOST()
+Line  5578  FUNCTION  update_ONLINE_JOIN
+             def update_ONLINE_JOIN()
+Line  5606  FUNCTION  update_SINGLE_MENU
+             def update_SINGLE_MENU()
+Line  5647  FUNCTION  get_species_edit_hold_direction
+             def get_species_edit_hold_direction()
+Line  5821  FUNCTION  update_SPECIES_EDIT
+             def update_SPECIES_EDIT()
+Line  5901  FUNCTION  get_pkmn_info_ev_hold_direction
+             def get_pkmn_info_ev_hold_direction()
+Line  6001  FUNCTION  reset_pkmn_info_ev_hold
+             def reset_pkmn_info_ev_hold()
+Line  6008  FUNCTION  update_PKMN_INFO
+             def update_PKMN_INFO()
+Line  6139  FUNCTION  update_BATTLE_END
+             def update_BATTLE_END()
+Line  6561  FUNCTION  start_LAN_rematch_team_select
+             def start_LAN_rematch_team_select()
+Line  6664  FUNCTION  update_TEAM_SELECT
+             def update_TEAM_SELECT()
+Line  6794  FUNCTION  update_TEAM_PREVIEW
+             def update_TEAM_PREVIEW()
+Line  6900  FUNCTION  update_LAN_JOIN
+             def update_LAN_JOIN()
+Line  6969  FUNCTION  update_LAN_HOST
+             def update_LAN_HOST()
+Line  7031  FUNCTION  update_BATTLE_START
+             def update_BATTLE_START()

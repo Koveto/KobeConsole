@@ -715,6 +715,7 @@ def initialize_battle_start(
 
     app.BATTLE_player_pending_action = None
     app.BATTLE_opponent_pending_action = None
+    app.BATTLE_ai_last_action_was_voluntary_switch = False
 
     app.BATTLE_turn_resolution = None
     app.BATTLE_turn_actions = []

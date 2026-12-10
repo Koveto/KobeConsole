@@ -6,6 +6,8 @@ from handle_event import *
 
 def update():
 
+    update_enemy_ai_debug_popup()
+
     current_time = (
         pygame.time.get_ticks()
     )
@@ -174,6 +176,211 @@ def update():
 
         update_BATTLE_DETAILS()
 
+def update_enemy_ai_debug_popup():
+
+    battle_debug_states = (
+        BATTLE_COMMAND,
+        BATTLE_MOVE_SELECT,
+        BATTLE_POKEMON_SELECT,
+        BATTLE_INFO_SELECT,
+        BATTLE_CALCULATOR_SELECT,
+        BATTLE_DETAILS
+    )
+
+    debug_allowed = (
+        app.option_omniscient
+        and
+        app.state
+        in battle_debug_states
+        and
+        not is_multiplayer_battle()
+    )
+
+    button_x_held = (
+        is_button_x_held()
+    )
+
+    button_y_held = (
+        is_button_y_held()
+    )
+
+    combo_held = (
+        button_x_held
+        and
+        button_y_held
+    )
+
+    current_time = (
+        pygame.time.get_ticks()
+    )
+
+    if not debug_allowed:
+
+        app.BATTLE_AI_DEBUG_visible = False
+        app.BATTLE_AI_DEBUG_analysis = None
+        app.BATTLE_AI_DEBUG_page = 0
+
+        app.BATTLE_AI_DEBUG_combo_was_held = (
+            combo_held
+        )
+
+        app.BATTLE_AI_DEBUG_page_direction = 0
+        app.BATTLE_AI_DEBUG_page_hold_start_time = 0
+        app.BATTLE_AI_DEBUG_page_changed = False
+
+        return
+
+    #
+    # Toggle the popup only when C+V or X+Y changes from
+    # not-held to held.
+    #
+
+    if (
+        combo_held
+        and
+        not app.BATTLE_AI_DEBUG_combo_was_held
+    ):
+
+        app.BATTLE_AI_DEBUG_visible = (
+            not app.BATTLE_AI_DEBUG_visible
+        )
+
+        app.BATTLE_AI_DEBUG_page = 0
+
+        app.BATTLE_AI_DEBUG_page_direction = 0
+        app.BATTLE_AI_DEBUG_page_hold_start_time = 0
+        app.BATTLE_AI_DEBUG_page_changed = False
+
+    app.BATTLE_AI_DEBUG_combo_was_held = (
+        combo_held
+    )
+
+    if not app.BATTLE_AI_DEBUG_visible:
+
+        app.BATTLE_AI_DEBUG_analysis = None
+
+        return
+
+    #
+    # Recalculate while open so HP, stages, moves, and active
+    # Pokemon stay current.
+    #
+
+    app.BATTLE_AI_DEBUG_analysis = (
+        get_enemy_ai_action_analysis()
+    )
+
+    analysis = (
+        app.BATTLE_AI_DEBUG_analysis
+    )
+
+    if not isinstance(
+        analysis,
+        dict
+    ):
+
+        app.BATTLE_AI_DEBUG_page = 0
+
+        return
+
+    switch_candidate_count = len(
+        analysis.get(
+            "switch_candidates",
+            []
+        )
+    )
+
+    #
+    # Pages:
+    #
+    # 0: final action chances
+    # 1: move calculations
+    # 2: switch calculation
+    # 3+: one page per switch candidate
+    #
+
+    total_pages = max(
+        3,
+        3
+        + switch_candidate_count
+    )
+
+    app.BATTLE_AI_DEBUG_page %= (
+        total_pages
+    )
+
+    #
+    # C or controller X goes backward.
+    # V or controller Y goes forward.
+    #
+    # Holding both controls is reserved for opening and closing.
+    #
+
+    if combo_held:
+
+        page_direction = 0
+
+    elif (
+        button_x_held
+        and
+        not button_y_held
+    ):
+
+        page_direction = -1
+
+    elif (
+        button_y_held
+        and
+        not button_x_held
+    ):
+
+        page_direction = 1
+
+    else:
+
+        page_direction = 0
+
+    if (
+        page_direction
+        != app.BATTLE_AI_DEBUG_page_direction
+    ):
+
+        app.BATTLE_AI_DEBUG_page_direction = (
+            page_direction
+        )
+
+        app.BATTLE_AI_DEBUG_page_hold_start_time = (
+            current_time
+        )
+
+        app.BATTLE_AI_DEBUG_page_changed = False
+
+    if page_direction == 0:
+
+        app.BATTLE_AI_DEBUG_page_hold_start_time = 0
+        app.BATTLE_AI_DEBUG_page_changed = False
+
+        return
+
+    #
+    # Require a brief hold so pressing C+V does not accidentally
+    # change the page before toggling the popup.
+    #
+
+    if (
+        not app.BATTLE_AI_DEBUG_page_changed
+        and
+        current_time
+        - app.BATTLE_AI_DEBUG_page_hold_start_time
+        >= 120
+    ):
+
+        app.BATTLE_AI_DEBUG_page = (
+            app.BATTLE_AI_DEBUG_page
+            + page_direction
+        ) % total_pages
+
+        app.BATTLE_AI_DEBUG_page_changed = True
 
 def update_BATTLE_STAT_CHANGE_TEXT():
 

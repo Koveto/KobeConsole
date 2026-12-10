@@ -226,6 +226,15 @@ class App:
         self.BATTLE_initialized = False
         self.BATTLE_init_sent = False
 
+        self.BATTLE_ai_last_action_was_voluntary_switch = False
+        self.BATTLE_AI_DEBUG_visible = False
+        self.BATTLE_AI_DEBUG_analysis = None
+        self.BATTLE_AI_DEBUG_page = 0
+        self.BATTLE_AI_DEBUG_combo_was_held = False
+        self.BATTLE_AI_DEBUG_page_direction = 0
+        self.BATTLE_AI_DEBUG_page_hold_start_time = 0
+        self.BATTLE_AI_DEBUG_page_changed = False
+
         self.BATTLE_text = ""
         self.BATTLE_text_visible_characters = 0
         self.BATTLE_text_last_time = 0

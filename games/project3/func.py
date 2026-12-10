@@ -129,6 +129,239 @@ def insert_forced_switch_event(
 
     return True
 
+def get_ai_voluntary_switch_evaluation(
+    active_pokemon,
+    candidate,
+    player_pokemon,
+    active_best_damage_evaluation,
+    active_player_threat_evaluation
+):
+
+    candidate_evaluation = (
+        get_ai_switch_candidate_evaluation(
+            candidate,
+            player_pokemon
+        )
+    )
+
+    candidate_damage = (
+        candidate_evaluation[
+            "expected_damage_percent"
+        ]
+    )
+
+    candidate_incoming = (
+        candidate_evaluation[
+            "expected_incoming_percent"
+        ]
+    )
+
+    candidate_expected_hp = (
+        candidate_evaluation[
+            "expected_hp_after"
+        ]
+    )
+
+    candidate_guaranteed_ko = (
+        candidate_evaluation[
+            "guaranteed_ko"
+        ]
+    )
+
+    active_damage = (
+        active_best_damage_evaluation.get(
+            "expected_percent",
+            0.0
+        )
+    )
+
+    active_incoming = (
+        active_player_threat_evaluation.get(
+            "expected_percent",
+            0.0
+        )
+    )
+
+    #
+    # Reject a switch-in that is expected to faint while entering.
+    #
+
+    if (
+        candidate_guaranteed_ko
+        or
+        candidate_expected_hp <= 0.0
+    ):
+
+        return {
+            "eligible": False,
+            "weight": 0.01,
+            "offensive_route": False,
+            "defensive_route": False,
+            "defensive_improvement": 0.0,
+            "candidate_evaluation": (
+                candidate_evaluation
+            )
+        }
+
+    try:
+
+        candidate_speed = (
+            candidate.get_effective_stat(
+                "SPE"
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        candidate_speed = (
+            candidate.speed
+        )
+
+    try:
+
+        player_speed = (
+            player_pokemon.get_effective_stat(
+                "SPE"
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        player_speed = (
+            player_pokemon.speed
+        )
+
+    candidate_is_faster = (
+        candidate_speed
+        > player_speed
+    )
+
+    #
+    # Route 1:
+    #
+    # The switch-in survives, moves first next turn, and can deal
+    # substantial damage.
+    #
+
+    offensive_route = (
+        candidate_is_faster
+        and
+        candidate_damage >= 35.0
+    )
+
+    defensive_improvement = max(
+        0.0,
+        active_incoming
+        - candidate_incoming
+    )
+
+    if active_incoming <= 0.0:
+
+        defensive_ratio_ok = False
+
+    else:
+
+        defensive_ratio_ok = (
+            candidate_incoming
+            <= (
+                active_incoming
+                * 0.60
+            )
+        )
+
+    #
+    # Route 2:
+    #
+    # The active Pokemon is doing little damage and the candidate is
+    # substantially safer against the player's current Pokemon.
+    #
+
+    defensive_route = (
+        active_damage < 15.0
+        and
+        defensive_improvement >= 15.0
+        and
+        defensive_ratio_ok
+    )
+
+    eligible = (
+        offensive_route
+        or
+        defensive_route
+    )
+
+    if not eligible:
+
+        return {
+            "eligible": False,
+            "weight": 0.01,
+            "offensive_route": (
+                offensive_route
+            ),
+            "defensive_route": (
+                defensive_route
+            ),
+            "defensive_improvement": (
+                defensive_improvement
+            ),
+            "candidate_evaluation": (
+                candidate_evaluation
+            )
+        }
+
+    weight = (
+        candidate_damage
+        + max(
+            0.0,
+            candidate_expected_hp
+        )
+        * 0.50
+        + candidate_evaluation[
+            "remaining_hp_percent"
+        ]
+        * 0.10
+        - 12.0
+    )
+
+    if offensive_route:
+
+        weight += 12.0
+
+    if defensive_route:
+
+        weight += (
+            defensive_improvement
+            * 0.75
+        )
+
+    return {
+        "eligible": True,
+        "weight": max(
+            0.01,
+            weight
+        ),
+        "offensive_route": (
+            offensive_route
+        ),
+        "defensive_route": (
+            defensive_route
+        ),
+        "defensive_improvement": (
+            defensive_improvement
+        ),
+        "candidate_evaluation": (
+            candidate_evaluation
+        )
+    }
+
 def choose_ai_battle_action():
 
     opponent_team = (
@@ -190,9 +423,7 @@ def choose_ai_battle_action():
     )
 
     moves = (
-        opponent_pokemon.moves[
-            :4
-        ]
+        opponent_pokemon.moves
     )
 
     if len(
@@ -200,6 +431,10 @@ def choose_ai_battle_action():
     ) == 0:
 
         return None
+
+    #
+    # Score each move currently learned by the active enemy.
+    #
 
     move_choices = []
 
@@ -218,7 +453,8 @@ def choose_ai_battle_action():
         move_choices.append(
             {
                 "index": move_index,
-                "weight": (
+                "weight": max(
+                    0.0,
                     evaluation[
                         "weight"
                     ]
@@ -236,10 +472,11 @@ def choose_ai_battle_action():
         )
     )
 
-    #
-    # Switch decisions must use the active Pokemon's best damaging
-    # move, not the strategic score of a Status move.
-    #
+    best_move_weight = (
+        best_move_choice[
+            "weight"
+        ]
+    )
 
     best_damage_choice = (
         get_ai_best_damage_evaluation(
@@ -250,7 +487,7 @@ def choose_ai_battle_action():
 
     if best_damage_choice is None:
 
-        best_damage_evaluation = {
+        active_best_damage_evaluation = {
             "expected_percent": 0.0,
             "possible_ko": False,
             "guaranteed_ko": False
@@ -258,22 +495,22 @@ def choose_ai_battle_action():
 
     else:
 
-        best_damage_evaluation = (
+        active_best_damage_evaluation = (
             best_damage_choice[
                 "evaluation"
             ]
         )
 
-    player_threat = (
+    active_player_threat = (
         get_ai_best_damage_evaluation(
             player_pokemon,
             opponent_pokemon
         )
     )
 
-    if player_threat is None:
+    if active_player_threat is None:
 
-        player_threat_evaluation = {
+        active_player_threat_evaluation = {
             "expected_percent": 0.0,
             "possible_ko": False,
             "guaranteed_ko": False
@@ -281,255 +518,191 @@ def choose_ai_battle_action():
 
     else:
 
-        player_threat_evaluation = (
-            player_threat[
+        active_player_threat_evaluation = (
+            active_player_threat[
                 "evaluation"
             ]
         )
 
+    switched_last_turn = bool(
+        getattr(
+            app,
+            "BATTLE_ai_last_action_was_voluntary_switch",
+            False
+        )
+    )
+
     switch_candidates = []
 
-    for pokemon_index, candidate in enumerate(
-        opponent_team
-    ):
+    if not switched_last_turn:
 
-        if (
-            pokemon_index
-            == opponent_lead
-            or
-            candidate.is_fainted()
+        for pokemon_index, candidate in enumerate(
+            opponent_team
         ):
 
-            continue
+            if (
+                pokemon_index
+                == opponent_lead
+                or
+                candidate.is_fainted()
+            ):
 
-        candidate_evaluation = (
-            get_ai_switch_candidate_evaluation(
-                candidate,
-                player_pokemon
+                continue
+
+            switch_evaluation = (
+                get_ai_voluntary_switch_evaluation(
+                    active_pokemon=(
+                        opponent_pokemon
+                    ),
+                    candidate=candidate,
+                    player_pokemon=(
+                        player_pokemon
+                    ),
+                    active_best_damage_evaluation=(
+                        active_best_damage_evaluation
+                    ),
+                    active_player_threat_evaluation=(
+                        active_player_threat_evaluation
+                    )
+                )
+            )
+
+            if not switch_evaluation[
+                "eligible"
+            ]:
+
+                continue
+
+            switch_candidates.append(
+                {
+                    "index": pokemon_index,
+                    "weight": (
+                        switch_evaluation[
+                            "weight"
+                        ]
+                    ),
+                    "evaluation": (
+                        switch_evaluation
+                    )
+                }
+            )
+
+    if len(
+        switch_candidates
+    ) > 0:
+
+        best_switch_candidate = max(
+            switch_candidates,
+            key=lambda candidate: (
+                candidate[
+                    "weight"
+                ]
             )
         )
 
-        switch_candidates.append(
-            {
-                "index": pokemon_index,
-                "weight": (
-                    candidate_evaluation[
-                        "weight"
-                    ]
-                ),
-                "possible_ko": (
-                    candidate_evaluation[
-                        "possible_ko"
-                    ]
-                ),
-                "guaranteed_ko": (
-                    candidate_evaluation[
-                        "guaranteed_ko"
-                    ]
-                ),
-                "expected_hp_after": (
-                    candidate_evaluation[
-                        "expected_hp_after"
-                    ]
-                ),
-                "expected_incoming_percent": (
-                    candidate_evaluation[
-                        "expected_incoming_percent"
-                    ]
-                ),
-                "expected_damage_percent": (
-                    candidate_evaluation[
-                        "expected_damage_percent"
-                    ]
-                )
-            }
-        )
-
-    non_losing_candidates = [
-        candidate
-        for candidate
-        in switch_candidates
-        if not candidate[
-            "guaranteed_ko"
-        ]
-    ]
-
-    if len(
-        non_losing_candidates
-    ) > 0:
-
-        switch_candidates = (
-            non_losing_candidates
-        )
-
-    expected_survivors = [
-        candidate
-        for candidate
-        in switch_candidates
-        if (
-            candidate[
-                "expected_hp_after"
+        best_switch_weight = (
+            best_switch_candidate[
+                "weight"
             ]
-            > 0.0
         )
-    ]
-
-    if len(
-        expected_survivors
-    ) > 0:
-
-        switch_candidates = (
-            expected_survivors
-        )
-
-    if opponent_pokemon.hp_max <= 0:
-
-        opponent_hp_percent = 0.0
 
     else:
 
-        opponent_hp_percent = (
-            opponent_pokemon.hp_current
-            / opponent_pokemon.hp_max
-            * 100
-        )
+        best_switch_weight = 0.0
 
-    switch_probability = 0.03
+    switch_is_better = (
+        len(
+            switch_candidates
+        )
+        > 0
+        and
+        best_switch_weight
+        >= (
+            best_move_weight
+            + 15.0
+        )
+    )
+
+    #
+    # Switching is intentionally uncommon.
+    #
+
+    switch_probability = 0.05
 
     if (
-        best_damage_evaluation[
+        active_player_threat_evaluation[
+            "possible_ko"
+        ]
+    ):
+
+        switch_probability += 0.10
+
+    if (
+        active_player_threat_evaluation[
+            "guaranteed_ko"
+        ]
+    ):
+
+        switch_probability += 0.10
+
+    if (
+        active_best_damage_evaluation[
             "expected_percent"
         ]
         < 15.0
     ):
 
-        switch_probability += 0.18
+        switch_probability += 0.05
 
     if (
-        best_damage_evaluation[
-            "expected_percent"
-        ]
-        < 8.0
-    ):
-
-        switch_probability += 0.12
-
-    if (
-        opponent_pokemon.get_effective_stat(
-            "SPE"
-        )
-        <
-        player_pokemon.get_effective_stat(
-            "SPE"
-        )
-    ):
-
-        switch_probability += 0.08
-
-    if opponent_hp_percent > 50.0:
-
-        if (
-            player_threat_evaluation[
-                "possible_ko"
-            ]
-        ):
-
-            switch_probability += 0.20
-
-        if (
-            player_threat_evaluation[
-                "guaranteed_ko"
-            ]
-        ):
-
-            switch_probability += 0.15
-
-    elif opponent_hp_percent > 25.0:
-
-        if (
-            player_threat_evaluation[
-                "possible_ko"
-            ]
-        ):
-
-            switch_probability += 0.10
-
-        if (
-            player_threat_evaluation[
-                "guaranteed_ko"
-            ]
-        ):
-
-            switch_probability += 0.08
-
-    else:
-
-        switch_probability *= 0.45
-
-        if (
-            player_threat_evaluation[
-                "possible_ko"
-            ]
-        ):
-
-            switch_probability *= 0.45
-
-        if (
-            player_threat_evaluation[
-                "guaranteed_ko"
-            ]
-        ):
-
-            switch_probability *= 0.35
-
-    if opponent_hp_percent <= 10.0:
-
-        switch_probability *= 0.35
-
-    if (
-        best_damage_evaluation[
-            "guaranteed_ko"
-        ]
-    ):
-
-        switch_probability *= 0.15
-
-    elif (
-        best_damage_evaluation[
+        active_best_damage_evaluation[
             "possible_ko"
         ]
     ):
 
-        switch_probability *= 0.50
-
-    if len(
-        switch_candidates
-    ) == 0:
-
-        switch_probability = 0.0
+        switch_probability *= 0.25
 
     switch_probability = max(
         0.0,
         min(
-            0.60,
+            0.25,
             switch_probability
         )
     )
 
     if (
-        switch_probability > 0.0
+        switch_is_better
         and
         random.random()
         < switch_probability
     ):
 
+        acceptable_candidates = [
+            candidate
+            for candidate
+            in switch_candidates
+            if (
+                candidate[
+                    "weight"
+                ]
+                >= (
+                    best_switch_weight
+                    - 15.0
+                )
+            )
+        ]
+
         switch_index = (
             choose_weighted_ai_index(
-                switch_candidates
+                acceptable_candidates
             )
         )
 
         if switch_index is not None:
+
+            app.BATTLE_ai_last_action_was_voluntary_switch = (
+                True
+            )
 
             return {
                 "type": "SWITCH",
@@ -550,12 +723,15 @@ def choose_ai_battle_action():
             ]
         )
 
+    app.BATTLE_ai_last_action_was_voluntary_switch = (
+        False
+    )
+
     return {
         "type": "MOVE",
         "pokemon_index": opponent_lead,
         "move_index": selected_move_index
     }
-
 
 
 def get_ai_best_damage_evaluation(
@@ -612,11 +788,11 @@ def get_ai_best_damage_evaluation(
             best_evaluation is None
             or
             evaluation[
-                "expected_percent"
+                "weight"
             ]
             >
             best_evaluation[
-                "expected_percent"
+                "weight"
             ]
         ):
 
@@ -718,6 +894,71 @@ def choose_weighted_ai_index(
 
         return None
 
+    ko_items = []
+
+    for item in weighted_items:
+
+        evaluation = (
+            item.get(
+                "evaluation"
+            )
+        )
+
+        if not isinstance(
+            evaluation,
+            dict
+        ):
+
+            continue
+
+        if (
+            evaluation.get(
+                "kind"
+            )
+            != "DAMAGE"
+        ):
+
+            continue
+
+        if evaluation.get(
+            "maximum_roll_ko",
+            False
+        ):
+
+            ko_items.append(
+                item
+            )
+
+    if len(
+        ko_items
+    ) > 0:
+
+        best_accuracy = max(
+            item[
+                "evaluation"
+            ].get(
+                "accuracy",
+                0
+            )
+            for item
+            in ko_items
+        )
+
+        weighted_items = [
+            item
+            for item
+            in ko_items
+            if (
+                item[
+                    "evaluation"
+                ].get(
+                    "accuracy",
+                    0
+                )
+                == best_accuracy
+            )
+        ]
+
     total_weight = sum(
         max(
             0.0,
@@ -768,6 +1009,632 @@ def choose_weighted_ai_index(
             "index"
         ]
     )
+
+def get_enemy_ai_action_analysis():
+
+    opponent_team = (
+        app.opponent_team
+        or []
+    )
+
+    player_team = (
+        app.player_team
+        or []
+    )
+
+    opponent_lead = (
+        app.opponent_lead
+    )
+
+    if opponent_lead is None:
+
+        opponent_lead = 0
+
+    player_lead = (
+        app.player_lead
+    )
+
+    if player_lead is None:
+
+        player_lead = 0
+
+    if not (
+        0
+        <= opponent_lead
+        < len(
+            opponent_team
+        )
+    ):
+
+        return None
+
+    if not (
+        0
+        <= player_lead
+        < len(
+            player_team
+        )
+    ):
+
+        return None
+
+    opponent_pokemon = (
+        opponent_team[
+            opponent_lead
+        ]
+    )
+
+    player_pokemon = (
+        player_team[
+            player_lead
+        ]
+    )
+
+    moves = list(
+        opponent_pokemon.moves
+    )
+
+    if len(
+        moves
+    ) == 0:
+
+        return None
+
+    #
+    # Step 1:
+    # Evaluate every learned move.
+    #
+
+    move_choices = []
+
+    for move_index, move in enumerate(
+        moves
+    ):
+
+        evaluation = (
+            get_ai_move_evaluation(
+                opponent_pokemon,
+                player_pokemon,
+                move
+            )
+        )
+
+        move_choices.append(
+            {
+                "index": move_index,
+                "move": move,
+                "weight": max(
+                    0.0,
+                    evaluation.get(
+                        "weight",
+                        0.0
+                    )
+                ),
+                "evaluation": evaluation,
+                "conditional_probability": 0.0,
+                "final_probability": 0.0,
+                "removed_by_ko_filter": False
+            }
+        )
+
+    best_move_choice = max(
+        move_choices,
+        key=lambda choice: (
+            choice[
+                "weight"
+            ]
+        )
+    )
+
+    best_move_weight = (
+        best_move_choice[
+            "weight"
+        ]
+    )
+
+    #
+    # Step 2:
+    # Reproduce the KO filtering performed by
+    # choose_weighted_ai_index().
+    #
+
+    selectable_move_choices = list(
+        move_choices
+    )
+
+    ko_move_choices = [
+        choice
+        for choice
+        in selectable_move_choices
+        if (
+            choice[
+                "evaluation"
+            ].get(
+                "kind"
+            )
+            == "DAMAGE"
+            and
+            choice[
+                "evaluation"
+            ].get(
+                "maximum_roll_ko",
+                False
+            )
+        )
+    ]
+
+    ko_filter_active = (
+        len(
+            ko_move_choices
+        )
+        > 0
+    )
+
+    best_ko_accuracy = None
+
+    if ko_filter_active:
+
+        best_ko_accuracy = max(
+            choice[
+                "evaluation"
+            ].get(
+                "accuracy",
+                0
+            )
+            for choice
+            in ko_move_choices
+        )
+
+        selectable_move_choices = [
+            choice
+            for choice
+            in ko_move_choices
+            if (
+                choice[
+                    "evaluation"
+                ].get(
+                    "accuracy",
+                    0
+                )
+                == best_ko_accuracy
+            )
+        ]
+
+        selectable_indices = {
+            choice[
+                "index"
+            ]
+            for choice
+            in selectable_move_choices
+        }
+
+        for choice in move_choices:
+
+            choice[
+                "removed_by_ko_filter"
+            ] = (
+                choice[
+                    "index"
+                ]
+                not in selectable_indices
+            )
+
+    total_move_weight = sum(
+        choice[
+            "weight"
+        ]
+        for choice
+        in selectable_move_choices
+    )
+
+    if total_move_weight <= 0.0:
+
+        equal_probability = (
+            1.0
+            / len(
+                selectable_move_choices
+            )
+        )
+
+        for choice in selectable_move_choices:
+
+            choice[
+                "conditional_probability"
+            ] = (
+                equal_probability
+            )
+
+    else:
+
+        for choice in selectable_move_choices:
+
+            choice[
+                "conditional_probability"
+            ] = (
+                choice[
+                    "weight"
+                ]
+                / total_move_weight
+            )
+
+    #
+    # Step 3:
+    # Calculate the enemy active Pokemon's best damage and the
+    # player's threat against it.
+    #
+
+    best_damage_choice = (
+        get_ai_best_damage_evaluation(
+            opponent_pokemon,
+            player_pokemon
+        )
+    )
+
+    if best_damage_choice is None:
+
+        active_best_damage_evaluation = {
+            "expected_percent": 0.0,
+            "possible_ko": False,
+            "guaranteed_ko": False
+        }
+
+    else:
+
+        active_best_damage_evaluation = (
+            best_damage_choice[
+                "evaluation"
+            ]
+        )
+
+    active_player_threat = (
+        get_ai_best_damage_evaluation(
+            player_pokemon,
+            opponent_pokemon
+        )
+    )
+
+    if active_player_threat is None:
+
+        active_player_threat_evaluation = {
+            "expected_percent": 0.0,
+            "possible_ko": False,
+            "guaranteed_ko": False
+        }
+
+    else:
+
+        active_player_threat_evaluation = (
+            active_player_threat[
+                "evaluation"
+            ]
+        )
+
+    switched_last_turn = bool(
+        getattr(
+            app,
+            "BATTLE_ai_last_action_was_voluntary_switch",
+            False
+        )
+    )
+
+    #
+    # Step 4:
+    # Evaluate every living reserve Pokemon using the same voluntary
+    # switch helper as the real AI.
+    #
+
+    switch_candidates = []
+
+    for pokemon_index, candidate in enumerate(
+        opponent_team
+    ):
+
+        if (
+            pokemon_index
+            == opponent_lead
+            or
+            candidate.is_fainted()
+        ):
+
+            continue
+
+        switch_evaluation = (
+            get_ai_voluntary_switch_evaluation(
+                active_pokemon=(
+                    opponent_pokemon
+                ),
+                candidate=candidate,
+                player_pokemon=(
+                    player_pokemon
+                ),
+                active_best_damage_evaluation=(
+                    active_best_damage_evaluation
+                ),
+                active_player_threat_evaluation=(
+                    active_player_threat_evaluation
+                )
+            )
+        )
+
+        switch_candidates.append(
+            {
+                "index": pokemon_index,
+                "pokemon": candidate,
+                "eligible": (
+                    switch_evaluation[
+                        "eligible"
+                    ]
+                ),
+                "weight": (
+                    switch_evaluation[
+                        "weight"
+                    ]
+                ),
+                "offensive_route": (
+                    switch_evaluation[
+                        "offensive_route"
+                    ]
+                ),
+                "defensive_route": (
+                    switch_evaluation[
+                        "defensive_route"
+                    ]
+                ),
+                "defensive_improvement": (
+                    switch_evaluation[
+                        "defensive_improvement"
+                    ]
+                ),
+                "candidate_evaluation": (
+                    switch_evaluation[
+                        "candidate_evaluation"
+                    ]
+                ),
+                "accepted": False,
+                "conditional_probability": 0.0,
+                "final_probability": 0.0
+            }
+        )
+
+    eligible_switch_candidates = [
+        candidate
+        for candidate
+        in switch_candidates
+        if candidate[
+            "eligible"
+        ]
+    ]
+
+    switching_blocked = (
+        switched_last_turn
+    )
+
+    if switching_blocked:
+
+        eligible_switch_candidates = []
+
+    if len(
+        eligible_switch_candidates
+    ) > 0:
+
+        best_switch_weight = max(
+            candidate[
+                "weight"
+            ]
+            for candidate
+            in eligible_switch_candidates
+        )
+
+    else:
+
+        best_switch_weight = 0.0
+
+    switch_is_better = (
+        len(
+            eligible_switch_candidates
+        )
+        > 0
+        and
+        best_switch_weight
+        >= (
+            best_move_weight
+            + 15.0
+        )
+    )
+
+    #
+    # Step 5:
+    # Reproduce the switch-probability calculation.
+    #
+
+    switch_probability = 0.05
+
+    if (
+        active_player_threat_evaluation.get(
+            "possible_ko",
+            False
+        )
+    ):
+
+        switch_probability += 0.10
+
+    if (
+        active_player_threat_evaluation.get(
+            "guaranteed_ko",
+            False
+        )
+    ):
+
+        switch_probability += 0.10
+
+    if (
+        active_best_damage_evaluation.get(
+            "expected_percent",
+            0.0
+        )
+        < 15.0
+    ):
+
+        switch_probability += 0.05
+
+    if (
+        active_best_damage_evaluation.get(
+            "possible_ko",
+            False
+        )
+    ):
+
+        switch_probability *= 0.25
+
+    switch_probability = max(
+        0.0,
+        min(
+            0.25,
+            switch_probability
+        )
+    )
+
+    if (
+        switching_blocked
+        or
+        not switch_is_better
+    ):
+
+        switch_probability = 0.0
+
+    accepted_switch_candidates = []
+
+    if switch_probability > 0.0:
+
+        accepted_switch_candidates = [
+            candidate
+            for candidate
+            in eligible_switch_candidates
+            if (
+                candidate[
+                    "weight"
+                ]
+                >= (
+                    best_switch_weight
+                    - 15.0
+                )
+            )
+        ]
+
+    total_switch_weight = sum(
+        candidate[
+            "weight"
+        ]
+        for candidate
+        in accepted_switch_candidates
+    )
+
+    for candidate in accepted_switch_candidates:
+
+        candidate[
+            "accepted"
+        ] = True
+
+        if total_switch_weight <= 0.0:
+
+            candidate[
+                "conditional_probability"
+            ] = (
+                1.0
+                / len(
+                    accepted_switch_candidates
+                )
+            )
+
+        else:
+
+            candidate[
+                "conditional_probability"
+            ] = (
+                candidate[
+                    "weight"
+                ]
+                / total_switch_weight
+            )
+
+        candidate[
+            "final_probability"
+        ] = (
+            switch_probability
+            * candidate[
+                "conditional_probability"
+            ]
+        )
+
+    #
+    # Step 6:
+    # Move chances are conditional on not switching.
+    #
+
+    move_probability_total = (
+        1.0
+        - switch_probability
+    )
+
+    for choice in selectable_move_choices:
+
+        choice[
+            "final_probability"
+        ] = (
+            move_probability_total
+            * choice[
+                "conditional_probability"
+            ]
+        )
+
+    total_probability = (
+        sum(
+            choice[
+                "final_probability"
+            ]
+            for choice
+            in move_choices
+        )
+        + sum(
+            candidate[
+                "final_probability"
+            ]
+            for candidate
+            in switch_candidates
+        )
+    )
+
+    return {
+        "opponent_pokemon": opponent_pokemon,
+        "player_pokemon": player_pokemon,
+        "move_choices": move_choices,
+        "switch_candidates": switch_candidates,
+        "best_move_weight": best_move_weight,
+        "ko_filter_active": ko_filter_active,
+        "best_ko_accuracy": best_ko_accuracy,
+        "switched_last_turn": (
+            switched_last_turn
+        ),
+        "switching_blocked": (
+            switching_blocked
+        ),
+        "switch_is_better": switch_is_better,
+        "switch_probability": (
+            switch_probability
+        ),
+        "best_switch_weight": (
+            best_switch_weight
+        ),
+        "total_probability": (
+            total_probability
+        ),
+        "active_best_damage_evaluation": (
+            active_best_damage_evaluation
+        ),
+        "active_player_threat_evaluation": (
+            active_player_threat_evaluation
+        )
+    }
 
 def get_ai_move_accuracy(
     attacker,
@@ -911,584 +1778,6 @@ def get_ai_move_accuracy(
             effective_accuracy
         )
     )
-
-def get_ai_stat_move_evaluation(
-    attacker,
-    defender,
-    move
-):
-
-    simulated_attacker = (
-        copy.copy(
-            attacker
-        )
-    )
-
-    simulated_defender = (
-        copy.copy(
-            defender
-        )
-    )
-
-    applied_stage_total = 0
-    useful_effect_count = 0
-
-    attacker_speed_changed = False
-    defender_speed_changed = False
-
-    accuracy_or_evasion_changed = False
-
-    effects = getattr(
-        move,
-        "effects",
-        []
-    )
-
-    if not isinstance(
-        effects,
-        list
-    ):
-
-        effects = []
-
-    for effect in effects:
-
-        if not isinstance(
-            effect,
-            dict
-        ):
-
-            continue
-
-        if (
-            effect.get(
-                "effect"
-            )
-            != "STAT_STAGE"
-        ):
-
-            continue
-
-        try:
-
-            chance = int(
-                effect.get(
-                    "chance",
-                    100
-                )
-            )
-
-        except (
-            TypeError,
-            ValueError
-        ):
-
-            chance = 100
-
-        #
-        # The current battle resolver supports deterministic
-        # stat effects only.
-        #
-
-        if chance != 100:
-
-            continue
-
-        effect_target = str(
-            effect.get(
-                "target",
-                ""
-            )
-        ).upper()
-
-        stat_name = str(
-            effect.get(
-                "stat",
-                ""
-            )
-        ).upper()
-
-        if stat_name not in (
-            "ATK",
-            "DEF",
-            "SPA",
-            "SPD",
-            "SPE",
-            "ACC",
-            "EVA"
-        ):
-
-            continue
-
-        try:
-
-            requested_stages = int(
-                effect.get(
-                    "stages",
-                    0
-                )
-            )
-
-        except (
-            TypeError,
-            ValueError
-        ):
-
-            requested_stages = 0
-
-        if requested_stages == 0:
-
-            continue
-
-        if effect_target == "SELF":
-
-            target_pokemon = (
-                simulated_attacker
-            )
-
-        elif effect_target == "OPPONENT":
-
-            target_pokemon = (
-                simulated_defender
-            )
-
-        else:
-
-            continue
-
-        try:
-
-            old_stage = int(
-                target_pokemon.get_stat_modifier(
-                    stat_name
-                )
-            )
-
-        except (
-            AttributeError,
-            TypeError,
-            ValueError
-        ):
-
-            continue
-
-        old_stage = max(
-            -6,
-            min(
-                6,
-                old_stage
-            )
-        )
-
-        new_stage = max(
-            -6,
-            min(
-                6,
-                old_stage
-                + requested_stages
-            )
-        )
-
-        applied_stages = (
-            new_stage
-            - old_stage
-        )
-
-        #
-        # If this stat is already at its applicable limit, this
-        # particular effect contributes no strategic value.
-        #
-
-        if applied_stages == 0:
-
-            continue
-
-        try:
-
-            target_pokemon.set_stat_modifier(
-                stat_name,
-                new_stage
-            )
-
-        except (
-            AttributeError,
-            TypeError,
-            ValueError
-        ):
-
-            continue
-
-        useful_effect_count += 1
-
-        applied_stage_total += abs(
-            applied_stages
-        )
-
-        if stat_name == "SPE":
-
-            if effect_target == "SELF":
-
-                attacker_speed_changed = True
-
-            else:
-
-                defender_speed_changed = True
-
-        if stat_name in (
-            "ACC",
-            "EVA"
-        ):
-
-            accuracy_or_evasion_changed = True
-
-    #
-    # If every effect is capped or unsupported, give the move only
-    # enough weight to remain a valid fallback.
-    #
-
-    if (
-        useful_effect_count == 0
-        or
-        applied_stage_total <= 0
-    ):
-
-        return {
-            "kind": "STAT",
-            "min_percent": 0.0,
-            "max_percent": 0.0,
-            "average_percent": 0.0,
-            "expected_percent": 0.0,
-            "accuracy": (
-                get_ai_move_accuracy(
-                    attacker,
-                    defender,
-                    move
-                )
-            ),
-            "possible_ko": False,
-            "guaranteed_ko": False,
-            "weight": 0.01,
-            "applied_stages": 0
-        }
-
-    #
-    # Compare the AI Pokemon's outgoing damage before and after
-    # applying the proposed stat effects.
-    #
-
-    damage_before = (
-        get_ai_best_damage_evaluation(
-            attacker,
-            defender
-        )
-    )
-
-    damage_after = (
-        get_ai_best_damage_evaluation(
-            simulated_attacker,
-            simulated_defender
-        )
-    )
-
-    if damage_before is None:
-
-        damage_before_percent = 0.0
-        immediate_possible_ko = False
-        immediate_guaranteed_ko = False
-
-    else:
-
-        damage_before_percent = (
-            damage_before[
-                "evaluation"
-            ][
-                "expected_percent"
-            ]
-        )
-
-        immediate_possible_ko = (
-            damage_before[
-                "evaluation"
-            ][
-                "possible_ko"
-            ]
-        )
-
-        immediate_guaranteed_ko = (
-            damage_before[
-                "evaluation"
-            ][
-                "guaranteed_ko"
-            ]
-        )
-
-    if damage_after is None:
-
-        damage_after_percent = 0.0
-
-    else:
-
-        damage_after_percent = (
-            damage_after[
-                "evaluation"
-            ][
-                "expected_percent"
-            ]
-        )
-
-    offensive_gain = max(
-        0.0,
-        damage_after_percent
-        - damage_before_percent
-    )
-
-    #
-    # Compare the opponent's incoming threat before and after
-    # applying the proposed stat effects.
-    #
-
-    threat_before = (
-        get_ai_best_damage_evaluation(
-            defender,
-            attacker
-        )
-    )
-
-    threat_after = (
-        get_ai_best_damage_evaluation(
-            simulated_defender,
-            simulated_attacker
-        )
-    )
-
-    if threat_before is None:
-
-        incoming_before_percent = 0.0
-        incoming_possible_ko = False
-        incoming_guaranteed_ko = False
-
-    else:
-
-        incoming_before_percent = (
-            threat_before[
-                "evaluation"
-            ][
-                "expected_percent"
-            ]
-        )
-
-        incoming_possible_ko = (
-            threat_before[
-                "evaluation"
-            ][
-                "possible_ko"
-            ]
-        )
-
-        incoming_guaranteed_ko = (
-            threat_before[
-                "evaluation"
-            ][
-                "guaranteed_ko"
-            ]
-        )
-
-    if threat_after is None:
-
-        incoming_after_percent = 0.0
-
-    else:
-
-        incoming_after_percent = (
-            threat_after[
-                "evaluation"
-            ][
-                "expected_percent"
-            ]
-        )
-
-    defensive_gain = max(
-        0.0,
-        incoming_before_percent
-        - incoming_after_percent
-    )
-
-    #
-    # Give Speed effects additional value when they reverse the
-    # current action order.
-    #
-
-    speed_order_gain = 0.0
-
-    if (
-        attacker_speed_changed
-        or
-        defender_speed_changed
-    ):
-
-        old_attacker_speed = (
-            attacker.get_effective_stat(
-                "SPE"
-            )
-        )
-
-        old_defender_speed = (
-            defender.get_effective_stat(
-                "SPE"
-            )
-        )
-
-        new_attacker_speed = (
-            simulated_attacker.get_effective_stat(
-                "SPE"
-            )
-        )
-
-        new_defender_speed = (
-            simulated_defender.get_effective_stat(
-                "SPE"
-            )
-        )
-
-        if (
-            old_attacker_speed
-            <= old_defender_speed
-            and
-            new_attacker_speed
-            > new_defender_speed
-        ):
-
-            speed_order_gain = 18.0
-
-        elif (
-            new_attacker_speed
-            > old_attacker_speed
-            or
-            new_defender_speed
-            < old_defender_speed
-        ):
-
-            speed_order_gain = 5.0
-
-    #
-    # Accuracy and Evasion changes already affect expected damage
-    # through get_ai_move_accuracy(). Give them a small direct bonus
-    # so they retain some value even with limited damaging options.
-    #
-
-    if accuracy_or_evasion_changed:
-
-        accuracy_evasion_bonus = (
-            applied_stage_total
-            * 2.0
-        )
-
-    else:
-
-        accuracy_evasion_bonus = 0.0
-
-    setup_score = (
-        4.0
-        + applied_stage_total
-        * 4.0
-        + offensive_gain
-        * 0.90
-        + defensive_gain
-        * 0.75
-        + speed_order_gain
-        + accuracy_evasion_bonus
-    )
-
-    #
-    # Self-targeted Status moves with accuracy zero evaluate at
-    # 100%. Opponent-targeted Status moves use the current effective
-    # Accuracy and Evasion values.
-    #
-
-    move_accuracy = (
-        get_ai_move_accuracy(
-            attacker,
-            defender,
-            move
-        )
-    )
-
-    setup_score *= (
-        move_accuracy
-        / 100
-    )
-
-    #
-    # Avoid spending a turn on a stat move when the AI is likely
-    # to faint before benefiting from it.
-    #
-
-    if incoming_guaranteed_ko:
-
-        setup_score *= 0.08
-
-    elif incoming_possible_ko:
-
-        setup_score *= 0.35
-
-    elif incoming_before_percent >= 70.0:
-
-        setup_score *= 0.55
-
-    elif incoming_before_percent >= 45.0:
-
-        setup_score *= 0.75
-
-    #
-    # Prefer an available knockout rather than spending the turn
-    # on setup or disruption.
-    #
-
-    if immediate_guaranteed_ko:
-
-        setup_score *= 0.08
-
-    elif immediate_possible_ko:
-
-        setup_score *= 0.35
-
-    if attacker.hp_max <= 0:
-
-        attacker_hp_percent = 0.0
-
-    else:
-
-        attacker_hp_percent = (
-            attacker.hp_current
-            / attacker.hp_max
-            * 100
-        )
-
-    if attacker_hp_percent <= 10.0:
-
-        setup_score *= 0.25
-
-    elif attacker_hp_percent <= 25.0:
-
-        setup_score *= 0.55
-
-    setup_score = max(
-        0.01,
-        setup_score
-    )
-
-    return {
-        "kind": "STAT",
-        "min_percent": 0.0,
-        "max_percent": 0.0,
-        "average_percent": 0.0,
-        "expected_percent": setup_score,
-        "accuracy": move_accuracy,
-        "possible_ko": False,
-        "guaranteed_ko": False,
-        "weight": setup_score,
-        "applied_stages": applied_stage_total
-    }
 
 def get_ai_stat_move_evaluation(
     attacker,
@@ -2149,12 +2438,12 @@ def get_ai_damage_move_evaluation(
 ):
 
     #
-    # Calculate the ordinary damage range.
+    # Critical hits are not considered by the AI.
     #
 
     try:
 
-        min_damage = (
+        minimum_damage = (
             calculate_damage(
                 attacker,
                 defender,
@@ -2164,7 +2453,17 @@ def get_ai_damage_move_evaluation(
             )
         )
 
-        max_damage = (
+        estimated_damage = (
+            calculate_damage(
+                attacker,
+                defender,
+                move,
+                0.925,
+                critical_hit=False
+            )
+        )
+
+        maximum_damage = (
             calculate_damage(
                 attacker,
                 defender,
@@ -2176,73 +2475,32 @@ def get_ai_damage_move_evaluation(
 
     except Exception:
 
-        min_damage = 0
-        max_damage = 0
-
-    #
-    # Calculate the critical-hit damage range separately.
-    #
-    # This uses the real critical-hit stage-bypass rules from the
-    # damage formula.
-    #
-
-    try:
-
-        critical_min_damage = (
-            calculate_damage(
-                attacker,
-                defender,
-                move,
-                0.85,
-                critical_hit=True
-            )
-        )
-
-        critical_max_damage = (
-            calculate_damage(
-                attacker,
-                defender,
-                move,
-                1.0,
-                critical_hit=True
-            )
-        )
-
-    except Exception:
-
-        critical_min_damage = 0
-        critical_max_damage = 0
+        minimum_damage = 0
+        estimated_damage = 0
+        maximum_damage = 0
 
     if defender.hp_max <= 0:
 
-        min_percent = 0.0
-        max_percent = 0.0
-
-        critical_min_percent = 0.0
-        critical_max_percent = 0.0
+        minimum_percent = 0.0
+        estimated_percent = 0.0
+        maximum_percent = 0.0
 
     else:
 
-        min_percent = (
-            min_damage
+        minimum_percent = (
+            minimum_damage
             / defender.hp_max
             * 100
         )
 
-        max_percent = (
-            max_damage
+        estimated_percent = (
+            estimated_damage
             / defender.hp_max
             * 100
         )
 
-        critical_min_percent = (
-            critical_min_damage
-            / defender.hp_max
-            * 100
-        )
-
-        critical_max_percent = (
-            critical_max_damage
+        maximum_percent = (
+            maximum_damage
             / defender.hp_max
             * 100
         )
@@ -2255,56 +2513,24 @@ def get_ai_damage_move_evaluation(
         )
     )
 
-    accuracy_multiplier = (
-        accuracy
-        / 100
-    )
-
-    average_percent = (
-        (
-            min_percent
-            + max_percent
-        )
-        / 2
-    )
-
-    critical_average_percent = (
-        (
-            critical_min_percent
-            + critical_max_percent
-        )
-        / 2
-    )
-
-    critical_chance = (
-        get_ai_move_critical_chance(
-            move
-        )
-    )
-
-    normal_chance = max(
-        0.0,
-        1.0
-        - critical_chance
-    )
-
-    expected_on_hit_percent = (
-        average_percent
-        * normal_chance
-        + critical_average_percent
-        * critical_chance
-    )
-
-    expected_percent = (
-        expected_on_hit_percent
-        * accuracy_multiplier
-    )
-
     if defender_hp is None:
 
         defender_hp = (
             defender.hp_current
         )
+
+    try:
+
+        defender_hp = int(
+            defender_hp
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        defender_hp = 0
 
     defender_hp = max(
         0,
@@ -2324,94 +2550,472 @@ def get_ai_damage_move_evaluation(
         )
 
     #
-    # If the move can land a critical hit, its critical maximum
-    # damage can make a knockout possible.
+    # KO checks compare damage in HP with current HP.
     #
 
-    if critical_chance > 0.0:
-
-        possible_max_percent = max(
-            max_percent,
-            critical_max_percent
-        )
-
-    else:
-
-        possible_max_percent = (
-            max_percent
-        )
-
-    possible_ko = (
+    maximum_roll_ko = (
         accuracy > 0
         and
-        possible_max_percent
-        >= remaining_hp_percent
+        maximum_damage
+        >= defender_hp
     )
 
-    #
-    # A guaranteed-critical move uses its critical minimum damage
-    # when determining whether the knockout is guaranteed.
-    #
-    # Other moves must guarantee the knockout with ordinary minimum
-    # damage because their critical hit is not certain.
-    #
+    estimated_roll_ko = (
+        accuracy > 0
+        and
+        estimated_damage
+        >= defender_hp
+    )
 
-    if critical_chance >= 1.0:
-
-        guaranteed_damage_percent = (
-            critical_min_percent
-        )
-
-    else:
-
-        guaranteed_damage_percent = (
-            min_percent
-        )
+    minimum_roll_ko = (
+        accuracy > 0
+        and
+        minimum_damage
+        >= defender_hp
+    )
 
     guaranteed_ko = (
         accuracy >= 100
         and
-        guaranteed_damage_percent
-        >= remaining_hp_percent
+        minimum_roll_ko
     )
+
+    stat_effect_evaluation = (
+        get_ai_damage_move_stat_effect_score(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=(
+                minimum_roll_ko
+            )
+        )
+    )
+
+    stat_effect_score = (
+        stat_effect_evaluation[
+            "score"
+        ]
+    )
+
+    expected_applied_stages = (
+        stat_effect_evaluation[
+            "expected_stages"
+        ]
+    )
+
+    base_weight = (
+        estimated_percent
+        + stat_effect_score
+    )
+
+    #
+    # Any move capable of knocking out with its maximum damage roll
+    # receives a large KO weight.
+    #
+    # Accuracy distinguishes moves inside this KO group.
+    #
+
+    if maximum_roll_ko:
+
+        weight = (
+            200.0
+            + accuracy
+        )
+
+    else:
+
+        #
+        # When no KO is available, damage and useful side effects
+        # determine the weight.
+        #
+        # Accuracy does not directly reduce or increase this score.
+        #
+
+        weight = (
+            base_weight
+        )
 
     weight = max(
         0.1,
-        expected_percent
+        weight
     )
-
-    if possible_ko:
-
-        weight *= 1.5
-
-    if guaranteed_ko:
-
-        weight *= 1.75
-
-    if accuracy >= 100:
-
-        weight *= 1.05
 
     return {
         "kind": "DAMAGE",
-        "min_percent": min_percent,
-        "max_percent": max_percent,
-        "average_percent": average_percent,
-        "expected_percent": expected_percent,
+        "min_percent": minimum_percent,
+        "max_percent": maximum_percent,
+        "average_percent": (
+            estimated_percent
+        ),
+        "expected_percent": (
+            estimated_percent
+        ),
+        "estimated_percent": (
+            estimated_percent
+        ),
+        "minimum_damage": (
+            minimum_damage
+        ),
+        "estimated_damage": (
+            estimated_damage
+        ),
+        "maximum_damage": (
+            maximum_damage
+        ),
+        "remaining_hp": defender_hp,
+        "remaining_hp_percent": (
+            remaining_hp_percent
+        ),
         "accuracy": accuracy,
-        "possible_ko": possible_ko,
-        "guaranteed_ko": guaranteed_ko,
+        "possible_ko": (
+            maximum_roll_ko
+        ),
+        "projected_ko": (
+            estimated_roll_ko
+        ),
+        "maximum_roll_ko": (
+            maximum_roll_ko
+        ),
+        "estimated_roll_ko": (
+            estimated_roll_ko
+        ),
+        "minimum_roll_ko": (
+            minimum_roll_ko
+        ),
+        "guaranteed_ko": (
+            guaranteed_ko
+        ),
         "weight": weight,
         "applied_stages": 0,
-        "critical_chance": critical_chance,
-        "critical_min_percent": (
-            critical_min_percent
+        "expected_applied_stages": (
+            expected_applied_stages
         ),
-        "critical_max_percent": (
-            critical_max_percent
-        ),
-        "critical_average_percent": (
-            critical_average_percent
+        "stat_effect_score": (
+            stat_effect_score
+        )
+    }
+
+
+def get_ai_damage_move_stat_effect_score(
+    attacker,
+    defender,
+    move,
+    minimum_roll_ko
+):
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        return {
+            "score": 0.0,
+            "expected_stages": 0.0
+        }
+
+    try:
+
+        effectiveness = (
+            combined_effectiveness(
+                move.type,
+                defender.species.types
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        effectiveness = 1.0
+
+    if effectiveness == 0.0:
+
+        return {
+            "score": 0.0,
+            "expected_stages": 0.0
+        }
+
+    stat_stage_values = {
+        "ATK": 4.5,
+        "DEF": 3.5,
+        "SPA": 4.5,
+        "SPD": 3.5,
+        "SPE": 3.0,
+        "ACC": 3.5,
+        "EVA": 3.5
+    }
+
+    effect_groups = {}
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        if (
+            effect.get(
+                "effect"
+            )
+            != "STAT_STAGE"
+        ):
+
+            continue
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = "PRIMARY"
+
+        if roll_group not in effect_groups:
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    total_score = 0.0
+    expected_stages = 0.0
+
+    for grouped_effects in effect_groups.values():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        try:
+
+            effect_chance = int(
+                grouped_effects[
+                    0
+                ].get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        chance_multiplier = (
+            effect_chance
+            / 100
+        )
+
+        group_score = 0.0
+        group_stage_total = 0
+
+        for effect in grouped_effects:
+
+            effect_target = str(
+                effect.get(
+                    "target",
+                    ""
+                )
+            ).upper()
+
+            stat_name = str(
+                effect.get(
+                    "stat",
+                    ""
+                )
+            ).upper()
+
+            if stat_name not in stat_stage_values:
+
+                continue
+
+            try:
+
+                requested_stages = int(
+                    effect.get(
+                        "stages",
+                        0
+                    )
+                )
+
+            except (
+                TypeError,
+                ValueError
+            ):
+
+                requested_stages = 0
+
+            if requested_stages == 0:
+
+                continue
+
+            if effect_target == "SELF":
+
+                target_pokemon = (
+                    attacker
+                )
+
+            elif effect_target == "OPPONENT":
+
+                target_pokemon = (
+                    defender
+                )
+
+            else:
+
+                continue
+
+            try:
+
+                old_stage = int(
+                    target_pokemon.get_stat_modifier(
+                        stat_name
+                    )
+                )
+
+            except (
+                AttributeError,
+                TypeError,
+                ValueError
+            ):
+
+                old_stage = 0
+
+            old_stage = max(
+                -6,
+                min(
+                    6,
+                    old_stage
+                )
+            )
+
+            new_stage = max(
+                -6,
+                min(
+                    6,
+                    old_stage
+                    + requested_stages
+                )
+            )
+
+            applied_stages = (
+                new_stage
+                - old_stage
+            )
+
+            if applied_stages == 0:
+
+                continue
+
+            stage_value = (
+                stat_stage_values[
+                    stat_name
+                ]
+                * abs(
+                    applied_stages
+                )
+            )
+
+            if effect_target == "SELF":
+
+                if applied_stages > 0:
+
+                    signed_value = (
+                        stage_value
+                    )
+
+                else:
+
+                    signed_value = (
+                        -stage_value
+                    )
+
+                #
+                # A self-effect still matters after a knockout
+                # because the user may face another Pokemon.
+                #
+
+                if minimum_roll_ko:
+
+                    signed_value *= 0.35
+
+            else:
+
+                if applied_stages < 0:
+
+                    signed_value = (
+                        stage_value
+                    )
+
+                else:
+
+                    signed_value = (
+                        -stage_value
+                    )
+
+                #
+                # An opponent-targeted effect does not occur if the
+                # damaging move knocks out the opponent.
+                #
+
+                if minimum_roll_ko:
+
+                    signed_value = 0.0
+
+            group_score += (
+                signed_value
+            )
+
+            group_stage_total += abs(
+                applied_stages
+            )
+
+        total_score += (
+            group_score
+            * chance_multiplier
+        )
+
+        expected_stages += (
+            group_stage_total
+            * chance_multiplier
+        )
+
+    return {
+        "score": total_score,
+        "expected_stages": (
+            expected_stages
         )
     }
 
@@ -3946,9 +4550,10 @@ def get_ai_switch_candidate_evaluation(
         candidate_damage = (
             candidate_attack[
                 "evaluation"
-            ][
-                "expected_percent"
-            ]
+            ].get(
+                "expected_percent",
+                0.0
+            )
         )
 
     if player_attack is None:
@@ -3956,6 +4561,9 @@ def get_ai_switch_candidate_evaluation(
         incoming_expected_percent = 0.0
         incoming_possible_ko = False
         incoming_guaranteed_ko = False
+        incoming_minimum_damage = 0
+        incoming_estimated_damage = 0
+        incoming_maximum_damage = 0
 
     else:
 
@@ -3966,21 +4574,45 @@ def get_ai_switch_candidate_evaluation(
         )
 
         incoming_expected_percent = (
-            incoming_evaluation[
-                "expected_percent"
-            ]
+            incoming_evaluation.get(
+                "expected_percent",
+                0.0
+            )
         )
 
         incoming_possible_ko = (
-            incoming_evaluation[
-                "possible_ko"
-            ]
+            incoming_evaluation.get(
+                "possible_ko",
+                False
+            )
         )
 
         incoming_guaranteed_ko = (
-            incoming_evaluation[
-                "guaranteed_ko"
-            ]
+            incoming_evaluation.get(
+                "guaranteed_ko",
+                False
+            )
+        )
+
+        incoming_minimum_damage = (
+            incoming_evaluation.get(
+                "minimum_damage",
+                0
+            )
+        )
+
+        incoming_estimated_damage = (
+            incoming_evaluation.get(
+                "estimated_damage",
+                0
+            )
+        )
+
+        incoming_maximum_damage = (
+            incoming_evaluation.get(
+                "maximum_damage",
+                0
+            )
         )
 
     if candidate.hp_max <= 0:
@@ -4005,34 +4637,84 @@ def get_ai_switch_candidate_evaluation(
         expected_hp_after
     )
 
-    if (
-        candidate.speed
-        >
-        player_pokemon.speed
+    try:
+
+        candidate_speed = (
+            candidate.get_effective_stat(
+                "SPE"
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
     ):
 
-        speed_bonus = 12.0
+        candidate_speed = (
+            candidate.speed
+        )
+
+    try:
+
+        player_speed = (
+            player_pokemon.get_effective_stat(
+                "SPE"
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        player_speed = (
+            player_pokemon.speed
+        )
+
+    if candidate_speed > player_speed:
+
+        speed_bonus = 8.0
 
     else:
 
         speed_bonus = 0.0
 
+    if incoming_possible_ko:
+
+        possible_ko_penalty = 20.0
+
+    else:
+
+        possible_ko_penalty = 0.0
+
+    switching_cost = 12.0
+
     score = (
         candidate_damage
         + survival_margin
-        * 0.75
+        * 0.50
         + remaining_hp_percent
         * 0.10
         + speed_bonus
+        - possible_ko_penalty
+        - switching_cost
     )
+
+    #
+    # Voluntary switching filters out candidates that are guaranteed
+    # to faint. Forced replacement may still need to choose one when
+    # every available replacement is threatened.
+    #
 
     if incoming_guaranteed_ko:
 
-        score *= 0.05
+        score = 0.01
 
-    elif incoming_possible_ko:
+    elif expected_hp_after <= 0.0:
 
-        score *= 0.35
+        score *= 0.10
 
     return {
         "weight": max(
@@ -4048,11 +4730,38 @@ def get_ai_switch_candidate_evaluation(
         "expected_incoming_percent": (
             incoming_expected_percent
         ),
+        "remaining_hp_percent": (
+            remaining_hp_percent
+        ),
         "expected_hp_after": (
             expected_hp_after
         ),
         "expected_damage_percent": (
             candidate_damage
+        ),
+        "candidate_speed": (
+            candidate_speed
+        ),
+        "player_speed": (
+            player_speed
+        ),
+        "speed_bonus": (
+            speed_bonus
+        ),
+        "possible_ko_penalty": (
+            possible_ko_penalty
+        ),
+        "switching_cost": (
+            switching_cost
+        ),
+        "incoming_minimum_damage": (
+            incoming_minimum_damage
+        ),
+        "incoming_estimated_damage": (
+            incoming_estimated_damage
+        ),
+        "incoming_maximum_damage": (
+            incoming_maximum_damage
         )
     }
 
