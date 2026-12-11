@@ -56,13 +56,6 @@
             "power": 75,
             "note": "10% freeze"
         },
-        "Thunder Punch": {
-            "type": "Electric",
-            "category": "Physical",
-            "accuracy": 100,
-            "power": 75,
-            "note": "10% paralyze"
-        },
         "Scratch": {
             "type": "Normal",
             "category": "Physical",
@@ -250,13 +243,6 @@
             "accuracy": 100,
             "power": 40,
             "note": ""
-        },
-        "Body Slam": {
-            "type": "Normal",
-            "category": "Physical",
-            "accuracy": 100,
-            "power": 85,
-            "note": "30% paralyze"
         },
         "Wrap": {
             "type": "Normal",
@@ -606,12 +592,201 @@
             "power": 0,
             "note": "100% poison"
         },
+        "Thunder": {
+            "type": "Electric",
+            "category": "Special",
+            "accuracy": 70,
+            "power": 110,
+            "note": "30% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Thunder Shock": {
+            "type": "Electric",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 40,
+            "note": "10% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Thunderbolt": {
+            "type": "Electric",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 90,
+            "note": "10% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Thunder Wave": {
+            "type": "Electric",
+            "category": "Status",
+            "accuracy": 90,
+            "power": 0,
+            "note": "100% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 100,
+                    "roll_group": "PRIMARY",
+                    "blocked_target_types": [
+                        "GROUND"
+                    ]
+                }
+            ]
+        },
+        "Lick": {
+            "type": "Ghost",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 30,
+            "note": "30% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Glare": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "100% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Zap Cannon": {
+            "type": "Electric",
+            "category": "Special",
+            "accuracy": 50,
+            "power": 120,
+            "note": "100% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Spark": {
+            "type": "Electric",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 65,
+            "note": "30% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Dragon Breath": {
+            "type": "Dragon",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 60,
+            "note": "30% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Thunder Punch": {
+            "type": "Electric",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 75,
+            "note": "10% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Body Slam": {
+            "type": "Normal",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 85,
+            "note": "30% paralyze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
         "Stun Spore": {
             "type": "Grass",
             "category": "Status",
             "accuracy": 75,
             "power": 0,
-            "note": "100% paralyze"
+            "note": "100% paralyze; powder move",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "PARALYSIS",
+                    "chance": 100,
+                    "roll_group": "PRIMARY",
+                    "powder_move": true
+                }
+            ]
         },
         "Sleep Powder": {
             "type": "Grass",
@@ -647,41 +822,6 @@
             "accuracy": 85,
             "power": 35,
             "note": "prevents flee. inflicts damage 2-5 turns"
-        },
-        "Thunder Shock": {
-            "type": "Electric",
-            "category": "Special",
-            "accuracy": 100,
-            "power": 40,
-            "note": "10% paralyze"
-        },
-        "Thunderbolt": {
-            "type": "Electric",
-            "category": "Special",
-            "accuracy": 100,
-            "power": 90,
-            "note": "10% paralyze"
-        },
-        "Thunder Wave": {
-            "type": "Electric",
-            "category": "Status",
-            "accuracy": 90,
-            "power": 0,
-            "note": "100% paralyze"
-        },
-        "Thunder": {
-            "type": "Electric",
-            "category": "Special",
-            "accuracy": 70,
-            "power": 110,
-            "note": "30% paralyze"
-        },
-        "Rock Throw": {
-            "type": "Rock",
-            "category": "Physical",
-            "accuracy": 90,
-            "power": 50,
-            "note": ""
         },
         "Earthquake": {
             "type": "Ground",
@@ -995,13 +1135,6 @@
             "power": 100,
             "note": ""
         },
-        "Lick": {
-            "type": "Ghost",
-            "category": "Physical",
-            "accuracy": 100,
-            "power": 30,
-            "note": "30% paralyze"
-        },
         "Smog": {
             "type": "Poison",
             "category": "Special",
@@ -1119,13 +1252,6 @@
             "accuracy": 90,
             "power": 130,
             "note": "if miss, 50% recoil"
-        },
-        "Glare": {
-            "type": "Normal",
-            "category": "Status",
-            "accuracy": 100,
-            "power": 0,
-            "note": "100% paralyze"
         },
         "Dream Eater": {
             "type": "Psychic",
@@ -1556,13 +1682,6 @@
             "power": 0,
             "note": "spike"
         },
-        "Zap Cannon": {
-            "type": "Electric",
-            "category": "Special",
-            "accuracy": 50,
-            "power": 120,
-            "note": "100% paralyze"
-        },
         "Foresight": {
             "type": "Normal",
             "category": "Status",
@@ -1685,13 +1804,6 @@
             "power": 0,
             "note": "50% healing"
         },
-        "Spark": {
-            "type": "Electric",
-            "category": "Physical",
-            "accuracy": 100,
-            "power": 65,
-            "note": "30% paralyze"
-        },
         "Fury Cutter": {
             "type": "Bug",
             "category": "Physical",
@@ -1796,13 +1908,6 @@
             "accuracy": 85,
             "power": 120,
             "note": ""
-        },
-        "Dragon Breath": {
-            "type": "Dragon",
-            "category": "Special",
-            "accuracy": 100,
-            "power": 60,
-            "note": "30% paralyze"
         },
         "Baton Pass": {
             "type": "Normal",

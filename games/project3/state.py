@@ -74,11 +74,49 @@ def initialize_battle_result_text():
 
         return
 
-    event_type = (
+    event_type = str(
         event.get(
-            "type"
+            "type",
+            ""
         )
-    )
+    ).upper()
+
+    #
+    # A paralyzed Pokemon failed its authoritative 25% check.
+    #
+
+    if event_type == "ACTION_SKIPPED":
+
+        reason = str(
+            event.get(
+                "reason",
+                ""
+            )
+        ).upper()
+
+        if reason == "PARALYSIS":
+
+            pokemon_name = str(
+                event.get(
+                    "pokemon_name",
+                    "POKEMON"
+                )
+            ).upper()
+
+            start_battle_text(
+                (
+                    f"{pokemon_name} IS PARALYZED\n"
+                    "AND UNABLE TO MOVE!"
+                )
+            )
+
+            return
+
+        start_battle_text(
+            ""
+        )
+
+        return
 
     if event_type == "MISS":
 
@@ -137,6 +175,192 @@ def initialize_battle_result_text():
             )
 
             return
+
+        start_battle_text(
+            ""
+        )
+
+        return
+
+    if event_type == "STATUS_CHANGE":
+
+        side = (
+            event.get(
+                "side"
+            )
+        )
+
+        team = (
+            get_battle_side_team(
+                side
+            )
+        )
+
+        try:
+
+            pokemon_index = int(
+                event.get(
+                    "pokemon_index"
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            pokemon_index = -1
+
+        if (
+            0
+            <= pokemon_index
+            < len(
+                team
+            )
+        ):
+
+            pokemon_name = (
+                team[
+                    pokemon_index
+                ].nickname
+            )
+
+        else:
+
+            pokemon_name = (
+                "POKEMON"
+            )
+
+        pokemon_name = str(
+            pokemon_name
+        ).upper()
+
+        applied = bool(
+            event.get(
+                "applied",
+                False
+            )
+        )
+
+        requested_status = (
+            Pokemon.normalize_status(
+                event.get(
+                    "requested_status"
+                )
+            )
+        )
+
+        reason = str(
+            event.get(
+                "reason",
+                ""
+            )
+        ).upper()
+
+        if applied:
+
+            if requested_status == "PARALYSIS":
+
+                start_battle_text(
+                    (
+                        f"{pokemon_name}\n"
+                        "WAS PARALYZED!"
+                    )
+                )
+
+                return
+
+            if requested_status == "BURN":
+
+                start_battle_text(
+                    (
+                        f"{pokemon_name}\n"
+                        "WAS BURNED!"
+                    )
+                )
+
+                return
+
+            if requested_status == "POISON":
+
+                start_battle_text(
+                    (
+                        f"{pokemon_name}\n"
+                        "WAS POISONED!"
+                    )
+                )
+
+                return
+
+            if requested_status == "BAD_POISON":
+
+                start_battle_text(
+                    (
+                        f"{pokemon_name}\n"
+                        "WAS BADLY POISONED!"
+                    )
+                )
+
+                return
+
+            if requested_status == "SLEEP":
+
+                start_battle_text(
+                    (
+                        f"{pokemon_name}\n"
+                        "FELL ASLEEP!"
+                    )
+                )
+
+                return
+
+            if requested_status == "FREEZE":
+
+                start_battle_text(
+                    (
+                        f"{pokemon_name}\n"
+                        "WAS FROZEN SOLID!"
+                    )
+                )
+
+                return
+
+            start_battle_text(
+                (
+                    f"{pokemon_name}\n"
+                    "WAS AFFLICTED!"
+                )
+            )
+
+            return
+
+        if reason == "ALREADY_STATUS":
+
+            start_battle_text(
+                (
+                    f"{pokemon_name} IS INFLICTED\n"
+                    "WITH AN AILMENT!"
+                )
+            )
+
+            return
+
+        if reason == "IMMUNE":
+
+            start_battle_text(
+                (
+                    "IT DOESN'T AFFECT\n"
+                    f"{pokemon_name}!"
+                )
+            )
+
+            return
+
+        start_battle_text(
+            "BUT IT FAILED!"
+        )
+
+        return
 
     start_battle_text(
         ""

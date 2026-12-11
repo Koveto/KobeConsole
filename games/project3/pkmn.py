@@ -587,7 +587,11 @@ class Pokemon:
 
         self.gender = gender
 
-        self.status = status
+        self.status = (
+            Pokemon.normalize_status(
+                status
+            )
+        )
 
         if evs is None:
 
@@ -877,8 +881,17 @@ class Pokemon:
     def is_fainted(self):
         return self.hp_current <= 0
 
-    def heal(self):
-        self.hp_current = self.hp_max
+    def heal(
+        self
+    ):
+
+        self.hp_current = (
+            self.hp_max
+        )
+
+        self.status = None
+
+        self.reset_stat_modifiers()
 
     def take_damage(
         self,
@@ -1104,8 +1117,7 @@ class Pokemon:
                 "back_sprite_number"
             ),
             status=data.get(
-                "status",
-                TEXT_STATUS_NONE
+                "status"
             )
         )
 
@@ -1482,11 +1494,14 @@ class Pokemon:
         self.accuracy_modifier = 0
         self.evasion_modifier = 0
 
-
     def get_effective_stat(
         self,
         stat_name
     ):
+
+        stat_name = str(
+            stat_name
+        ).upper()
 
         stat_attributes = {
             "ATK": "attack",
@@ -1524,18 +1539,86 @@ class Pokemon:
             )
         )
 
-        multiplier = (
+        stage_multiplier = (
             Pokemon.modifier_multiplier(
                 modifier
             )
         )
 
+        effective_value = math.floor(
+            base_value
+            * stage_multiplier
+        )
+
+        #
+        # Modern paralysis rule:
+        #
+        # A paralyzed Pokemon's effective Speed is halved after its
+        # Speed stage is applied.
+        #
+
+        if (
+            stat_name
+            == "SPE"
+            and
+            Pokemon.normalize_status(
+                self.status
+            )
+            == "PARALYSIS"
+        ):
+
+            effective_value = math.floor(
+                effective_value
+                * 0.50
+            )
+
         return max(
             1,
-            math.floor(
-                base_value
-                * multiplier
-            )
+            effective_value
+        )
+
+    @staticmethod
+    def normalize_status(
+        status
+    ):
+
+        if status is None:
+
+            return None
+
+        status = str(
+            status
+        ).strip().upper()
+
+        status_aliases = {
+            "": None,
+            "NONE": None,
+            "NO STATUS": None,
+            "PAR": "PARALYSIS",
+            "PARALYZED": "PARALYSIS",
+            "PARALYSED": "PARALYSIS",
+            "PARALYSIS": "PARALYSIS",
+            "BRN": "BURN",
+            "BURNED": "BURN",
+            "BURNT": "BURN",
+            "BURN": "BURN",
+            "PSN": "POISON",
+            "POISONED": "POISON",
+            "POISON": "POISON",
+            "TOX": "BAD_POISON",
+            "TOXIC": "BAD_POISON",
+            "BADLY POISONED": "BAD_POISON",
+            "BAD_POISON": "BAD_POISON",
+            "SLP": "SLEEP",
+            "ASLEEP": "SLEEP",
+            "SLEEP": "SLEEP",
+            "FRZ": "FREEZE",
+            "FROZEN": "FREEZE",
+            "FREEZE": "FREEZE"
+        }
+
+        return status_aliases.get(
+            status
         )
 
     def set_evs(

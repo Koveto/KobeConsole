@@ -1005,6 +1005,179 @@ def build_battle_stat_animation_events(
 
     return animation_events
 
+
+def roll_battle_move_damage(
+    attacker,
+    defender,
+    move
+):
+
+    accuracy_result = (
+        roll_battle_move_accuracy(
+            attacker,
+            defender,
+            move
+        )
+    )
+
+    if not accuracy_result[
+        "hit"
+    ]:
+
+        return {
+            "hit": False,
+            "accuracy": (
+                accuracy_result[
+                    "accuracy"
+                ]
+            ),
+            "base_accuracy": (
+                accuracy_result[
+                    "base_accuracy"
+                ]
+            ),
+            "effective_accuracy": (
+                accuracy_result[
+                    "effective_accuracy"
+                ]
+            ),
+            "accuracy_roll": (
+                accuracy_result[
+                    "accuracy_roll"
+                ]
+            ),
+            "accuracy_stage": (
+                 accuracy_result[
+                    "accuracy_stage"
+                ]
+            ),
+            "evasion_stage": (
+                accuracy_result[
+                    "evasion_stage"
+                ]
+            ),
+            "net_accuracy_stage": (
+                accuracy_result[
+                    "net_accuracy_stage"
+                ]
+            ),
+            "accuracy_multiplier": (
+                accuracy_result[
+                    "accuracy_multiplier"
+                ]
+            ),
+            "critical_hit": False,
+            "critical_stage": 0,
+           "critical_chance": 0.0,
+            "critical_roll": None,
+            "critical_roll_max": None,
+            "damage_roll": None,
+            "damage": 0
+        }
+
+    critical_result = (
+        roll_battle_move_critical(
+            move
+        )
+    )
+
+    damage_roll = (
+        random.randint(
+            85,
+            100
+        )
+    )
+
+    random_multiplier = (
+        damage_roll
+        / 100
+    )
+
+    damage = (
+        calculate_damage(
+            attacker,
+            defender,
+            move,
+            random_multiplier,
+            critical_hit=(
+                critical_result[
+                    "critical_hit"
+                ]
+            )
+        )
+    )
+
+    return {
+        "hit": True,
+        "accuracy": (
+            accuracy_result[
+                "accuracy"
+            ]
+        ),
+        "base_accuracy": (
+            accuracy_result[
+                "base_accuracy"
+            ]
+        ),
+        "effective_accuracy": (
+            accuracy_result[
+                "effective_accuracy"
+            ]
+        ),
+        "accuracy_roll": (
+            accuracy_result[
+                "accuracy_roll"
+            ]
+        ),
+        "accuracy_stage": (
+            accuracy_result[
+                "accuracy_stage"
+            ]
+        ),
+        "evasion_stage": (
+            accuracy_result[
+                "evasion_stage"
+            ]
+        ),
+        "net_accuracy_stage": (
+            accuracy_result[
+                "net_accuracy_stage"
+            ]
+        ),
+        "accuracy_multiplier": (
+            accuracy_result[
+                "accuracy_multiplier"
+            ]
+        ),
+        "critical_hit": (
+            critical_result[
+                "critical_hit"
+            ]
+        ),
+        "critical_stage": (
+            critical_result[
+                "critical_stage"
+            ]
+        ),
+        "critical_chance": (
+            critical_result[
+                "critical_chance"
+            ]
+        ),
+        "critical_roll": (
+            critical_result[
+                "critical_roll"
+            ]
+        ),
+        "critical_roll_max": (
+            critical_result[
+                "critical_roll_max"
+            ]
+        ),
+        "damage_roll": damage_roll,
+        "damage": damage
+    }
+
 def resolve_battle_move_events(
     side,
     opposing_side,
@@ -1015,6 +1188,7 @@ def resolve_battle_move_events(
     defender,
     simulated_hp,
     simulated_stat_modifiers,
+    simulated_statuses,
     unable_to_act_sides
 ):
 
@@ -1105,6 +1279,14 @@ def resolve_battle_move_events(
 
             return events
 
+        #
+        # Any opponent-targeted stat or major-status effect must
+        # pass the move's accuracy check.
+        #
+        # A move containing only self-targeted effects bypasses the
+        # standard accuracy calculation.
+        #
+
         has_opponent_target = any(
             (
                 isinstance(
@@ -1115,7 +1297,10 @@ def resolve_battle_move_events(
                 effect.get(
                     "effect"
                 )
-                == "STAT_STAGE"
+                in (
+                    "STAT_STAGE",
+                    "STATUS"
+                )
                 and
                 str(
                     effect.get(
@@ -1128,10 +1313,6 @@ def resolve_battle_move_events(
             for effect
             in move_effects
         )
-
-        #
-        # Self-targeted Status moves bypass accuracy.
-        #
 
         if has_opponent_target:
 
@@ -1223,6 +1404,10 @@ def resolve_battle_move_events(
 
             return events
 
+        #
+        # Resolve temporary stat-stage effects.
+        #
+
         stage_events = (
             resolve_battle_move_stat_effects(
                 side=side,
@@ -1246,87 +1431,70 @@ def resolve_battle_move_events(
             )
         )
 
-        animation_name = (
-            get_battle_move_animation(
-                move
+        #
+        # Build the buff or debuff animation for successful stage
+        # changes.
+        #
+
+        stat_animation_events = (
+            build_battle_stat_animation_events(
+                source_side=side,
+                source_index=(
+                    attacker_index
+                ),
+                move_index=(
+                    move_index
+                ),
+                move=move,
+                stage_events=(
+                    stage_events
+                )
             )
         )
 
-        if (
-            animation_name is not None
-            and
-            len(
-                stage_events
-            )
-            > 0
-        ):
-
-            animation_side = (
-                side
-            )
-
-            animation_pokemon_index = (
-                attacker_index
-            )
-
-            stat_names = []
-
-            for stage_event in stage_events:
-
-                stage_event_side = (
-                    stage_event.get(
-                        "side"
-                    )
-                )
-
-                if (
-                    stage_event_side
-                    == opposing_side
-                ):
-
-                    animation_side = (
-                        opposing_side
-                    )
-
-                    animation_pokemon_index = (
-                        defender_index
-                    )
-
-                stat_name = (
-                    stage_event.get(
-                        "stat"
-                    )
-                )
-
-                if (
-                    stat_name
-                    not in stat_names
-                ):
-
-                    stat_names.append(
-                        stat_name
-                    )
-
-            events.append(
-                {
-                    "type": "MOVE_ANIMATION",
-                    "side": animation_side,
-                    "source_side": side,
-                    "pokemon_index": (
-                        animation_pokemon_index
-                    ),
-                    "source_index": attacker_index,
-                    "move_index": move_index,
-                    "move_name": move.name,
-                    "move_type": move.type,
-                    "category": move.category,
-                    "animation": animation_name,
-                    "stat_names": stat_names
-                }
-            )
+        events.extend(
+            stat_animation_events
+        )
 
         events.extend(
             stage_events
+        )
+
+        #
+        # Resolve major-status effects after any stat-stage effects.
+        #
+        # Examples:
+        #
+        # - Thunder Wave applies PARALYSIS to the opponent.
+        # - A future self-targeted status move could apply a status
+        #   to the move user.
+        #
+
+        status_events = (
+            resolve_battle_move_status_effects(
+                side=side,
+                opposing_side=(
+                    opposing_side
+                ),
+                attacker_index=(
+                    attacker_index
+                ),
+                defender_index=(
+                    defender_index
+                ),
+                move_index=(
+                    move_index
+                ),
+                move=move,
+                simulated_statuses=(
+                    simulated_statuses
+                ),
+                allow_opponent_effects=True
+            )
+        )
+
+        events.extend(
+            status_events
         )
 
         return events
@@ -1568,15 +1736,20 @@ def resolve_battle_move_events(
         )
 
     #
-    # Resolve post-damage stat effects.
+    # POST-DAMAGE EFFECTS
     #
-    # Opponent-targeted effects do not apply after the opponent
-    # faints. Self-targeted effects still apply after a knockout.
-    #
-    # No secondary effects occur when type effectiveness is zero.
+    # No secondary effects occur when the move has zero type
+    # effectiveness.
     #
 
     if effectiveness != 0.0:
+
+        #
+        # Resolve temporary stat-stage effects.
+        #
+        # Opponent-targeted effects do not apply after the opponent
+        # faints. Self-targeted effects can still apply.
+        #
 
         stage_events = (
             resolve_battle_move_stat_effects(
@@ -1628,6 +1801,44 @@ def resolve_battle_move_events(
             stage_events
         )
 
+        #
+        # Resolve major-status side effects.
+        #
+        # For an opponent-targeted effect, the target must still be
+        # conscious after damage. A self-targeted status effect can
+        # still apply after the target is knocked out.
+        #
+
+        status_events = (
+            resolve_battle_move_status_effects(
+                side=side,
+                opposing_side=(
+                    opposing_side
+                ),
+                attacker_index=(
+                    attacker_index
+                ),
+                defender_index=(
+                    defender_index
+                ),
+                move_index=(
+                    move_index
+                ),
+                move=move,
+                simulated_statuses=(
+                    simulated_statuses
+                ),
+                allow_opponent_effects=(
+                    hp_after
+                    > 0
+                )
+            )
+        )
+
+        events.extend(
+            status_events
+        )
+
     if hp_after <= 0:
 
         unable_to_act_sides.add(
@@ -1644,178 +1855,6 @@ def resolve_battle_move_events(
         )
 
     return events
-
-def roll_battle_move_damage(
-    attacker,
-    defender,
-    move
-):
-
-    accuracy_result = (
-        roll_battle_move_accuracy(
-            attacker,
-            defender,
-            move
-        )
-    )
-
-    if not accuracy_result[
-        "hit"
-    ]:
-
-        return {
-            "hit": False,
-            "accuracy": (
-                accuracy_result[
-                    "accuracy"
-                ]
-            ),
-            "base_accuracy": (
-                accuracy_result[
-                    "base_accuracy"
-                ]
-            ),
-            "effective_accuracy": (
-                accuracy_result[
-                    "effective_accuracy"
-                ]
-            ),
-            "accuracy_roll": (
-                accuracy_result[
-                    "accuracy_roll"
-                ]
-            ),
-            "accuracy_stage": (
-                 accuracy_result[
-                    "accuracy_stage"
-                ]
-            ),
-            "evasion_stage": (
-                accuracy_result[
-                    "evasion_stage"
-                ]
-            ),
-            "net_accuracy_stage": (
-                accuracy_result[
-                    "net_accuracy_stage"
-                ]
-            ),
-            "accuracy_multiplier": (
-                accuracy_result[
-                    "accuracy_multiplier"
-                ]
-            ),
-            "critical_hit": False,
-            "critical_stage": 0,
-           "critical_chance": 0.0,
-            "critical_roll": None,
-            "critical_roll_max": None,
-            "damage_roll": None,
-            "damage": 0
-        }
-
-    critical_result = (
-        roll_battle_move_critical(
-            move
-        )
-    )
-
-    damage_roll = (
-        random.randint(
-            85,
-            100
-        )
-    )
-
-    random_multiplier = (
-        damage_roll
-        / 100
-    )
-
-    damage = (
-        calculate_damage(
-            attacker,
-            defender,
-            move,
-            random_multiplier,
-            critical_hit=(
-                critical_result[
-                    "critical_hit"
-                ]
-            )
-        )
-    )
-
-    return {
-        "hit": True,
-        "accuracy": (
-            accuracy_result[
-                "accuracy"
-            ]
-        ),
-        "base_accuracy": (
-            accuracy_result[
-                "base_accuracy"
-            ]
-        ),
-        "effective_accuracy": (
-            accuracy_result[
-                "effective_accuracy"
-            ]
-        ),
-        "accuracy_roll": (
-            accuracy_result[
-                "accuracy_roll"
-            ]
-        ),
-        "accuracy_stage": (
-            accuracy_result[
-                "accuracy_stage"
-            ]
-        ),
-        "evasion_stage": (
-            accuracy_result[
-                "evasion_stage"
-            ]
-        ),
-        "net_accuracy_stage": (
-            accuracy_result[
-                "net_accuracy_stage"
-            ]
-        ),
-        "accuracy_multiplier": (
-            accuracy_result[
-                "accuracy_multiplier"
-            ]
-        ),
-        "critical_hit": (
-            critical_result[
-                "critical_hit"
-            ]
-        ),
-        "critical_stage": (
-            critical_result[
-                "critical_stage"
-            ]
-        ),
-        "critical_chance": (
-            critical_result[
-                "critical_chance"
-            ]
-        ),
-        "critical_roll": (
-            critical_result[
-                "critical_roll"
-            ]
-        ),
-        "critical_roll_max": (
-            critical_result[
-                "critical_roll_max"
-            ]
-        ),
-        "damage_roll": damage_roll,
-        "damage": damage
-    }
 
 def resolve_battle_turn(
     turn_resolution
@@ -1879,11 +1918,11 @@ def resolve_battle_turn(
     }
 
     #
-    # HP and temporary stat stages are simulated while the authority
-    # resolves the entire turn.
+    # HP, temporary stat stages, and major statuses are simulated
+    # while the authority resolves the complete turn.
     #
-    # Live Pokemon are not modified here. Both clients later apply
-    # the exact resolved events during presentation.
+    # Live Pokemon are updated later when the resolved events are
+    # presented.
     #
 
     simulated_hp = {
@@ -1901,6 +1940,13 @@ def resolve_battle_turn(
 
     simulated_stat_modifiers = (
         build_simulated_battle_stat_modifiers(
+            side_0_team,
+            side_1_team
+        )
+    )
+
+    simulated_statuses = (
+        build_simulated_battle_statuses(
             side_0_team,
             side_1_team
         )
@@ -1973,8 +2019,8 @@ def resolve_battle_turn(
         #
         # SWITCH ACTION
         #
-        # The authority records the switch and clears the outgoing
-        # Pokemon's simulated temporary stat stages.
+        # Switching clears the outgoing Pokemon's temporary stat
+        # stages. Major status conditions remain on the Pokemon.
         #
 
         if action_type == "SWITCH":
@@ -2072,6 +2118,11 @@ def resolve_battle_turn(
             ]
         )
 
+        #
+        # A Pokemon that fainted earlier during the resolved turn
+        # cannot perform its selected action.
+        #
+
         if (
             side
             in unable_to_act_sides
@@ -2082,7 +2133,9 @@ def resolve_battle_turn(
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": attacker_index
+                    "pokemon_index": (
+                        attacker_index
+                    )
                 }
             )
 
@@ -2122,7 +2175,9 @@ def resolve_battle_turn(
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": attacker_index
+                    "pokemon_index": (
+                        attacker_index
+                    )
                 }
             )
 
@@ -2165,6 +2220,84 @@ def resolve_battle_turn(
 
             continue
 
+        #
+        # FULL PARALYSIS
+        #
+        # A paralyzed Pokemon has a 25% chance of being unable to
+        # execute its selected move.
+        #
+        # The authority performs this roll while constructing the
+        # turn-resolution events. Multiplayer clients therefore
+        # receive the same result.
+        #
+
+        attacker_status = None
+
+        side_statuses = (
+            simulated_statuses.get(
+                side,
+                []
+            )
+        )
+
+        if (
+            0
+            <= attacker_index
+            < len(
+                side_statuses
+            )
+        ):
+
+            attacker_status = (
+                Pokemon.normalize_status(
+                    side_statuses[
+                        attacker_index
+                    ]
+                )
+            )
+
+        if attacker_status == "PARALYSIS":
+
+            paralysis_roll = (
+                random.randint(
+                    1,
+                    100
+                )
+            )
+
+            if paralysis_roll <= 25:
+
+                events.append(
+                    {
+                        "type": "ACTION_SKIPPED",
+                        "side": side,
+                        "reason": "PARALYSIS",
+                        "pokemon_index": (
+                            attacker_index
+                        ),
+                        "pokemon_name": (
+                            attacker.nickname
+                        ),
+                        "move_index": move_index,
+                        "move_name": (
+                            attacker.moves[
+                                move_index
+                            ].name
+                        ),
+                        "status": "PARALYSIS",
+                        "status_chance": 25,
+                        "status_roll": (
+                            paralysis_roll
+                        )
+                    }
+                )
+
+                continue
+
+        #
+        # The Pokemon is able to move.
+        #
+
         move_events = (
             resolve_battle_move_events(
                 side=side,
@@ -2187,6 +2320,9 @@ def resolve_battle_turn(
                 ),
                 simulated_stat_modifiers=(
                     simulated_stat_modifiers
+                ),
+                simulated_statuses=(
+                    simulated_statuses
                 ),
                 unable_to_act_sides=(
                     unable_to_act_sides
@@ -2310,6 +2446,9 @@ def resolve_battle_turn(
             },
             "stat_modifiers": (
                 simulated_stat_modifiers
+            ),
+            "statuses": (
+                simulated_statuses
             )
         },
         "battle_result": (
@@ -2317,6 +2456,90 @@ def resolve_battle_turn(
         ),
         "complete": True
     }
+
+def apply_battle_status_change_event(
+    event
+):
+
+    if not isinstance(
+        event,
+        dict
+    ):
+
+        return False
+
+    #
+    # Failed status attempts still produce STATUS_CHANGE events,
+    # but they must not modify the live Pokemon.
+    #
+
+    if not event.get(
+        "applied",
+        False
+    ):
+
+        return False
+
+    side = (
+        event.get(
+            "side"
+        )
+    )
+
+    team = (
+        get_battle_side_team(
+            side
+        )
+    )
+
+    try:
+
+        pokemon_index = int(
+            event.get(
+                "pokemon_index"
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return False
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            team
+        )
+    ):
+
+        return False
+
+    new_status = (
+        Pokemon.normalize_status(
+            event.get(
+                "new_status"
+            )
+        )
+    )
+
+    if new_status is None:
+
+        return False
+
+    pokemon = (
+        team[
+            pokemon_index
+        ]
+    )
+
+    pokemon.status = (
+        new_status
+    )
+
+    return True
 
 def update_BATTLE_RESOLVE_TURN():
 
@@ -2449,13 +2672,39 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
         return
 
-    event_type = (
+    event_type = str(
         event.get(
-            "type"
+            "type",
+            ""
         )
-    )
+    ).upper()
+
+    #
+    # Fainted actions remain silent.
+    #
+    # Full paralysis receives visible result text.
+    #
 
     if event_type == "ACTION_SKIPPED":
+
+        reason = str(
+            event.get(
+                "reason",
+                ""
+            )
+        ).upper()
+
+        if reason == "PARALYSIS":
+
+            app.BATTLE_current_event = (
+                event
+            )
+
+            change_state(
+                BATTLE_RESULT_TEXT
+            )
+
+            return
 
         advance_battle_turn_event()
 
@@ -2524,10 +2773,7 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
         return
 
-    if (
-        event_type
-        == "STAT_STAGE_CHANGE"
-    ):
+    if event_type == "STAT_STAGE_CHANGE":
 
         app.BATTLE_current_event = (
             event
@@ -2535,6 +2781,22 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
         change_state(
             BATTLE_STAT_CHANGE_TEXT
+        )
+
+        return
+
+    if event_type == "STATUS_CHANGE":
+
+        apply_battle_status_change_event(
+            event
+        )
+
+        app.BATTLE_current_event = (
+            event
+        )
+
+        change_state(
+            BATTLE_RESULT_TEXT
         )
 
         return
@@ -2633,6 +2895,573 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
         return
 
     advance_battle_turn_event()
+
+def build_simulated_battle_statuses(
+    side_0_team,
+    side_1_team
+):
+
+    return {
+        TEXT_BATTLE_SIDE_0: [
+            Pokemon.normalize_status(
+                pokemon.status
+            )
+            for pokemon
+            in side_0_team
+        ],
+        TEXT_BATTLE_SIDE_1: [
+            Pokemon.normalize_status(
+                pokemon.status
+            )
+            for pokemon
+            in side_1_team
+        ]
+    }
+
+def resolve_battle_status_effect(
+    target_side,
+    target_index,
+    move_index,
+    move,
+    effect,
+    simulated_statuses
+):
+
+    if (
+        target_side
+        not in simulated_statuses
+    ):
+
+        return None
+
+    side_statuses = (
+        simulated_statuses[
+            target_side
+        ]
+    )
+
+    if not (
+        0
+        <= target_index
+        < len(
+            side_statuses
+        )
+    ):
+
+        return None
+
+    requested_status = (
+        Pokemon.normalize_status(
+            effect.get(
+                "status"
+            )
+        )
+    )
+
+    if requested_status is None:
+
+        return None
+
+    old_status = (
+        Pokemon.normalize_status(
+            side_statuses[
+                target_index
+            ]
+        )
+    )
+
+    #
+    # A Pokemon can have only one major status condition.
+    #
+
+    if old_status is not None:
+
+        return {
+            "type": "STATUS_CHANGE",
+            "side": target_side,
+            "pokemon_index": target_index,
+            "move_index": move_index,
+            "move_name": move.name,
+            "old_status": old_status,
+            "new_status": old_status,
+            "requested_status": requested_status,
+            "applied": False,
+            "reason": "ALREADY_STATUS",
+            "immunity_reason": None,
+            "effect_chance": effect.get(
+                "chance",
+                100
+            ),
+            "effect_roll": effect.get(
+                "_resolved_roll"
+            ),
+            "roll_group": effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        }
+
+    target_team = (
+        get_battle_side_team(
+            target_side
+        )
+    )
+
+    if not (
+        0
+        <= target_index
+        < len(
+            target_team
+        )
+    ):
+
+        return None
+
+    target_pokemon = (
+        target_team[
+            target_index
+        ]
+    )
+
+    #
+    # Build a normalized list of the target's types.
+    #
+
+    try:
+
+        target_types = [
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in target_pokemon.species.types
+        ]
+
+    except (
+        AttributeError,
+        TypeError
+    ):
+
+        target_types = []
+
+    #
+    # Grass-type Pokemon are immune to moves marked as powder or
+    # spore moves.
+    #
+    # This applies to Stun Spore because its STATUS effect contains:
+    #
+    #     "powder_move": true
+    #
+
+    is_powder_move = bool(
+        effect.get(
+            "powder_move",
+            False
+        )
+    )
+
+    if (
+        is_powder_move
+        and
+        "GRASS"
+        in target_types
+    ):
+
+        return {
+            "type": "STATUS_CHANGE",
+            "side": target_side,
+            "pokemon_index": target_index,
+            "move_index": move_index,
+            "move_name": move.name,
+            "old_status": old_status,
+            "new_status": old_status,
+            "requested_status": requested_status,
+            "applied": False,
+            "reason": "IMMUNE",
+            "immunity_reason": "POWDER",
+            "effect_chance": effect.get(
+                "chance",
+                100
+            ),
+            "effect_roll": effect.get(
+                "_resolved_roll"
+            ),
+            "roll_group": effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        }
+
+    #
+    # Some effects contain additional type restrictions.
+    #
+    # Thunder Wave currently uses:
+    #
+    #     "blocked_target_types": [
+    #         "GROUND"
+    #     ]
+    #
+
+    blocked_target_types = (
+        effect.get(
+            "blocked_target_types",
+            []
+        )
+    )
+
+    if not isinstance(
+        blocked_target_types,
+        (
+            list,
+            tuple,
+            set
+        )
+    ):
+
+        blocked_target_types = []
+
+    normalized_blocked_types = {
+        str(
+            type_name
+        ).strip().upper()
+        for type_name
+        in blocked_target_types
+        if str(
+            type_name
+        ).strip()
+        != ""
+    }
+
+    blocking_types = [
+        type_name
+        for type_name
+        in target_types
+        if type_name
+        in normalized_blocked_types
+    ]
+
+    if len(
+        blocking_types
+    ) > 0:
+
+        return {
+            "type": "STATUS_CHANGE",
+            "side": target_side,
+            "pokemon_index": target_index,
+            "move_index": move_index,
+            "move_name": move.name,
+            "old_status": old_status,
+            "new_status": old_status,
+            "requested_status": requested_status,
+            "applied": False,
+            "reason": "IMMUNE",
+            "immunity_reason": (
+                "BLOCKED_TARGET_TYPE"
+            ),
+            "blocked_target_type": (
+                blocking_types[
+                    0
+                ]
+            ),
+            "effect_chance": effect.get(
+                "chance",
+                100
+            ),
+            "effect_roll": effect.get(
+                "_resolved_roll"
+            ),
+            "roll_group": effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        }
+
+    #
+    # Electric-type Pokemon cannot receive paralysis from any
+    # source.
+    #
+
+    if (
+        requested_status
+        == "PARALYSIS"
+        and
+        "ELECTRIC"
+        in target_types
+    ):
+
+        return {
+            "type": "STATUS_CHANGE",
+            "side": target_side,
+            "pokemon_index": target_index,
+            "move_index": move_index,
+            "move_name": move.name,
+            "old_status": old_status,
+            "new_status": old_status,
+            "requested_status": requested_status,
+            "applied": False,
+            "reason": "IMMUNE",
+            "immunity_reason": "ELECTRIC_TYPE",
+            "effect_chance": effect.get(
+                "chance",
+                100
+            ),
+            "effect_roll": effect.get(
+                "_resolved_roll"
+            ),
+            "roll_group": effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        }
+
+    #
+    # The status is valid, the target has no major status, and no
+    # immunity blocked the effect.
+    #
+    # Update the simulated status immediately so later actions in
+    # the same resolved turn can see it.
+    #
+
+    side_statuses[
+        target_index
+    ] = requested_status
+
+    return {
+        "type": "STATUS_CHANGE",
+        "side": target_side,
+        "pokemon_index": target_index,
+        "move_index": move_index,
+        "move_name": move.name,
+        "old_status": old_status,
+        "new_status": requested_status,
+        "requested_status": requested_status,
+        "applied": True,
+        "reason": None,
+        "immunity_reason": None,
+        "effect_chance": effect.get(
+            "chance",
+            100
+        ),
+        "effect_roll": effect.get(
+            "_resolved_roll"
+        ),
+        "roll_group": effect.get(
+            "roll_group",
+            "PRIMARY"
+        )
+    }
+
+def resolve_battle_move_status_effects(
+    side,
+    opposing_side,
+    attacker_index,
+    defender_index,
+    move_index,
+    move,
+    simulated_statuses,
+    allow_opponent_effects=True
+):
+
+    move_effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        move_effects,
+        list
+    ):
+
+        return []
+
+    effect_groups = {}
+
+    for effect in move_effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        if (
+            effect.get(
+                "effect"
+            )
+            != "STATUS"
+        ):
+
+            continue
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = "PRIMARY"
+
+        if roll_group not in effect_groups:
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    resolved_events = []
+
+    for (
+        roll_group,
+        grouped_effects
+    ) in effect_groups.items():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        first_effect = (
+            grouped_effects[
+                0
+            ]
+        )
+
+        try:
+
+            effect_chance = int(
+                first_effect.get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        if effect_chance >= 100:
+
+            effect_roll = None
+            effect_succeeded = True
+
+        elif effect_chance <= 0:
+
+            effect_roll = None
+            effect_succeeded = False
+
+        else:
+
+            effect_roll = (
+                random.randint(
+                    1,
+                    100
+                )
+            )
+
+            effect_succeeded = (
+                effect_roll
+                <= effect_chance
+            )
+
+        if not effect_succeeded:
+
+            continue
+
+        for effect in grouped_effects:
+
+            effect_target = str(
+                effect.get(
+                    "target",
+                    ""
+                )
+            ).upper()
+
+            if effect_target == "SELF":
+
+                target_side = (
+                    side
+                )
+
+                target_index = (
+                    attacker_index
+                )
+
+            elif effect_target == "OPPONENT":
+
+                if not allow_opponent_effects:
+
+                    continue
+
+                target_side = (
+                    opposing_side
+                )
+
+                target_index = (
+                    defender_index
+                )
+
+            else:
+
+                continue
+
+            resolved_effect = (
+                effect.copy()
+            )
+
+            resolved_effect[
+                "_resolved_roll"
+            ] = (
+                effect_roll
+            )
+
+            resolved_effect[
+                "roll_group"
+            ] = (
+                roll_group
+            )
+
+            status_event = (
+                resolve_battle_status_effect(
+                    target_side=target_side,
+                    target_index=target_index,
+                    move_index=move_index,
+                    move=move,
+                    effect=resolved_effect,
+                    simulated_statuses=(
+                        simulated_statuses
+                    )
+                )
+            )
+
+            if status_event is not None:
+
+                resolved_events.append(
+                    status_event
+                )
+
+    return resolved_events
 
 def update_BATTLE_OUTCOME_TEXT():
 

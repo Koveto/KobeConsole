@@ -14,6 +14,8 @@ battle_player_hp_box = None
 battle_opponent_hp_box = None
 battle_hp_fill = None
 battle_hp_font = None
+battle_status_sheet = None
+battle_status_sprite_cache = {}
 
 BATTLE_BUFF_SHEET = None
 BATTLE_BUFF_ICON_CACHE = {}
@@ -243,6 +245,258 @@ def draw():
         draw_BATTLE_STAT_CHANGE_TEXT()
 
     draw_enemy_ai_debug_popup()
+
+
+def load_battle_hud():
+
+    global battle_player_hp_box
+    global battle_opponent_hp_box
+    global battle_hp_fill
+    global battle_hp_font
+    global battle_status_sheet
+
+    if (
+        battle_player_hp_box
+        is None
+    ):
+
+        filepath = os.path.join(
+            TEXT_ROOT,
+            "sprites",
+            "hp_plyr_0.png"
+        )
+
+        battle_player_hp_box = (
+            pygame.image.load(
+                filepath
+            ).convert()
+        )
+
+        battle_player_hp_box.set_colorkey(
+            COLOR_ALPHA_0
+        )
+
+    if (
+        battle_opponent_hp_box
+        is None
+    ):
+
+        filepath = os.path.join(
+            TEXT_ROOT,
+            "sprites",
+            "hp_enemy_0.png"
+        )
+
+        battle_opponent_hp_box = (
+            pygame.image.load(
+                filepath
+            ).convert()
+        )
+
+        battle_opponent_hp_box.set_colorkey(
+            COLOR_ALPHA_0
+        )
+
+    if (
+        battle_hp_fill
+        is None
+    ):
+
+        filepath = os.path.join(
+            TEXT_ROOT,
+            "sprites",
+            "hpfill.png"
+        )
+
+        battle_hp_fill = (
+            pygame.image.load(
+                filepath
+            ).convert()
+        )
+
+    if (
+        battle_hp_font
+        is None
+    ):
+
+        battle_hp_font = (
+            Font(
+                "font_hp.png",
+                glyph_w=5,
+                glyph_h=8,
+                scale=1,
+                spacing=5,
+                row2="0123456789♂♀/'"
+            )
+        )
+
+    if (
+        battle_status_sheet
+        is None
+    ):
+
+        filepath = os.path.join(
+            TEXT_ROOT,
+            "sprites",
+            "status.png"
+        )
+
+        battle_status_sheet = (
+            pygame.image.load(
+                filepath
+            ).convert()
+        )
+
+        #
+        # status.png uses the same transparent color as the other
+        # battle assets.
+        #
+
+        battle_status_sheet.set_colorkey(
+            COLOR_ALPHA_0
+        )
+
+def get_battle_status_row(
+    pokemon
+):
+
+    if pokemon is None:
+
+        return None
+
+    if pokemon.is_fainted():
+
+        return (
+            NUM_BATTLE_STATUS_FAINT_ROW
+        )
+
+    status = (
+        Pokemon.normalize_status(
+            pokemon.status
+        )
+    )
+
+    status_rows = {
+        TEXT_STATUS_SLEEP: (
+            NUM_BATTLE_STATUS_SLEEP_ROW
+        ),
+        TEXT_STATUS_BURN: (
+            NUM_BATTLE_STATUS_BURN_ROW
+        ),
+        TEXT_STATUS_FREEZE: (
+            NUM_BATTLE_STATUS_FREEZE_ROW
+        ),
+        TEXT_STATUS_PARALYSIS: (
+            NUM_BATTLE_STATUS_PARALYSIS_ROW
+        ),
+        TEXT_STATUS_POISON: (
+            NUM_BATTLE_STATUS_POISON_ROW
+        ),
+        TEXT_STATUS_BAD_POISON: (
+            NUM_BATTLE_STATUS_BAD_POISON_ROW
+        )
+    }
+
+    return status_rows.get(
+        status
+    )
+
+def get_battle_status_sprite(
+    pokemon
+):
+
+    load_battle_hud()
+
+    if battle_status_sheet is None:
+
+        return None
+
+    status_row = (
+        get_battle_status_row(
+            pokemon
+        )
+    )
+
+    if status_row is None:
+
+        return None
+
+    if not (
+        0
+        <= status_row
+        < NUM_BATTLE_STATUS_SPRITE_COUNT
+    ):
+
+        return None
+
+    if (
+        status_row
+        in battle_status_sprite_cache
+    ):
+
+        return (
+            battle_status_sprite_cache[
+                status_row
+            ]
+        )
+
+    source_rect = pygame.Rect(
+        0,
+        (
+            status_row
+            * NUM_BATTLE_STATUS_SPRITE_HEIGHT
+        ),
+        NUM_BATTLE_STATUS_SPRITE_WIDTH,
+        NUM_BATTLE_STATUS_SPRITE_HEIGHT
+    )
+
+    if not (
+        battle_status_sheet.get_rect().contains(
+            source_rect
+        )
+    ):
+
+        return None
+
+    status_sprite = (
+        battle_status_sheet.subsurface(
+            source_rect
+        ).copy()
+    )
+
+    status_sprite.set_colorkey(
+        battle_status_sheet.get_colorkey()
+    )
+
+    battle_status_sprite_cache[
+        status_row
+    ] = status_sprite
+
+    return status_sprite
+
+def draw_battle_status_sprite(
+    pokemon,
+    x,
+    y
+):
+
+    status_sprite = (
+        get_battle_status_sprite(
+            pokemon
+        )
+    )
+
+    if status_sprite is None:
+
+        return
+
+    app.screen.blit(
+        status_sprite,
+        (
+            x,
+            y
+        )
+    )
 
 def load_battle_buff_sheet():
 
@@ -863,88 +1117,6 @@ def init_draw():
     pokeball_sheet.set_colorkey(
         COLOR_ALPHA_0
     )
-
-def load_battle_hud():
-
-    global battle_player_hp_box
-    global battle_opponent_hp_box
-    global battle_hp_fill
-    global battle_hp_font
-
-    if (
-        battle_player_hp_box
-        is None
-    ):
-
-        filepath = os.path.join(
-            TEXT_ROOT,
-            "sprites",
-            "hp_plyr_0.png"
-        )
-
-        battle_player_hp_box = (
-            pygame.image.load(
-                filepath
-            ).convert()
-        )
-
-        battle_player_hp_box.set_colorkey(
-            COLOR_ALPHA_0
-        )
-
-    if (
-        battle_opponent_hp_box
-        is None
-    ):
-
-        filepath = os.path.join(
-            TEXT_ROOT,
-            "sprites",
-            "hp_enemy_0.png"
-        )
-
-        battle_opponent_hp_box = (
-            pygame.image.load(
-                filepath
-            ).convert()
-        )
-
-        battle_opponent_hp_box.set_colorkey(
-            COLOR_ALPHA_0
-        )
-
-    if (
-        battle_hp_fill
-        is None
-    ):
-
-        filepath = os.path.join(
-            TEXT_ROOT,
-            "sprites",
-            "hpfill.png"
-        )
-
-        battle_hp_fill = (
-            pygame.image.load(
-                filepath
-            ).convert()
-        )
-
-    if (
-        battle_hp_font
-        is None
-    ):
-
-        battle_hp_font = (
-            Font(
-                "font_hp.png",
-                glyph_w=5,
-                glyph_h=8,
-                scale=1,
-                spacing=5,
-                row2="0123456789♂♀/'"
-            )
-        )
 
 
 def get_pokeball_sprite(
@@ -3275,6 +3447,182 @@ def draw_battle_switch_opponent_pokemon():
         )
     )
 
+def draw_battle_hud():
+
+    load_battle_hud()
+
+    player_pokemon = (
+        get_active_player_pokemon()
+    )
+
+    opponent_pokemon = (
+        get_active_opponent_pokemon()
+    )
+
+    if player_pokemon is not None:
+
+        if (
+            app.BATTLE_displayed_player_hp
+            < 0
+            or
+            app.BATTLE_displayed_player_hp
+            > player_pokemon.hp_max
+        ):
+
+            app.BATTLE_displayed_player_hp = (
+                player_pokemon.hp_current
+            )
+
+    if opponent_pokemon is not None:
+
+        if (
+            app.BATTLE_displayed_opponent_hp
+            < 0
+            or
+            app.BATTLE_displayed_opponent_hp
+            > opponent_pokemon.hp_max
+        ):
+
+            app.BATTLE_displayed_opponent_hp = (
+                opponent_pokemon.hp_current
+            )
+
+    #
+    # Player HP box.
+    #
+
+    if (
+        player_pokemon is not None
+        and
+        battle_player_hp_box
+        is not None
+    ):
+
+        app.screen.blit(
+            battle_player_hp_box,
+            (
+                127,
+                74
+            )
+        )
+
+        player_name = (
+            f"{player_pokemon.nickname}"
+            f"{player_pokemon.gender}"
+        )
+
+        battle_hp_font.draw_text(
+            app.screen,
+            player_name,
+            142,
+            79
+        )
+
+        battle_hp_font.draw_text(
+            app.screen,
+            str(
+                player_pokemon.level
+            ),
+            207,
+            79
+        )
+
+        hp_text = (
+            f"{app.BATTLE_displayed_player_hp}"
+            f"/"
+            f"{player_pokemon.hp_max}"
+        )
+
+        hp_text_width = (
+            len(
+                hp_text
+            )
+            * battle_hp_font.spacing
+        )
+
+        battle_hp_font.draw_text(
+            app.screen,
+            hp_text,
+            221
+            - hp_text_width,
+            97
+        )
+
+        draw_battle_hp_fill(
+            pokemon=player_pokemon,
+            displayed_hp=(
+                app.BATTLE_displayed_player_hp
+            ),
+            x=174,
+            y=91
+        )
+
+        #
+        # Status icon is drawn after the HP box and HP fill so it
+        # remains visible on top.
+        #
+
+        draw_battle_status_sprite(
+            pokemon=player_pokemon,
+            x=X_BATTLE_PLAYER_STATUS,
+            y=Y_BATTLE_PLAYER_STATUS
+        )
+
+    #
+    # Opponent HP box.
+    #
+
+    if (
+        opponent_pokemon is not None
+        and
+        battle_opponent_hp_box
+        is not None
+    ):
+
+        app.screen.blit(
+            battle_opponent_hp_box,
+            (
+                13,
+                16
+            )
+        )
+
+        opponent_name = (
+            f"{opponent_pokemon.nickname}"
+            f"{opponent_pokemon.gender}"
+        )
+
+        battle_hp_font.draw_text(
+            app.screen,
+            opponent_name,
+            20,
+            21
+        )
+
+        battle_hp_font.draw_text(
+            app.screen,
+            str(
+                opponent_pokemon.level
+            ),
+            85,
+            21
+        )
+
+        draw_battle_hp_fill(
+            pokemon=opponent_pokemon,
+            displayed_hp=(
+                app.BATTLE_displayed_opponent_hp
+            ),
+            x=52,
+            y=33
+        )
+
+        draw_battle_status_sprite(
+            pokemon=opponent_pokemon,
+            x=X_BATTLE_OPPONENT_STATUS,
+            y=Y_BATTLE_OPPONENT_STATUS
+        )
+
 def draw_BATTLE_SWITCH():
 
     draw_battle_background()
@@ -3835,155 +4183,6 @@ def draw_BATTLE_OUTCOME_TEXT():
             )
         )
 
-def draw_battle_hud():
-
-    load_battle_hud()
-
-    player_pokemon = (
-        get_active_player_pokemon()
-    )
-
-    opponent_pokemon = (
-        get_active_opponent_pokemon()
-    )
-
-    if player_pokemon is not None:
-
-        if (
-            app.BATTLE_displayed_player_hp
-            < 0
-            or
-            app.BATTLE_displayed_player_hp
-            > player_pokemon.hp_max
-        ):
-
-            app.BATTLE_displayed_player_hp = (
-                player_pokemon.hp_current
-            )
-
-    if opponent_pokemon is not None:
-
-        if (
-            app.BATTLE_displayed_opponent_hp
-            < 0
-            or
-            app.BATTLE_displayed_opponent_hp
-            > opponent_pokemon.hp_max
-        ):
-
-            app.BATTLE_displayed_opponent_hp = (
-                opponent_pokemon.hp_current
-            )
-
-    if (
-        player_pokemon is not None
-        and
-        battle_player_hp_box
-        is not None
-    ):
-
-        app.screen.blit(
-            battle_player_hp_box,
-            (
-                127,
-                74
-            )
-        )
-
-        player_name = (
-            f"{player_pokemon.nickname}"
-            f"{player_pokemon.gender}"
-        )
-
-        battle_hp_font.draw_text(
-            app.screen,
-            player_name,
-            142,
-            79
-        )
-
-        battle_hp_font.draw_text(
-            app.screen,
-            str(
-                player_pokemon.level
-            ),
-            207,
-            79
-        )
-
-        hp_text = (
-            f"{app.BATTLE_displayed_player_hp}"
-            f"/"
-            f"{player_pokemon.hp_max}"
-        )
-
-        hp_text_width = (
-            len(
-                hp_text
-            )
-            * battle_hp_font.spacing
-        )
-
-        battle_hp_font.draw_text(
-            app.screen,
-            hp_text,
-            221 - hp_text_width,
-            97
-        )
-
-        draw_battle_hp_fill(
-            pokemon=player_pokemon,
-            displayed_hp=(
-                app.BATTLE_displayed_player_hp
-            ),
-            x=174,
-            y=91
-        )
-
-    if (
-        opponent_pokemon is not None
-        and
-        battle_opponent_hp_box
-        is not None
-    ):
-
-        app.screen.blit(
-            battle_opponent_hp_box,
-            (
-                13,
-                16
-            )
-        )
-
-        opponent_name = (
-            f"{opponent_pokemon.nickname}"
-            f"{opponent_pokemon.gender}"
-        )
-
-        battle_hp_font.draw_text(
-            app.screen,
-            opponent_name,
-            20,
-            21
-        )
-
-        battle_hp_font.draw_text(
-            app.screen,
-            str(
-                opponent_pokemon.level
-            ),
-            85,
-            21
-        )
-
-        draw_battle_hp_fill(
-            pokemon=opponent_pokemon,
-            displayed_hp=(
-                app.BATTLE_displayed_opponent_hp
-            ),
-            x=52,
-            y=33
-        )
 
 def draw_SPECIES_EDIT_preview(
     pokemon,
