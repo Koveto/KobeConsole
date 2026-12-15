@@ -118,6 +118,48 @@ def initialize_battle_result_text():
 
         return
 
+    #
+    # End-of-turn poison and burn damage currently share the
+    # POISON_TEXT event route.
+    #
+
+    if event_type == "POISON_TEXT":
+
+        pokemon_name = str(
+            event.get(
+                "pokemon_name",
+                "POKEMON"
+            )
+        ).upper()
+
+        status = (
+            Pokemon.normalize_status(
+                event.get(
+                    "status"
+                )
+            )
+        )
+
+        if status == "BURN":
+
+            start_battle_text(
+                (
+                    f"{pokemon_name} IS HURT\n"
+                    "BY ITS BURN!"
+                )
+            )
+
+            return
+
+        start_battle_text(
+            (
+                f"{pokemon_name} IS HURT\n"
+                "BY POISON!"
+            )
+        )
+
+        return
+
     if event_type == "MISS":
 
         start_battle_text(

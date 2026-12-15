@@ -357,14 +357,44 @@ def load_battle_hud():
         )
 
 def get_battle_status_row(
-    pokemon
+    pokemon,
+    displayed_hp=None
 ):
 
     if pokemon is None:
 
         return None
 
-    if pokemon.is_fainted():
+    #
+    # During battle-damage presentation, hp_current may already be
+    # zero while the visible HP bar is still draining.
+    #
+    # Use displayed_hp when supplied so the FAINT icon appears only
+    # after the visible HP reaches zero.
+    #
+
+    if displayed_hp is None:
+
+        displayed_hp = (
+            pokemon.hp_current
+        )
+
+    try:
+
+        displayed_hp = int(
+            displayed_hp
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        displayed_hp = (
+            pokemon.hp_current
+        )
+
+    if displayed_hp <= 0:
 
         return (
             NUM_BATTLE_STATUS_FAINT_ROW
@@ -402,7 +432,8 @@ def get_battle_status_row(
     )
 
 def get_battle_status_sprite(
-    pokemon
+    pokemon,
+    displayed_hp=None
 ):
 
     load_battle_hud()
@@ -413,7 +444,8 @@ def get_battle_status_sprite(
 
     status_row = (
         get_battle_status_row(
-            pokemon
+            pokemon,
+            displayed_hp
         )
     )
 
@@ -470,19 +502,23 @@ def get_battle_status_sprite(
 
     battle_status_sprite_cache[
         status_row
-    ] = status_sprite
+    ] = (
+        status_sprite
+    )
 
     return status_sprite
 
 def draw_battle_status_sprite(
     pokemon,
+    displayed_hp,
     x,
     y
 ):
 
     status_sprite = (
         get_battle_status_sprite(
-            pokemon
+            pokemon,
+            displayed_hp
         )
     )
 
@@ -3557,13 +3593,11 @@ def draw_battle_hud():
             y=91
         )
 
-        #
-        # Status icon is drawn after the HP box and HP fill so it
-        # remains visible on top.
-        #
-
         draw_battle_status_sprite(
             pokemon=player_pokemon,
+            displayed_hp=(
+                app.BATTLE_displayed_player_hp
+            ),
             x=X_BATTLE_PLAYER_STATUS,
             y=Y_BATTLE_PLAYER_STATUS
         )
@@ -3619,6 +3653,9 @@ def draw_battle_hud():
 
         draw_battle_status_sprite(
             pokemon=opponent_pokemon,
+            displayed_hp=(
+                app.BATTLE_displayed_opponent_hp
+            ),
             x=X_BATTLE_OPPONENT_STATUS,
             y=Y_BATTLE_OPPONENT_STATUS
         )

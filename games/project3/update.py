@@ -1917,14 +1917,6 @@ def resolve_battle_turn(
         )
     }
 
-    #
-    # HP, temporary stat stages, and major statuses are simulated
-    # while the authority resolves the complete turn.
-    #
-    # Live Pokemon are updated later when the resolved events are
-    # presented.
-    #
-
     simulated_hp = {
         TEXT_BATTLE_SIDE_0: [
             pokemon.hp_current
@@ -2016,13 +2008,6 @@ def resolve_battle_turn(
             )
         )
 
-        #
-        # SWITCH ACTION
-        #
-        # Switching clears the outgoing Pokemon's temporary stat
-        # stages. Major status conditions remain on the Pokemon.
-        #
-
         if action_type == "SWITCH":
 
             try:
@@ -2092,9 +2077,7 @@ def resolve_battle_turn(
 
             current_leads[
                 side
-            ] = (
-                new_index
-            )
+            ] = new_index
 
             unable_to_act_sides.discard(
                 side
@@ -2118,24 +2101,14 @@ def resolve_battle_turn(
             ]
         )
 
-        #
-        # A Pokemon that fainted earlier during the resolved turn
-        # cannot perform its selected action.
-        #
-
-        if (
-            side
-            in unable_to_act_sides
-        ):
+        if side in unable_to_act_sides:
 
             events.append(
                 {
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": (
-                        attacker_index
-                    )
+                    "pokemon_index": attacker_index
                 }
             )
 
@@ -2175,9 +2148,7 @@ def resolve_battle_turn(
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": (
-                        attacker_index
-                    )
+                    "pokemon_index": attacker_index
                 }
             )
 
@@ -2220,17 +2191,6 @@ def resolve_battle_turn(
 
             continue
 
-        #
-        # FULL PARALYSIS
-        #
-        # A paralyzed Pokemon has a 25% chance of being unable to
-        # execute its selected move.
-        #
-        # The authority performs this roll while constructing the
-        # turn-resolution events. Multiplayer clients therefore
-        # receive the same result.
-        #
-
         attacker_status = None
 
         side_statuses = (
@@ -2272,12 +2232,8 @@ def resolve_battle_turn(
                         "type": "ACTION_SKIPPED",
                         "side": side,
                         "reason": "PARALYSIS",
-                        "pokemon_index": (
-                            attacker_index
-                        ),
-                        "pokemon_name": (
-                            attacker.nickname
-                        ),
+                        "pokemon_index": attacker_index,
+                        "pokemon_name": attacker.nickname,
                         "move_index": move_index,
                         "move_name": (
                             attacker.moves[
@@ -2286,17 +2242,11 @@ def resolve_battle_turn(
                         ),
                         "status": "PARALYSIS",
                         "status_chance": 25,
-                        "status_roll": (
-                            paralysis_roll
-                        )
+                        "status_roll": paralysis_roll
                     }
                 )
 
                 continue
-
-        #
-        # The Pokemon is able to move.
-        #
 
         move_events = (
             resolve_battle_move_events(
@@ -2333,6 +2283,34 @@ def resolve_battle_turn(
         events.extend(
             move_events
         )
+
+    #
+    # END-OF-TURN STATUS DAMAGE
+    #
+    # Only the Pokemon that are active after both selected actions
+    # have resolved receive end-of-turn poison damage.
+    #
+
+    poison_events = (
+        resolve_battle_end_of_turn_poison(
+            current_leads=(
+                current_leads
+            ),
+            simulated_hp=(
+                simulated_hp
+            ),
+            simulated_statuses=(
+                simulated_statuses
+            ),
+            unable_to_act_sides=(
+                unable_to_act_sides
+            )
+        )
+    )
+
+    events.extend(
+        poison_events
+    )
 
     side_0_hp = (
         simulated_hp[
@@ -2380,9 +2358,7 @@ def resolve_battle_turn(
         side_1_all_fainted
     ):
 
-        battle_result = (
-            "DRAW"
-        )
+        battle_result = "DRAW"
 
     elif side_0_all_fainted:
 
@@ -2451,11 +2427,238 @@ def resolve_battle_turn(
                 simulated_statuses
             )
         },
-        "battle_result": (
-            battle_result
-        ),
+        "battle_result": battle_result,
         "complete": True
     }
+
+def resolve_battle_end_of_turn_poison(
+    current_leads,
+    simulated_hp,
+    simulated_statuses,
+    unable_to_act_sides
+):
+
+    events = []
+
+    for side in (
+        TEXT_BATTLE_SIDE_0,
+        TEXT_BATTLE_SIDE_1
+    ):
+
+        team = (
+            get_battle_side_team(
+                side
+            )
+        )
+
+        try:
+
+            pokemon_index = int(
+                current_leads[
+                    side
+                ]
+            )
+
+        except (
+            KeyError,
+            TypeError,
+            ValueError
+        ):
+
+            continue
+
+        if not (
+            0
+            <= pokemon_index
+            < len(
+                team
+            )
+        ):
+
+            continue
+
+        side_hp = (
+            simulated_hp.get(
+                side,
+                []
+            )
+        )
+
+        side_statuses = (
+            simulated_statuses.get(
+                side,
+                []
+            )
+        )
+
+        if not (
+            0
+            <= pokemon_index
+            < len(
+                side_hp
+            )
+            and
+            0
+            <= pokemon_index
+            < len(
+                side_statuses
+            )
+        ):
+
+            continue
+
+        hp_before = int(
+            side_hp[
+                pokemon_index
+            ]
+        )
+
+        if hp_before <= 0:
+
+            continue
+
+        status = (
+            Pokemon.normalize_status(
+                side_statuses[
+                    pokemon_index
+                ]
+            )
+        )
+
+        if status not in (
+            "POISON",
+            "BURN"
+        ):
+
+            continue
+
+        pokemon = (
+            team[
+                pokemon_index
+            ]
+        )
+
+        #
+        # Normal poison:
+        #
+        #     1/8 maximum HP
+        #
+        # Burn:
+        #
+        #     1/16 maximum HP
+        #
+
+        if status == "POISON":
+
+            damage_divisor = 8
+
+        else:
+
+            damage_divisor = 16
+
+        status_damage = max(
+            1,
+            math.floor(
+                pokemon.hp_max
+                / damage_divisor
+            )
+        )
+
+        status_damage = min(
+            hp_before,
+            status_damage
+        )
+
+        hp_after = max(
+            0,
+            hp_before
+            - status_damage
+        )
+
+        side_hp[
+            pokemon_index
+        ] = hp_after
+
+        #
+        # Reuse the normal battle-damage state.
+        #
+        # This flashes the Pokemon and scrolls the displayed HP from
+        # hp_before to hp_after.
+        #
+
+        events.append(
+            {
+                "type": "DAMAGE",
+                "side": side,
+                "pokemon_index": pokemon_index,
+                "pokemon_name": (
+                    pokemon.nickname
+                ),
+                "amount": status_damage,
+                "hp_before": hp_before,
+                "hp_after": hp_after,
+                "cause": status,
+                "status": status,
+                "effectiveness": 1.0,
+                "damage_roll": None,
+                "accuracy": None,
+                "base_accuracy": None,
+                "effective_accuracy": None,
+                "accuracy_roll": None,
+                "accuracy_stage": None,
+                "evasion_stage": None,
+                "net_accuracy_stage": None,
+                "accuracy_multiplier": None,
+                "critical_roll": None,
+                "critical_hit": False
+            }
+        )
+
+        #
+        # Keep the existing event type for now so the event router
+        # does not need another change.
+        #
+        # initialize_battle_result_text() will inspect "status" and
+        # choose the correct message.
+        #
+
+        events.append(
+            {
+                "type": "POISON_TEXT",
+                "side": side,
+                "pokemon_index": pokemon_index,
+                "pokemon_name": (
+                    pokemon.nickname
+                ),
+                "amount": status_damage,
+                "hp_before": hp_before,
+                "hp_after": hp_after,
+                "cause": status,
+                "status": status
+            }
+        )
+
+        if hp_after <= 0:
+
+            unable_to_act_sides.add(
+                side
+            )
+
+            events.append(
+                {
+                    "type": "FAINT",
+                    "side": side,
+                    "pokemon_index": (
+                        pokemon_index
+                    ),
+                    "pokemon_name": (
+                        pokemon.nickname
+                    ),
+                    "cause": status
+                }
+            )
+
+    return events
 
 def apply_battle_status_change_event(
     event
@@ -2679,12 +2882,6 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
         )
     ).upper()
 
-    #
-    # Fainted actions remain silent.
-    #
-    # Full paralysis receives visible result text.
-    #
-
     if event_type == "ACTION_SKIPPED":
 
         reason = str(
@@ -2696,9 +2893,7 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
         if reason == "PARALYSIS":
 
-            app.BATTLE_current_event = (
-                event
-            )
+            app.BATTLE_current_event = event
 
             change_state(
                 BATTLE_RESULT_TEXT
@@ -2718,10 +2913,7 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
             )
         )
 
-        if (
-            side
-            == TEXT_BATTLE_SIDE_1
-        ):
+        if side == TEXT_BATTLE_SIDE_1:
 
             reveal_battle_opponent_move(
                 event.get(
@@ -2740,9 +2932,7 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
     if event_type == "MOVE_ANIMATION":
 
-        app.BATTLE_current_event = (
-            event
-        )
+        app.BATTLE_current_event = event
 
         app.BATTLE_event_start_time = 0
         app.BATTLE_animation_phase = None
@@ -2763,9 +2953,7 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
     if event_type == "DAMAGE":
 
-        app.BATTLE_current_event = (
-            event
-        )
+        app.BATTLE_current_event = event
 
         change_state(
             BATTLE_DAMAGE
@@ -2775,9 +2963,7 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
     if event_type == "STAT_STAGE_CHANGE":
 
-        app.BATTLE_current_event = (
-            event
-        )
+        app.BATTLE_current_event = event
 
         change_state(
             BATTLE_STAT_CHANGE_TEXT
@@ -2791,9 +2977,17 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
             event
         )
 
-        app.BATTLE_current_event = (
-            event
+        app.BATTLE_current_event = event
+
+        change_state(
+            BATTLE_RESULT_TEXT
         )
+
+        return
+
+    if event_type == "POISON_TEXT":
+
+        app.BATTLE_current_event = event
 
         change_state(
             BATTLE_RESULT_TEXT
@@ -2809,10 +3003,7 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
             )
         )
 
-        if (
-            side
-            == TEXT_BATTLE_SIDE_1
-        ):
+        if side == TEXT_BATTLE_SIDE_1:
 
             reveal_battle_opponent_pokemon(
                 event.get(
@@ -2820,10 +3011,7 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
                 )
             )
 
-        app.BATTLE_current_event = (
-            event
-        )
-
+        app.BATTLE_current_event = event
         app.BATTLE_event_start_time = 0
 
         change_state(
@@ -2834,9 +3022,7 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
     if event_type == "FAINT":
 
-        app.BATTLE_current_event = (
-            event
-        )
+        app.BATTLE_current_event = event
 
         change_state(
             BATTLE_FAINT
@@ -2844,18 +3030,13 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
         return
 
-    if (
-        event_type
-        in (
-            "MISS",
-            "CRITICAL_HIT",
-            "EFFECTIVENESS"
-        )
+    if event_type in (
+        "MISS",
+        "CRITICAL_HIT",
+        "EFFECTIVENESS"
     ):
 
-        app.BATTLE_current_event = (
-            event
-        )
+        app.BATTLE_current_event = event
 
         change_state(
             BATTLE_RESULT_TEXT
@@ -3023,10 +3204,6 @@ def resolve_battle_status_effect(
         ]
     )
 
-    #
-    # Build a normalized list of the target's types.
-    #
-
     try:
 
         target_types = [
@@ -3045,12 +3222,7 @@ def resolve_battle_status_effect(
         target_types = []
 
     #
-    # Grass-type Pokemon are immune to moves marked as powder or
-    # spore moves.
-    #
-    # This applies to Stun Spore because its STATUS effect contains:
-    #
-    #     "powder_move": true
+    # Grass-type Pokemon are immune to powder and spore moves.
     #
 
     is_powder_move = bool(
@@ -3093,13 +3265,7 @@ def resolve_battle_status_effect(
         }
 
     #
-    # Some effects contain additional type restrictions.
-    #
-    # Thunder Wave currently uses:
-    #
-    #     "blocked_target_types": [
-    #         "GROUND"
-    #     ]
+    # Apply restrictions defined by the individual effect.
     #
 
     blocked_target_types = (
@@ -3177,8 +3343,7 @@ def resolve_battle_status_effect(
         }
 
     #
-    # Electric-type Pokemon cannot receive paralysis from any
-    # source.
+    # Electric-type Pokemon cannot receive paralysis.
     #
 
     if (
@@ -3215,11 +3380,103 @@ def resolve_battle_status_effect(
         }
 
     #
-    # The status is valid, the target has no major status, and no
-    # immunity blocked the effect.
+    # Fire-type Pokemon cannot receive burn.
     #
-    # Update the simulated status immediately so later actions in
-    # the same resolved turn can see it.
+
+    if (
+        requested_status
+        == "BURN"
+        and
+        "FIRE"
+        in target_types
+    ):
+
+        return {
+            "type": "STATUS_CHANGE",
+            "side": target_side,
+            "pokemon_index": target_index,
+            "move_index": move_index,
+            "move_name": move.name,
+            "old_status": old_status,
+            "new_status": old_status,
+            "requested_status": requested_status,
+            "applied": False,
+            "reason": "IMMUNE",
+            "immunity_reason": "FIRE_TYPE",
+            "effect_chance": effect.get(
+                "chance",
+                100
+            ),
+            "effect_roll": effect.get(
+                "_resolved_roll"
+            ),
+            "roll_group": effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        }
+
+    #
+    # Poison- and Steel-type Pokemon cannot receive normal poison
+    # or bad poison.
+    #
+
+    if (
+        requested_status
+        in (
+            "POISON",
+            "BAD_POISON"
+        )
+        and
+        (
+            "POISON"
+            in target_types
+            or
+            "STEEL"
+            in target_types
+        )
+    ):
+
+        if "POISON" in target_types:
+
+            immunity_reason = (
+                "POISON_TYPE"
+            )
+
+        else:
+
+            immunity_reason = (
+                "STEEL_TYPE"
+            )
+
+        return {
+            "type": "STATUS_CHANGE",
+            "side": target_side,
+            "pokemon_index": target_index,
+            "move_index": move_index,
+            "move_name": move.name,
+            "old_status": old_status,
+            "new_status": old_status,
+            "requested_status": requested_status,
+            "applied": False,
+            "reason": "IMMUNE",
+            "immunity_reason": immunity_reason,
+            "effect_chance": effect.get(
+                "chance",
+                100
+            ),
+            "effect_roll": effect.get(
+                "_resolved_roll"
+            ),
+            "roll_group": effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        }
+
+    #
+    # The target is eligible. Update the simulated status so later
+    # actions in this resolved turn can see it.
     #
 
     side_statuses[

@@ -32,11 +32,13 @@ UNSUPPORTED_NOTE_TERMS = (
     "drain",
     "sleep",
     "freeze",
-    "burn",
-    "poison",
+    "toxic",
+    "badly poison",
+    "bad poison",
     "trap",
     "multi-hit",
     "multi hit",
+    "2x.",
     "2-5",
     "ohko",
     "one-hit ko",
@@ -50,7 +52,13 @@ UNSUPPORTED_NOTE_TERMS = (
     "substitute",
     "switch",
     "cure paralysis",
+    "cure burn",
+    "cure poison",
+    "140 power if",
+    "burn freeze or paralyze",
+    "thaw"
 )
+
 
 
 def find_existing_path(
@@ -166,31 +174,133 @@ def atomic_write_json(path, data):
             pass
         raise
 
+def normalize_effect(
+    effect
+):
 
-def normalize_effect(effect):
-    if not isinstance(effect, dict):
+    if not isinstance(
+        effect,
+        dict
+    ):
+
         return None
 
-    effect_type = str(effect.get("effect", "")).strip().upper()
-    if effect_type not in SUPPORTED_EFFECT_TYPES:
+    effect_type = str(
+        effect.get(
+            "effect",
+            ""
+        )
+    ).strip().upper()
+
+    supported_effect_types = {
+        "STAT_STAGE",
+        "STATUS"
+    }
+
+    if (
+        effect_type
+        not in supported_effect_types
+    ):
+
         return None
 
-    normalized = copy.deepcopy(effect)
-    normalized["effect"] = effect_type
+    normalized = copy.deepcopy(
+        effect
+    )
+
+    normalized[
+        "effect"
+    ] = effect_type
 
     if "target" in normalized:
-        normalized["target"] = str(normalized["target"]).strip().upper()
+
+        normalized[
+            "target"
+        ] = str(
+            normalized[
+                "target"
+            ]
+        ).strip().upper()
 
     if effect_type == "STATUS":
-        status = str(normalized.get("status", "")).strip().upper()
-        if status != "PARALYSIS":
+
+        status = str(
+            normalized.get(
+                "status",
+                ""
+            )
+        ).strip().upper()
+
+        supported_statuses = {
+            "PARALYSIS",
+            "POISON",
+            "BURN"
+        }
+
+        if status not in supported_statuses:
+
             return None
-        normalized["status"] = status
+
+        normalized[
+            "status"
+        ] = status
 
     if "roll_group" in normalized:
-        normalized["roll_group"] = str(
-            normalized["roll_group"]
-        ).strip().upper() or "PRIMARY"
+
+        normalized[
+            "roll_group"
+        ] = (
+            str(
+                normalized[
+                    "roll_group"
+                ]
+            ).strip().upper()
+            or
+            "PRIMARY"
+        )
+
+    if "powder_move" in normalized:
+
+        normalized[
+            "powder_move"
+        ] = bool(
+            normalized[
+                "powder_move"
+            ]
+        )
+
+    if "blocked_target_types" in normalized:
+
+        blocked_target_types = (
+            normalized[
+                "blocked_target_types"
+            ]
+        )
+
+        if not isinstance(
+            blocked_target_types,
+            (
+                list,
+                tuple,
+                set
+            )
+        ):
+
+            return None
+
+        normalized[
+            "blocked_target_types"
+        ] = [
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in blocked_target_types
+            if str(
+                type_name
+            ).strip()
+            != ""
+        ]
 
     return normalized
 

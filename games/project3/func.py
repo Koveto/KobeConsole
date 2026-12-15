@@ -847,7 +847,7 @@ def get_ai_move_evaluation(
     ):
 
         return (
-            get_ai_stat_move_evaluation(
+            get_ai_status_move_evaluation(
                 attacker,
                 defender,
                 move
@@ -883,6 +883,408 @@ def get_ai_move_evaluation(
             defender_hp=defender_hp
         )
     )
+
+def get_ai_paralysis_effect_evaluation(
+    attacker,
+    defender,
+    move,
+    minimum_roll_ko=False
+):
+
+    result = {
+        "score": 0.0,
+        "base_value": 0.0,
+        "effect_chance": 0,
+        "speed_reversal": False,
+        "target_was_faster": False,
+        "eligible": False,
+        "reason": "NO_PARALYSIS_EFFECT"
+    }
+
+    if (
+        attacker is None
+        or
+        defender is None
+        or
+        move is None
+    ):
+
+        result[
+            "reason"
+        ] = "INVALID"
+
+        return result
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        return result
+
+    paralysis_effects = []
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        effect_type = str(
+            effect.get(
+                "effect",
+                ""
+            )
+        ).strip().upper()
+
+        requested_status = (
+            normalize_ai_status(
+                effect.get(
+                    "status"
+                )
+            )
+        )
+
+        effect_target = str(
+            effect.get(
+                "target",
+                ""
+            )
+        ).strip().upper()
+
+        if (
+            effect_type
+            != "STATUS"
+            or
+            requested_status
+            != "PARALYSIS"
+            or
+            effect_target
+            != "OPPONENT"
+        ):
+
+            continue
+
+        paralysis_effects.append(
+            effect
+        )
+
+    if len(
+        paralysis_effects
+    ) == 0:
+
+        return result
+
+    if minimum_roll_ko:
+
+        result[
+            "reason"
+        ] = "TARGET_KO"
+
+        return result
+
+    defender_status = (
+        normalize_ai_status(
+            getattr(
+                defender,
+                "status",
+                None
+            )
+        )
+    )
+
+    if defender_status is not None:
+
+        result[
+            "reason"
+        ] = "ALREADY_STATUS"
+
+        return result
+
+    try:
+
+        defender_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in defender.species.types
+        }
+
+    except (
+        AttributeError,
+        TypeError
+    ):
+
+        defender_types = set()
+
+    #
+    # Electric-type Pokemon cannot receive paralysis.
+    #
+
+    if "ELECTRIC" in defender_types:
+
+        result[
+            "reason"
+        ] = "ELECTRIC_IMMUNE"
+
+        return result
+
+    eligible_effects = []
+
+    for effect in paralysis_effects:
+
+        is_powder_move = bool(
+            effect.get(
+                "powder_move",
+                False
+            )
+        )
+
+        if (
+            is_powder_move
+            and
+            "GRASS"
+            in defender_types
+        ):
+
+            continue
+
+        blocked_target_types = (
+            effect.get(
+                "blocked_target_types",
+                []
+            )
+        )
+
+        if not isinstance(
+            blocked_target_types,
+            (
+                list,
+                tuple,
+                set
+            )
+        ):
+
+            blocked_target_types = []
+
+        blocked_target_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in blocked_target_types
+            if str(
+                type_name
+            ).strip()
+            != ""
+        }
+
+        if len(
+            defender_types.intersection(
+                blocked_target_types
+            )
+        ) > 0:
+
+            continue
+
+        eligible_effects.append(
+            effect
+        )
+
+    if len(
+        eligible_effects
+    ) == 0:
+
+        result[
+            "reason"
+        ] = "MOVE_IMMUNITY"
+
+        return result
+
+    try:
+
+        attacker_speed = (
+            attacker.get_effective_stat(
+                "SPE"
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        attacker_speed = 1
+
+    try:
+
+        defender_speed_before = (
+            defender.get_effective_stat(
+                "SPE"
+            )
+        )
+
+    except (
+        AttributeError,
+        TypeError,
+        ValueError
+    ):
+
+        defender_speed_before = 1
+
+    #
+    # Do not construct or import Pokemon here.
+    #
+    # Paralysis halves effective Speed, so the AI can calculate the
+    # projected Speed directly.
+    #
+
+    defender_speed_after = max(
+        1,
+        math.floor(
+            defender_speed_before
+            * 0.50
+        )
+    )
+
+    target_was_faster = (
+        defender_speed_before
+        >= attacker_speed
+    )
+
+    speed_reversal = (
+        defender_speed_before
+        >= attacker_speed
+        and
+        defender_speed_after
+        < attacker_speed
+    )
+
+    base_value = 8.0
+
+    if speed_reversal:
+
+        base_value += 18.0
+
+    elif target_was_faster:
+
+        base_value += 6.0
+
+    effect_groups = {}
+
+    for effect in eligible_effects:
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = "PRIMARY"
+
+        if roll_group not in effect_groups:
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    total_score = 0.0
+    highest_effect_chance = 0
+
+    for grouped_effects in effect_groups.values():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        try:
+
+            effect_chance = int(
+                grouped_effects[
+                    0
+                ].get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        highest_effect_chance = max(
+            highest_effect_chance,
+            effect_chance
+        )
+
+        total_score += (
+            base_value
+            * effect_chance
+            / 100
+        )
+
+    result[
+        "score"
+    ] = total_score
+
+    result[
+        "base_value"
+    ] = base_value
+
+    result[
+        "effect_chance"
+    ] = highest_effect_chance
+
+    result[
+        "speed_reversal"
+    ] = speed_reversal
+
+    result[
+        "target_was_faster"
+    ] = target_was_faster
+
+    result[
+        "eligible"
+    ] = True
+
+    result[
+        "reason"
+    ] = None
+
+    return result
 
 def choose_weighted_ai_index(
     weighted_items
@@ -1798,7 +2200,7 @@ def get_ai_stat_move_evaluation(
     )
 
     applied_stage_total = 0
-    useful_effect_count = 0
+    useful_stat_effect_count = 0
 
     attacker_speed_changed = False
     defender_speed_changed = False
@@ -1828,9 +2230,12 @@ def get_ai_stat_move_evaluation(
             continue
 
         if (
-            effect.get(
-                "effect"
-            )
+            str(
+                effect.get(
+                    "effect",
+                    ""
+                )
+            ).strip().upper()
             != "STAT_STAGE"
         ):
 
@@ -1861,14 +2266,14 @@ def get_ai_stat_move_evaluation(
                 "target",
                 ""
             )
-        ).upper()
+        ).strip().upper()
 
         stat_name = str(
             effect.get(
                 "stat",
                 ""
             )
-        ).upper()
+        ).strip().upper()
 
         if stat_name not in (
             "ATK",
@@ -1957,7 +2362,7 @@ def get_ai_stat_move_evaluation(
             new_stage
         )
 
-        useful_effect_count += 1
+        useful_stat_effect_count += 1
 
         applied_stage_total += abs(
             applied_stages
@@ -1980,33 +2385,32 @@ def get_ai_stat_move_evaluation(
 
             accuracy_or_evasion_changed = True
 
-    if (
-        useful_effect_count == 0
-        or
-        applied_stage_total <= 0
-    ):
+    #
+    # Calculate the paralysis value separately from stat stages.
+    #
 
-        return {
-            "kind": "STAT",
-            "min_percent": 0.0,
-            "max_percent": 0.0,
-            "average_percent": 0.0,
-            "expected_percent": 0.0,
-            "accuracy": (
-                get_ai_move_accuracy(
-                    attacker,
-                    defender,
-                    move
-                )
-            ),
-            "possible_ko": False,
-            "guaranteed_ko": False,
-            "weight": 0.01,
-            "applied_stages": 0
-        }
+    paralysis_evaluation = (
+        get_ai_paralysis_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=False
+        )
+    )
+
+    paralysis_score = (
+        paralysis_evaluation[
+            "score"
+        ]
+    )
+
+    has_useful_paralysis_effect = (
+        paralysis_score
+        > 0.0
+    )
 
     #
-    # AI outgoing damage before and after the stat move.
+    # AI outgoing damage before and after the simulated stat move.
     #
 
     damage_before = (
@@ -2076,7 +2480,8 @@ def get_ai_stat_move_evaluation(
     )
 
     #
-    # Opponent outgoing damage before and after the stat move.
+    # Player outgoing damage before and after the simulated stat
+    # move.
     #
 
     threat_before = (
@@ -2146,7 +2551,7 @@ def get_ai_stat_move_evaluation(
     )
 
     #
-    # Speed-order value.
+    # Speed-stage value.
     #
 
     speed_order_gain = 0.0
@@ -2201,14 +2606,6 @@ def get_ai_stat_move_evaluation(
 
             speed_order_gain = 5.0
 
-    #
-    # Accuracy/Evasion value is already reflected in expected damage
-    # because damage evaluation now multiplies by effective accuracy.
-    #
-    # Add a small direct bonus so an ACC/EVA move with no immediate
-    # damaging move still retains some strategic value.
-    #
-
     if accuracy_or_evasion_changed:
 
         accuracy_evasion_bonus = (
@@ -2220,22 +2617,59 @@ def get_ai_stat_move_evaluation(
 
         accuracy_evasion_bonus = 0.0
 
+    if useful_stat_effect_count > 0:
+
+        stat_setup_score = (
+            4.0
+            + applied_stage_total
+            * 4.0
+            + offensive_gain
+            * 0.90
+            + defensive_gain
+            * 0.75
+            + speed_order_gain
+            + accuracy_evasion_bonus
+        )
+
+    else:
+
+        stat_setup_score = 0.0
+
     setup_score = (
-        4.0
-        + applied_stage_total
-        * 4.0
-        + offensive_gain
-        * 0.90
-        + defensive_gain
-        * 0.75
-        + speed_order_gain
-        + accuracy_evasion_bonus
+        stat_setup_score
+        + paralysis_score
     )
 
-    #
-    # Self-targeted Status moves with accuracy 0 always succeed.
-    # Opponent-targeted Status moves use the current ACC/EVA stages.
-    #
+    if (
+        useful_stat_effect_count == 0
+        and
+        not has_useful_paralysis_effect
+    ):
+
+        move_accuracy = (
+            get_ai_move_accuracy(
+                attacker,
+                defender,
+                move
+            )
+        )
+
+        return {
+            "kind": "STAT",
+            "min_percent": 0.0,
+            "max_percent": 0.0,
+            "average_percent": 0.0,
+            "expected_percent": 0.0,
+            "accuracy": move_accuracy,
+            "possible_ko": False,
+            "guaranteed_ko": False,
+            "weight": 0.01,
+            "applied_stages": 0,
+            "paralysis_score": 0.0,
+            "paralysis_evaluation": (
+                paralysis_evaluation
+            )
+        }
 
     move_accuracy = (
         get_ai_move_accuracy(
@@ -2249,6 +2683,10 @@ def get_ai_stat_move_evaluation(
         move_accuracy
         / 100
     )
+
+    #
+    # Avoid setup/status moves when the AI is in immediate danger.
+    #
 
     if incoming_guaranteed_ko:
 
@@ -2265,6 +2703,11 @@ def get_ai_stat_move_evaluation(
     elif incoming_before_percent >= 45.0:
 
         setup_score *= 0.75
+
+    #
+    # Avoid setup/status moves when an immediate damaging KO is
+    # already available.
+    #
 
     if immediate_guaranteed_ko:
 
@@ -2309,8 +2752,736 @@ def get_ai_stat_move_evaluation(
         "possible_ko": False,
         "guaranteed_ko": False,
         "weight": setup_score,
-        "applied_stages": applied_stage_total
+        "applied_stages": (
+            applied_stage_total
+        ),
+        "stat_setup_score": (
+            stat_setup_score
+        ),
+        "paralysis_score": (
+            paralysis_score
+        ),
+        "paralysis_evaluation": (
+            paralysis_evaluation
+        )
     }
+
+def get_ai_poison_effect_evaluation(
+    attacker,
+    defender,
+    move,
+    minimum_roll_ko=False
+):
+
+    result = {
+        "score": 0.0,
+        "base_value": 0.0,
+        "effect_chance": 0,
+        "eligible": False,
+        "reason": "NO_POISON_EFFECT"
+    }
+
+    if (
+        attacker is None
+        or
+        defender is None
+        or
+        move is None
+    ):
+
+        result[
+            "reason"
+        ] = "INVALID"
+
+        return result
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        return result
+
+    poison_effects = []
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        effect_type = str(
+            effect.get(
+                "effect",
+                ""
+            )
+        ).strip().upper()
+
+        requested_status = (
+            normalize_ai_status(
+                effect.get(
+                    "status"
+                )
+            )
+        )
+
+        effect_target = str(
+            effect.get(
+                "target",
+                ""
+            )
+        ).strip().upper()
+
+        if (
+            effect_type
+            != "STATUS"
+            or
+            requested_status
+            != "POISON"
+            or
+            effect_target
+            != "OPPONENT"
+        ):
+
+            continue
+
+        poison_effects.append(
+            effect
+        )
+
+    if len(
+        poison_effects
+    ) == 0:
+
+        return result
+
+    #
+    # An opponent-targeted poison effect cannot matter if the
+    # damaging move's minimum roll already knocks out the target.
+    #
+
+    if minimum_roll_ko:
+
+        result[
+            "reason"
+        ] = "TARGET_KO"
+
+        return result
+
+    defender_status = (
+        normalize_ai_status(
+            getattr(
+                defender,
+                "status",
+                None
+            )
+        )
+    )
+
+    if defender_status is not None:
+
+        result[
+            "reason"
+        ] = "ALREADY_STATUS"
+
+        return result
+
+    try:
+
+        defender_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in defender.species.types
+        }
+
+    except (
+        AttributeError,
+        TypeError
+    ):
+
+        defender_types = set()
+
+    #
+    # Poison- and Steel-type Pokemon cannot receive poison.
+    #
+
+    if "POISON" in defender_types:
+
+        result[
+            "reason"
+        ] = "POISON_IMMUNE"
+
+        return result
+
+    if "STEEL" in defender_types:
+
+        result[
+            "reason"
+        ] = "STEEL_IMMUNE"
+
+        return result
+
+    eligible_effects = []
+
+    for effect in poison_effects:
+
+        is_powder_move = bool(
+            effect.get(
+                "powder_move",
+                False
+            )
+        )
+
+        if (
+            is_powder_move
+            and
+            "GRASS"
+            in defender_types
+        ):
+
+            continue
+
+        blocked_target_types = (
+            effect.get(
+                "blocked_target_types",
+                []
+            )
+        )
+
+        if not isinstance(
+            blocked_target_types,
+            (
+                list,
+                tuple,
+                set
+            )
+        ):
+
+            blocked_target_types = []
+
+        blocked_target_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in blocked_target_types
+            if str(
+                type_name
+            ).strip()
+            != ""
+        }
+
+        if len(
+            defender_types.intersection(
+                blocked_target_types
+            )
+        ) > 0:
+
+            continue
+
+        eligible_effects.append(
+            effect
+        )
+
+    if len(
+        eligible_effects
+    ) == 0:
+
+        result[
+            "reason"
+        ] = "MOVE_IMMUNITY"
+
+        return result
+
+    if defender.hp_max <= 0:
+
+        defender_hp_percent = 0.0
+
+    else:
+
+        defender_hp_percent = (
+            defender.hp_current
+            / defender.hp_max
+            * 100
+        )
+
+    #
+    # Normal poison deals 12.5% maximum HP at the end of each
+    # turn. The AI values roughly two future poison ticks.
+    #
+    # Low-HP targets receive less poison value because direct
+    # damage is more likely to finish them before poison matters.
+    #
+
+    if defender_hp_percent > 50.0:
+
+        base_value = 25.0
+
+    elif defender_hp_percent > 25.0:
+
+        base_value = 16.0
+
+    elif defender_hp_percent > 12.5:
+
+        base_value = 8.0
+
+    else:
+
+        base_value = 3.0
+
+    effect_groups = {}
+
+    for effect in eligible_effects:
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = "PRIMARY"
+
+        if roll_group not in effect_groups:
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    total_score = 0.0
+    highest_effect_chance = 0
+
+    for grouped_effects in effect_groups.values():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        try:
+
+            effect_chance = int(
+                grouped_effects[
+                    0
+                ].get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        highest_effect_chance = max(
+            highest_effect_chance,
+            effect_chance
+        )
+
+        total_score += (
+            base_value
+            * effect_chance
+            / 100
+        )
+
+    result[
+        "score"
+    ] = total_score
+
+    result[
+        "base_value"
+    ] = base_value
+
+    result[
+        "effect_chance"
+    ] = highest_effect_chance
+
+    result[
+        "eligible"
+    ] = True
+
+    result[
+        "reason"
+    ] = None
+
+    return result
+
+def get_ai_stat_stage_effect_score(
+    attacker,
+    defender,
+    move,
+    minimum_roll_ko
+):
+
+    result = {
+        "score": 0.0,
+        "expected_stages": 0.0
+    }
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        return result
+
+    stat_stage_values = {
+        "ATK": 4.5,
+        "DEF": 3.5,
+        "SPA": 4.5,
+        "SPD": 3.5,
+        "SPE": 3.0,
+        "ACC": 3.5,
+        "EVA": 3.5
+    }
+
+    effect_groups = {}
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        if (
+            str(
+                effect.get(
+                    "effect",
+                    ""
+                )
+            ).strip().upper()
+            != "STAT_STAGE"
+        ):
+
+            continue
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = "PRIMARY"
+
+        if roll_group not in effect_groups:
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    total_score = 0.0
+    expected_stages = 0.0
+
+    for grouped_effects in effect_groups.values():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        try:
+
+            effect_chance = int(
+                grouped_effects[
+                    0
+                ].get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        chance_multiplier = (
+            effect_chance
+            / 100
+        )
+
+        group_score = 0.0
+        group_stage_total = 0
+
+        for effect in grouped_effects:
+
+            effect_target = str(
+                effect.get(
+                    "target",
+                    ""
+                )
+            ).strip().upper()
+
+            stat_name = str(
+                effect.get(
+                    "stat",
+                    ""
+                )
+            ).strip().upper()
+
+            if stat_name not in stat_stage_values:
+
+                continue
+
+            try:
+
+                requested_stages = int(
+                    effect.get(
+                        "stages",
+                        0
+                    )
+                )
+
+            except (
+                TypeError,
+                ValueError
+            ):
+
+                requested_stages = 0
+
+            if requested_stages == 0:
+
+                continue
+
+            if effect_target == "SELF":
+
+                target_pokemon = (
+                    attacker
+                )
+
+            elif effect_target == "OPPONENT":
+
+                target_pokemon = (
+                    defender
+                )
+
+            else:
+
+                continue
+
+            try:
+
+                old_stage = int(
+                    target_pokemon.get_stat_modifier(
+                        stat_name
+                    )
+                )
+
+            except (
+                AttributeError,
+                TypeError,
+                ValueError
+            ):
+
+                old_stage = 0
+
+            old_stage = max(
+                -6,
+                min(
+                    6,
+                    old_stage
+                )
+            )
+
+            new_stage = max(
+                -6,
+                min(
+                    6,
+                    old_stage
+                    + requested_stages
+                )
+            )
+
+            applied_stages = (
+                new_stage
+                - old_stage
+            )
+
+            if applied_stages == 0:
+
+                continue
+
+            stage_value = (
+                stat_stage_values[
+                    stat_name
+                ]
+                * abs(
+                    applied_stages
+                )
+            )
+
+            if effect_target == "SELF":
+
+                if applied_stages > 0:
+
+                    signed_value = (
+                        stage_value
+                    )
+
+                else:
+
+                    signed_value = (
+                        -stage_value
+                    )
+
+                if minimum_roll_ko:
+
+                    signed_value *= 0.35
+
+            else:
+
+                if applied_stages < 0:
+
+                    signed_value = (
+                        stage_value
+                    )
+
+                else:
+
+                    signed_value = (
+                        -stage_value
+                    )
+
+                if minimum_roll_ko:
+
+                    signed_value = 0.0
+
+            group_score += (
+                signed_value
+            )
+
+            group_stage_total += abs(
+                applied_stages
+            )
+
+        total_score += (
+            group_score
+            * chance_multiplier
+        )
+
+        expected_stages += (
+            group_stage_total
+            * chance_multiplier
+        )
+
+    result[
+        "score"
+    ] = total_score
+
+    result[
+        "expected_stages"
+    ] = expected_stages
+
+    return result
+
+def normalize_ai_status(
+    status
+):
+
+    if status is None:
+
+        return None
+
+    status = str(
+        status
+    ).strip().upper()
+
+    status_aliases = {
+        "": None,
+        "NONE": None,
+        "NO STATUS": None,
+
+        "PAR": "PARALYSIS",
+        "PARALYZED": "PARALYSIS",
+        "PARALYSED": "PARALYSIS",
+        "PARALYSIS": "PARALYSIS",
+
+        "BRN": "BURN",
+        "BURNED": "BURN",
+        "BURNT": "BURN",
+        "BURN": "BURN",
+
+        "PSN": "POISON",
+        "POISONED": "POISON",
+        "POISON": "POISON",
+
+        "TOX": "BAD_POISON",
+        "TOXIC": "BAD_POISON",
+        "BADLY POISONED": "BAD_POISON",
+        "BAD_POISON": "BAD_POISON",
+
+        "SLP": "SLEEP",
+        "ASLEEP": "SLEEP",
+        "SLEEP": "SLEEP",
+
+        "FRZ": "FREEZE",
+        "FROZEN": "FREEZE",
+        "FREEZE": "FREEZE"
+    }
+
+    return status_aliases.get(
+        status
+    )
 
 def get_damage_stat_with_critical_rules(
     pokemon,
@@ -2695,29 +3866,12 @@ def get_ai_damage_move_evaluation(
         )
     }
 
-
 def get_ai_damage_move_stat_effect_score(
     attacker,
     defender,
     move,
     minimum_roll_ko
 ):
-
-    effects = getattr(
-        move,
-        "effects",
-        []
-    )
-
-    if not isinstance(
-        effects,
-        list
-    ):
-
-        return {
-            "score": 0.0,
-            "expected_stages": 0.0
-        }
 
     try:
 
@@ -2740,284 +3894,455 @@ def get_ai_damage_move_stat_effect_score(
 
         return {
             "score": 0.0,
-            "expected_stages": 0.0
+            "expected_stages": 0.0,
+            "stat_stage_score": 0.0,
+            "paralysis_score": 0.0,
+            "poison_score": 0.0,
+            "burn_score": 0.0,
+            "paralysis_evaluation": {
+                "score": 0.0,
+                "eligible": False,
+                "reason": "NO_EFFECT"
+            },
+            "poison_evaluation": {
+                "score": 0.0,
+                "eligible": False,
+                "reason": "NO_EFFECT"
+            },
+            "burn_evaluation": {
+                "score": 0.0,
+                "eligible": False,
+                "reason": "NO_EFFECT"
+            }
         }
 
-    stat_stage_values = {
-        "ATK": 4.5,
-        "DEF": 3.5,
-        "SPA": 4.5,
-        "SPD": 3.5,
-        "SPE": 3.0,
-        "ACC": 3.5,
-        "EVA": 3.5
-    }
-
-    effect_groups = {}
-
-    for effect in effects:
-
-        if not isinstance(
-            effect,
-            dict
-        ):
-
-            continue
-
-        if (
-            effect.get(
-                "effect"
-            )
-            != "STAT_STAGE"
-        ):
-
-            continue
-
-        roll_group = str(
-            effect.get(
-                "roll_group",
-                "PRIMARY"
-            )
-        ).strip().upper()
-
-        if roll_group == "":
-
-            roll_group = "PRIMARY"
-
-        if roll_group not in effect_groups:
-
-            effect_groups[
-                roll_group
-            ] = []
-
-        effect_groups[
-            roll_group
-        ].append(
-            effect
-        )
-
-    total_score = 0.0
-    expected_stages = 0.0
-
-    for grouped_effects in effect_groups.values():
-
-        if len(
-            grouped_effects
-        ) == 0:
-
-            continue
-
-        try:
-
-            effect_chance = int(
-                grouped_effects[
-                    0
-                ].get(
-                    "chance",
-                    100
-                )
-            )
-
-        except (
-            TypeError,
-            ValueError
-        ):
-
-            effect_chance = 100
-
-        effect_chance = max(
-            0,
-            min(
-                100,
-                effect_chance
+    stat_stage_evaluation = (
+        get_ai_stat_stage_effect_score(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=(
+                minimum_roll_ko
             )
         )
+    )
 
-        chance_multiplier = (
-            effect_chance
-            / 100
+    paralysis_evaluation = (
+        get_ai_paralysis_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=(
+                minimum_roll_ko
+            )
         )
+    )
 
-        group_score = 0.0
-        group_stage_total = 0
-
-        for effect in grouped_effects:
-
-            effect_target = str(
-                effect.get(
-                    "target",
-                    ""
-                )
-            ).upper()
-
-            stat_name = str(
-                effect.get(
-                    "stat",
-                    ""
-                )
-            ).upper()
-
-            if stat_name not in stat_stage_values:
-
-                continue
-
-            try:
-
-                requested_stages = int(
-                    effect.get(
-                        "stages",
-                        0
-                    )
-                )
-
-            except (
-                TypeError,
-                ValueError
-            ):
-
-                requested_stages = 0
-
-            if requested_stages == 0:
-
-                continue
-
-            if effect_target == "SELF":
-
-                target_pokemon = (
-                    attacker
-                )
-
-            elif effect_target == "OPPONENT":
-
-                target_pokemon = (
-                    defender
-                )
-
-            else:
-
-                continue
-
-            try:
-
-                old_stage = int(
-                    target_pokemon.get_stat_modifier(
-                        stat_name
-                    )
-                )
-
-            except (
-                AttributeError,
-                TypeError,
-                ValueError
-            ):
-
-                old_stage = 0
-
-            old_stage = max(
-                -6,
-                min(
-                    6,
-                    old_stage
-                )
+    poison_evaluation = (
+        get_ai_poison_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=(
+                minimum_roll_ko
             )
-
-            new_stage = max(
-                -6,
-                min(
-                    6,
-                    old_stage
-                    + requested_stages
-                )
-            )
-
-            applied_stages = (
-                new_stage
-                - old_stage
-            )
-
-            if applied_stages == 0:
-
-                continue
-
-            stage_value = (
-                stat_stage_values[
-                    stat_name
-                ]
-                * abs(
-                    applied_stages
-                )
-            )
-
-            if effect_target == "SELF":
-
-                if applied_stages > 0:
-
-                    signed_value = (
-                        stage_value
-                    )
-
-                else:
-
-                    signed_value = (
-                        -stage_value
-                    )
-
-                #
-                # A self-effect still matters after a knockout
-                # because the user may face another Pokemon.
-                #
-
-                if minimum_roll_ko:
-
-                    signed_value *= 0.35
-
-            else:
-
-                if applied_stages < 0:
-
-                    signed_value = (
-                        stage_value
-                    )
-
-                else:
-
-                    signed_value = (
-                        -stage_value
-                    )
-
-                #
-                # An opponent-targeted effect does not occur if the
-                # damaging move knocks out the opponent.
-                #
-
-                if minimum_roll_ko:
-
-                    signed_value = 0.0
-
-            group_score += (
-                signed_value
-            )
-
-            group_stage_total += abs(
-                applied_stages
-            )
-
-        total_score += (
-            group_score
-            * chance_multiplier
         )
+    )
 
-        expected_stages += (
-            group_stage_total
-            * chance_multiplier
+    burn_evaluation = (
+        get_ai_burn_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=(
+                minimum_roll_ko
+            )
         )
+    )
+
+    stat_stage_score = (
+        stat_stage_evaluation[
+            "score"
+        ]
+    )
+
+    paralysis_score = (
+        paralysis_evaluation[
+            "score"
+        ]
+    )
+
+    poison_score = (
+        poison_evaluation[
+            "score"
+        ]
+    )
+
+    burn_score = (
+        burn_evaluation[
+            "score"
+        ]
+    )
+
+    total_score = (
+        stat_stage_score
+        + paralysis_score
+        + poison_score
+        + burn_score
+    )
 
     return {
         "score": total_score,
         "expected_stages": (
-            expected_stages
+            stat_stage_evaluation[
+                "expected_stages"
+            ]
+        ),
+        "stat_stage_score": (
+            stat_stage_score
+        ),
+        "paralysis_score": (
+            paralysis_score
+        ),
+        "poison_score": (
+            poison_score
+        ),
+        "burn_score": (
+            burn_score
+        ),
+        "paralysis_evaluation": (
+            paralysis_evaluation
+        ),
+        "poison_evaluation": (
+            poison_evaluation
+        ),
+        "burn_evaluation": (
+            burn_evaluation
         )
     }
+
+def apply_ai_status_move_context_penalties(
+    attacker,
+    defender,
+    score
+):
+
+    score = max(
+        0.0,
+        float(
+            score
+        )
+    )
+
+    player_threat = (
+        get_ai_best_damage_evaluation(
+            defender,
+            attacker
+        )
+    )
+
+    if player_threat is None:
+
+        incoming_percent = 0.0
+        incoming_possible_ko = False
+        incoming_guaranteed_ko = False
+
+    else:
+
+        incoming_evaluation = (
+            player_threat[
+                "evaluation"
+            ]
+        )
+
+        incoming_percent = (
+            incoming_evaluation.get(
+                "expected_percent",
+                0.0
+            )
+        )
+
+        incoming_possible_ko = bool(
+            incoming_evaluation.get(
+                "possible_ko",
+                False
+            )
+        )
+
+        incoming_guaranteed_ko = bool(
+            incoming_evaluation.get(
+                "guaranteed_ko",
+                False
+            )
+        )
+
+    immediate_damage = (
+        get_ai_best_damage_evaluation(
+            attacker,
+            defender
+        )
+    )
+
+    if immediate_damage is None:
+
+        immediate_possible_ko = False
+        immediate_guaranteed_ko = False
+
+    else:
+
+        immediate_evaluation = (
+            immediate_damage[
+                "evaluation"
+            ]
+        )
+
+        immediate_possible_ko = bool(
+            immediate_evaluation.get(
+                "possible_ko",
+                False
+            )
+        )
+
+        immediate_guaranteed_ko = bool(
+            immediate_evaluation.get(
+                "guaranteed_ko",
+                False
+            )
+        )
+
+    if incoming_guaranteed_ko:
+
+        score *= 0.08
+
+    elif incoming_possible_ko:
+
+        score *= 0.35
+
+    elif incoming_percent >= 70.0:
+
+        score *= 0.55
+
+    elif incoming_percent >= 45.0:
+
+        score *= 0.75
+
+    if immediate_guaranteed_ko:
+
+        score *= 0.08
+
+    elif immediate_possible_ko:
+
+        score *= 0.35
+
+    if attacker.hp_max <= 0:
+
+        attacker_hp_percent = 0.0
+
+    else:
+
+        attacker_hp_percent = (
+            attacker.hp_current
+            / attacker.hp_max
+            * 100
+        )
+
+    if attacker_hp_percent <= 10.0:
+
+        score *= 0.25
+
+    elif attacker_hp_percent <= 25.0:
+
+        score *= 0.55
+
+    return max(
+        0.01,
+        score
+    )
+
+def get_ai_status_move_evaluation(
+    attacker,
+    defender,
+    move
+):
+
+    base_evaluation = (
+        get_ai_stat_move_evaluation(
+            attacker,
+            defender,
+            move
+        )
+    )
+
+    poison_evaluation = (
+        get_ai_poison_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=False
+        )
+    )
+
+    burn_evaluation = (
+        get_ai_burn_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=False
+        )
+    )
+
+    poison_score = (
+        poison_evaluation[
+            "score"
+        ]
+    )
+
+    burn_score = (
+        burn_evaluation[
+            "score"
+        ]
+    )
+
+    status_effect_score = (
+        poison_score
+        + burn_score
+    )
+
+    #
+    # No useful poison or burn effect exists.
+    #
+    # Preserve the existing stat-stage/paralysis evaluation.
+    #
+
+    if status_effect_score <= 0.0:
+
+        result = dict(
+            base_evaluation
+        )
+
+        result[
+            "poison_score"
+        ] = 0.0
+
+        result[
+            "burn_score"
+        ] = 0.0
+
+        result[
+            "poison_evaluation"
+        ] = poison_evaluation
+
+        result[
+            "burn_evaluation"
+        ] = burn_evaluation
+
+        return result
+
+    try:
+
+        existing_weight = float(
+            base_evaluation.get(
+                "weight",
+                0.01
+            )
+        )
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        existing_weight = 0.01
+
+    existing_has_value = (
+        existing_weight
+        > 0.011
+    )
+
+    move_accuracy = (
+        get_ai_move_accuracy(
+            attacker,
+            defender,
+            move
+        )
+    )
+
+    status_accuracy_score = (
+        status_effect_score
+        * move_accuracy
+        / 100
+    )
+
+    #
+    # Pure poison and burn moves receive the same contextual
+    # penalties used for the other non-damaging strategies.
+    #
+
+    if existing_has_value:
+
+        combined_score = (
+            existing_weight
+            + status_accuracy_score
+        )
+
+    else:
+
+        combined_score = (
+            apply_ai_status_move_context_penalties(
+                attacker=attacker,
+                defender=defender,
+                score=(
+                    status_accuracy_score
+                )
+            )
+        )
+
+    combined_score = max(
+        0.01,
+        combined_score
+    )
+
+    result = dict(
+        base_evaluation
+    )
+
+    result[
+        "kind"
+    ] = "STAT"
+
+    result[
+        "expected_percent"
+    ] = combined_score
+
+    result[
+        "accuracy"
+    ] = move_accuracy
+
+    result[
+        "weight"
+    ] = combined_score
+
+    result[
+        "poison_score"
+    ] = poison_score
+
+    result[
+        "burn_score"
+    ] = burn_score
+
+    result[
+        "status_accuracy_score"
+    ] = status_accuracy_score
+
+    result[
+        "poison_evaluation"
+    ] = poison_evaluation
+
+    result[
+        "burn_evaluation"
+    ] = burn_evaluation
+
+    return result
 
 def heal_battle_team(
     team
@@ -6271,6 +7596,10 @@ def calculate_damage(
         )
     )
 
+    if effectiveness == 0.0:
+
+        return 0
+
     if critical_hit:
 
         critical_multiplier = 1.5
@@ -6278,6 +7607,38 @@ def calculate_damage(
     else:
 
         critical_multiplier = 1.0
+
+    #
+    # Burn reduces damage from Physical moves by 50%.
+    #
+    # The Attack stat itself remains unchanged. This allows other
+    # systems to inspect the Pokemon's actual effective Attack while
+    # the damage calculation applies the burn penalty.
+    #
+
+    attacker_status = (
+        normalize_ai_status(
+            getattr(
+                attacker,
+                "status",
+                None
+            )
+        )
+    )
+
+    if (
+        move.category
+        == "Physical"
+        and
+        attacker_status
+        == "BURN"
+    ):
+
+        burn_multiplier = 0.5
+
+    else:
+
+        burn_multiplier = 1.0
 
     base_damage = (
         2
@@ -6309,12 +7670,471 @@ def calculate_damage(
         * effectiveness
         * critical_multiplier
         * random_multiplier
+        * burn_multiplier
     )
 
-    return max(
-        0,
+    #
+    # A successful damaging move with nonzero effectiveness deals
+    # at least 1 HP.
+    #
+
+    if (
+        move.power
+        > 0
+        and
         damage
+        < 1
+    ):
+
+        damage = 1
+
+    return damage
+
+def get_ai_burn_effect_evaluation(
+    attacker,
+    defender,
+    move,
+    minimum_roll_ko=False
+):
+
+    result = {
+        "score": 0.0,
+        "base_value": 0.0,
+        "residual_value": 0.0,
+        "physical_reduction_value": 0.0,
+        "effect_chance": 0,
+        "eligible": False,
+        "reason": "NO_BURN_EFFECT"
+    }
+
+    if (
+        attacker is None
+        or
+        defender is None
+        or
+        move is None
+    ):
+
+        result[
+            "reason"
+        ] = "INVALID"
+
+        return result
+
+    effects = getattr(
+        move,
+        "effects",
+        []
     )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        return result
+
+    burn_effects = []
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        effect_type = str(
+            effect.get(
+                "effect",
+                ""
+            )
+        ).strip().upper()
+
+        requested_status = (
+            normalize_ai_status(
+                effect.get(
+                    "status"
+                )
+            )
+        )
+
+        effect_target = str(
+            effect.get(
+                "target",
+                ""
+            )
+        ).strip().upper()
+
+        if (
+            effect_type
+            != "STATUS"
+            or
+            requested_status
+            != "BURN"
+            or
+            effect_target
+            != "OPPONENT"
+        ):
+
+            continue
+
+        burn_effects.append(
+            effect
+        )
+
+    if len(
+        burn_effects
+    ) == 0:
+
+        return result
+
+    #
+    # Opponent-targeted burn does not apply when the damaging move
+    # already guarantees the knockout with its minimum roll.
+    #
+
+    if minimum_roll_ko:
+
+        result[
+            "reason"
+        ] = "TARGET_KO"
+
+        return result
+
+    defender_status = (
+        normalize_ai_status(
+            getattr(
+                defender,
+                "status",
+                None
+            )
+        )
+    )
+
+    if defender_status is not None:
+
+        result[
+            "reason"
+        ] = "ALREADY_STATUS"
+
+        return result
+
+    try:
+
+        defender_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in defender.species.types
+        }
+
+    except (
+        AttributeError,
+        TypeError
+    ):
+
+        defender_types = set()
+
+    if "FIRE" in defender_types:
+
+        result[
+            "reason"
+        ] = "FIRE_IMMUNE"
+
+        return result
+
+    eligible_effects = []
+
+    for effect in burn_effects:
+
+        is_powder_move = bool(
+            effect.get(
+                "powder_move",
+                False
+            )
+        )
+
+        if (
+            is_powder_move
+            and
+            "GRASS"
+            in defender_types
+        ):
+
+            continue
+
+        blocked_target_types = (
+            effect.get(
+                "blocked_target_types",
+                []
+            )
+        )
+
+        if not isinstance(
+            blocked_target_types,
+            (
+                list,
+                tuple,
+                set
+            )
+        ):
+
+            blocked_target_types = []
+
+        blocked_target_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in blocked_target_types
+            if str(
+                type_name
+            ).strip()
+            != ""
+        }
+
+        if len(
+            defender_types.intersection(
+                blocked_target_types
+            )
+        ) > 0:
+
+            continue
+
+        eligible_effects.append(
+            effect
+        )
+
+    if len(
+        eligible_effects
+    ) == 0:
+
+        result[
+            "reason"
+        ] = "MOVE_IMMUNITY"
+
+        return result
+
+    if defender.hp_max <= 0:
+
+        defender_hp_percent = 0.0
+
+    else:
+
+        defender_hp_percent = (
+            defender.hp_current
+            / defender.hp_max
+            * 100
+        )
+
+    #
+    # Burn deals 1/16 maximum HP each turn.
+    #
+    # Value about two future turns of burn damage, then reduce that
+    # value when the target is already close to fainting.
+    #
+
+    if defender_hp_percent > 50.0:
+
+        residual_value = 12.5
+
+    elif defender_hp_percent > 25.0:
+
+        residual_value = 8.0
+
+    elif defender_hp_percent > 6.25:
+
+        residual_value = 4.0
+
+    else:
+
+        residual_value = 1.5
+
+    #
+    # Calculate how much immediate Physical damage burn would
+    # prevent.
+    #
+    # This examines every Physical move known by the target and
+    # uses its strongest estimated damage against the AI Pokemon.
+    #
+
+    best_physical_percent = 0.0
+
+    for defender_move in getattr(
+        defender,
+        "moves",
+        []
+    ):
+
+        if (
+            getattr(
+                defender_move,
+                "category",
+                None
+            )
+            != "Physical"
+        ):
+
+            continue
+
+        try:
+
+            physical_damage = (
+                calculate_damage(
+                    defender,
+                    attacker,
+                    defender_move,
+                    0.925,
+                    critical_hit=False
+                )
+            )
+
+        except Exception:
+
+            physical_damage = 0
+
+        if attacker.hp_max <= 0:
+
+            physical_percent = 0.0
+
+        else:
+
+            physical_percent = (
+                physical_damage
+                / attacker.hp_max
+                * 100
+            )
+
+        best_physical_percent = max(
+            best_physical_percent,
+            physical_percent
+        )
+
+    #
+    # Burn would halve that Physical damage.
+    #
+    # Cap the direct AI score so unusually large damage estimates
+    # do not make Will-O-Wisp dominate every decision.
+    #
+
+    physical_reduction_value = min(
+        30.0,
+        best_physical_percent
+        * 0.50
+    )
+
+    base_value = (
+        residual_value
+        + physical_reduction_value
+    )
+
+    effect_groups = {}
+
+    for effect in eligible_effects:
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = "PRIMARY"
+
+        if roll_group not in effect_groups:
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    total_score = 0.0
+    highest_effect_chance = 0
+
+    for grouped_effects in effect_groups.values():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        try:
+
+            effect_chance = int(
+                grouped_effects[
+                    0
+                ].get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        highest_effect_chance = max(
+            highest_effect_chance,
+            effect_chance
+        )
+
+        total_score += (
+            base_value
+            * effect_chance
+            / 100
+        )
+
+    result[
+        "score"
+    ] = total_score
+
+    result[
+        "base_value"
+    ] = base_value
+
+    result[
+        "residual_value"
+    ] = residual_value
+
+    result[
+        "physical_reduction_value"
+    ] = physical_reduction_value
+
+    result[
+        "effect_chance"
+    ] = highest_effect_chance
+
+    result[
+        "eligible"
+    ] = True
+
+    result[
+        "reason"
+    ] = None
+
+    return result
 
 def calculate_damage_percent_range(
     attacker,

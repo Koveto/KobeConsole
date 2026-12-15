@@ -42,13 +42,6 @@
             "power": 40,
             "note": "money"
         },
-        "Fire Punch": {
-            "type": "Fire",
-            "category": "Physical",
-            "accuracy": 100,
-            "power": 75,
-            "note": "10% burn"
-        },
         "Ice Punch": {
             "type": "Ice",
             "category": "Physical",
@@ -289,13 +282,6 @@
                 }
             ]
         },
-        "Poison Sting": {
-            "type": "Poison",
-            "category": "Physical",
-            "accuracy": 100,
-            "power": 15,
-            "note": "30% poison"
-        },
         "Twineedle": {
             "type": "Bug",
             "category": "Physical",
@@ -392,20 +378,6 @@
             "accuracy": 100,
             "power": 40,
             "note": "10% -1 special defense"
-        },
-        "Ember": {
-            "type": "Fire",
-            "category": "Special",
-            "accuracy": 100,
-            "power": 40,
-            "note": "10% burn"
-        },
-        "Flamethrower": {
-            "type": "Normal",
-            "category": "Special",
-            "accuracy": 100,
-            "power": 90,
-            "note": "10% burn"
         },
         "Mist": {
             "type": "Ice",
@@ -584,13 +556,6 @@
             "accuracy": 100,
             "power": 120,
             "note": "charge turn"
-        },
-        "Poison Powder": {
-            "type": "Poison",
-            "category": "Status",
-            "accuracy": 75,
-            "power": 0,
-            "note": "100% poison"
         },
         "Thunder": {
             "type": "Electric",
@@ -1135,33 +1100,12 @@
             "power": 100,
             "note": ""
         },
-        "Smog": {
-            "type": "Poison",
-            "category": "Special",
-            "accuracy": 70,
-            "power": 30,
-            "note": "40% poison"
-        },
-        "Sludge": {
-            "type": "Poison",
-            "category": "Special",
-            "accuracy": 100,
-            "power": 65,
-            "note": "30% poison"
-        },
         "Bone Club": {
             "type": "Ground",
             "category": "Physical",
             "accuracy": 85,
             "power": 65,
             "note": "10% flinch"
-        },
-        "Fire Blast": {
-            "type": "Fire",
-            "category": "Special",
-            "accuracy": 85,
-            "power": 110,
-            "note": "10% burn"
         },
         "Waterfall": {
             "type": "Water",
@@ -1259,13 +1203,6 @@
             "accuracy": 100,
             "power": 100,
             "note": "only on sleeping pkmn. drain 50%"
-        },
-        "Poison Gas": {
-            "type": "Poison",
-            "category": "Status",
-            "accuracy": 90,
-            "power": 0,
-            "note": "100% poison"
         },
         "Barrage": {
             "type": "Normal",
@@ -1654,12 +1591,102 @@
             "power": 0,
             "note": "halve user hp, max attack"
         },
+        "Poison Sting": {
+            "type": "Poison",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 15,
+            "note": "30% poison",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "POISON",
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Poison Powder": {
+            "type": "Poison",
+            "category": "Status",
+            "accuracy": 75,
+            "power": 0,
+            "note": "100% poison; powder move",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "POISON",
+                    "chance": 100,
+                    "roll_group": "PRIMARY",
+                    "powder_move": true
+                }
+            ]
+        },
+        "Smog": {
+            "type": "Poison",
+            "category": "Special",
+            "accuracy": 70,
+            "power": 30,
+            "note": "40% poison",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "POISON",
+                    "chance": 40,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Sludge": {
+            "type": "Poison",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 65,
+            "note": "30% poison",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "POISON",
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Poison Gas": {
+            "type": "Poison",
+            "category": "Status",
+            "accuracy": 90,
+            "power": 0,
+            "note": "100% poison",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "POISON",
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
         "Sludge Bomb": {
             "type": "Poison",
             "category": "Special",
             "accuracy": 100,
             "power": 90,
-            "note": "30% poison"
+            "note": "30% poison",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "POISON",
+                    "chance": 30,
+                    "roll_group": "PRIMARY"
+                }
+            ]
         },
         "Mud-Slap": {
             "type": "Ground",
@@ -2138,13 +2165,6 @@
             "power": 0,
             "note": "heals 25% one energy, 50% two, 100% three"
         },
-        "Heat Wave": {
-            "type": "Fire",
-            "category": "Special",
-            "accuracy": 90,
-            "power": 95,
-            "note": "10% burn"
-        },
         "Hail": {
             "type": "Ice",
             "category": "Status",
@@ -2166,12 +2186,101 @@
             "power": 0,
             "note": "target +1 special attack and confuse"
         },
+        "Fire Punch": {
+            "type": "Fire",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 75,
+            "note": "10% burn",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BURN",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Ember": {
+            "type": "Fire",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 40,
+            "note": "10% burn",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BURN",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Flamethrower": {
+            "type": "Fire",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 90,
+            "note": "10% burn",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BURN",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Fire Blast": {
+            "type": "Fire",
+            "category": "Special",
+            "accuracy": 85,
+            "power": 110,
+            "note": "10% burn",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BURN",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Heat Wave": {
+            "type": "Fire",
+            "category": "Special",
+            "accuracy": 90,
+            "power": 95,
+            "note": "10% burn",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BURN",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
         "Will-O-Wisp": {
             "type": "Fire",
             "category": "Status",
             "accuracy": 85,
             "power": 0,
-            "note": "100% burn"
+            "note": "100% burn",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BURN",
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
         },
         "Memento": {
             "type": "Dark",
