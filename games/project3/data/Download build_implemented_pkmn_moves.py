@@ -20,6 +20,7 @@ SUPPORTED_NOTE_TERMS = (
     "priority",
     "critical",
     "crit",
+    "thaw",
 )
 
 # Mechanics that should remain out until their resolver behavior exists.
@@ -30,8 +31,6 @@ UNSUPPORTED_NOTE_TERMS = (
     "heal",
     "recover",
     "drain",
-    "sleep",
-    "freeze",
     "trap",
     "multi-hit",
     "multi hit",
@@ -53,7 +52,12 @@ UNSUPPORTED_NOTE_TERMS = (
     "cure poison",
     "140 power if",
     "burn freeze or paralyze",
-    "thaw"
+    "only on sleeping",
+    "only if asleep",
+    "falls asleep",
+    "can't fall asleep",
+    "sleeps at end of next turn",
+    "use random other learned move"
 )
 
 
@@ -227,7 +231,9 @@ def normalize_effect(
             "PARALYSIS",
             "POISON",
             "BAD_POISON",
-            "BURN"
+            "BURN",
+            "SLEEP",
+            "FREEZE"
         }
 
         if status not in supported_statuses:
@@ -297,7 +303,6 @@ def normalize_effect(
 
     return normalized
 
-
 def has_only_supported_effects(move_data):
     effects = move_data.get("effects")
     if effects is None:
@@ -343,6 +348,7 @@ def is_implemented_move(move_name, move_data):
             "priority",
             "critical_stage",
             "always_critical",
+            "thaws_user_if_frozen"
         }
         if metadata_keys.intersection(move_data):
             return True, "damaging move with implemented metadata"

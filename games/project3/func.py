@@ -364,375 +364,87 @@ def get_ai_voluntary_switch_evaluation(
 
 def choose_ai_battle_action():
 
-    opponent_team = (
-        app.opponent_team
-        or []
+    analysis = (
+        get_enemy_ai_action_analysis()
     )
 
-    player_team = (
-        app.player_team
-        or []
-    )
+    if not isinstance(
+        analysis,
+        dict
+    ):
 
-    opponent_lead = (
-        app.opponent_lead
-    )
+        return None
 
-    if opponent_lead is None:
-
-        opponent_lead = 0
-
-    player_lead = (
-        app.player_lead
-    )
-
-    if player_lead is None:
-
-        player_lead = 0
-
-    if not (
-        0
-        <= opponent_lead
-        < len(
-            opponent_team
+    selected_action = (
+        choose_enemy_ai_analysis_action(
+            analysis
         )
+    )
+
+    if not isinstance(
+        selected_action,
+        dict
     ):
 
         return None
 
-    if not (
-        0
-        <= player_lead
-        < len(
-            player_team
+    action_type = str(
+        selected_action.get(
+            "type",
+            ""
         )
-    ):
+    ).upper()
 
-        return None
+    try:
 
-    opponent_pokemon = (
-        opponent_team[
-            opponent_lead
-        ]
-    )
-
-    player_pokemon = (
-        player_team[
-            player_lead
-        ]
-    )
-
-    moves = (
-        opponent_pokemon.moves
-    )
-
-    if len(
-        moves
-    ) == 0:
-
-        return None
-
-    #
-    # Score each move currently learned by the active enemy.
-    #
-
-    move_choices = []
-
-    for move_index, move in enumerate(
-        moves
-    ):
-
-        evaluation = (
-            get_ai_move_evaluation(
-                opponent_pokemon,
-                player_pokemon,
-                move
+        selected_index = int(
+            selected_action.get(
+                "index"
             )
         )
 
-        move_choices.append(
-            {
-                "index": move_index,
-                "weight": max(
-                    0.0,
-                    evaluation[
-                        "weight"
-                    ]
-                ),
-                "evaluation": evaluation
-            }
+    except (
+        TypeError,
+        ValueError
+    ):
+
+        return None
+
+    if action_type == "SWITCH":
+
+        app.BATTLE_ai_last_action_was_voluntary_switch = (
+            True
         )
 
-    best_move_choice = max(
-        move_choices,
-        key=lambda choice: (
-            choice[
-                "weight"
-            ]
-        )
-    )
-
-    best_move_weight = (
-        best_move_choice[
-            "weight"
-        ]
-    )
-
-    best_damage_choice = (
-        get_ai_best_damage_evaluation(
-            opponent_pokemon,
-            player_pokemon
-        )
-    )
-
-    if best_damage_choice is None:
-
-        active_best_damage_evaluation = {
-            "expected_percent": 0.0,
-            "possible_ko": False,
-            "guaranteed_ko": False
+        return {
+            "type": "SWITCH",
+            "pokemon_index": selected_index
         }
 
-    else:
+    if action_type == "MOVE":
 
-        active_best_damage_evaluation = (
-            best_damage_choice[
-                "evaluation"
-            ]
+        opponent_lead = (
+            analysis.get(
+                "opponent_lead",
+                app.opponent_lead
+            )
         )
 
-    active_player_threat = (
-        get_ai_best_damage_evaluation(
-            player_pokemon,
-            opponent_pokemon
-        )
-    )
+        if opponent_lead is None:
 
-    if active_player_threat is None:
+            opponent_lead = 0
 
-        active_player_threat_evaluation = {
-            "expected_percent": 0.0,
-            "possible_ko": False,
-            "guaranteed_ko": False
-        }
-
-    else:
-
-        active_player_threat_evaluation = (
-            active_player_threat[
-                "evaluation"
-            ]
-        )
-
-    switched_last_turn = bool(
-        getattr(
-            app,
-            "BATTLE_ai_last_action_was_voluntary_switch",
+        app.BATTLE_ai_last_action_was_voluntary_switch = (
             False
         )
-    )
 
-    switch_candidates = []
+        return {
+            "type": "MOVE",
+            "pokemon_index": opponent_lead,
+            "move_index": selected_index
+        }
 
-    if not switched_last_turn:
-
-        for pokemon_index, candidate in enumerate(
-            opponent_team
-        ):
-
-            if (
-                pokemon_index
-                == opponent_lead
-                or
-                candidate.is_fainted()
-            ):
-
-                continue
-
-            switch_evaluation = (
-                get_ai_voluntary_switch_evaluation(
-                    active_pokemon=(
-                        opponent_pokemon
-                    ),
-                    candidate=candidate,
-                    player_pokemon=(
-                        player_pokemon
-                    ),
-                    active_best_damage_evaluation=(
-                        active_best_damage_evaluation
-                    ),
-                    active_player_threat_evaluation=(
-                        active_player_threat_evaluation
-                    )
-                )
-            )
-
-            if not switch_evaluation[
-                "eligible"
-            ]:
-
-                continue
-
-            switch_candidates.append(
-                {
-                    "index": pokemon_index,
-                    "weight": (
-                        switch_evaluation[
-                            "weight"
-                        ]
-                    ),
-                    "evaluation": (
-                        switch_evaluation
-                    )
-                }
-            )
-
-    if len(
-        switch_candidates
-    ) > 0:
-
-        best_switch_candidate = max(
-            switch_candidates,
-            key=lambda candidate: (
-                candidate[
-                    "weight"
-                ]
-            )
-        )
-
-        best_switch_weight = (
-            best_switch_candidate[
-                "weight"
-            ]
-        )
-
-    else:
-
-        best_switch_weight = 0.0
-
-    switch_is_better = (
-        len(
-            switch_candidates
-        )
-        > 0
-        and
-        best_switch_weight
-        >= (
-            best_move_weight
-            + 15.0
-        )
-    )
-
-    #
-    # Switching is intentionally uncommon.
-    #
-
-    switch_probability = 0.05
-
-    if (
-        active_player_threat_evaluation[
-            "possible_ko"
-        ]
-    ):
-
-        switch_probability += 0.10
-
-    if (
-        active_player_threat_evaluation[
-            "guaranteed_ko"
-        ]
-    ):
-
-        switch_probability += 0.10
-
-    if (
-        active_best_damage_evaluation[
-            "expected_percent"
-        ]
-        < 15.0
-    ):
-
-        switch_probability += 0.05
-
-    if (
-        active_best_damage_evaluation[
-            "possible_ko"
-        ]
-    ):
-
-        switch_probability *= 0.25
-
-    switch_probability = max(
-        0.0,
-        min(
-            0.25,
-            switch_probability
-        )
-    )
-
-    if (
-        switch_is_better
-        and
-        random.random()
-        < switch_probability
-    ):
-
-        acceptable_candidates = [
-            candidate
-            for candidate
-            in switch_candidates
-            if (
-                candidate[
-                    "weight"
-                ]
-                >= (
-                    best_switch_weight
-                    - 15.0
-                )
-            )
-        ]
-
-        switch_index = (
-            choose_weighted_ai_index(
-                acceptable_candidates
-            )
-        )
-
-        if switch_index is not None:
-
-            app.BATTLE_ai_last_action_was_voluntary_switch = (
-                True
-            )
-
-            return {
-                "type": "SWITCH",
-                "pokemon_index": switch_index
-            }
-
-    selected_move_index = (
-        choose_weighted_ai_index(
-            move_choices
-        )
-    )
-
-    if selected_move_index is None:
-
-        selected_move_index = (
-            best_move_choice[
-                "index"
-            ]
-        )
-
-    app.BATTLE_ai_last_action_was_voluntary_switch = (
-        False
-    )
-
-    return {
-        "type": "MOVE",
-        "pokemon_index": opponent_lead,
-        "move_index": selected_move_index
-    }
-
+    return None
 
 def get_ai_best_damage_evaluation(
     attacker,
@@ -1416,12 +1128,14 @@ def get_enemy_ai_action_analysis():
 
     opponent_team = (
         app.opponent_team
-        or []
+        or
+        []
     )
 
     player_team = (
         app.player_team
-        or []
+        or
+        []
     )
 
     opponent_lead = (
@@ -1483,8 +1197,9 @@ def get_enemy_ai_action_analysis():
         return None
 
     #
-    # Step 1:
-    # Evaluate every learned move.
+    # MOVE EVALUATION
+    #
+    # Every learned move receives its current live evaluation.
     #
 
     move_choices = []
@@ -1501,21 +1216,37 @@ def get_enemy_ai_action_analysis():
             )
         )
 
+        try:
+
+            weight = float(
+                evaluation.get(
+                    "weight",
+                    0.0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            weight = 0.0
+
         move_choices.append(
             {
+                "type": "MOVE",
                 "index": move_index,
                 "move": move,
+                "name": move.name,
                 "weight": max(
                     0.0,
-                    evaluation.get(
-                        "weight",
-                        0.0
-                    )
+                    weight
                 ),
                 "evaluation": evaluation,
+                "selectable": True,
+                "removed_by_ko_filter": False,
                 "conditional_probability": 0.0,
-                "final_probability": 0.0,
-                "removed_by_ko_filter": False
+                "final_probability": 0.0
             }
         )
 
@@ -1535,19 +1266,22 @@ def get_enemy_ai_action_analysis():
     )
 
     #
-    # Step 2:
-    # Reproduce the KO filtering performed by
-    # choose_weighted_ai_index().
+    # KO FILTER
     #
-
-    selectable_move_choices = list(
-        move_choices
-    )
+    # This exactly replaces the KO filtering that previously
+    # occurred inside choose_weighted_ai_index().
+    #
+    # If one or more moves can knock out with their maximum damage
+    # roll, only those KO moves remain selectable.
+    #
+    # If multiple KO moves remain, only the ones with the highest
+    # accuracy remain selectable.
+    #
 
     ko_move_choices = [
         choice
         for choice
-        in selectable_move_choices
+        in move_choices
         if (
             choice[
                 "evaluation"
@@ -1602,24 +1336,38 @@ def get_enemy_ai_action_analysis():
             )
         ]
 
-        selectable_indices = {
+    else:
+
+        selectable_move_choices = list(
+            move_choices
+        )
+
+    selectable_move_indices = {
+        choice[
+            "index"
+        ]
+        for choice
+        in selectable_move_choices
+    }
+
+    for choice in move_choices:
+
+        choice[
+            "selectable"
+        ] = (
             choice[
                 "index"
             ]
-            for choice
-            in selectable_move_choices
-        }
+            in selectable_move_indices
+        )
 
-        for choice in move_choices:
-
-            choice[
-                "removed_by_ko_filter"
-            ] = (
-                choice[
-                    "index"
-                ]
-                not in selectable_indices
-            )
+        choice[
+            "removed_by_ko_filter"
+        ] = (
+            not choice[
+                "selectable"
+            ]
+        )
 
     total_move_weight = sum(
         choice[
@@ -1629,40 +1377,42 @@ def get_enemy_ai_action_analysis():
         in selectable_move_choices
     )
 
-    if total_move_weight <= 0.0:
+    if len(
+        selectable_move_choices
+    ) > 0:
 
-        equal_probability = (
-            1.0
-            / len(
-                selectable_move_choices
-            )
-        )
+        if total_move_weight <= 0.0:
 
-        for choice in selectable_move_choices:
-
-            choice[
-                "conditional_probability"
-            ] = (
-                equal_probability
+            equal_move_probability = (
+                1.0
+                / len(
+                    selectable_move_choices
+                )
             )
 
-    else:
+            for choice in selectable_move_choices:
 
-        for choice in selectable_move_choices:
-
-            choice[
-                "conditional_probability"
-            ] = (
                 choice[
-                    "weight"
-                ]
-                / total_move_weight
-            )
+                    "conditional_probability"
+                ] = (
+                    equal_move_probability
+                )
+
+        else:
+
+            for choice in selectable_move_choices:
+
+                choice[
+                    "conditional_probability"
+                ] = (
+                    choice[
+                        "weight"
+                    ]
+                    / total_move_weight
+                )
 
     #
-    # Step 3:
-    # Calculate the enemy active Pokemon's best damage and the
-    # player's threat against it.
+    # CURRENT ACTIVE MATCHUP
     #
 
     best_damage_choice = (
@@ -1720,9 +1470,7 @@ def get_enemy_ai_action_analysis():
     )
 
     #
-    # Step 4:
-    # Evaluate every living reserve Pokemon using the same voluntary
-    # switch helper as the real AI.
+    # SWITCH EVALUATION
     #
 
     switch_candidates = []
@@ -1758,39 +1506,62 @@ def get_enemy_ai_action_analysis():
             )
         )
 
+        try:
+
+            switch_weight = float(
+                switch_evaluation.get(
+                    "weight",
+                    0.0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            switch_weight = 0.0
+
         switch_candidates.append(
             {
+                "type": "SWITCH",
                 "index": pokemon_index,
                 "pokemon": candidate,
-                "eligible": (
-                    switch_evaluation[
-                        "eligible"
-                    ]
+                "name": candidate.nickname,
+                "eligible": bool(
+                    switch_evaluation.get(
+                        "eligible",
+                        False
+                    )
                 ),
-                "weight": (
-                    switch_evaluation[
-                        "weight"
-                    ]
+                "weight": max(
+                    0.0,
+                    switch_weight
                 ),
-                "offensive_route": (
-                    switch_evaluation[
-                        "offensive_route"
-                    ]
+                "evaluation": switch_evaluation,
+                "offensive_route": bool(
+                    switch_evaluation.get(
+                        "offensive_route",
+                        False
+                    )
                 ),
-                "defensive_route": (
-                    switch_evaluation[
-                        "defensive_route"
-                    ]
+                "defensive_route": bool(
+                    switch_evaluation.get(
+                        "defensive_route",
+                        False
+                    )
                 ),
                 "defensive_improvement": (
-                    switch_evaluation[
-                        "defensive_improvement"
-                    ]
+                    switch_evaluation.get(
+                        "defensive_improvement",
+                        0.0
+                    )
                 ),
                 "candidate_evaluation": (
-                    switch_evaluation[
-                        "candidate_evaluation"
-                    ]
+                    switch_evaluation.get(
+                        "candidate_evaluation",
+                        {}
+                    )
                 ),
                 "accepted": False,
                 "conditional_probability": 0.0,
@@ -1798,22 +1569,20 @@ def get_enemy_ai_action_analysis():
             }
         )
 
-    eligible_switch_candidates = [
-        candidate
-        for candidate
-        in switch_candidates
-        if candidate[
-            "eligible"
-        ]
-    ]
-
-    switching_blocked = (
-        switched_last_turn
-    )
-
-    if switching_blocked:
+    if switched_last_turn:
 
         eligible_switch_candidates = []
+
+    else:
+
+        eligible_switch_candidates = [
+            candidate
+            for candidate
+            in switch_candidates
+            if candidate[
+                "eligible"
+            ]
+        ]
 
     if len(
         eligible_switch_candidates
@@ -1845,26 +1614,21 @@ def get_enemy_ai_action_analysis():
     )
 
     #
-    # Step 5:
-    # Reproduce the switch-probability calculation.
+    # SWITCH PROBABILITY
     #
 
     switch_probability = 0.05
 
-    if (
-        active_player_threat_evaluation.get(
-            "possible_ko",
-            False
-        )
+    if active_player_threat_evaluation.get(
+        "possible_ko",
+        False
     ):
 
         switch_probability += 0.10
 
-    if (
-        active_player_threat_evaluation.get(
-            "guaranteed_ko",
-            False
-        )
+    if active_player_threat_evaluation.get(
+        "guaranteed_ko",
+        False
     ):
 
         switch_probability += 0.10
@@ -1879,11 +1643,9 @@ def get_enemy_ai_action_analysis():
 
         switch_probability += 0.05
 
-    if (
-        active_best_damage_evaluation.get(
-            "possible_ko",
-            False
-        )
+    if active_best_damage_evaluation.get(
+        "possible_ko",
+        False
     ):
 
         switch_probability *= 0.25
@@ -1897,7 +1659,7 @@ def get_enemy_ai_action_analysis():
     )
 
     if (
-        switching_blocked
+        switched_last_turn
         or
         not switch_is_better
     ):
@@ -1931,24 +1693,40 @@ def get_enemy_ai_action_analysis():
         in accepted_switch_candidates
     )
 
-    for candidate in accepted_switch_candidates:
+    if len(
+        accepted_switch_candidates
+    ) == 0:
 
-        candidate[
-            "accepted"
-        ] = True
+        switch_probability = 0.0
 
-        if total_switch_weight <= 0.0:
+    elif total_switch_weight <= 0.0:
+
+        equal_switch_probability = (
+            1.0
+            / len(
+                accepted_switch_candidates
+            )
+        )
+
+        for candidate in accepted_switch_candidates:
+
+            candidate[
+                "accepted"
+            ] = True
 
             candidate[
                 "conditional_probability"
             ] = (
-                1.0
-                / len(
-                    accepted_switch_candidates
-                )
+                equal_switch_probability
             )
 
-        else:
+    else:
+
+        for candidate in accepted_switch_candidates:
+
+            candidate[
+                "accepted"
+            ] = True
 
             candidate[
                 "conditional_probability"
@@ -1958,6 +1736,8 @@ def get_enemy_ai_action_analysis():
                 ]
                 / total_switch_weight
             )
+
+    for candidate in accepted_switch_candidates:
 
         candidate[
             "final_probability"
@@ -1969,8 +1749,10 @@ def get_enemy_ai_action_analysis():
         )
 
     #
-    # Step 6:
-    # Move chances are conditional on not switching.
+    # FINAL MOVE PROBABILITIES
+    #
+    # Move probabilities occupy all probability not assigned to
+    # switching.
     #
 
     move_probability_total = (
@@ -1989,47 +1771,138 @@ def get_enemy_ai_action_analysis():
             ]
         )
 
-    total_probability = (
-        sum(
-            choice[
-                "final_probability"
-            ]
-            for choice
-            in move_choices
+    #
+    # FLAT ACTION LIST
+    #
+    # This is now the sole authoritative list consumed by both
+    # the real AI selector and the omniscient popup.
+    #
+
+    action_choices = []
+
+    for choice in move_choices:
+
+        if choice[
+            "final_probability"
+        ] <= 0.0:
+
+            continue
+
+        action_choices.append(
+            {
+                "type": "MOVE",
+                "index": choice[
+                    "index"
+                ],
+                "name": choice[
+                    "name"
+                ],
+                "probability": choice[
+                    "final_probability"
+                ],
+                "weight": choice[
+                    "weight"
+                ],
+                "source": choice
+            }
         )
-        + sum(
-            candidate[
-                "final_probability"
-            ]
-            for candidate
-            in switch_candidates
+
+    for candidate in switch_candidates:
+
+        if candidate[
+            "final_probability"
+        ] <= 0.0:
+
+            continue
+
+        action_choices.append(
+            {
+                "type": "SWITCH",
+                "index": candidate[
+                    "index"
+                ],
+                "name": candidate[
+                    "name"
+                ],
+                "probability": candidate[
+                    "final_probability"
+                ],
+                "weight": candidate[
+                    "weight"
+                ],
+                "source": candidate
+            }
         )
+
+    total_probability = sum(
+        action[
+            "probability"
+        ]
+        for action
+        in action_choices
     )
+
+    #
+    # Correct only tiny floating-point drift.
+    #
+    # All displayed and selected probabilities come from the same
+    # normalized action list.
+    #
+
+    if total_probability > 0.0:
+
+        for action in action_choices:
+
+            action[
+                "probability"
+            ] = (
+                action[
+                    "probability"
+                ]
+                / total_probability
+            )
+
+        for action in action_choices:
+
+            source = (
+                action[
+                    "source"
+                ]
+            )
+
+            source[
+                "final_probability"
+            ] = (
+                action[
+                    "probability"
+                ]
+            )
+
+        total_probability = sum(
+            action[
+                "probability"
+            ]
+            for action
+            in action_choices
+        )
 
     return {
         "opponent_pokemon": opponent_pokemon,
         "player_pokemon": player_pokemon,
+        "opponent_lead": opponent_lead,
+        "player_lead": player_lead,
         "move_choices": move_choices,
         "switch_candidates": switch_candidates,
+        "action_choices": action_choices,
         "best_move_weight": best_move_weight,
         "ko_filter_active": ko_filter_active,
         "best_ko_accuracy": best_ko_accuracy,
-        "switched_last_turn": (
-            switched_last_turn
-        ),
-        "switching_blocked": (
-            switching_blocked
-        ),
+        "switched_last_turn": switched_last_turn,
+        "switching_blocked": switched_last_turn,
         "switch_is_better": switch_is_better,
-        "switch_probability": (
-            switch_probability
-        ),
-        "best_switch_weight": (
-            best_switch_weight
-        ),
-        "total_probability": (
-            total_probability
-        ),
+        "switch_probability": switch_probability,
+        "best_switch_weight": best_switch_weight,
+        "total_probability": total_probability,
         "active_best_damage_evaluation": (
             active_best_damage_evaluation
         ),
@@ -2037,6 +1910,100 @@ def get_enemy_ai_action_analysis():
             active_player_threat_evaluation
         )
     }
+
+def choose_enemy_ai_analysis_action(
+    analysis
+):
+
+    if not isinstance(
+        analysis,
+        dict
+    ):
+
+        return None
+
+    action_choices = (
+        analysis.get(
+            "action_choices",
+            []
+        )
+    )
+
+    if not isinstance(
+        action_choices,
+        list
+    ):
+
+        return None
+
+    selectable_actions = [
+        action
+        for action
+        in action_choices
+        if (
+            isinstance(
+                action,
+                dict
+            )
+            and
+            action.get(
+                "probability",
+                0.0
+            )
+            > 0.0
+        )
+    ]
+
+    if len(
+        selectable_actions
+    ) == 0:
+
+        return None
+
+    total_probability = sum(
+        max(
+            0.0,
+            action.get(
+                "probability",
+                0.0
+            )
+        )
+        for action
+        in selectable_actions
+    )
+
+    if total_probability <= 0.0:
+
+        return random.choice(
+            selectable_actions
+        )
+
+    roll = (
+        random.random()
+        * total_probability
+    )
+
+    running_probability = 0.0
+
+    for action in selectable_actions:
+
+        running_probability += max(
+            0.0,
+            action.get(
+                "probability",
+                0.0
+            )
+        )
+
+        if roll <= running_probability:
+
+            return action
+
+    return (
+        selectable_actions[
+            -1
+        ]
+    )
 
 def get_ai_move_accuracy(
     attacker,
@@ -3900,6 +3867,8 @@ def get_ai_damage_move_stat_effect_score(
             "poison_score": 0.0,
             "bad_poison_score": 0.0,
             "burn_score": 0.0,
+            "sleep_score": 0.0,
+            "freeze_score": 0.0,
             "paralysis_evaluation": {
                 "score": 0.0,
                 "eligible": False,
@@ -3916,6 +3885,16 @@ def get_ai_damage_move_stat_effect_score(
                 "reason": "NO_EFFECT"
             },
             "burn_evaluation": {
+                "score": 0.0,
+                "eligible": False,
+                "reason": "NO_EFFECT"
+            },
+            "sleep_evaluation": {
+                "score": 0.0,
+                "eligible": False,
+                "reason": "NO_EFFECT"
+            },
+            "freeze_evaluation": {
                 "score": 0.0,
                 "eligible": False,
                 "reason": "NO_EFFECT"
@@ -3977,6 +3956,28 @@ def get_ai_damage_move_stat_effect_score(
         )
     )
 
+    sleep_evaluation = (
+        get_ai_sleep_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=(
+                minimum_roll_ko
+            )
+        )
+    )
+
+    freeze_evaluation = (
+        get_ai_freeze_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=(
+                minimum_roll_ko
+            )
+        )
+    )
+
     stat_stage_score = (
         stat_stage_evaluation[
             "score"
@@ -4007,12 +4008,26 @@ def get_ai_damage_move_stat_effect_score(
         ]
     )
 
+    sleep_score = (
+        sleep_evaluation[
+            "score"
+        ]
+    )
+
+    freeze_score = (
+        freeze_evaluation[
+            "score"
+        ]
+    )
+
     total_score = (
         stat_stage_score
         + paralysis_score
         + poison_score
         + bad_poison_score
         + burn_score
+        + sleep_score
+        + freeze_score
     )
 
     return {
@@ -4037,6 +4052,12 @@ def get_ai_damage_move_stat_effect_score(
         "burn_score": (
             burn_score
         ),
+        "sleep_score": (
+            sleep_score
+        ),
+        "freeze_score": (
+            freeze_score
+        ),
         "paralysis_evaluation": (
             paralysis_evaluation
         ),
@@ -4048,6 +4069,12 @@ def get_ai_damage_move_stat_effect_score(
         ),
         "burn_evaluation": (
             burn_evaluation
+        ),
+        "sleep_evaluation": (
+            sleep_evaluation
+        ),
+        "freeze_evaluation": (
+            freeze_evaluation
         )
     }
 
@@ -4189,6 +4216,413 @@ def apply_ai_status_move_context_penalties(
         score
     )
 
+def get_ai_sleep_effect_evaluation(
+    attacker,
+    defender,
+    move,
+    minimum_roll_ko=False
+):
+
+    result = {
+        "score": 0.0,
+        "base_value": 0.0,
+        "threat_value": 0.0,
+        "effect_chance": 0,
+        "eligible": False,
+        "reason": "NO_SLEEP_EFFECT"
+    }
+
+    if (
+        attacker is None
+        or
+        defender is None
+        or
+        move is None
+    ):
+
+        result[
+            "reason"
+        ] = "INVALID"
+
+        return result
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        return result
+
+    sleep_effects = []
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        effect_type = str(
+            effect.get(
+                "effect",
+                ""
+            )
+        ).strip().upper()
+
+        requested_status = (
+            normalize_ai_status(
+                effect.get(
+                    "status"
+                )
+            )
+        )
+
+        effect_target = str(
+            effect.get(
+                "target",
+                ""
+            )
+        ).strip().upper()
+
+        if (
+            effect_type
+            != "STATUS"
+            or
+            requested_status
+            != "SLEEP"
+            or
+            effect_target
+            != "OPPONENT"
+        ):
+
+            continue
+
+        sleep_effects.append(
+            effect
+        )
+
+    if len(
+        sleep_effects
+    ) == 0:
+
+        return result
+
+    #
+    # An opponent-targeted sleep effect cannot matter when the
+    # damaging move's minimum roll already knocks out the target.
+    #
+
+    if minimum_roll_ko:
+
+        result[
+            "reason"
+        ] = "TARGET_KO"
+
+        return result
+
+    defender_status = (
+        normalize_ai_status(
+            getattr(
+                defender,
+                "status",
+                None
+            )
+        )
+    )
+
+    if defender_status is not None:
+
+        result[
+            "reason"
+        ] = "ALREADY_STATUS"
+
+        return result
+
+    try:
+
+        defender_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in defender.species.types
+        }
+
+    except (
+        AttributeError,
+        TypeError
+    ):
+
+        defender_types = set()
+
+    eligible_effects = []
+
+    for effect in sleep_effects:
+
+        is_powder_move = bool(
+            effect.get(
+                "powder_move",
+                False
+            )
+        )
+
+        if (
+            is_powder_move
+            and
+            "GRASS"
+            in defender_types
+        ):
+
+            continue
+
+        blocked_target_types = (
+            effect.get(
+                "blocked_target_types",
+                []
+            )
+        )
+
+        if not isinstance(
+            blocked_target_types,
+            (
+                list,
+                tuple,
+                set
+            )
+        ):
+
+            blocked_target_types = []
+
+        blocked_target_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in blocked_target_types
+            if str(
+                type_name
+            ).strip()
+            != ""
+        }
+
+        if len(
+            defender_types.intersection(
+                blocked_target_types
+            )
+        ) > 0:
+
+            continue
+
+        eligible_effects.append(
+            effect
+        )
+
+    if len(
+        eligible_effects
+    ) == 0:
+
+        result[
+            "reason"
+        ] = "MOVE_IMMUNITY"
+
+        return result
+
+    if defender.hp_max <= 0:
+
+        defender_hp_percent = 0.0
+
+    else:
+
+        defender_hp_percent = (
+            defender.hp_current
+            / defender.hp_max
+            * 100
+        )
+
+    #
+    # Sleep lasts 1-3 skipped actions, with an average duration of
+    # two actions.
+    #
+    # Give sleep a baseline value, then add value based on the
+    # target's strongest expected attack against the AI Pokemon.
+    #
+
+    if defender_hp_percent > 50.0:
+
+        duration_value = 18.0
+
+    elif defender_hp_percent > 25.0:
+
+        duration_value = 12.0
+
+    elif defender_hp_percent > 12.5:
+
+        duration_value = 6.0
+
+    else:
+
+        duration_value = 2.0
+
+    defender_threat = (
+        get_ai_best_damage_evaluation(
+            defender,
+            attacker
+        )
+    )
+
+    if defender_threat is None:
+
+        threat_percent = 0.0
+
+    else:
+
+        try:
+
+            threat_percent = float(
+                defender_threat[
+                    "evaluation"
+                ].get(
+                    "expected_percent",
+                    0.0
+                )
+            )
+
+        except (
+            KeyError,
+            TypeError,
+            ValueError
+        ):
+
+            threat_percent = 0.0
+
+    #
+    # Preventing two expected actions can be extremely valuable,
+    # particularly against a dangerous attacker.
+    #
+    # Cap this contribution so sleep does not overwhelm every other
+    # strategy.
+    #
+
+    threat_value = min(
+        32.0,
+        threat_percent
+        * 0.65
+    )
+
+    base_value = (
+        duration_value
+        + threat_value
+    )
+
+    effect_groups = {}
+
+    for effect in eligible_effects:
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = "PRIMARY"
+
+        if roll_group not in effect_groups:
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    total_score = 0.0
+    highest_effect_chance = 0
+
+    for grouped_effects in effect_groups.values():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        try:
+
+            effect_chance = int(
+                grouped_effects[
+                    0
+                ].get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        highest_effect_chance = max(
+            highest_effect_chance,
+            effect_chance
+        )
+
+        total_score += (
+            base_value
+            * effect_chance
+            / 100
+        )
+
+    result[
+        "score"
+    ] = total_score
+
+    result[
+        "base_value"
+    ] = base_value
+
+    result[
+        "threat_value"
+    ] = threat_value
+
+    result[
+        "effect_chance"
+    ] = highest_effect_chance
+
+    result[
+        "eligible"
+    ] = True
+
+    result[
+        "reason"
+    ] = None
+
+    return result
+
 def get_ai_status_move_evaluation(
     attacker,
     defender,
@@ -4230,6 +4664,24 @@ def get_ai_status_move_evaluation(
         )
     )
 
+    sleep_evaluation = (
+        get_ai_sleep_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=False
+        )
+    )
+
+    freeze_evaluation = (
+        get_ai_freeze_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=False
+        )
+    )
+
     poison_score = (
         poison_evaluation[
             "score"
@@ -4248,17 +4700,25 @@ def get_ai_status_move_evaluation(
         ]
     )
 
+    sleep_score = (
+        sleep_evaluation[
+            "score"
+        ]
+    )
+
+    freeze_score = (
+        freeze_evaluation[
+            "score"
+        ]
+    )
+
     status_effect_score = (
         poison_score
         + bad_poison_score
         + burn_score
+        + sleep_score
+        + freeze_score
     )
-
-    #
-    # This move has no useful poison, bad-poison, or burn effect.
-    #
-    # Preserve the existing stat-stage or paralysis evaluation.
-    #
 
     if status_effect_score <= 0.0:
 
@@ -4279,6 +4739,14 @@ def get_ai_status_move_evaluation(
         ] = 0.0
 
         result[
+            "sleep_score"
+        ] = 0.0
+
+        result[
+            "freeze_score"
+        ] = 0.0
+
+        result[
             "poison_evaluation"
         ] = poison_evaluation
 
@@ -4289,6 +4757,14 @@ def get_ai_status_move_evaluation(
         result[
             "burn_evaluation"
         ] = burn_evaluation
+
+        result[
+            "sleep_evaluation"
+        ] = sleep_evaluation
+
+        result[
+            "freeze_evaluation"
+        ] = freeze_evaluation
 
         return result
 
@@ -4326,12 +4802,6 @@ def get_ai_status_move_evaluation(
         * move_accuracy
         / 100
     )
-
-    #
-    # Pure poison, bad-poison, and burn moves receive the same
-    # contextual penalties used by the other non-damaging
-    # strategies.
-    #
 
     if existing_has_value:
 
@@ -4390,6 +4860,14 @@ def get_ai_status_move_evaluation(
     ] = burn_score
 
     result[
+        "sleep_score"
+    ] = sleep_score
+
+    result[
+        "freeze_score"
+    ] = freeze_score
+
+    result[
         "status_accuracy_score"
     ] = status_accuracy_score
 
@@ -4404,6 +4882,415 @@ def get_ai_status_move_evaluation(
     result[
         "burn_evaluation"
     ] = burn_evaluation
+
+    result[
+        "sleep_evaluation"
+    ] = sleep_evaluation
+
+    result[
+        "freeze_evaluation"
+    ] = freeze_evaluation
+
+    return result
+
+def get_ai_freeze_effect_evaluation(
+    attacker,
+    defender,
+    move,
+    minimum_roll_ko=False
+):
+
+    result = {
+        "score": 0.0,
+        "base_value": 0.0,
+        "threat_value": 0.0,
+        "effect_chance": 0,
+        "eligible": False,
+        "reason": "NO_FREEZE_EFFECT"
+    }
+
+    if (
+        attacker is None
+        or
+        defender is None
+        or
+        move is None
+    ):
+
+        result[
+            "reason"
+        ] = "INVALID"
+
+        return result
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        return result
+
+    freeze_effects = []
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        effect_type = str(
+            effect.get(
+                "effect",
+                ""
+            )
+        ).strip().upper()
+
+        requested_status = (
+            normalize_ai_status(
+                effect.get(
+                    "status"
+                )
+            )
+        )
+
+        effect_target = str(
+            effect.get(
+                "target",
+                ""
+            )
+        ).strip().upper()
+
+        if (
+            effect_type
+            != "STATUS"
+            or
+            requested_status
+            != "FREEZE"
+            or
+            effect_target
+            != "OPPONENT"
+        ):
+
+            continue
+
+        freeze_effects.append(
+            effect
+        )
+
+    if len(
+        freeze_effects
+    ) == 0:
+
+        return result
+
+    #
+    # The freeze effect does not matter if the damaging move's
+    # minimum roll already knocks out the target.
+    #
+
+    if minimum_roll_ko:
+
+        result[
+            "reason"
+        ] = "TARGET_KO"
+
+        return result
+
+    defender_status = (
+        normalize_ai_status(
+            getattr(
+                defender,
+                "status",
+                None
+            )
+        )
+    )
+
+    if defender_status is not None:
+
+        result[
+            "reason"
+        ] = "ALREADY_STATUS"
+
+        return result
+
+    try:
+
+        defender_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in defender.species.types
+        }
+
+    except (
+        AttributeError,
+        TypeError
+    ):
+
+        defender_types = set()
+
+    #
+    # Ice-type Pokemon cannot receive freeze.
+    #
+
+    if "ICE" in defender_types:
+
+        result[
+            "reason"
+        ] = "ICE_IMMUNE"
+
+        return result
+
+    eligible_effects = []
+
+    for effect in freeze_effects:
+
+        blocked_target_types = (
+            effect.get(
+                "blocked_target_types",
+                []
+            )
+        )
+
+        if not isinstance(
+            blocked_target_types,
+            (
+                list,
+                tuple,
+                set
+            )
+        ):
+
+            blocked_target_types = []
+
+        blocked_target_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in blocked_target_types
+            if str(
+                type_name
+            ).strip()
+            != ""
+        }
+
+        if len(
+            defender_types.intersection(
+                blocked_target_types
+            )
+        ) > 0:
+
+            continue
+
+        eligible_effects.append(
+            effect
+        )
+
+    if len(
+        eligible_effects
+    ) == 0:
+
+        result[
+            "reason"
+        ] = "MOVE_IMMUNITY"
+
+        return result
+
+    if defender.hp_max <= 0:
+
+        defender_hp_percent = 0.0
+
+    else:
+
+        defender_hp_percent = (
+            defender.hp_current
+            / defender.hp_max
+            * 100
+        )
+
+    #
+    # Freeze has an 80% chance to prevent the target's next
+    # attempted action.
+    #
+    # Its baseline value falls when the target is close to
+    # fainting because immediate damage becomes more useful.
+    #
+
+    if defender_hp_percent > 50.0:
+
+        duration_value = 20.0
+
+    elif defender_hp_percent > 25.0:
+
+        duration_value = 13.0
+
+    elif defender_hp_percent > 12.5:
+
+        duration_value = 6.0
+
+    else:
+
+        duration_value = 2.0
+
+    defender_threat = (
+        get_ai_best_damage_evaluation(
+            defender,
+            attacker
+        )
+    )
+
+    if defender_threat is None:
+
+        threat_percent = 0.0
+
+    else:
+
+        try:
+
+            threat_percent = float(
+                defender_threat[
+                    "evaluation"
+                ].get(
+                    "expected_percent",
+                    0.0
+                )
+            )
+
+        except (
+            KeyError,
+            TypeError,
+            ValueError
+        ):
+
+            threat_percent = 0.0
+
+    #
+    # The frozen target has an 80% chance of losing its next
+    # action. Cap the contribution so freeze does not overwhelm
+    # the move's ordinary damage evaluation.
+    #
+
+    threat_value = min(
+        32.0,
+        threat_percent
+        * 0.80
+    )
+
+    base_value = (
+        duration_value
+        + threat_value
+    )
+
+    effect_groups = {}
+
+    for effect in eligible_effects:
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = "PRIMARY"
+
+        if roll_group not in effect_groups:
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    total_score = 0.0
+    highest_effect_chance = 0
+
+    for grouped_effects in effect_groups.values():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        try:
+
+            effect_chance = int(
+                grouped_effects[
+                    0
+                ].get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        highest_effect_chance = max(
+            highest_effect_chance,
+            effect_chance
+        )
+
+        total_score += (
+            base_value
+            * effect_chance
+            / 100
+        )
+
+    result[
+        "score"
+    ] = total_score
+
+    result[
+        "base_value"
+    ] = base_value
+
+    result[
+        "threat_value"
+    ] = threat_value
+
+    result[
+        "effect_chance"
+    ] = highest_effect_chance
+
+    result[
+        "eligible"
+    ] = True
+
+    result[
+        "reason"
+    ] = None
 
     return result
 
@@ -7243,7 +8130,6 @@ def generate_list_names_dex_numbers():
 
 
 MOVE_DATA = {}
-
 def load_moves():
 
     global MOVE_DATA
@@ -7331,6 +8217,12 @@ def load_moves():
             always_critical=(
                 move_data.get(
                     "always_critical",
+                    False
+                )
+            ),
+            thaws_user_if_frozen=(
+                move_data.get(
+                    "thaws_user_if_frozen",
                     False
                 )
             )

@@ -1409,1356 +1409,7 @@ def draw_enemy_ai_debug_line(
         y
     )
 
-def get_enemy_ai_debug_total_pages(
-    analysis
-):
 
-    if not isinstance(
-        analysis,
-        dict
-    ):
-
-        return 2
-
-    move_count = len(
-        analysis.get(
-            "move_choices",
-            []
-        )
-    )
-
-    switch_candidate_count = len(
-        analysis.get(
-            "switch_candidates",
-            []
-        )
-    )
-
-    return max(
-        2,
-        2
-        + switch_candidate_count
-        * 2
-        + move_count
-    )
-
-def get_enemy_ai_debug_yes_no(
-    condition
-):
-
-    if condition:
-
-        return "Y"
-
-    return "N"
-
-
-
-def get_enemy_ai_debug_candidate_reason(
-    candidate
-):
-
-    if not candidate.get(
-        "eligible",
-        False
-    ):
-
-        evaluation = (
-            candidate.get(
-                "candidate_evaluation",
-                {}
-            )
-        )
-
-        if evaluation.get(
-            "guaranteed_ko",
-            False
-        ):
-
-            return (
-                "REJECTED: PLAYER GUARANTEES KO"
-            )
-
-        if (
-            evaluation.get(
-                "expected_hp_after",
-                0.0
-            )
-            <= 0.0
-        ):
-
-            return (
-                "REJECTED: EXPECTED TO FAINT"
-            )
-
-        return (
-            "REJECTED: NO SWITCH ROUTE"
-        )
-
-    if not candidate.get(
-        "accepted",
-        False
-    ):
-
-        return (
-            "ELIGIBLE, BUT TOO FAR BELOW BEST"
-        )
-
-    return (
-        "ACCEPTED FOR SWITCH LOTTERY"
-    )
-
-def draw_enemy_ai_debug_overview(
-    analysis
-):
-
-    opponent_pokemon = (
-        analysis[
-            "opponent_pokemon"
-        ]
-    )
-
-    player_pokemon = (
-        analysis[
-            "player_pokemon"
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        "FINAL ACTION CHANCES",
-        20
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{opponent_pokemon.nickname.upper()[:10]} "
-            f"VS "
-            f"{player_pokemon.nickname.upper()[:10]}"
-        ),
-        31
-    )
-
-    current_y = 45
-
-    for move_choice in analysis.get(
-        "move_choices",
-        []
-    ):
-
-        move = (
-            move_choice[
-                "move"
-            ]
-        )
-
-        probability = (
-            move_choice.get(
-                "final_probability",
-                0.0
-            )
-            * 100
-        )
-
-        draw_enemy_ai_debug_line(
-            (
-                f"{move_choice['index'] + 1} "
-                f"{move.name.upper()[:12]:<12} "
-                f"{probability:>5.1f}%"
-            ),
-            current_y
-        )
-
-        current_y += 12
-
-    draw_enemy_ai_debug_line(
-        (
-            f"SWITCH "
-            f"{analysis.get('switch_probability', 0.0) * 100:.1f}%"
-        ),
-        current_y + 2
-    )
-
-    current_y += 16
-
-    for candidate in analysis.get(
-        "switch_candidates",
-        []
-    ):
-
-        probability = (
-            candidate.get(
-                "final_probability",
-                0.0
-            )
-            * 100
-        )
-
-        if probability <= 0.0:
-
-            continue
-
-        draw_enemy_ai_debug_line(
-            (
-                f">{candidate['pokemon'].nickname.upper()[:11]:<11} "
-                f"{probability:>5.1f}%"
-            ),
-            current_y
-        )
-
-        current_y += 11
-
-def draw_enemy_ai_debug_move(
-    analysis,
-    move_index
-):
-
-    move_choices = (
-        analysis.get(
-            "move_choices",
-            []
-        )
-    )
-
-    if not (
-        0
-        <= move_index
-        < len(
-            move_choices
-        )
-    ):
-
-        return
-
-    move_choice = (
-        move_choices[
-            move_index
-        ]
-    )
-
-    move = (
-        move_choice[
-            "move"
-        ]
-    )
-
-    evaluation = (
-        move_choice[
-            "evaluation"
-        ]
-    )
-
-    weight = (
-        move_choice.get(
-            "weight",
-            0.0
-        )
-    )
-
-    damage_percent = (
-        evaluation.get(
-            "estimated_percent",
-            evaluation.get(
-                "expected_percent",
-                0.0
-            )
-        )
-    )
-
-    stat_effect_score = (
-        evaluation.get(
-            "stat_effect_score",
-            0.0
-        )
-    )
-
-    final_probability = (
-        move_choice.get(
-            "final_probability",
-            0.0
-        )
-        * 100
-    )
-
-    move_chance = (
-        1.0
-        - analysis.get(
-            "switch_probability",
-            0.0
-        )
-    )
-
-    selectable_move_choices = [
-        choice
-        for choice
-        in move_choices
-        if not choice.get(
-            "removed_by_ko_filter",
-            False
-        )
-    ]
-
-    total_selectable_weight = sum(
-        choice.get(
-            "weight",
-            0.0
-        )
-        for choice
-        in selectable_move_choices
-    )
-
-    if total_selectable_weight <= 0.0:
-
-        conditional_probability = 0.0
-
-    else:
-
-        conditional_probability = (
-            weight
-            / total_selectable_weight
-        )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"MOVE {move_index + 1}/"
-            f"{len(move_choices)}"
-        ),
-        20
-    )
-
-    draw_enemy_ai_debug_line(
-        move.name.upper()[
-            :18
-        ],
-        32
-    )
-
-    if (
-        move_choice.get(
-            "removed_by_ko_filter",
-            False
-        )
-    ):
-
-        draw_enemy_ai_debug_line(
-            (
-                f"{damage_percent:.1f} DAMAGE "
-                f"{stat_effect_score:+.1f} EFFECT"
-            ),
-            47
-        )
-
-        draw_enemy_ai_debug_line(
-            (
-                f"= {weight:.1f} SCORE"
-            ),
-            59
-        )
-
-        if not evaluation.get(
-            "maximum_roll_ko",
-            False
-        ):
-
-            reason_text = (
-                "REMOVED: ANOTHER MOVE CAN KO"
-            )
-
-        else:
-
-            reason_text = (
-                "REMOVED: LOWER KO ACCURACY"
-            )
-
-        draw_enemy_ai_debug_line(
-            reason_text,
-            78
-        )
-
-        draw_enemy_ai_debug_line(
-            "FINAL CHANCE 0.0%",
-            94
-        )
-
-        return
-
-    if (
-        evaluation.get(
-            "maximum_roll_ko",
-            False
-        )
-    ):
-
-        accuracy = (
-            evaluation.get(
-                "accuracy",
-                0
-            )
-        )
-
-        draw_enemy_ai_debug_line(
-            "MAX-ROLL KO: YES",
-            47
-        )
-
-        draw_enemy_ai_debug_line(
-            (
-                f"200 KO BONUS + {accuracy} ACC"
-            ),
-            59
-        )
-
-        draw_enemy_ai_debug_line(
-            (
-                f"= {weight:.1f} SCORE"
-            ),
-            71
-        )
-
-    else:
-
-        effect_operator = (
-            "+"
-            if stat_effect_score
-            >= 0.0
-            else
-            "-"
-        )
-
-        draw_enemy_ai_debug_line(
-            (
-                f"{damage_percent:.1f} DAMAGE"
-            ),
-            47
-        )
-
-        draw_enemy_ai_debug_line(
-            (
-                f"{effect_operator} "
-                f"{abs(stat_effect_score):.1f} EFFECT"
-            ),
-            59
-        )
-
-        draw_enemy_ai_debug_line(
-            (
-                f"= {weight:.1f} SCORE"
-            ),
-            71
-        )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{weight:.1f} / "
-            f"{total_selectable_weight:.1f}"
-        ),
-        87
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"= {conditional_probability * 100:.1f}% "
-            f"MOVE WEIGHT"
-        ),
-        99
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{conditional_probability * 100:.1f}% "
-            f"X {move_chance * 100:.1f}%"
-        ),
-        115
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"= {final_probability:.1f}% CHANCE"
-        ),
-        129
-    )
-
-def draw_enemy_ai_debug_switch_summary(
-    analysis
-):
-
-    active_threat = (
-        analysis.get(
-            "active_player_threat_evaluation",
-            {}
-        )
-    )
-
-    active_damage = (
-        analysis.get(
-            "active_best_damage_evaluation",
-            {}
-        )
-    )
-
-    player_max_roll_ko = bool(
-        active_threat.get(
-            "possible_ko",
-            False
-        )
-    )
-
-    player_guaranteed_ko = bool(
-        active_threat.get(
-            "guaranteed_ko",
-            False
-        )
-    )
-
-    my_best_damage = (
-        active_damage.get(
-            "expected_percent",
-            0.0
-        )
-    )
-
-    my_damage_below_15 = (
-        my_best_damage
-        < 15.0
-    )
-
-    my_max_roll_ko = bool(
-        active_damage.get(
-            "possible_ko",
-            False
-        )
-    )
-
-    switched_last_turn = bool(
-        analysis.get(
-            "switched_last_turn",
-            False
-        )
-    )
-
-    best_switch_weight = (
-        analysis.get(
-            "best_switch_weight",
-            0.0
-        )
-    )
-
-    best_move_weight = (
-        analysis.get(
-            "best_move_weight",
-            0.0
-        )
-    )
-
-    required_switch_weight = (
-        best_move_weight
-        + 15.0
-    )
-
-    score_gate_passed = (
-        best_switch_weight
-        >= required_switch_weight
-    )
-
-    #
-    # Running switch-percentage calculation.
-    #
-
-    base_probability = 5.0
-
-    after_player_max_roll = (
-        base_probability
-    )
-
-    if player_max_roll_ko:
-
-        after_player_max_roll += 10.0
-
-    after_player_guaranteed = (
-        after_player_max_roll
-    )
-
-    if player_guaranteed_ko:
-
-        after_player_guaranteed += 10.0
-
-    after_weak_damage = (
-        after_player_guaranteed
-    )
-
-    if my_damage_below_15:
-
-        after_weak_damage += 5.0
-
-    if my_max_roll_ko:
-
-        own_ko_multiplier = 0.25
-
-    else:
-
-        own_ko_multiplier = 1.0
-
-    raw_switch_probability = (
-        after_weak_damage
-        * own_ko_multiplier
-    )
-
-    raw_switch_probability = max(
-        0.0,
-        min(
-            25.0,
-            raw_switch_probability
-        )
-    )
-
-    final_switch_probability = (
-        analysis.get(
-            "switch_probability",
-            0.0
-        )
-        * 100
-    )
-
-    #
-    # Eleven content rows:
-    #
-    # 1. Title
-    # 2. Base
-    # 3. Player max-roll condition
-    # 4. Result after max-roll condition
-    # 5. Player guaranteed condition
-    # 6. Result after guaranteed condition
-    # 7. Weak-damage condition
-    # 8. Result after weak-damage condition
-    # 9. Own KO multiplier
-    # 10. Raw probability
-    # 11. Final gate/result
-    #
-
-    row_y = (
-        19,
-        30,
-        41,
-        52,
-        63,
-        74,
-        85,
-        96,
-        107,
-        118,
-        129
-    )
-
-    label_width = 21
-
-    draw_enemy_ai_debug_line(
-        "SHOULD I SWITCH?",
-        row_y[
-            0
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'BASE CHANCE':<{label_width}}"
-            f"{base_probability:>5.1f}%"
-        ),
-        row_y[
-            1
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'PLAYER MAX-ROLL KO':<{label_width}}"
-            f"{get_enemy_ai_debug_yes_no(player_max_roll_ko):>5}"
-        ),
-        row_y[
-            2
-        ]
-    )
-
-    if player_max_roll_ko:
-
-        max_roll_change_text = (
-            "+10.0%"
-        )
-
-    else:
-
-        max_roll_change_text = (
-            "NO CHANGE"
-        )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{max_roll_change_text:<13}"
-            f"= {after_player_max_roll:>5.1f}%"
-        ),
-        row_y[
-            3
-        ],
-        x=14
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'PLAYER GUARANTEED KO':<{label_width}}"
-            f"{get_enemy_ai_debug_yes_no(player_guaranteed_ko):>5}"
-        ),
-        row_y[
-            4
-        ]
-    )
-
-    if player_guaranteed_ko:
-
-        guaranteed_change_text = (
-            "+10.0%"
-        )
-
-    else:
-
-        guaranteed_change_text = (
-            "NO CHANGE"
-        )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{guaranteed_change_text:<13}"
-            f"= {after_player_guaranteed:>5.1f}%"
-        ),
-        row_y[
-            5
-        ],
-        x=14
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'MY DAMAGE BELOW 15':<{label_width}}"
-            f"{get_enemy_ai_debug_yes_no(my_damage_below_15):>5}"
-        ),
-        row_y[
-            6
-        ]
-    )
-
-    if my_damage_below_15:
-
-        weak_damage_change_text = (
-            "+5.0%"
-        )
-
-    else:
-
-        weak_damage_change_text = (
-            "NO CHANGE"
-        )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{weak_damage_change_text:<13}"
-            f"= {after_weak_damage:>5.1f}%"
-        ),
-        row_y[
-            7
-        ],
-        x=14
-    )
-
-    if my_max_roll_ko:
-
-        own_ko_text = (
-            f"Y  X{own_ko_multiplier:.2f}"
-        )
-
-    else:
-
-        own_ko_text = (
-            "N  NO CHANGE"
-        )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'MY MAX-ROLL KO':<{label_width}}"
-            f"{own_ko_text:>5}"
-        ),
-        row_y[
-            8
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{after_weak_damage:.1f}% "
-            f"X {own_ko_multiplier:.2f} "
-            f"= {raw_switch_probability:.1f}%"
-        ),
-        row_y[
-            9
-        ],
-        x=14
-    )
-
-    if switched_last_turn:
-
-        final_text = (
-            "FINAL: N  SWITCH COOLDOWN"
-        )
-
-    elif not score_gate_passed:
-
-        final_text = (
-            "FINAL: N  SCORE TOO LOW"
-        )
-
-    elif final_switch_probability <= 0.0:
-
-        final_text = (
-            "FINAL: N  NO CANDIDATE"
-        )
-
-    else:
-
-        final_text = (
-            f"FINAL SWITCH "
-            f"{final_switch_probability:.1f}%"
-        )
-
-    draw_enemy_ai_debug_line(
-        final_text,
-        row_y[
-            10
-        ]
-    )
-
-def draw_enemy_ai_debug_candidate(
-    analysis,
-    candidate_index
-):
-
-    candidates = (
-        analysis.get(
-            "switch_candidates",
-            []
-        )
-    )
-
-    if not (
-        0
-        <= candidate_index
-        < len(
-            candidates
-        )
-    ):
-
-        return
-
-    candidate = (
-        candidates[
-            candidate_index
-        ]
-    )
-
-    pokemon = (
-        candidate[
-            "pokemon"
-        ]
-    )
-
-    evaluation = (
-        candidate.get(
-            "candidate_evaluation",
-            {}
-        )
-    )
-
-    candidate_damage = (
-        evaluation.get(
-            "expected_damage_percent",
-            0.0
-        )
-    )
-
-    incoming_damage = (
-        evaluation.get(
-            "expected_incoming_percent",
-            0.0
-        )
-    )
-
-    remaining_hp = (
-        evaluation.get(
-            "remaining_hp_percent",
-            0.0
-        )
-    )
-
-    expected_hp_after = (
-        evaluation.get(
-            "expected_hp_after",
-            0.0
-        )
-    )
-
-    defensive_improvement = (
-        candidate.get(
-            "defensive_improvement",
-            0.0
-        )
-    )
-
-    active_damage = (
-        analysis.get(
-            "active_best_damage_evaluation",
-            {}
-        ).get(
-            "expected_percent",
-            0.0
-        )
-    )
-
-    active_incoming = (
-        analysis.get(
-            "active_player_threat_evaluation",
-            {}
-        ).get(
-            "expected_percent",
-            0.0
-        )
-    )
-
-    candidate_survives = (
-        expected_hp_after
-        > 0.0
-    )
-
-    candidate_is_faster = (
-        evaluation.get(
-            "candidate_speed",
-            0
-        )
-        >
-        evaluation.get(
-            "player_speed",
-            0
-        )
-    )
-
-    candidate_damage_is_high = (
-        candidate_damage
-        >= 35.0
-    )
-
-    active_damage_is_low = (
-        active_damage
-        < 15.0
-    )
-
-    defensive_improvement_is_high = (
-        defensive_improvement
-        >= 15.0
-    )
-
-    if active_incoming <= 0.0:
-
-        defensive_ratio = 0.0
-        defensive_ratio_passed = False
-
-    else:
-
-        defensive_ratio = (
-            incoming_damage
-            / active_incoming
-        )
-
-        defensive_ratio_passed = (
-            defensive_ratio
-            <= 0.60
-        )
-
-    offensive_route = bool(
-        candidate.get(
-            "offensive_route",
-            False
-        )
-    )
-
-    defensive_route = bool(
-        candidate.get(
-            "defensive_route",
-            False
-        )
-    )
-
-    row_y = (
-        19,
-        30,
-        41,
-        52,
-        63,
-        74,
-        85,
-        96,
-        107,
-        118,
-        129
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"SWITCH {candidate_index + 1}/"
-            f"{len(candidates)} "
-            f"{pokemon.nickname.upper()[:10]}"
-        ),
-        row_y[
-            0
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"HP {remaining_hp:.1f} "
-            f"- IN {incoming_damage:.1f} "
-            f"= {expected_hp_after:.1f}"
-        ),
-        row_y[
-            1
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'SURVIVES':<20}"
-            f"{get_enemy_ai_debug_yes_no(candidate_survives):>5}"
-        ),
-        row_y[
-            2
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        "OFFENSIVE ROUTE",
-        row_y[
-            3
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'FASTER NEXT TURN':<20}"
-            f"{get_enemy_ai_debug_yes_no(candidate_is_faster):>5}"
-        ),
-        row_y[
-            4
-        ],
-        x=14
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'DAMAGE AT LEAST 35':<20}"
-            f"{get_enemy_ai_debug_yes_no(candidate_damage_is_high):>5}"
-        ),
-        row_y[
-            5
-        ],
-        x=14
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'OFFENSIVE PASSES':<20}"
-            f"{get_enemy_ai_debug_yes_no(offensive_route):>5}"
-        ),
-        row_y[
-            6
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        "DEFENSIVE ROUTE",
-        row_y[
-            7
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'MY DAMAGE BELOW 15':<20}"
-            f"{get_enemy_ai_debug_yes_no(active_damage_is_low):>5}"
-        ),
-        row_y[
-            8
-        ],
-        x=14
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{'IMPROVEMENT AT LEAST 15':<20}"
-            f"{get_enemy_ai_debug_yes_no(defensive_improvement_is_high):>5}"
-        ),
-        row_y[
-            9
-        ],
-        x=14
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"RATIO {defensive_ratio:.2f} <=.60 "
-            f"{get_enemy_ai_debug_yes_no(defensive_ratio_passed)} "
-            f"PASS {get_enemy_ai_debug_yes_no(defensive_route)}"
-        ),
-        row_y[
-            10
-        ]
-    )
-
-def draw_enemy_ai_debug_candidate_score(
-    analysis,
-    candidate_index
-):
-
-    candidates = (
-        analysis.get(
-            "switch_candidates",
-            []
-        )
-    )
-
-    if not (
-        0
-        <= candidate_index
-        < len(
-            candidates
-        )
-    ):
-
-        return
-
-    candidate = (
-        candidates[
-            candidate_index
-        ]
-    )
-
-    pokemon = (
-        candidate[
-            "pokemon"
-        ]
-    )
-
-    evaluation = (
-        candidate.get(
-            "candidate_evaluation",
-            {}
-        )
-    )
-
-    candidate_damage = (
-        evaluation.get(
-            "expected_damage_percent",
-            0.0
-        )
-    )
-
-    remaining_hp = (
-        evaluation.get(
-            "remaining_hp_percent",
-            0.0
-        )
-    )
-
-    expected_hp_after = max(
-        0.0,
-        evaluation.get(
-            "expected_hp_after",
-            0.0
-        )
-    )
-
-    defensive_improvement = (
-        candidate.get(
-            "defensive_improvement",
-            0.0
-        )
-    )
-
-    offensive_bonus = (
-        12.0
-        if candidate.get(
-            "offensive_route",
-            False
-        )
-        else
-        0.0
-    )
-
-    defensive_bonus = (
-        defensive_improvement
-        * 0.75
-        if candidate.get(
-            "defensive_route",
-            False
-        )
-        else
-        0.0
-    )
-
-    hp_after_score = (
-        expected_hp_after
-        * 0.50
-    )
-
-    remaining_hp_score = (
-        remaining_hp
-        * 0.10
-    )
-
-    switching_cost = 12.0
-
-    calculated_weight = (
-        candidate_damage
-        + hp_after_score
-        + remaining_hp_score
-        + offensive_bonus
-        + defensive_bonus
-        - switching_cost
-    )
-
-    row_y = (
-        19,
-        30,
-        41,
-        52,
-        63,
-        74,
-        85,
-        96,
-        107,
-        118,
-        129
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{pokemon.nickname.upper()[:10]} "
-            "SWITCH SCORE"
-        ),
-        row_y[
-            0
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"{candidate_damage:.1f} DAMAGE"
-        ),
-        row_y[
-            1
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"+ {expected_hp_after:.1f} X .50"
-        ),
-        row_y[
-            2
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"= +{hp_after_score:.1f} HP AFTER"
-        ),
-        row_y[
-            3
-        ],
-        x=14
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"+ {remaining_hp:.1f} X .10"
-        ),
-        row_y[
-            4
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"= +{remaining_hp_score:.1f} HP"
-        ),
-        row_y[
-            5
-        ],
-        x=14
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"+ {offensive_bonus:.1f} OFF BONUS"
-        ),
-        row_y[
-            6
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"+ {defensive_bonus:.1f} DEF BONUS"
-        ),
-        row_y[
-            7
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"- {switching_cost:.1f} SWITCH COST"
-        ),
-        row_y[
-            8
-        ]
-    )
-
-    if candidate.get(
-        "eligible",
-        False
-    ):
-
-        result_text = (
-            f"= {calculated_weight:.1f} WEIGHT"
-        )
-
-    else:
-
-        result_text = (
-            get_enemy_ai_debug_candidate_reason(
-                candidate
-            )
-        )
-
-    draw_enemy_ai_debug_line(
-        result_text,
-        row_y[
-            9
-        ]
-    )
-
-    draw_enemy_ai_debug_line(
-        (
-            f"FINAL CHANCE "
-            f"{candidate.get('final_probability', 0.0) * 100:.1f}%"
-        ),
-        row_y[
-            10
-        ]
-    )
 
 def draw_enemy_ai_debug_popup():
 
@@ -2783,6 +1434,20 @@ def draw_enemy_ai_debug_popup():
 
         return
 
+    action_choices = (
+        analysis.get(
+            "action_choices",
+            []
+        )
+    )
+
+    if not isinstance(
+        action_choices,
+        list
+    ):
+
+        return
+
     panel_rect = pygame.Rect(
         4,
         4,
@@ -2803,137 +1468,146 @@ def draw_enemy_ai_debug_popup():
         1
     )
 
-    total_pages = (
-        get_enemy_ai_debug_total_pages(
-            analysis
+    opponent_pokemon = (
+        analysis.get(
+            "opponent_pokemon"
         )
     )
 
-    page = (
-        app.BATTLE_AI_DEBUG_page
-        % total_pages
+    player_pokemon = (
+        analysis.get(
+            "player_pokemon"
+        )
     )
 
     draw_enemy_ai_debug_line(
-        (
-            f"AI PAGE "
-            f"{page + 1}/"
-            f"{total_pages}"
-        ),
-        7
+        "ENEMY ACTION CHANCES",
+        9
     )
 
-    switch_candidates = (
-        analysis.get(
-            "switch_candidates",
-            []
-        )
-    )
-
-    move_choices = (
-        analysis.get(
-            "move_choices",
-            []
-        )
-    )
-
-    switch_page_count = (
-        len(
-            switch_candidates
-        )
-        * 2
-    )
-
-    #
-    # Page 1:
-    # Final action chances.
-    #
-
-    if page == 0:
-
-        draw_enemy_ai_debug_overview(
-            analysis
-        )
-
-    #
-    # Page 2:
-    # Overall switch-probability calculation.
-    #
-
-    elif page == 1:
-
-        draw_enemy_ai_debug_switch_summary(
-            analysis
-        )
-
-    #
-    # The next two pages belong to each reserve Pokemon:
-    #
-    # - route requirements;
-    # - switch-weight calculation.
-    #
-
-    elif (
-        page
-        <
-        2
-        + switch_page_count
+    if (
+        opponent_pokemon is not None
+        and
+        player_pokemon is not None
     ):
 
-        switch_page_index = (
-            page
-            - 2
+        draw_enemy_ai_debug_line(
+            (
+                f"{str(opponent_pokemon.nickname).upper()[:10]} "
+                "VS "
+                f"{str(player_pokemon.nickname).upper()[:10]}"
+            ),
+            20
         )
 
-        candidate_index = (
-            switch_page_index
-            // 2
+    displayed_actions = sorted(
+        action_choices,
+        key=lambda action: (
+            -action.get(
+                "probability",
+                0.0
+            ),
+            str(
+                action.get(
+                    "type",
+                    ""
+                )
+            ),
+            str(
+                action.get(
+                    "name",
+                    ""
+                )
+            )
+        )
+    )
+
+    current_y = 35
+
+    for action in displayed_actions:
+
+        action_type = str(
+            action.get(
+                "type",
+                ""
+            )
+        ).upper()
+
+        action_name = str(
+            action.get(
+                "name",
+                "UNKNOWN"
+            )
+        ).upper()
+
+        try:
+
+            probability = float(
+                action.get(
+                    "probability",
+                    0.0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            probability = 0.0
+
+        probability = max(
+            0.0,
+            probability
         )
 
-        candidate_subpage = (
-            switch_page_index
-            % 2
-        )
+        if action_type == "SWITCH":
 
-        if candidate_subpage == 0:
-
-            draw_enemy_ai_debug_candidate(
-                analysis,
-                candidate_index
+            action_label = (
+                f"SWITCH {action_name}"
             )
 
         else:
 
-            draw_enemy_ai_debug_candidate_score(
-                analysis,
-                candidate_index
+            action_label = (
+                action_name
             )
 
-    #
-    # After all switch pages, each learned move receives one full
-    # calculation page.
-    #
-
-    else:
-
-        move_index = (
-            page
-            - 2
-            - switch_page_count
+        draw_enemy_ai_debug_line(
+            (
+                f"{action_label[:17]:<17}"
+                f"{probability * 100:>6.1f}%"
+            ),
+            current_y
         )
 
-        if (
-            0
-            <= move_index
-            < len(
-                move_choices
-            )
-        ):
+        current_y += 11
 
-            draw_enemy_ai_debug_move(
-                analysis,
-                move_index
+    total_probability = sum(
+        max(
+            0.0,
+            action.get(
+                "probability",
+                0.0
             )
+        )
+        for action
+        in displayed_actions
+    )
+
+    total_y = min(
+        128,
+        current_y
+        + 2
+    )
+
+    draw_enemy_ai_debug_line(
+        (
+            f"{'TOTAL':<17}"
+            f"{total_probability * 100:>6.1f}%"
+        ),
+        total_y
+    )
 
     draw_enemy_ai_debug_line(
         get_enemy_ai_debug_input_text(),
@@ -2944,14 +1618,9 @@ def get_enemy_ai_debug_input_text():
 
     if using_controller_labels():
 
-        return (
-            "X PREV   Y NEXT   X+Y CLOSE"
-        )
+        return "X+Y CLOSE"
 
-    return (
-        "C PREV   V NEXT   C+V CLOSE"
-    )
-
+    return "C+V CLOSE"
 
 def draw_BATTLE_DETAILS():
 

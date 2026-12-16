@@ -59,9 +59,7 @@ def initialize_battle_result_text():
         get_current_battle_turn_event()
     )
 
-    app.BATTLE_current_event = (
-        event
-    )
+    app.BATTLE_current_event = event
 
     if not isinstance(
         event,
@@ -81,10 +79,6 @@ def initialize_battle_result_text():
         )
     ).upper()
 
-    #
-    # A paralyzed Pokemon failed its authoritative 25% check.
-    #
-
     if event_type == "ACTION_SKIPPED":
 
         reason = str(
@@ -94,19 +88,41 @@ def initialize_battle_result_text():
             )
         ).upper()
 
-        if reason == "PARALYSIS":
+        pokemon_name = str(
+            event.get(
+                "pokemon_name",
+                "POKEMON"
+            )
+        ).upper()
 
-            pokemon_name = str(
-                event.get(
-                    "pokemon_name",
-                    "POKEMON"
-                )
-            ).upper()
+        if reason == "PARALYSIS":
 
             start_battle_text(
                 (
                     f"{pokemon_name} IS PARALYZED\n"
                     "AND UNABLE TO MOVE!"
+                )
+            )
+
+            return
+
+        if reason == "SLEEP":
+
+            start_battle_text(
+                (
+                    f"{pokemon_name} IS\n"
+                    "FAST ASLEEP!"
+                )
+            )
+
+            return
+
+        if reason == "FREEZE":
+
+            start_battle_text(
+                (
+                    f"{pokemon_name} IS\n"
+                    "FROZEN SOLID!"
                 )
             )
 
@@ -118,10 +134,41 @@ def initialize_battle_result_text():
 
         return
 
-    #
-    # End-of-turn poison and burn damage currently share the
-    # POISON_TEXT event route.
-    #
+    if event_type == "WAKE_UP":
+
+        pokemon_name = str(
+            event.get(
+                "pokemon_name",
+                "POKEMON"
+            )
+        ).upper()
+
+        start_battle_text(
+            (
+                f"{pokemon_name}\n"
+                "WOKE UP!"
+            )
+        )
+
+        return
+
+    if event_type == "THAW_OUT":
+
+        pokemon_name = str(
+            event.get(
+                "pokemon_name",
+                "POKEMON"
+            )
+        ).upper()
+
+        start_battle_text(
+            (
+                f"{pokemon_name}\n"
+                "THAWED OUT!"
+            )
+        )
+
+        return
 
     if event_type == "POISON_TEXT":
 
@@ -269,9 +316,7 @@ def initialize_battle_result_text():
 
         else:
 
-            pokemon_name = (
-                "POKEMON"
-            )
+            pokemon_name = "POKEMON"
 
         pokemon_name = str(
             pokemon_name
@@ -301,67 +346,27 @@ def initialize_battle_result_text():
 
         if applied:
 
-            if requested_status == "PARALYSIS":
+            status_messages = {
+                "PARALYSIS": "WAS PARALYZED!",
+                "BURN": "WAS BURNED!",
+                "POISON": "WAS POISONED!",
+                "BAD_POISON": "WAS BADLY POISONED!",
+                "SLEEP": "FELL ASLEEP!",
+                "FREEZE": "WAS FROZEN SOLID!"
+            }
 
-                start_battle_text(
-                    (
-                        f"{pokemon_name}\n"
-                        "WAS PARALYZED!"
-                    )
+            status_message = (
+                status_messages.get(
+                    requested_status
                 )
+            )
 
-                return
-
-            if requested_status == "BURN":
-
-                start_battle_text(
-                    (
-                        f"{pokemon_name}\n"
-                        "WAS BURNED!"
-                    )
-                )
-
-                return
-
-            if requested_status == "POISON":
+            if status_message is not None:
 
                 start_battle_text(
                     (
                         f"{pokemon_name}\n"
-                        "WAS POISONED!"
-                    )
-                )
-
-                return
-
-            if requested_status == "BAD_POISON":
-
-                start_battle_text(
-                    (
-                        f"{pokemon_name}\n"
-                        "WAS BADLY POISONED!"
-                    )
-                )
-
-                return
-
-            if requested_status == "SLEEP":
-
-                start_battle_text(
-                    (
-                        f"{pokemon_name}\n"
-                        "FELL ASLEEP!"
-                    )
-                )
-
-                return
-
-            if requested_status == "FREEZE":
-
-                start_battle_text(
-                    (
-                        f"{pokemon_name}\n"
-                        "WAS FROZEN SOLID!"
+                        f"{status_message}"
                     )
                 )
 

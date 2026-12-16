@@ -210,10 +210,6 @@ def update_enemy_ai_debug_popup():
         button_y_held
     )
 
-    current_time = (
-        pygame.time.get_ticks()
-    )
-
     if not debug_allowed:
 
         app.BATTLE_AI_DEBUG_visible = False
@@ -231,8 +227,8 @@ def update_enemy_ai_debug_popup():
         return
 
     #
-    # Toggle the popup only when C+V or X+Y changes from
-    # not-held to held.
+    # Toggle only when the combination changes from not-held to
+    # held.
     #
 
     if (
@@ -247,13 +243,19 @@ def update_enemy_ai_debug_popup():
 
         app.BATTLE_AI_DEBUG_page = 0
 
-        app.BATTLE_AI_DEBUG_page_direction = 0
-        app.BATTLE_AI_DEBUG_page_hold_start_time = 0
-        app.BATTLE_AI_DEBUG_page_changed = False
-
     app.BATTLE_AI_DEBUG_combo_was_held = (
         combo_held
     )
+
+    #
+    # Page-navigation values are retained for compatibility with
+    # the existing app object, but the one-page popup does not use
+    # them.
+    #
+
+    app.BATTLE_AI_DEBUG_page_direction = 0
+    app.BATTLE_AI_DEBUG_page_hold_start_time = 0
+    app.BATTLE_AI_DEBUG_page_changed = False
 
     if not app.BATTLE_AI_DEBUG_visible:
 
@@ -262,125 +264,15 @@ def update_enemy_ai_debug_popup():
         return
 
     #
-    # Recalculate while open so HP, stages, moves, and active
-    # Pokemon stay current.
+    # Recalculate while open so HP, status, stat stages, active
+    # Pokemon, learned moves, and switch candidates remain current.
+    #
+    # This does not select an action or consume the action lottery.
     #
 
     app.BATTLE_AI_DEBUG_analysis = (
         get_enemy_ai_action_analysis()
     )
-
-    analysis = (
-        app.BATTLE_AI_DEBUG_analysis
-    )
-
-    if not isinstance(
-        analysis,
-        dict
-    ):
-
-        app.BATTLE_AI_DEBUG_page = 0
-
-        return
-
-    switch_candidate_count = len(
-        analysis.get(
-            "switch_candidates",
-            []
-        )
-    )
-
-    #
-    # Pages:
-    #
-    # 0: final action chances
-    # 1: move calculations
-    # 2: switch calculation
-    # 3+: one page per switch candidate
-    #
-
-    total_pages = max(
-        3,
-        3
-        + switch_candidate_count
-    )
-
-    app.BATTLE_AI_DEBUG_page %= (
-        total_pages
-    )
-
-    #
-    # C or controller X goes backward.
-    # V or controller Y goes forward.
-    #
-    # Holding both controls is reserved for opening and closing.
-    #
-
-    if combo_held:
-
-        page_direction = 0
-
-    elif (
-        button_x_held
-        and
-        not button_y_held
-    ):
-
-        page_direction = -1
-
-    elif (
-        button_y_held
-        and
-        not button_x_held
-    ):
-
-        page_direction = 1
-
-    else:
-
-        page_direction = 0
-
-    if (
-        page_direction
-        != app.BATTLE_AI_DEBUG_page_direction
-    ):
-
-        app.BATTLE_AI_DEBUG_page_direction = (
-            page_direction
-        )
-
-        app.BATTLE_AI_DEBUG_page_hold_start_time = (
-            current_time
-        )
-
-        app.BATTLE_AI_DEBUG_page_changed = False
-
-    if page_direction == 0:
-
-        app.BATTLE_AI_DEBUG_page_hold_start_time = 0
-        app.BATTLE_AI_DEBUG_page_changed = False
-
-        return
-
-    #
-    # Require a brief hold so pressing C+V does not accidentally
-    # change the page before toggling the popup.
-    #
-
-    if (
-        not app.BATTLE_AI_DEBUG_page_changed
-        and
-        current_time
-        - app.BATTLE_AI_DEBUG_page_hold_start_time
-        >= 120
-    ):
-
-        app.BATTLE_AI_DEBUG_page = (
-            app.BATTLE_AI_DEBUG_page
-            + page_direction
-        ) % total_pages
-
-        app.BATTLE_AI_DEBUG_page_changed = True
 
 def update_BATTLE_STAT_CHANGE_TEXT():
 
@@ -1736,6 +1628,34 @@ def resolve_battle_move_events(
         )
 
     #
+    # A frozen target thaws after taking damage from a damaging
+    # Fire-type move.
+    #
+    # The thaw event appears after the damage/effectiveness
+    # presentation and before secondary effects or fainting.
+    #
+
+    thaw_event = (
+        resolve_battle_fire_hit_thaw(
+            target_side=opposing_side,
+            target_index=defender_index,
+            target_pokemon=defender,
+            move=move,
+            effectiveness=effectiveness,
+            damage=damage,
+            simulated_statuses=(
+                simulated_statuses
+            )
+        )
+    )
+
+    if thaw_event is not None:
+
+        events.append(
+            thaw_event
+        )
+
+    #
     # POST-DAMAGE EFFECTS
     #
     # No secondary effects occur when the move has zero type
@@ -1856,6 +1776,97 @@ def resolve_battle_move_events(
 
     return events
 
+def resolve_battle_fire_hit_thaw(
+    target_side,
+    target_index,
+    target_pokemon,
+    move,
+    effectiveness,
+    damage,
+    simulated_statuses
+):
+
+    if (
+        target_pokemon is None
+        or
+        move is None
+    ):
+
+        return None
+
+    if (
+        move.category
+        not in (
+            "Physical",
+            "Special"
+        )
+    ):
+
+        return None
+
+    if (
+        str(
+            move.type
+        ).strip().upper()
+        != "FIRE"
+    ):
+
+        return None
+
+    if effectiveness == 0.0:
+
+        return None
+
+    if damage <= 0:
+
+        return None
+
+    side_statuses = (
+        simulated_statuses.get(
+            target_side,
+            []
+        )
+    )
+
+    if not (
+        0
+        <= target_index
+        < len(
+            side_statuses
+        )
+    ):
+
+        return None
+
+    target_status = (
+        Pokemon.normalize_status(
+            side_statuses[
+                target_index
+            ]
+        )
+    )
+
+    if target_status != "FREEZE":
+
+        return None
+
+    side_statuses[
+        target_index
+    ] = None
+
+    return {
+        "type": "THAW_OUT",
+        "side": target_side,
+        "pokemon_index": target_index,
+        "pokemon_name": (
+            target_pokemon.nickname
+        ),
+        "old_status": "FREEZE",
+        "new_status": None,
+        "cause": "FIRE_DAMAGE",
+        "move_name": move.name
+    }
+
 def resolve_battle_turn(
     turn_resolution
 ):
@@ -1909,12 +1920,8 @@ def resolve_battle_turn(
         side_1_lead = 0
 
     current_leads = {
-        TEXT_BATTLE_SIDE_0: (
-            side_0_lead
-        ),
-        TEXT_BATTLE_SIDE_1: (
-            side_1_lead
-        )
+        TEXT_BATTLE_SIDE_0: side_0_lead,
+        TEXT_BATTLE_SIDE_1: side_1_lead
     }
 
     simulated_hp = {
@@ -2010,6 +2017,13 @@ def resolve_battle_turn(
                 )
             )
         )
+
+    simulated_sleep_counters = (
+        build_simulated_battle_sleep_counters(
+            side_0_team,
+            side_1_team
+        )
+    )
 
     unable_to_act_sides = set()
 
@@ -2122,22 +2136,20 @@ def resolve_battle_turn(
 
                 continue
 
-            switch_event = {
-                "type": "SWITCH",
-                "side": side,
-                "from_index": old_index,
-                "to_index": new_index,
-                "pokemon_name": (
-                    team[
-                        new_index
-                    ].nickname
-                ),
-                "reset_bad_poison_counter": True,
-                "bad_poison_counter_after": 0
-            }
-
             events.append(
-                switch_event
+                {
+                    "type": "SWITCH",
+                    "side": side,
+                    "from_index": old_index,
+                    "to_index": new_index,
+                    "pokemon_name": (
+                        team[
+                            new_index
+                        ].nickname
+                    ),
+                    "reset_bad_poison_counter": True,
+                    "bad_poison_counter_after": 0
+                }
             )
 
             reset_simulated_stat_modifiers(
@@ -2198,9 +2210,7 @@ def resolve_battle_turn(
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": (
-                        attacker_index
-                    )
+                    "pokemon_index": attacker_index
                 }
             )
 
@@ -2240,9 +2250,7 @@ def resolve_battle_turn(
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": (
-                        attacker_index
-                    )
+                    "pokemon_index": attacker_index
                 }
             )
 
@@ -2285,14 +2293,21 @@ def resolve_battle_turn(
 
             continue
 
-        attacker_status = None
-
         side_statuses = (
             simulated_statuses.get(
                 side,
                 []
             )
         )
+
+        side_sleep_counters = (
+            simulated_sleep_counters.get(
+                side,
+                []
+            )
+        )
+
+        attacker_status = None
 
         if (
             0
@@ -2310,6 +2325,249 @@ def resolve_battle_turn(
                 )
             )
 
+        #
+        # SLEEP
+        #
+        # Each successful sleeping turn consumes one counter and
+        # prevents the selected move.
+        #
+        # Once the counter is already zero on a later turn, the
+        # Pokemon wakes and immediately executes its selected move.
+        #
+
+        if attacker_status == "SLEEP":
+
+            if (
+                0
+                <= attacker_index
+                < len(
+                    side_sleep_counters
+                )
+            ):
+
+                try:
+
+                    sleep_turns_before = int(
+                        side_sleep_counters[
+                            attacker_index
+                        ]
+                    )
+
+                except (
+                    TypeError,
+                    ValueError
+                ):
+
+                    sleep_turns_before = 0
+
+            else:
+
+                sleep_turns_before = 0
+
+            sleep_turns_before = max(
+                0,
+                min(
+                    3,
+                    sleep_turns_before
+                )
+            )
+
+            if sleep_turns_before > 0:
+
+                sleep_turns_after = max(
+                    0,
+                    sleep_turns_before
+                    - 1
+                )
+
+                if (
+                    0
+                    <= attacker_index
+                    < len(
+                        side_sleep_counters
+                    )
+                ):
+
+                    side_sleep_counters[
+                        attacker_index
+                    ] = sleep_turns_after
+
+                events.append(
+                    {
+                        "type": "ACTION_SKIPPED",
+                        "side": side,
+                        "reason": "SLEEP",
+                        "pokemon_index": attacker_index,
+                        "pokemon_name": attacker.nickname,
+                        "move_index": move_index,
+                        "move_name": (
+                            attacker.moves[
+                                move_index
+                            ].name
+                        ),
+                        "status": "SLEEP",
+                        "sleep_turns_before": (
+                            sleep_turns_before
+                        ),
+                        "sleep_turns_after": (
+                            sleep_turns_after
+                        )
+                    }
+                )
+
+                continue
+
+            side_statuses[
+                attacker_index
+            ] = None
+
+            if (
+                0
+                <= attacker_index
+                < len(
+                    side_sleep_counters
+                )
+            ):
+
+                side_sleep_counters[
+                    attacker_index
+                ] = 0
+
+            events.append(
+                {
+                    "type": "WAKE_UP",
+                    "side": side,
+                    "pokemon_index": attacker_index,
+                    "pokemon_name": attacker.nickname,
+                    "old_status": "SLEEP",
+                    "new_status": None,
+                    "sleep_turns_before": 0,
+                    "sleep_turns_after": 0
+                }
+            )
+
+            attacker_status = None
+
+        #
+        # FREEZE
+        #
+        # Flame Wheel, Sacred Fire, and any future move carrying
+        # thaws_user_if_frozen bypass the normal thaw roll.
+        #
+        # The user thaws first and then executes the selected move
+        # during the same turn.
+        #
+
+        if attacker_status == "FREEZE":
+
+            selected_move = (
+                attacker.moves[
+                    move_index
+                ]
+            )
+
+            thaws_user_if_frozen = bool(
+                getattr(
+                    selected_move,
+                    "thaws_user_if_frozen",
+                    False
+                )
+            )
+
+            if thaws_user_if_frozen:
+
+                side_statuses[
+                    attacker_index
+                ] = None
+
+                events.append(
+                    {
+                        "type": "THAW_OUT",
+                        "side": side,
+                        "pokemon_index": (
+                            attacker_index
+                        ),
+                        "pokemon_name": (
+                            attacker.nickname
+                        ),
+                        "old_status": "FREEZE",
+                        "new_status": None,
+                        "cause": "SELF_THAW_MOVE",
+                        "move_index": move_index,
+                        "move_name": (
+                            selected_move.name
+                        ),
+                        "thaw_chance": 100,
+                        "thaw_roll": None
+                    }
+                )
+
+                attacker_status = None
+
+            else:
+
+                thaw_roll = (
+                    random.randint(
+                        1,
+                        100
+                    )
+                )
+
+                if thaw_roll <= 20:
+
+                    side_statuses[
+                        attacker_index
+                    ] = None
+
+                    events.append(
+                        {
+                            "type": "THAW_OUT",
+                            "side": side,
+                            "pokemon_index": (
+                                attacker_index
+                            ),
+                            "pokemon_name": (
+                                attacker.nickname
+                            ),
+                            "old_status": "FREEZE",
+                            "new_status": None,
+                            "cause": "NATURAL_THAW",
+                            "thaw_chance": 20,
+                            "thaw_roll": thaw_roll
+                        }
+                    )
+
+                    attacker_status = None
+
+                else:
+
+                    events.append(
+                        {
+                            "type": "ACTION_SKIPPED",
+                            "side": side,
+                            "reason": "FREEZE",
+                            "pokemon_index": (
+                                attacker_index
+                            ),
+                            "pokemon_name": (
+                                attacker.nickname
+                            ),
+                            "move_index": move_index,
+                            "move_name": (
+                                selected_move.name
+                            ),
+                            "status": "FREEZE",
+                            "thaw_chance": 20,
+                            "thaw_roll": thaw_roll
+                        }
+                    )
+
+                    continue
+
+        #
+        # PARALYSIS
+        #
+
         if attacker_status == "PARALYSIS":
 
             paralysis_roll = (
@@ -2326,12 +2584,8 @@ def resolve_battle_turn(
                         "type": "ACTION_SKIPPED",
                         "side": side,
                         "reason": "PARALYSIS",
-                        "pokemon_index": (
-                            attacker_index
-                        ),
-                        "pokemon_name": (
-                            attacker.nickname
-                        ),
+                        "pokemon_index": attacker_index,
+                        "pokemon_name": attacker.nickname,
                         "move_index": move_index,
                         "move_name": (
                             attacker.moves[
@@ -2340,9 +2594,7 @@ def resolve_battle_turn(
                         ),
                         "status": "PARALYSIS",
                         "status_chance": 25,
-                        "status_roll": (
-                            paralysis_roll
-                        )
+                        "status_roll": paralysis_roll
                     }
                 )
 
@@ -2351,23 +2603,13 @@ def resolve_battle_turn(
         move_events = (
             resolve_battle_move_events(
                 side=side,
-                opposing_side=(
-                    opposing_side
-                ),
-                attacker_index=(
-                    attacker_index
-                ),
-                defender_index=(
-                    defender_index
-                ),
-                move_index=(
-                    move_index
-                ),
+                opposing_side=opposing_side,
+                attacker_index=attacker_index,
+                defender_index=defender_index,
+                move_index=move_index,
                 attacker=attacker,
                 defender=defender,
-                simulated_hp=(
-                    simulated_hp
-                ),
+                simulated_hp=simulated_hp,
                 simulated_stat_modifiers=(
                     simulated_stat_modifiers
                 ),
@@ -2380,27 +2622,125 @@ def resolve_battle_turn(
             )
         )
 
+        #
+        # Copy newly generated sleep durations into the simulated
+        # battle state immediately.
+        #
+        # This lets a faster sleep move stop the slower target from
+        # acting during the same resolved turn.
+        #
+
+        for move_event in move_events:
+
+            if not isinstance(
+                move_event,
+                dict
+            ):
+
+                continue
+
+            if (
+                str(
+                    move_event.get(
+                        "type",
+                        ""
+                    )
+                ).upper()
+                != "STATUS_CHANGE"
+            ):
+
+                continue
+
+            if not move_event.get(
+                "applied",
+                False
+            ):
+
+                continue
+
+            new_status = (
+                Pokemon.normalize_status(
+                    move_event.get(
+                        "new_status"
+                    )
+                )
+            )
+
+            if new_status != "SLEEP":
+
+                continue
+
+            sleep_side = (
+                move_event.get(
+                    "side"
+                )
+            )
+
+            try:
+
+                sleep_index = int(
+                    move_event.get(
+                        "pokemon_index"
+                    )
+                )
+
+                sleep_turns = int(
+                    move_event.get(
+                        "sleep_turns_after",
+                        move_event.get(
+                            "sleep_duration",
+                            1
+                        )
+                    )
+                )
+
+            except (
+                TypeError,
+                ValueError
+            ):
+
+                continue
+
+            sleep_turns = max(
+                1,
+                min(
+                    3,
+                    sleep_turns
+                )
+            )
+
+            sleep_side_counters = (
+                simulated_sleep_counters.get(
+                    sleep_side,
+                    []
+                )
+            )
+
+            if (
+                0
+                <= sleep_index
+                < len(
+                    sleep_side_counters
+                )
+            ):
+
+                sleep_side_counters[
+                    sleep_index
+                ] = sleep_turns
+
         events.extend(
             move_events
         )
 
     status_damage_events = (
         resolve_battle_end_of_turn_poison(
-            current_leads=(
-                current_leads
-            ),
-            simulated_hp=(
-                simulated_hp
-            ),
-            simulated_statuses=(
-                simulated_statuses
-            ),
+            current_leads=current_leads,
+            simulated_hp=simulated_hp,
+            simulated_statuses=simulated_statuses,
             simulated_bad_poison_counters=(
                 simulated_bad_poison_counters
             ),
-            unable_to_act_sides=(
-                unable_to_act_sides
-            )
+            unable_to_act_sides=unable_to_act_sides
         )
     )
 
@@ -2487,9 +2827,7 @@ def resolve_battle_turn(
                 {}
             )
         ),
-        "ordered_actions": (
-            ordered_actions
-        ),
+        "ordered_actions": ordered_actions,
         "events": events,
         "state_after": {
             "leads": {
@@ -2519,16 +2857,91 @@ def resolve_battle_turn(
             "stat_modifiers": (
                 simulated_stat_modifiers
             ),
-            "statuses": (
-                simulated_statuses
-            ),
+            "statuses": simulated_statuses,
             "bad_poison_counters": (
                 simulated_bad_poison_counters
+            ),
+            "sleep_counters": (
+                simulated_sleep_counters
             )
         },
         "battle_result": battle_result,
         "complete": True
     }
+
+def build_simulated_battle_sleep_counters(
+    side_0_team,
+    side_1_team
+):
+
+    simulated_sleep_counters = {
+        TEXT_BATTLE_SIDE_0: [],
+        TEXT_BATTLE_SIDE_1: []
+    }
+
+    for pokemon in side_0_team:
+
+        try:
+
+            sleep_turns = int(
+                getattr(
+                    pokemon,
+                    "sleep_turns_remaining",
+                    0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            sleep_turns = 0
+
+        simulated_sleep_counters[
+            TEXT_BATTLE_SIDE_0
+        ].append(
+            max(
+                0,
+                min(
+                    3,
+                    sleep_turns
+                )
+            )
+        )
+
+    for pokemon in side_1_team:
+
+        try:
+
+            sleep_turns = int(
+                getattr(
+                    pokemon,
+                    "sleep_turns_remaining",
+                    0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            sleep_turns = 0
+
+        simulated_sleep_counters[
+            TEXT_BATTLE_SIDE_1
+        ].append(
+            max(
+                0,
+                min(
+                    3,
+                    sleep_turns
+                )
+            )
+        )
+
+    return simulated_sleep_counters
 
 def resolve_battle_end_of_turn_poison(
     current_leads,
@@ -2921,6 +3334,60 @@ def apply_battle_status_change_event(
         new_status
     )
 
+    #
+    # Sleep duration is chosen by the battle authority and carried
+    # inside the status event.
+    #
+
+    if new_status == "SLEEP":
+
+        try:
+
+            sleep_turns = int(
+                event.get(
+                    "sleep_turns_after",
+                    event.get(
+                        "sleep_duration",
+                        1
+                    )
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            sleep_turns = 1
+
+        pokemon.sleep_turns_remaining = max(
+            1,
+            min(
+                3,
+                sleep_turns
+            )
+        )
+
+    else:
+
+        pokemon.sleep_turns_remaining = 0
+
+    #
+    # A newly applied non-toxic status cannot retain an old toxic
+    # counter.
+    #
+    # BAD_POISON begins with counter zero. Its first end-of-turn
+    # tick advances the counter to one.
+    #
+
+    if new_status == "BAD_POISON":
+
+        pokemon.bad_poison_counter = 0
+
+    else:
+
+        pokemon.bad_poison_counter = 0
+
     return True
 
 def update_BATTLE_RESOLVE_TURN():
@@ -3070,7 +3537,66 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
             )
         ).upper()
 
-        if reason == "PARALYSIS":
+        if reason in (
+            "PARALYSIS",
+            "SLEEP",
+            "FREEZE"
+        ):
+
+            if reason == "SLEEP":
+
+                side = (
+                    event.get(
+                        "side"
+                    )
+                )
+
+                team = (
+                    get_battle_side_team(
+                        side
+                    )
+                )
+
+                try:
+
+                    pokemon_index = int(
+                        event.get(
+                            "pokemon_index"
+                        )
+                    )
+
+                    sleep_turns_after = int(
+                        event.get(
+                            "sleep_turns_after",
+                            0
+                        )
+                    )
+
+                except (
+                    TypeError,
+                    ValueError
+                ):
+
+                    pokemon_index = -1
+                    sleep_turns_after = 0
+
+                if (
+                    0
+                    <= pokemon_index
+                    < len(
+                        team
+                    )
+                ):
+
+                    team[
+                        pokemon_index
+                    ].sleep_turns_remaining = max(
+                        0,
+                        min(
+                            3,
+                            sleep_turns_after
+                        )
+                    )
 
             app.BATTLE_current_event = event
 
@@ -3081,6 +3607,66 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
             return
 
         advance_battle_turn_event()
+
+        return
+
+    if event_type in (
+        "WAKE_UP",
+        "THAW_OUT"
+    ):
+
+        side = (
+            event.get(
+                "side"
+            )
+        )
+
+        team = (
+            get_battle_side_team(
+                side
+            )
+        )
+
+        try:
+
+            pokemon_index = int(
+                event.get(
+                    "pokemon_index"
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            pokemon_index = -1
+
+        if (
+            0
+            <= pokemon_index
+            < len(
+                team
+            )
+        ):
+
+            pokemon = (
+                team[
+                    pokemon_index
+                ]
+            )
+
+            pokemon.status = None
+
+            if event_type == "WAKE_UP":
+
+                pokemon.sleep_turns_remaining = 0
+
+        app.BATTLE_current_event = event
+
+        change_state(
+            BATTLE_RESULT_TEXT
+        )
 
         return
 
@@ -3596,6 +4182,43 @@ def resolve_battle_status_effect(
         }
 
     #
+    # Ice-type Pokemon cannot receive freeze.
+    #
+
+    if (
+        requested_status
+        == "FREEZE"
+        and
+        "ICE"
+        in target_types
+    ):
+
+        return {
+            "type": "STATUS_CHANGE",
+            "side": target_side,
+            "pokemon_index": target_index,
+            "move_index": move_index,
+            "move_name": move.name,
+            "old_status": old_status,
+            "new_status": old_status,
+            "requested_status": requested_status,
+            "applied": False,
+            "reason": "IMMUNE",
+            "immunity_reason": "ICE_TYPE",
+            "effect_chance": effect.get(
+                "chance",
+                100
+            ),
+            "effect_roll": effect.get(
+                "_resolved_roll"
+            ),
+            "roll_group": effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        }
+
+    #
     # Poison- and Steel-type Pokemon cannot receive normal poison
     # or bad poison.
     #
@@ -3662,7 +4285,7 @@ def resolve_battle_status_effect(
         target_index
     ] = requested_status
 
-    return {
+    status_event = {
         "type": "STATUS_CHANGE",
         "side": target_side,
         "pokemon_index": target_index,
@@ -3686,6 +4309,36 @@ def resolve_battle_status_effect(
             "PRIMARY"
         )
     }
+
+    #
+    # The authority chooses the sleep duration exactly once.
+    #
+    # Both multiplayer clients receive and apply this same value
+    # through the resolved STATUS_CHANGE event.
+    #
+
+    if requested_status == "SLEEP":
+
+        sleep_turns = (
+            random.randint(
+                1,
+                3
+            )
+        )
+
+        status_event[
+            "sleep_turns_before"
+        ] = 0
+
+        status_event[
+            "sleep_turns_after"
+        ] = sleep_turns
+
+        status_event[
+            "sleep_duration"
+        ] = sleep_turns
+
+    return status_event
 
 def resolve_battle_move_status_effects(
     side,

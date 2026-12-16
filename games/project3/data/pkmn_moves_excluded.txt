@@ -2,7 +2,6 @@ Karate Chop: non-empty note is not backed by implemented metadata
 Double Slap: note names an unimplemented mechanic
 Comet Punch: note names an unimplemented mechanic
 Pay Day: non-empty note is not backed by implemented metadata
-Ice Punch: note names an unimplemented mechanic
 Guillotine: note names an unimplemented mechanic
 Razor Wind: note names an unimplemented mechanic
 Gust: non-empty note is not backed by implemented metadata
@@ -24,15 +23,12 @@ Twineedle: note names an unimplemented mechanic
 Pin Missile: note names an unimplemented mechanic
 Bite: note names an unimplemented mechanic
 Roar: note names an unimplemented mechanic
-Sing: note names an unimplemented mechanic
 Supersonic: note names an unimplemented mechanic
 Sonic Boom: non-empty note is not backed by implemented metadata
 Disable: Status move has no implemented structured effect
 Acid: non-empty note is not backed by implemented metadata
 Mist: Status move has no implemented structured effect
 Surf: non-empty note is not backed by implemented metadata
-Ice Beam: note names an unimplemented mechanic
-Blizzard: note names an unimplemented mechanic
 Psybeam: note names an unimplemented mechanic
 Bubble Beam: non-empty note is not backed by implemented metadata
 Aurora Beam: non-empty note is not backed by implemented metadata
@@ -46,7 +42,6 @@ Mega Drain: note names an unimplemented mechanic
 Leech Seed: Status move has no implemented structured effect
 Razor Leaf: non-empty note is not backed by implemented metadata
 Solar Beam: note names an unimplemented mechanic
-Sleep Powder: note names an unimplemented mechanic
 Petal Dance: note names an unimplemented mechanic
 String Shot: Status move has no implemented structured effect
 Dragon Rage: non-empty note is not backed by implemented metadata
@@ -56,7 +51,6 @@ Fissure: note names an unimplemented mechanic
 Dig: non-empty note is not backed by implemented metadata
 Confusion: note names an unimplemented mechanic
 Psychic: non-empty note is not backed by implemented metadata
-Hypnosis: note names an unimplemented mechanic
 Rage: non-empty note is not backed by implemented metadata
 Teleport: note names an unimplemented mechanic
 Night Shade: non-empty note is not backed by implemented metadata
@@ -84,12 +78,10 @@ High Jump Kick: note names an unimplemented mechanic
 Dream Eater: note names an unimplemented mechanic
 Barrage: note names an unimplemented mechanic
 Leech Life: note names an unimplemented mechanic
-Lovely Kiss: note names an unimplemented mechanic
 Sky Attack: note names an unimplemented mechanic
 Transform: Status move has no implemented structured effect
 Bubble: non-empty note is not backed by implemented metadata
 Dizzy Punch: note names an unimplemented mechanic
-Spore: note names an unimplemented mechanic
 Psywave: non-empty note is not backed by implemented metadata
 Splash: Status move has no implemented structured effect
 Crabhammer: non-empty note is not backed by implemented metadata
@@ -111,7 +103,6 @@ Thief: non-empty note is not backed by implemented metadata
 Spider Web: note names an unimplemented mechanic
 Mind Reader: Status move has no implemented structured effect
 Nightmare: note names an unimplemented mechanic
-Flame Wheel: note names an unimplemented mechanic
 Snore: note names an unimplemented mechanic
 Curse: Status move has no implemented structured effect
 Flail: non-empty note is not backed by implemented metadata
@@ -119,7 +110,6 @@ Conversion 2: Status move has no implemented structured effect
 Aeroblast: non-empty note is not backed by implemented metadata
 Reversal: non-empty note is not backed by implemented metadata
 Spite: Status move has no implemented structured effect
-Powder Snow: note names an unimplemented mechanic
 Protect: note names an unimplemented mechanic
 Sweet Kiss: note names an unimplemented mechanic
 Belly Drum: Status move has no implemented structured effect
@@ -152,7 +142,6 @@ Present: note names an unimplemented mechanic
 Frustration: non-empty note is not backed by implemented metadata
 Safeguard: note names an unimplemented mechanic
 Pain Split: Status move has no implemented structured effect
-Sacred Fire: note names an unimplemented mechanic
 Magnitude: non-empty note is not backed by implemented metadata
 Dynamic Punch: note names an unimplemented mechanic
 Baton Pass: note names an unimplemented mechanic
@@ -238,7 +227,6 @@ Overheat: non-empty note is not backed by implemented metadata
 Odor Sleuth: Status move has no implemented structured effect
 Rock Tomb: non-empty note is not backed by implemented metadata
 Silver Wind: non-empty note is not backed by implemented metadata
-Grass Whistle: note names an unimplemented mechanic
 Water Spout: non-empty note is not backed by implemented metadata
 Signal Beam: note names an unimplemented mechanic
 Extrasensory: note names an unimplemented mechanic

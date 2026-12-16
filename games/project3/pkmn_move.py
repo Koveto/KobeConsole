@@ -12,7 +12,8 @@ class Move:
         description="",
         effects=None,
         critical_stage=0,
-        always_critical=False
+        always_critical=False,
+        thaws_user_if_frozen=False
     ):
 
         self.name = (
@@ -94,7 +95,8 @@ class Move:
 
             self.effects = [
                 effect.copy()
-                for effect in effects
+                for effect
+                in effects
                 if isinstance(
                     effect,
                     dict
@@ -107,18 +109,6 @@ class Move:
 
         #
         # Critical-hit metadata.
-        #
-        # Stage 0:
-        #   Ordinary critical-hit rate.
-        #
-        # Stage 1:
-        #   High-critical-ratio move.
-        #
-        # Stage 2:
-        #   Further increased critical-hit rate.
-        #
-        # Stage 3 or higher:
-        #   Guaranteed critical hit.
         #
 
         try:
@@ -141,10 +131,6 @@ class Move:
                 critical_stage
             )
         )
-
-        #
-        # Avoid bool("False"), which would incorrectly produce True.
-        #
 
         if isinstance(
             always_critical,
@@ -173,4 +159,40 @@ class Move:
 
             self.always_critical = bool(
                 always_critical
+            )
+
+        #
+        # Certain moves may be selected while the user is frozen.
+        #
+        # The user thaws immediately and then executes the selected
+        # move normally.
+        #
+
+        if isinstance(
+            thaws_user_if_frozen,
+            bool
+        ):
+
+            self.thaws_user_if_frozen = (
+                thaws_user_if_frozen
+            )
+
+        elif isinstance(
+            thaws_user_if_frozen,
+            str
+        ):
+
+            self.thaws_user_if_frozen = (
+                thaws_user_if_frozen.strip().lower()
+                in (
+                    "true",
+                    "1",
+                    "yes"
+                )
+            )
+
+        else:
+
+            self.thaws_user_if_frozen = bool(
+                thaws_user_if_frozen
             )

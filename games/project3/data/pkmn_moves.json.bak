@@ -417,6 +417,22 @@
     }
    ]
   },
+  "Toxic": {
+   "type": "Poison",
+   "category": "Status",
+   "accuracy": 90,
+   "power": 0,
+   "note": "100% toxic",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BAD_POISON",
+     "chance": 100,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
   "Meditate": {
    "type": "Psychic",
    "category": "Status",
@@ -674,6 +690,70 @@
      "stat": "SPE",
      "stages": -2,
      "chance": 100
+    }
+   ]
+  },
+  "Ice Punch": {
+   "type": "Ice",
+   "category": "Physical",
+   "accuracy": 100,
+   "power": 75,
+   "note": "10% freeze",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "FREEZE",
+     "chance": 10,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Ice Beam": {
+   "type": "Ice",
+   "category": "Special",
+   "accuracy": 100,
+   "power": 90,
+   "note": "10% freeze",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "FREEZE",
+     "chance": 10,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Blizzard": {
+   "type": "Ice",
+   "category": "Special",
+   "accuracy": 70,
+   "power": 110,
+   "note": "10% freeze",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "FREEZE",
+     "chance": 10,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Powder Snow": {
+   "type": "Ice",
+   "category": "Special",
+   "accuracy": 100,
+   "power": 40,
+   "note": "10% freeze",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "FREEZE",
+     "chance": 10,
+     "roll_group": "PRIMARY"
     }
    ]
   },
@@ -1000,6 +1080,22 @@
    "power": 90,
    "note": ""
   },
+  "Poison Fang": {
+   "type": "Poison",
+   "category": "Physical",
+   "accuracy": 100,
+   "power": 50,
+   "note": "50% toxic",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BAD_POISON",
+     "chance": 50,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
   "Fake Tears": {
    "type": "Dark",
    "category": "Status",
@@ -1031,6 +1127,104 @@
      "stat": "SPD",
      "stages": -2,
      "chance": 100
+    }
+   ]
+  },
+  "Sing": {
+   "type": "Normal",
+   "category": "Status",
+   "accuracy": 55,
+   "power": 0,
+   "note": "100% sleep",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "SLEEP",
+     "chance": 100,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Sleep Powder": {
+   "type": "Grass",
+   "category": "Status",
+   "accuracy": 75,
+   "power": 0,
+   "note": "100% sleep; powder move",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "SLEEP",
+     "chance": 100,
+     "roll_group": "PRIMARY",
+     "powder_move": true
+    }
+   ]
+  },
+  "Hypnosis": {
+   "type": "Psychic",
+   "category": "Status",
+   "accuracy": 60,
+   "power": 0,
+   "note": "100% sleep",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "SLEEP",
+     "chance": 100,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Lovely Kiss": {
+   "type": "Normal",
+   "category": "Status",
+   "accuracy": 75,
+   "power": 0,
+   "note": "100% sleep",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "SLEEP",
+     "chance": 100,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Spore": {
+   "type": "Grass",
+   "category": "Status",
+   "accuracy": 100,
+   "power": 0,
+   "note": "100% sleep; spore move",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "SLEEP",
+     "chance": 100,
+     "roll_group": "PRIMARY",
+     "powder_move": true
+    }
+   ]
+  },
+  "Grass Whistle": {
+   "type": "Grass",
+   "category": "Status",
+   "accuracy": 55,
+   "power": 0,
+   "note": "100% sleep",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "SLEEP",
+     "chance": 100,
+     "roll_group": "PRIMARY"
     }
    ]
   },

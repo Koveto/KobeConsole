@@ -594,6 +594,7 @@ class Pokemon:
         )
 
         self.bad_poison_counter = 0
+        self.sleep_turns_remaining = 0
 
         if evs is None:
 
@@ -882,7 +883,7 @@ class Pokemon:
 
     def is_fainted(self):
         return self.hp_current <= 0
-
+    
     def heal(
         self
     ):
@@ -894,6 +895,7 @@ class Pokemon:
         self.status = None
 
         self.bad_poison_counter = 0
+        self.sleep_turns_remaining = 0
 
         self.reset_stat_modifiers()
 

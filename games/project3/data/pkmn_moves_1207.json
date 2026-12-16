@@ -42,13 +42,6 @@
             "power": 40,
             "note": "money"
         },
-        "Ice Punch": {
-            "type": "Ice",
-            "category": "Physical",
-            "accuracy": 100,
-            "power": 75,
-            "note": "10% freeze"
-        },
         "Scratch": {
             "type": "Normal",
             "category": "Physical",
@@ -344,13 +337,6 @@
             "power": 0,
             "note": "-6 priority. forces switch. ends wild battle"
         },
-        "Sing": {
-            "type": "Normal",
-            "category": "Status",
-            "accuracy": 55,
-            "power": 0,
-            "note": "100% sleep"
-        },
         "Supersonic": {
             "type": "Normal",
             "category": "Status",
@@ -406,20 +392,6 @@
             "accuracy": 100,
             "power": 90,
             "note": "hits dive"
-        },
-        "Ice Beam": {
-            "type": "Ice",
-            "category": "Special",
-            "accuracy": 100,
-            "power": 90,
-            "note": "10% freeze"
-        },
-        "Blizzard": {
-            "type": "Ice",
-            "category": "Special",
-            "accuracy": 70,
-            "power": 110,
-            "note": "10% freeze"
         },
         "Psybeam": {
             "type": "Psychic",
@@ -753,13 +725,6 @@
                 }
             ]
         },
-        "Sleep Powder": {
-            "type": "Grass",
-            "category": "Status",
-            "accuracy": 75,
-            "power": 0,
-            "note": "100% sleep"
-        },
         "Petal Dance": {
             "type": "Grass",
             "category": "Special",
@@ -838,13 +803,6 @@
             "accuracy": 100,
             "power": 90,
             "note": "10% -1 special defense"
-        },
-        "Hypnosis": {
-            "type": "Psychic",
-            "category": "Status",
-            "accuracy": 60,
-            "power": 0,
-            "note": "100% sleep"
         },
         "Meditate": {
             "type": "Psychic",
@@ -1227,13 +1185,6 @@
             "power": 80,
             "note": "drain 50%"
         },
-        "Lovely Kiss": {
-            "type": "Normal",
-            "category": "Status",
-            "accuracy": 75,
-            "power": 0,
-            "note": "100% sleep"
-        },
         "Sky Attack": {
             "type": "Flying",
             "category": "Physical",
@@ -1261,13 +1212,6 @@
             "accuracy": 100,
             "power": 70,
             "note": "20% confuse"
-        },
-        "Spore": {
-            "type": "Grass",
-            "category": "Status",
-            "accuracy": 100,
-            "power": 0,
-            "note": "100% sleep"
         },
         "Flash": {
             "type": "Normal",
@@ -1472,7 +1416,17 @@
             "category": "Physical",
             "accuracy": 100,
             "power": 60,
-            "note": "10% burn. thaws frozen"
+            "note": "10% burn. thaws frozen user",
+            "thaws_user_if_frozen": true,
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BURN",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
         },
         "Snore": {
             "type": "Normal",
@@ -1540,12 +1494,69 @@
             "power": 0,
             "note": "target last move reduce 4 PP"
         },
+        "Ice Punch": {
+            "type": "Ice",
+            "category": "Physical",
+            "accuracy": 100,
+            "power": 75,
+            "note": "10% freeze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "FREEZE",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Ice Beam": {
+            "type": "Ice",
+            "category": "Special",
+            "accuracy": 100,
+            "power": 90,
+            "note": "10% freeze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "FREEZE",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Blizzard": {
+            "type": "Ice",
+            "category": "Special",
+            "accuracy": 70,
+            "power": 110,
+            "note": "10% freeze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "FREEZE",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
         "Powder Snow": {
             "type": "Ice",
             "category": "Special",
             "accuracy": 100,
             "power": 40,
-            "note": "10% freeze"
+            "note": "10% freeze",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "FREEZE",
+                    "chance": 10,
+                    "roll_group": "PRIMARY"
+                }
+            ]
         },
         "Protect": {
             "type": "Normal",
@@ -1919,10 +1930,20 @@
         },
         "Sacred Fire": {
             "type": "Fire",
-            "category": "Special",
+            "category": "Physical",
             "accuracy": 95,
             "power": 100,
-            "note": "50% burn. thaws"
+            "note": "50% burn. thaws frozen user",
+            "thaws_user_if_frozen": true,
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BURN",
+                    "chance": 50,
+                    "roll_group": "PRIMARY"
+                }
+            ]
         },
         "Magnitude": {
             "type": "Ground",
@@ -2746,12 +2767,103 @@
                 }
             ]
         },
+        "Sing": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 55,
+            "power": 0,
+            "note": "100% sleep",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "SLEEP",
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Sleep Powder": {
+            "type": "Grass",
+            "category": "Status",
+            "accuracy": 75,
+            "power": 0,
+            "note": "100% sleep; powder move",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "SLEEP",
+                    "chance": 100,
+                    "roll_group": "PRIMARY",
+                    "powder_move": true
+                }
+            ]
+        },
+        "Hypnosis": {
+            "type": "Psychic",
+            "category": "Status",
+            "accuracy": 60,
+            "power": 0,
+            "note": "100% sleep",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "SLEEP",
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Lovely Kiss": {
+            "type": "Normal",
+            "category": "Status",
+            "accuracy": 75,
+            "power": 0,
+            "note": "100% sleep",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "SLEEP",
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
+        },
+        "Spore": {
+            "type": "Grass",
+            "category": "Status",
+            "accuracy": 100,
+            "power": 0,
+            "note": "100% sleep; spore move",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "SLEEP",
+                    "chance": 100,
+                    "roll_group": "PRIMARY",
+                    "powder_move": true
+                }
+            ]
+        },
         "Grass Whistle": {
             "type": "Grass",
             "category": "Status",
             "accuracy": 55,
             "power": 0,
-            "note": "100% sleep"
+            "note": "100% sleep",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "SLEEP",
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
         },
         "Tickle": {
             "type": "Normal",
