@@ -814,7 +814,16 @@
             "category": "Status",
             "accuracy": 90,
             "power": 0,
-            "note": "100% toxic"
+            "note": "100% toxic",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BAD_POISON",
+                    "chance": 100,
+                    "roll_group": "PRIMARY"
+                }
+            ]
         },
         "Confusion": {
             "type": "Psychic",
@@ -2608,7 +2617,16 @@
             "category": "Physical",
             "accuracy": 100,
             "power": 50,
-            "note": "50% toxic"
+            "note": "50% toxic",
+            "effects": [
+                {
+                    "effect": "STATUS",
+                    "target": "OPPONENT",
+                    "status": "BAD_POISON",
+                    "chance": 50,
+                    "roll_group": "PRIMARY"
+                }
+            ]
         },
         "Crush Claw": {
             "type": "Normal",

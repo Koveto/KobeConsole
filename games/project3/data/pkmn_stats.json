@@ -18,8 +18,8 @@
    "moves": [
     "Magical Leaf",
     "Sludge Bomb",
-    "Poison Powder",
-    "Sludge"
+    "Toxic",
+    "Poison Powder"
    ]
   },
   {
@@ -40,8 +40,8 @@
    "moves": [
     "Cotton Spore",
     "Sludge",
-    "Sludge Bomb",
-    "Smog"
+    "Smog",
+    "Sludge Bomb"
    ]
   },
   {
@@ -63,7 +63,7 @@
     "Magical Leaf",
     "Sludge Bomb",
     "Sludge",
-    "Acid Armor"
+    "Smog"
    ]
   },
   {
@@ -276,7 +276,7 @@
     "Megahorn",
     "Acid Armor",
     "Poison Gas",
-    "Poison Powder"
+    "Toxic"
    ]
   },
   {
@@ -318,8 +318,8 @@
    },
    "moves": [
     "Megahorn",
+    "Poison Fang",
     "Poison Sting",
-    "Poison Gas",
     "Acid Armor"
    ]
   },
@@ -490,10 +490,10 @@
     "Spd": 55
    },
    "moves": [
-    "Poison Powder",
+    "Toxic",
+    "Poison Fang",
     "Poison Sting",
-    "Poison Gas",
-    "Sludge Bomb"
+    "Poison Gas"
    ]
   },
   {
@@ -512,9 +512,9 @@
    },
    "moves": [
     "Poison Sting",
-    "Poison Powder",
-    "Smog",
-    "Sludge"
+    "Poison Fang",
+    "Toxic",
+    "Poison Powder"
    ]
   },
   {
@@ -616,10 +616,10 @@
     "Spd": 41
    },
    "moves": [
+    "Poison Powder",
+    "Sludge",
     "Acid Armor",
-    "Poison Sting",
-    "Poison Gas",
-    "Poison Powder"
+    "Poison Gas"
    ]
   },
   {
@@ -637,10 +637,10 @@
     "Spd": 56
    },
    "moves": [
-    "Poison Gas",
+    "Acid Armor",
     "Sludge Bomb",
     "Poison Sting",
-    "Acid Armor"
+    "Toxic"
    ]
   },
   {
@@ -659,10 +659,10 @@
     "Spd": 76
    },
    "moves": [
-    "Smog",
+    "Poison Fang",
     "Sand Attack",
-    "Poison Sting",
-    "Sludge"
+    "Smog",
+    "Poison Sting"
    ]
   },
   {
@@ -680,10 +680,10 @@
     "Spd": 50
    },
    "moves": [
+    "Poison Gas",
     "Poison Powder",
-    "Smog",
-    "Acid Armor",
-    "Poison Gas"
+    "Poison Fang",
+    "Acid Armor"
    ]
   },
   {
@@ -701,10 +701,10 @@
     "Spd": 65
    },
    "moves": [
+    "Toxic",
     "Sludge",
-    "Poison Powder",
-    "Sludge Bomb",
-    "Smog"
+    "Poison Fang",
+    "Poison Gas"
    ]
   },
   {
@@ -723,10 +723,10 @@
     "Spd": 85
    },
    "moves": [
-    "Sludge Bomb",
+    "Smog",
     "Sand Attack",
-    "Poison Sting",
-    "Sludge"
+    "Sludge Bomb",
+    "Poison Sting"
    ]
   },
   {
@@ -873,10 +873,10 @@
     "Spd": 55
    },
    "moves": [
-    "Acid Armor",
+    "Poison Powder",
     "Feather Dance",
-    "Aerial Ace",
-    "Wing Attack"
+    "Toxic",
+    "Acid Armor"
    ]
   },
   {
@@ -895,10 +895,10 @@
     "Spd": 90
    },
    "moves": [
-    "Poison Gas",
+    "Sludge",
     "Wing Attack",
-    "Peck",
-    "Feather Dance"
+    "Smog",
+    "Poison Powder"
    ]
   },
   {
@@ -918,9 +918,9 @@
    },
    "moves": [
     "Stun Spore",
-    "Smog",
     "Sludge Bomb",
-    "Cotton Spore"
+    "Sludge",
+    "Smog"
    ]
   },
   {
@@ -940,9 +940,9 @@
    },
    "moves": [
     "Vine Whip",
-    "Sludge",
     "Smog",
-    "Magical Leaf"
+    "Sludge Bomb",
+    "Sludge"
    ]
   },
   {
@@ -962,8 +962,8 @@
    },
    "moves": [
     "Magical Leaf",
-    "Sludge Bomb",
     "Sludge",
+    "Sludge Bomb",
     "Smog"
    ]
   },
@@ -985,8 +985,8 @@
    "moves": [
     "Megahorn",
     "Vine Whip",
-    "Stun Spore",
-    "Cotton Spore"
+    "Cotton Spore",
+    "Stun Spore"
    ]
   },
   {
@@ -1007,8 +1007,8 @@
    "moves": [
     "Megahorn",
     "Vine Whip",
-    "Stun Spore",
-    "Cotton Spore"
+    "Cotton Spore",
+    "Stun Spore"
    ]
   },
   {
@@ -1028,9 +1028,9 @@
    },
    "moves": [
     "Tail Glow",
-    "Poison Powder",
     "Acid Armor",
-    "Poison Gas"
+    "Poison Gas",
+    "Toxic"
    ]
   },
   {
@@ -1050,9 +1050,9 @@
    },
    "moves": [
     "Tail Glow",
-    "Smog",
     "Sludge Bomb",
-    "Sludge"
+    "Sludge",
+    "Poison Powder"
    ]
   },
   {
@@ -1473,8 +1473,8 @@
    "moves": [
     "Cotton Spore",
     "Poison Sting",
-    "Vine Whip",
-    "Poison Powder"
+    "Poison Fang",
+    "Vine Whip"
    ]
   },
   {
@@ -1494,9 +1494,9 @@
    },
    "moves": [
     "Stun Spore",
-    "Sludge",
-    "Vine Whip",
-    "Poison Sting"
+    "Poison Fang",
+    "Poison Sting",
+    "Sludge Bomb"
    ]
   },
   {
@@ -1516,9 +1516,9 @@
    },
    "moves": [
     "Vine Whip",
-    "Sludge Bomb",
-    "Magical Leaf",
-    "Poison Sting"
+    "Poison Sting",
+    "Poison Fang",
+    "Smog"
    ]
   },
   {
@@ -1538,9 +1538,9 @@
    },
    "moves": [
     "Hydro Pump",
-    "Acid Armor",
     "Poison Gas",
-    "Poison Powder"
+    "Acid Armor",
+    "Toxic"
    ]
   },
   {
@@ -1560,9 +1560,9 @@
    },
    "moves": [
     "Water Gun",
+    "Toxic",
     "Poison Gas",
-    "Sludge Bomb",
-    "Acid Armor"
+    "Poison Powder"
    ]
   },
   {
@@ -1885,10 +1885,10 @@
     "Spd": 25
    },
    "moves": [
+    "Poison Powder",
     "Poison Sting",
-    "Acid Armor",
-    "Poison Gas",
-    "Poison Powder"
+    "Poison Fang",
+    "Acid Armor"
    ]
   },
   {
@@ -1906,10 +1906,10 @@
     "Spd": 50
    },
    "moves": [
+    "Poison Fang",
     "Poison Sting",
-    "Smog",
-    "Sludge",
-    "Acid Armor"
+    "Poison Gas",
+    "Toxic"
    ]
   },
   {
@@ -1974,7 +1974,7 @@
     "Shadow Punch",
     "Smog",
     "Lick",
-    "Sludge Bomb"
+    "Sludge"
    ]
   },
   {
@@ -1996,7 +1996,7 @@
     "Lick",
     "Sludge",
     "Shadow Punch",
-    "Smog"
+    "Sludge Bomb"
    ]
   },
   {
@@ -2018,7 +2018,7 @@
     "Shadow Punch",
     "Sludge Bomb",
     "Lick",
-    "Sludge"
+    "Smog"
    ]
   },
   {
@@ -2333,10 +2333,10 @@
     "Spd": 35
    },
    "moves": [
+    "Acid Armor",
     "Poison Powder",
-    "Poison Sting",
-    "Poison Gas",
-    "Sludge Bomb"
+    "Poison Fang",
+    "Sludge"
    ]
   },
   {
@@ -2354,10 +2354,10 @@
     "Spd": 60
    },
    "moves": [
-    "Smog",
     "Poison Sting",
-    "Sludge",
-    "Poison Powder"
+    "Sludge Bomb",
+    "Smog",
+    "Acid Armor"
    ]
   },
   {
@@ -2634,8 +2634,8 @@
    "moves": [
     "Megahorn",
     "Wing Attack",
-    "Drill Peck",
-    "Aerial Ace"
+    "Aerial Ace",
+    "Peck"
    ]
   },
   {
@@ -3040,9 +3040,9 @@
    },
    "moves": [
     "Drill Peck",
-    "Peck",
     "Aerial Ace",
-    "Wing Attack"
+    "Wing Attack",
+    "Feather Dance"
    ]
   },
   {
@@ -3255,8 +3255,8 @@
    "moves": [
     "Cotton Spore",
     "Stun Spore",
-    "Vine Whip",
-    "Magical Leaf"
+    "Magical Leaf",
+    "Vine Whip"
    ]
   },
   {
@@ -3275,9 +3275,9 @@
    },
    "moves": [
     "Stun Spore",
+    "Magical Leaf",
     "Cotton Spore",
-    "Vine Whip",
-    "Magical Leaf"
+    "Vine Whip"
    ]
   },
   {
@@ -3574,8 +3574,8 @@
    },
    "moves": [
     "Megahorn",
-    "Acid Armor",
     "Poison Gas",
+    "Toxic",
     "Poison Powder"
    ]
   },
@@ -3596,9 +3596,9 @@
    },
    "moves": [
     "Megahorn",
-    "Poison Gas",
+    "Poison Fang",
     "Poison Sting",
-    "Acid Armor"
+    "Poison Gas"
    ]
   },
   {
@@ -3617,10 +3617,10 @@
     "Spd": 130
    },
    "moves": [
-    "Poison Powder",
+    "Toxic",
     "Aerial Ace",
-    "Feather Dance",
-    "Drill Peck"
+    "Drill Peck",
+    "Feather Dance"
    ]
   },
   {
@@ -3897,8 +3897,8 @@
    },
    "moves": [
     "Vine Whip",
-    "Stun Spore",
     "Magical Leaf",
+    "Stun Spore",
     "Cotton Spore"
    ]
   },
@@ -4006,8 +4006,8 @@
    "moves": [
     "Cotton Spore",
     "Feather Dance",
-    "Stun Spore",
-    "Wing Attack"
+    "Wing Attack",
+    "Drill Peck"
    ]
   },
   {
@@ -4029,7 +4029,7 @@
     "Stun Spore",
     "Aerial Ace",
     "Feather Dance",
-    "Drill Peck"
+    "Wing Attack"
    ]
   },
   {
@@ -4050,8 +4050,8 @@
    "moves": [
     "Cotton Spore",
     "Wing Attack",
-    "Feather Dance",
-    "Aerial Ace"
+    "Aerial Ace",
+    "Feather Dance"
    ]
   },
   {
@@ -4092,8 +4092,8 @@
    "moves": [
     "Stun Spore",
     "Cotton Spore",
-    "Vine Whip",
-    "Magical Leaf"
+    "Magical Leaf",
+    "Vine Whip"
    ]
   },
   {
@@ -4135,8 +4135,8 @@
    "moves": [
     "Tail Glow",
     "Peck",
-    "Wing Attack",
-    "Drill Peck"
+    "Drill Peck",
+    "Aerial Ace"
    ]
   },
   {
@@ -4437,7 +4437,7 @@
     "Sand Attack",
     "Aerial Ace",
     "Wing Attack",
-    "Feather Dance"
+    "Peck"
    ]
   },
   {
@@ -4521,9 +4521,9 @@
    },
    "moves": [
     "Withdraw",
-    "Poison Sting",
-    "Acid Armor",
-    "Smog"
+    "Poison Powder",
+    "Poison Fang",
+    "Poison Sting"
    ]
   },
   {
@@ -4824,9 +4824,9 @@
    },
    "moves": [
     "Wing Attack",
-    "Aerial Ace",
     "Feather Dance",
-    "Peck"
+    "Drill Peck",
+    "Aerial Ace"
    ]
   },
   {
@@ -4847,8 +4847,8 @@
    "moves": [
     "Water Gun",
     "Feather Dance",
-    "Drill Peck",
-    "Aerial Ace"
+    "Wing Attack",
+    "Peck"
    ]
   },
   {
@@ -4870,7 +4870,7 @@
     "Metal Sound",
     "Peck",
     "Iron Defense",
-    "Wing Attack"
+    "Drill Peck"
    ]
   },
   {
@@ -5724,8 +5724,8 @@
    "moves": [
     "Tail Glow",
     "Wing Attack",
-    "Peck",
-    "Drill Peck"
+    "Feather Dance",
+    "Aerial Ace"
    ]
   },
   {
@@ -5767,8 +5767,8 @@
    "moves": [
     "Megahorn",
     "Acid Armor",
-    "Sludge Bomb",
-    "Poison Gas"
+    "Poison Gas",
+    "Toxic"
    ]
   },
   {
@@ -5853,8 +5853,8 @@
    },
    "moves": [
     "Cotton Spore",
-    "Stun Spore",
     "Magical Leaf",
+    "Stun Spore",
     "Vine Whip"
    ]
   },
@@ -5877,7 +5877,7 @@
     "Vine Whip",
     "Fake Tears",
     "Feint Attack",
-    "Cotton Spore"
+    "Magical Leaf"
    ]
   },
   {
@@ -5964,8 +5964,8 @@
    "moves": [
     "Withdraw",
     "Feather Dance",
-    "Aerial Ace",
-    "Wing Attack"
+    "Wing Attack",
+    "Peck"
    ]
   },
   {
@@ -5986,8 +5986,8 @@
    "moves": [
     "Water Gun",
     "Feather Dance",
-    "Peck",
-    "Drill Peck"
+    "Drill Peck",
+    "Aerial Ace"
    ]
   },
   {
@@ -6246,8 +6246,8 @@
    "moves": [
     "Megahorn",
     "Aerial Ace",
-    "Feather Dance",
-    "Wing Attack"
+    "Wing Attack",
+    "Peck"
    ]
   },
   {
@@ -6759,8 +6759,8 @@
    },
    "moves": [
     "Magical Leaf",
-    "Sludge",
     "Smog",
+    "Sludge",
     "Sludge Bomb"
    ]
   },
@@ -6780,9 +6780,9 @@
    },
    "moves": [
     "Poison Gas",
+    "Acid Armor",
     "Poison Powder",
-    "Sludge",
-    "Acid Armor"
+    "Toxic"
    ]
   },
   {
@@ -6800,10 +6800,10 @@
     "Spd": 55
    },
    "moves": [
-    "Sludge Bomb",
+    "Sludge",
     "Smog",
-    "Poison Sting",
-    "Sludge"
+    "Poison Fang",
+    "Sludge Bomb"
    ]
   },
   {
@@ -7208,10 +7208,10 @@
     "Spd": 65
    },
    "moves": [
-    "Smog",
     "Sludge Bomb",
-    "Poison Sting",
-    "Sludge"
+    "Sludge",
+    "Smog",
+    "Poison Sting"
    ]
   },
   {
@@ -7726,8 +7726,8 @@
    "moves": [
     "Stun Spore",
     "Drill Peck",
-    "Aerial Ace",
-    "Feather Dance"
+    "Feather Dance",
+    "Aerial Ace"
    ]
   },
   {
@@ -8305,7 +8305,7 @@
     "Dragon Claw",
     "Wing Attack",
     "Dragon Breath",
-    "Peck"
+    "Drill Peck"
    ]
   },
   {

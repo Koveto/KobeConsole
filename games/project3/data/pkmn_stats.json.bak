@@ -81,10 +81,10 @@
     "Spd": 65
    },
    "moves": [
-    "Leer",
-    "Scary Face",
-    "Sharpen",
-    "Smokescreen"
+    "Fire Blast",
+    "Will-O-Wisp",
+    "Heat Wave",
+    "Ember"
    ]
   },
   {
@@ -102,10 +102,10 @@
     "Spd": 80
    },
    "moves": [
-    "Sweet Scent",
-    "Swords Dance",
-    "Tail Whip",
-    "Tickle"
+    "Heat Wave",
+    "Flamethrower",
+    "Fire Blast",
+    "Ember"
    ]
   },
   {
@@ -124,10 +124,10 @@
     "Spd": 100
    },
    "moves": [
+    "Flamethrower",
     "Drill Peck",
-    "Peck",
-    "Aerial Ace",
-    "Wing Attack"
+    "Heat Wave",
+    "Fire Blast"
    ]
   },
   {
@@ -148,7 +148,7 @@
     "Hydro Pump",
     "Withdraw",
     "Water Gun",
-    "Screech"
+    "Leer"
    ]
   },
   {
@@ -210,8 +210,8 @@
    "moves": [
     "Tail Glow",
     "Megahorn",
-    "Double Team",
-    "Flash"
+    "Scary Face",
+    "Sharpen"
    ]
   },
   {
@@ -231,8 +231,8 @@
    "moves": [
     "Megahorn",
     "Tail Glow",
-    "Glare",
-    "Growl"
+    "Smokescreen",
+    "Sweet Scent"
    ]
   },
   {
@@ -253,8 +253,8 @@
    "moves": [
     "Tail Glow",
     "Feather Dance",
-    "Drill Peck",
-    "Peck"
+    "Peck",
+    "Drill Peck"
    ]
   },
   {
@@ -341,8 +341,8 @@
    "moves": [
     "Mega Kick",
     "Aerial Ace",
-    "Growth",
-    "Harden"
+    "Swords Dance",
+    "Tail Whip"
    ]
   },
   {
@@ -363,8 +363,8 @@
    "moves": [
     "Egg Bomb",
     "Wing Attack",
-    "Scratch",
-    "Tackle"
+    "Tickle",
+    "Screech"
    ]
   },
   {
@@ -385,8 +385,8 @@
    "moves": [
     "Body Slam",
     "Peck",
-    "Extreme Speed",
-    "Strength"
+    "Scratch",
+    "Tackle"
    ]
   },
   {
@@ -406,8 +406,8 @@
    "moves": [
     "Extreme Speed",
     "Body Slam",
-    "Howl",
-    "Leer"
+    "Strength",
+    "Double Team"
    ]
   },
   {
@@ -426,9 +426,9 @@
    },
    "moves": [
     "Strength",
+    "Extreme Speed",
     "Mega Punch",
-    "Slam",
-    "Horn Attack"
+    "Slam"
    ]
   },
   {
@@ -449,8 +449,8 @@
    "moves": [
     "Mega Punch",
     "Drill Peck",
-    "Scary Face",
-    "Sharpen"
+    "Flash",
+    "Glare"
    ]
   },
   {
@@ -471,8 +471,8 @@
    "moves": [
     "Slam",
     "Aerial Ace",
-    "Mega Kick",
-    "Vise Grip"
+    "Horn Attack",
+    "Mega Kick"
    ]
   },
   {
@@ -575,9 +575,9 @@
    },
    "moves": [
     "Sand Attack",
+    "Vise Grip",
     "Cut",
-    "Egg Bomb",
-    "Pound"
+    "Egg Bomb"
    ]
   },
   {
@@ -596,9 +596,9 @@
    },
    "moves": [
     "Sand Attack",
+    "Pound",
     "Quick Attack",
-    "Scratch",
-    "Tackle"
+    "Scratch"
    ]
   },
   {
@@ -746,8 +746,8 @@
    "moves": [
     "Charm",
     "Swift",
-    "Smokescreen",
-    "Sweet Scent"
+    "Growl",
+    "Growth"
    ]
   },
   {
@@ -786,10 +786,10 @@
     "Spd": 65
    },
    "moves": [
-    "Swords Dance",
-    "Tail Whip",
-    "Tickle",
-    "Screech"
+    "Will-O-Wisp",
+    "Fire Punch",
+    "Flamethrower",
+    "Heat Wave"
    ]
   },
   {
@@ -807,10 +807,10 @@
     "Spd": 100
    },
    "moves": [
-    "Body Slam",
-    "Extreme Speed",
-    "Strength",
-    "Mega Punch"
+    "Fire Punch",
+    "Will-O-Wisp",
+    "Ember",
+    "Flamethrower"
    ]
   },
   {
@@ -831,8 +831,8 @@
    "moves": [
     "Hyper Voice",
     "Charm",
-    "Double Team",
-    "Flash"
+    "Harden",
+    "Howl"
    ]
   },
   {
@@ -853,8 +853,8 @@
    "moves": [
     "Swift",
     "Charm",
-    "Hyper Voice",
-    "Slam"
+    "Leer",
+    "Scary Face"
    ]
   },
   {
@@ -875,8 +875,8 @@
    "moves": [
     "Acid Armor",
     "Feather Dance",
-    "Poison Gas",
-    "Poison Powder"
+    "Aerial Ace",
+    "Wing Attack"
    ]
   },
   {
@@ -897,8 +897,8 @@
    "moves": [
     "Poison Gas",
     "Wing Attack",
-    "Feather Dance",
-    "Drill Peck"
+    "Peck",
+    "Feather Dance"
    ]
   },
   {
@@ -1071,9 +1071,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Dragon Dance",
-    "Glare",
-    "Growl"
+    "Sharpen",
+    "Smokescreen",
+    "Sweet Scent"
    ]
   },
   {
@@ -1092,9 +1092,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Horn Attack",
-    "Spark",
-    "Mega Kick"
+    "Tackle",
+    "Body Slam",
+    "Extreme Speed"
    ]
   },
   {
@@ -1113,9 +1113,9 @@
    },
    "moves": [
     "Double Team",
-    "Growth",
-    "Harden",
-    "Howl"
+    "Swords Dance",
+    "Tail Whip",
+    "Tickle"
    ]
   },
   {
@@ -1134,9 +1134,9 @@
    },
    "moves": [
     "Horn Attack",
-    "Leer",
-    "Scary Face",
-    "Sharpen"
+    "Screech",
+    "Strength",
+    "Mega Punch"
    ]
   },
   {
@@ -1199,7 +1199,7 @@
     "Vital Throw",
     "Mach Punch",
     "Bulk Up",
-    "Vise Grip"
+    "Slam"
    ]
   },
   {
@@ -1220,7 +1220,7 @@
     "Mach Punch",
     "Vital Throw",
     "Bulk Up",
-    "Cut"
+    "Horn Attack"
    ]
   },
   {
@@ -1238,10 +1238,10 @@
     "Spd": 60
    },
    "moves": [
-    "Egg Bomb",
-    "Smokescreen",
-    "Sweet Scent",
-    "Swords Dance"
+    "Fire Blast",
+    "Fire Punch",
+    "Will-O-Wisp",
+    "Heat Wave"
    ]
   },
   {
@@ -1259,10 +1259,10 @@
     "Spd": 95
    },
    "moves": [
-    "Pound",
-    "Quick Attack",
-    "Scratch",
-    "Tackle"
+    "Fire Punch",
+    "Fire Blast",
+    "Ember",
+    "Flamethrower"
    ]
   },
   {
@@ -1282,8 +1282,8 @@
    "moves": [
     "Withdraw",
     "Hydro Pump",
-    "Tail Whip",
-    "Tickle"
+    "Double Team",
+    "Dragon Dance"
    ]
   },
   {
@@ -1302,9 +1302,9 @@
    },
    "moves": [
     "Withdraw",
-    "Thunder Wave",
-    "Screech",
-    "Hydro Pump"
+    "Spark",
+    "Mega Kick",
+    "Flash"
    ]
   },
   {
@@ -1410,7 +1410,7 @@
     "Bulk Up",
     "Vital Throw",
     "Mach Punch",
-    "Body Slam"
+    "Vise Grip"
    ]
   },
   {
@@ -1431,7 +1431,7 @@
     "Mach Punch",
     "Vital Throw",
     "Bulk Up",
-    "Extreme Speed"
+    "Cut"
    ]
   },
   {
@@ -1452,7 +1452,7 @@
     "Vital Throw",
     "Mach Punch",
     "Bulk Up",
-    "Strength"
+    "Egg Bomb"
    ]
   },
   {
@@ -1474,7 +1474,7 @@
     "Cotton Spore",
     "Poison Sting",
     "Vine Whip",
-    "Magical Leaf"
+    "Poison Powder"
    ]
   },
   {
@@ -1517,8 +1517,8 @@
    "moves": [
     "Vine Whip",
     "Sludge Bomb",
-    "Poison Sting",
-    "Smog"
+    "Magical Leaf",
+    "Poison Sting"
    ]
   },
   {
@@ -1539,8 +1539,8 @@
    "moves": [
     "Hydro Pump",
     "Acid Armor",
-    "Poison Powder",
-    "Sludge Bomb"
+    "Poison Gas",
+    "Poison Powder"
    ]
   },
   {
@@ -1561,8 +1561,8 @@
    "moves": [
     "Water Gun",
     "Poison Gas",
-    "Acid Armor",
-    "Sludge"
+    "Sludge Bomb",
+    "Acid Armor"
    ]
   },
   {
@@ -1582,9 +1582,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Mega Punch",
-    "Slam",
-    "Thunder Punch"
+    "Pound",
+    "Quick Attack",
+    "Scratch"
    ]
   },
   {
@@ -1604,9 +1604,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Horn Attack",
-    "Spark",
-    "Mega Kick"
+    "Tackle",
+    "Body Slam",
+    "Extreme Speed"
    ]
   },
   {
@@ -1626,9 +1626,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Vise Grip",
-    "Cut",
-    "Egg Bomb"
+    "Strength",
+    "Mega Punch",
+    "Slam"
    ]
   },
   {
@@ -1646,10 +1646,10 @@
     "Spd": 90
    },
    "moves": [
-    "Pound",
-    "Quick Attack",
-    "Scratch",
-    "Tackle"
+    "Heat Wave",
+    "Fire Punch",
+    "Will-O-Wisp",
+    "Fire Blast"
    ]
   },
   {
@@ -1667,10 +1667,10 @@
     "Spd": 105
    },
    "moves": [
-    "Body Slam",
-    "Dragon Claw",
-    "Extreme Speed",
-    "Strength"
+    "Ember",
+    "Fire Punch",
+    "Will-O-Wisp",
+    "Heat Wave"
    ]
   },
   {
@@ -1779,8 +1779,8 @@
    "moves": [
     "Mega Kick",
     "Peck",
-    "Mega Punch",
-    "Slam"
+    "Horn Attack",
+    "Vise Grip"
    ]
   },
   {
@@ -1801,8 +1801,8 @@
    "moves": [
     "Vise Grip",
     "Drill Peck",
-    "Double Team",
-    "Flash"
+    "Glare",
+    "Growl"
    ]
   },
   {
@@ -1823,8 +1823,8 @@
    "moves": [
     "Cut",
     "Aerial Ace",
-    "Horn Attack",
-    "Mega Kick"
+    "Mega Kick",
+    "Egg Bomb"
    ]
   },
   {
@@ -1843,9 +1843,9 @@
    },
    "moves": [
     "Withdraw",
-    "Water Gun",
     "Hydro Pump",
-    "Dragon Dance"
+    "Growth",
+    "Harden"
    ]
   },
   {
@@ -1866,8 +1866,8 @@
    "moves": [
     "Water Gun",
     "Withdraw",
-    "Glare",
-    "Growl"
+    "Howl",
+    "Leer"
    ]
   },
   {
@@ -1907,9 +1907,9 @@
    },
    "moves": [
     "Poison Sting",
-    "Acid Armor",
-    "Poison Gas",
-    "Sludge Bomb"
+    "Smog",
+    "Sludge",
+    "Acid Armor"
    ]
   },
   {
@@ -1928,9 +1928,9 @@
    },
    "moves": [
     "Withdraw",
-    "Growth",
-    "Harden",
-    "Howl"
+    "Scary Face",
+    "Sharpen",
+    "Smokescreen"
    ]
   },
   {
@@ -1951,8 +1951,8 @@
    "moves": [
     "Hydro Pump",
     "Water Gun",
-    "Withdraw",
-    "Swift"
+    "Thunder Punch",
+    "Spark"
    ]
   },
   {
@@ -1974,7 +1974,7 @@
     "Shadow Punch",
     "Smog",
     "Lick",
-    "Sludge"
+    "Sludge Bomb"
    ]
   },
   {
@@ -2018,7 +2018,7 @@
     "Shadow Punch",
     "Sludge Bomb",
     "Lick",
-    "Smog"
+    "Sludge"
    ]
   },
   {
@@ -2038,9 +2038,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Leer",
-    "Scary Face",
-    "Sharpen"
+    "Sweet Scent",
+    "Swords Dance",
+    "Tail Whip"
    ]
   },
   {
@@ -2101,9 +2101,9 @@
    },
    "moves": [
     "Withdraw",
-    "Thunder Punch",
-    "Spark",
-    "Vise Grip"
+    "Cut",
+    "Pound",
+    "Quick Attack"
    ]
   },
   {
@@ -2122,9 +2122,9 @@
    },
    "moves": [
     "Water Gun",
-    "Cut",
-    "Egg Bomb",
-    "Pound"
+    "Scratch",
+    "Tackle",
+    "Body Slam"
    ]
   },
   {
@@ -2229,9 +2229,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Smokescreen",
-    "Sweet Scent",
-    "Swords Dance"
+    "Tickle",
+    "Screech",
+    "Double Team"
    ]
   },
   {
@@ -2250,9 +2250,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Tail Whip",
-    "Tickle",
-    "Screech"
+    "Dragon Claw",
+    "Extreme Speed",
+    "Strength"
    ]
   },
   {
@@ -2273,7 +2273,7 @@
     "Mach Punch",
     "Vital Throw",
     "Bulk Up",
-    "Quick Attack"
+    "Mega Punch"
    ]
   },
   {
@@ -2294,7 +2294,7 @@
     "Bulk Up",
     "Vital Throw",
     "Mach Punch",
-    "Scratch"
+    "Slam"
    ]
   },
   {
@@ -2315,7 +2315,7 @@
     "Flash",
     "Hyper Voice",
     "Swift",
-    "Double Team"
+    "Glare"
    ]
   },
   {
@@ -2335,8 +2335,8 @@
    "moves": [
     "Poison Powder",
     "Poison Sting",
-    "Sludge Bomb",
-    "Sludge"
+    "Poison Gas",
+    "Sludge Bomb"
    ]
   },
   {
@@ -2356,8 +2356,8 @@
    "moves": [
     "Smog",
     "Poison Sting",
-    "Poison Powder",
-    "Sludge Bomb"
+    "Sludge",
+    "Poison Powder"
    ]
   },
   {
@@ -2377,9 +2377,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Tackle",
-    "Body Slam",
-    "Dragon Claw"
+    "Thunder Punch",
+    "Mega Kick",
+    "Horn Attack"
    ]
   },
   {
@@ -2399,9 +2399,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Extreme Speed",
-    "Strength",
-    "Mega Punch"
+    "Spark",
+    "Vise Grip",
+    "Cut"
    ]
   },
   {
@@ -2462,9 +2462,9 @@
    },
    "moves": [
     "Egg Bomb",
-    "Slam",
-    "Horn Attack",
-    "Mega Kick"
+    "Harden",
+    "Howl",
+    "Leer"
    ]
   },
   {
@@ -2485,7 +2485,7 @@
     "Hydro Pump",
     "Withdraw",
     "Water Gun",
-    "Dragon Breath"
+    "Dragon Dance"
    ]
   },
   {
@@ -2505,8 +2505,8 @@
    "moves": [
     "Water Gun",
     "Hydro Pump",
-    "Zap Cannon",
-    "Thunder Shock"
+    "Hyper Voice",
+    "Dragon Breath"
    ]
   },
   {
@@ -2525,9 +2525,9 @@
    },
    "moves": [
     "Withdraw",
-    "Dragon Dance",
-    "Glare",
-    "Harden"
+    "Scary Face",
+    "Sharpen",
+    "Smokescreen"
    ]
   },
   {
@@ -2546,9 +2546,9 @@
    },
    "moves": [
     "Hydro Pump",
-    "Thunder Punch",
-    "Spark",
-    "Shadow Punch"
+    "Sweet Scent",
+    "Swords Dance",
+    "Tail Whip"
    ]
   },
   {
@@ -2569,7 +2569,7 @@
     "Water Gun",
     "Hydro Pump",
     "Withdraw",
-    "Howl"
+    "Tickle"
    ]
   },
   {
@@ -2634,8 +2634,8 @@
    "moves": [
     "Megahorn",
     "Wing Attack",
-    "Aerial Ace",
-    "Peck"
+    "Drill Peck",
+    "Aerial Ace"
    ]
   },
   {
@@ -2676,9 +2676,9 @@
    },
    "moves": [
     "Thunder",
-    "Thunderbolt",
-    "Shock Wave",
-    "Zap Cannon"
+    "Zap Cannon",
+    "Thunder Wave",
+    "Thunder Shock"
    ]
   },
   {
@@ -2696,10 +2696,10 @@
     "Spd": 93
    },
    "moves": [
-    "Hyper Voice",
-    "Dragon Breath",
-    "Swift",
-    "Thunder"
+    "Flamethrower",
+    "Ember",
+    "Fire Punch",
+    "Fire Blast"
    ]
   },
   {
@@ -2719,8 +2719,8 @@
    "moves": [
     "Megahorn",
     "Tail Glow",
-    "Vise Grip",
-    "Cut"
+    "Egg Bomb",
+    "Pound"
    ]
   },
   {
@@ -2739,9 +2739,9 @@
    },
    "moves": [
     "Pound",
-    "Egg Bomb",
-    "Leer",
-    "Scary Face"
+    "Screech",
+    "Quick Attack",
+    "Scratch"
    ]
   },
   {
@@ -2760,9 +2760,9 @@
    },
    "moves": [
     "Withdraw",
-    "Sharpen",
-    "Smokescreen",
-    "Sweet Scent"
+    "Double Team",
+    "Dragon Dance",
+    "Flash"
    ]
   },
   {
@@ -2805,8 +2805,8 @@
    "moves": [
     "Hydro Pump",
     "Water Gun",
-    "Swords Dance",
-    "Tail Whip"
+    "Swift",
+    "Tackle"
    ]
   },
   {
@@ -2825,9 +2825,9 @@
    },
    "moves": [
     "Growl",
-    "Tickle",
-    "Screech",
-    "Double Team"
+    "Glare",
+    "Growth",
+    "Harden"
    ]
   },
   {
@@ -2846,9 +2846,9 @@
    },
    "moves": [
     "Growth",
-    "Flash",
-    "Glare",
-    "Growl"
+    "Growl",
+    "Howl",
+    "Leer"
    ]
   },
   {
@@ -2888,9 +2888,9 @@
    },
    "moves": [
     "Thunder Shock",
-    "Thunder Wave",
     "Shock Wave",
-    "Zap Cannon"
+    "Zap Cannon",
+    "Thunder"
    ]
   },
   {
@@ -2908,10 +2908,10 @@
     "Spd": 65
    },
    "moves": [
-    "Pound",
-    "Quick Attack",
-    "Scratch",
-    "Tackle"
+    "Fire Punch",
+    "Flamethrower",
+    "Heat Wave",
+    "Ember"
    ]
   },
   {
@@ -2931,8 +2931,8 @@
    "moves": [
     "Hyper Voice",
     "Swift",
-    "Growth",
-    "Harden"
+    "Scary Face",
+    "Sharpen"
    ]
   },
   {
@@ -2953,8 +2953,8 @@
    "moves": [
     "Hydro Pump",
     "Water Gun",
-    "Thunder Shock",
-    "Dragon Breath"
+    "Dragon Breath",
+    "Withdraw"
    ]
   },
   {
@@ -2975,8 +2975,8 @@
    "moves": [
     "Water Gun",
     "Hydro Pump",
-    "Thunder",
-    "Thunder Shock"
+    "Thunder Shock",
+    "Hyper Voice"
    ]
   },
   {
@@ -3040,9 +3040,9 @@
    },
    "moves": [
     "Drill Peck",
+    "Peck",
     "Aerial Ace",
-    "Wing Attack",
-    "Feather Dance"
+    "Wing Attack"
    ]
   },
   {
@@ -3126,10 +3126,10 @@
     "Spd": 90
    },
    "moves": [
+    "Fire Blast",
     "Wing Attack",
-    "Feather Dance",
-    "Peck",
-    "Drill Peck"
+    "Flamethrower",
+    "Heat Wave"
    ]
   },
   {
@@ -3150,7 +3150,7 @@
     "Dragon Claw",
     "Dragon Dance",
     "Dragon Breath",
-    "Howl"
+    "Smokescreen"
    ]
   },
   {
@@ -3316,10 +3316,10 @@
     "Spd": 65
    },
    "moves": [
-    "Leer",
-    "Scary Face",
-    "Sharpen",
-    "Smokescreen"
+    "Will-O-Wisp",
+    "Fire Blast",
+    "Fire Punch",
+    "Ember"
    ]
   },
   {
@@ -3337,10 +3337,10 @@
     "Spd": 80
    },
    "moves": [
-    "Sweet Scent",
-    "Swords Dance",
-    "Tail Whip",
-    "Tickle"
+    "Heat Wave",
+    "Will-O-Wisp",
+    "Flamethrower",
+    "Fire Blast"
    ]
   },
   {
@@ -3358,10 +3358,10 @@
     "Spd": 100
    },
    "moves": [
-    "Hyper Voice",
-    "Thunderbolt",
-    "Thunder Wave",
-    "Screech"
+    "Ember",
+    "Heat Wave",
+    "Flamethrower",
+    "Will-O-Wisp"
    ]
   },
   {
@@ -3380,9 +3380,9 @@
    },
    "moves": [
     "Withdraw",
-    "Spark",
-    "Shadow Punch",
-    "Double Team"
+    "Sweet Scent",
+    "Swords Dance",
+    "Tail Whip"
    ]
   },
   {
@@ -3401,9 +3401,9 @@
    },
    "moves": [
     "Hydro Pump",
-    "Withdraw",
-    "Cut",
-    "Egg Bomb"
+    "Tickle",
+    "Thunder Wave",
+    "Screech"
    ]
   },
   {
@@ -3422,9 +3422,9 @@
    },
    "moves": [
     "Water Gun",
-    "Pound",
-    "Quick Attack",
-    "Scratch"
+    "Spark",
+    "Shadow Punch",
+    "Cut"
    ]
   },
   {
@@ -3443,9 +3443,9 @@
    },
    "moves": [
     "Harden",
+    "Double Team",
     "Flash",
-    "Glare",
-    "Growl"
+    "Glare"
    ]
   },
   {
@@ -3464,9 +3464,9 @@
    },
    "moves": [
     "Scratch",
-    "Tackle",
-    "Growth",
-    "Harden"
+    "Egg Bomb",
+    "Pound",
+    "Quick Attack"
    ]
   },
   {
@@ -3487,8 +3487,8 @@
    "moves": [
     "Howl",
     "Feather Dance",
-    "Leer",
-    "Scary Face"
+    "Growl",
+    "Growth"
    ]
   },
   {
@@ -3509,8 +3509,8 @@
    "moves": [
     "Leer",
     "Feather Dance",
-    "Howl",
-    "Sharpen"
+    "Harden",
+    "Howl"
    ]
   },
   {
@@ -3532,7 +3532,7 @@
     "Tail Glow",
     "Feather Dance",
     "Wing Attack",
-    "Aerial Ace"
+    "Peck"
    ]
   },
   {
@@ -3554,7 +3554,7 @@
     "Tail Glow",
     "Drill Peck",
     "Feather Dance",
-    "Wing Attack"
+    "Aerial Ace"
    ]
   },
   {
@@ -3619,7 +3619,7 @@
    "moves": [
     "Poison Powder",
     "Aerial Ace",
-    "Peck",
+    "Feather Dance",
     "Drill Peck"
    ]
   },
@@ -3641,8 +3641,8 @@
    "moves": [
     "Hydro Pump",
     "Thunder Wave",
-    "Thunder",
-    "Thunder Shock"
+    "Thunderbolt",
+    "Thunder"
    ]
   },
   {
@@ -3664,7 +3664,7 @@
     "Water Gun",
     "Thunder Punch",
     "Thunder Wave",
-    "Thunderbolt"
+    "Thunder Shock"
    ]
   },
   {
@@ -3685,7 +3685,7 @@
     "Spark",
     "Thunder Wave",
     "Thunder Punch",
-    "Shock Wave"
+    "Thunderbolt"
    ]
   },
   {
@@ -3704,9 +3704,9 @@
    },
    "moves": [
     "Charm",
-    "Fake Tears",
-    "Smokescreen",
-    "Sweet Scent"
+    "Leer",
+    "Scary Face",
+    "Sharpen"
    ]
   },
   {
@@ -3727,8 +3727,8 @@
    "moves": [
     "Scary Face",
     "Charm",
-    "Swords Dance",
-    "Tail Whip"
+    "Smokescreen",
+    "Sweet Scent"
    ]
   },
   {
@@ -3747,9 +3747,9 @@
    },
    "moves": [
     "Charm",
-    "Tickle",
-    "Metal Sound",
-    "Screech"
+    "Swords Dance",
+    "Tail Whip",
+    "Tickle"
    ]
   },
   {
@@ -3771,7 +3771,7 @@
     "Charm",
     "Wing Attack",
     "Feather Dance",
-    "Aerial Ace"
+    "Peck"
    ]
   },
   {
@@ -3855,9 +3855,9 @@
    },
    "moves": [
     "Zap Cannon",
+    "Shock Wave",
     "Thunder Shock",
-    "Thunderbolt",
-    "Spark"
+    "Thunderbolt"
    ]
   },
   {
@@ -3920,8 +3920,8 @@
    "moves": [
     "Withdraw",
     "Charm",
-    "Double Team",
-    "Fake Tears"
+    "Screech",
+    "Double Team"
    ]
   },
   {
@@ -3961,10 +3961,10 @@
     "Spd": 30
    },
    "moves": [
+    "Scratch",
+    "Tackle",
     "Body Slam",
-    "Lick",
-    "Dragon Claw",
-    "Extreme Speed"
+    "Dragon Claw"
    ]
   },
   {
@@ -4029,7 +4029,7 @@
     "Stun Spore",
     "Aerial Ace",
     "Feather Dance",
-    "Peck"
+    "Drill Peck"
    ]
   },
   {
@@ -4051,7 +4051,7 @@
     "Cotton Spore",
     "Wing Attack",
     "Feather Dance",
-    "Stun Spore"
+    "Aerial Ace"
    ]
   },
   {
@@ -4070,9 +4070,9 @@
    },
    "moves": [
     "Sharpen",
+    "Extreme Speed",
     "Strength",
-    "Mega Punch",
-    "Slam"
+    "Mega Punch"
    ]
   },
   {
@@ -4135,8 +4135,8 @@
    "moves": [
     "Tail Glow",
     "Peck",
-    "Drill Peck",
-    "Aerial Ace"
+    "Wing Attack",
+    "Drill Peck"
    ]
   },
   {
@@ -4157,8 +4157,8 @@
    "moves": [
     "Withdraw",
     "Sand Attack",
-    "Flash",
-    "Glare"
+    "Fake Tears",
+    "Flash"
    ]
   },
   {
@@ -4179,8 +4179,8 @@
    "moves": [
     "Hydro Pump",
     "Sand Attack",
-    "Mega Kick",
-    "Horn Attack"
+    "Slam",
+    "Mega Kick"
    ]
   },
   {
@@ -4221,8 +4221,8 @@
    "moves": [
     "Feint Attack",
     "Fake Tears",
-    "Shadow Punch",
-    "Growl"
+    "Horn Attack",
+    "Spark"
    ]
   },
   {
@@ -4244,7 +4244,7 @@
     "Fake Tears",
     "Drill Peck",
     "Feint Attack",
-    "Wing Attack"
+    "Peck"
    ]
   },
   {
@@ -4286,8 +4286,8 @@
    "moves": [
     "Lick",
     "Shadow Punch",
-    "Growth",
-    "Harden"
+    "Glare",
+    "Growl"
    ]
   },
   {
@@ -4372,7 +4372,7 @@
     "Megahorn",
     "Tail Glow",
     "Egg Bomb",
-    "Howl"
+    "Growth"
    ]
   },
   {
@@ -4436,8 +4436,8 @@
    "moves": [
     "Sand Attack",
     "Aerial Ace",
-    "Peck",
-    "Drill Peck"
+    "Wing Attack",
+    "Feather Dance"
    ]
   },
   {
@@ -4523,7 +4523,7 @@
     "Withdraw",
     "Poison Sting",
     "Acid Armor",
-    "Poison Gas"
+    "Smog"
    ]
   },
   {
@@ -4566,8 +4566,8 @@
    "moves": [
     "Tail Glow",
     "Megahorn",
-    "Leer",
-    "Scary Face"
+    "Harden",
+    "Howl"
    ]
   },
   {
@@ -4630,9 +4630,9 @@
    },
    "moves": [
     "Body Slam",
-    "Sharpen",
-    "Smokescreen",
-    "Sweet Scent"
+    "Leer",
+    "Scary Face",
+    "Sharpen"
    ]
   },
   {
@@ -4671,10 +4671,10 @@
     "Spd": 20
    },
    "moves": [
-    "Swords Dance",
-    "Tail Whip",
-    "Tickle",
-    "Screech"
+    "Flamethrower",
+    "Ember",
+    "Will-O-Wisp",
+    "Fire Blast"
    ]
   },
   {
@@ -4693,10 +4693,10 @@
     "Spd": 30
    },
    "moves": [
-    "Swift",
-    "Hyper Voice",
-    "Thunder",
-    "Double Team"
+    "Fire Blast",
+    "Heat Wave",
+    "Ember",
+    "Flamethrower"
    ]
   },
   {
@@ -4716,9 +4716,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Dragon Dance",
-    "Flash",
-    "Glare"
+    "Smokescreen",
+    "Sweet Scent",
+    "Swords Dance"
    ]
   },
   {
@@ -4739,8 +4739,8 @@
    "moves": [
     "Sand Attack",
     "Spark",
-    "Cut",
-    "Egg Bomb"
+    "Shadow Punch",
+    "Cut"
    ]
   },
   {
@@ -4761,8 +4761,8 @@
    "moves": [
     "Hydro Pump",
     "Withdraw",
-    "Water Gun",
-    "Growl"
+    "Tail Whip",
+    "Tickle"
    ]
   },
   {
@@ -4781,9 +4781,9 @@
    },
    "moves": [
     "Water Gun",
-    "Growth",
-    "Harden",
-    "Howl"
+    "Screech",
+    "Swift",
+    "Double Team"
    ]
   },
   {
@@ -4802,9 +4802,9 @@
    },
    "moves": [
     "Hydro Pump",
-    "Pound",
-    "Quick Attack",
-    "Scratch"
+    "Water Gun",
+    "Egg Bomb",
+    "Pound"
    ]
   },
   {
@@ -4824,8 +4824,8 @@
    },
    "moves": [
     "Wing Attack",
-    "Feather Dance",
     "Aerial Ace",
+    "Feather Dance",
     "Peck"
    ]
   },
@@ -4847,8 +4847,8 @@
    "moves": [
     "Water Gun",
     "Feather Dance",
-    "Wing Attack",
-    "Drill Peck"
+    "Drill Peck",
+    "Aerial Ace"
    ]
   },
   {
@@ -4870,7 +4870,7 @@
     "Metal Sound",
     "Peck",
     "Iron Defense",
-    "Aerial Ace"
+    "Wing Attack"
    ]
   },
   {
@@ -4890,9 +4890,9 @@
    },
    "moves": [
     "Fake Tears",
+    "Heat Wave",
     "Feint Attack",
-    "Leer",
-    "Scary Face"
+    "Fire Punch"
    ]
   },
   {
@@ -4912,9 +4912,9 @@
    },
    "moves": [
     "Feint Attack",
+    "Ember",
     "Fake Tears",
-    "Swift",
-    "Hyper Voice"
+    "Fire Punch"
    ]
   },
   {
@@ -4955,9 +4955,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Sharpen",
-    "Smokescreen",
-    "Sweet Scent"
+    "Flash",
+    "Glare",
+    "Growl"
    ]
   },
   {
@@ -4976,9 +4976,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Tackle",
-    "Body Slam",
-    "Lick"
+    "Quick Attack",
+    "Scratch",
+    "Tackle"
    ]
   },
   {
@@ -4997,9 +4997,9 @@
    },
    "moves": [
     "Hyper Voice",
-    "Swords Dance",
-    "Tail Whip",
-    "Tickle"
+    "Swift",
+    "Growth",
+    "Harden"
    ]
   },
   {
@@ -5018,9 +5018,9 @@
    },
    "moves": [
     "Strength",
+    "Body Slam",
     "Extreme Speed",
-    "Mega Punch",
-    "Slam"
+    "Mega Punch"
    ]
   },
   {
@@ -5039,9 +5039,9 @@
    },
    "moves": [
     "Smokescreen",
-    "Screech",
-    "Double Team",
-    "Flash"
+    "Howl",
+    "Leer",
+    "Scary Face"
    ]
   },
   {
@@ -5062,7 +5062,7 @@
     "Bulk Up",
     "Vital Throw",
     "Mach Punch",
-    "Glare"
+    "Sharpen"
    ]
   },
   {
@@ -5083,7 +5083,7 @@
     "Mach Punch",
     "Vital Throw",
     "Bulk Up",
-    "Strength"
+    "Lick"
    ]
   },
   {
@@ -5126,7 +5126,7 @@
     "Thunder Punch",
     "Thunder Wave",
     "Spark",
-    "Thunderbolt"
+    "Thunder"
    ]
   },
   {
@@ -5144,10 +5144,10 @@
     "Spd": 83
    },
    "moves": [
-    "Thunder Punch",
-    "Horn Attack",
-    "Mega Kick",
-    "Shadow Punch"
+    "Will-O-Wisp",
+    "Fire Punch",
+    "Fire Blast",
+    "Heat Wave"
    ]
   },
   {
@@ -5166,9 +5166,9 @@
    },
    "moves": [
     "Sweet Scent",
-    "Vise Grip",
-    "Cut",
-    "Egg Bomb"
+    "Smokescreen",
+    "Swords Dance",
+    "Tail Whip"
    ]
   },
   {
@@ -5187,9 +5187,9 @@
    },
    "moves": [
     "Swords Dance",
-    "Growl",
-    "Growth",
-    "Harden"
+    "Hyper Voice",
+    "Sweet Scent",
+    "Tickle"
    ]
   },
   {
@@ -5208,9 +5208,9 @@
    },
    "moves": [
     "Thunder Shock",
+    "Thunderbolt",
     "Shock Wave",
-    "Zap Cannon",
-    "Thunder"
+    "Zap Cannon"
    ]
   },
   {
@@ -5228,10 +5228,10 @@
     "Spd": 100
    },
    "moves": [
-    "Pound",
-    "Quick Attack",
-    "Scratch",
-    "Tackle"
+    "Fire Punch",
+    "Will-O-Wisp",
+    "Ember",
+    "Flamethrower"
    ]
   },
   {
@@ -5252,7 +5252,7 @@
     "Withdraw",
     "Hydro Pump",
     "Water Gun",
-    "Dragon Breath"
+    "Screech"
    ]
   },
   {
@@ -5272,9 +5272,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Howl",
-    "Iron Defense",
-    "Leer"
+    "Strength",
+    "Slam",
+    "Thunder Punch"
    ]
   },
   {
@@ -5294,9 +5294,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Body Slam",
-    "Lick",
-    "Dragon Claw"
+    "Horn Attack",
+    "Mega Kick",
+    "Shadow Punch"
    ]
   },
   {
@@ -5317,8 +5317,8 @@
    "moves": [
     "Feint Attack",
     "Fake Tears",
-    "Extreme Speed",
-    "Strength"
+    "Vise Grip",
+    "Cut"
    ]
   },
   {
@@ -5359,10 +5359,10 @@
     "Spd": 90
    },
    "moves": [
+    "Flamethrower",
     "Aerial Ace",
-    "Wing Attack",
-    "Peck",
-    "Drill Peck"
+    "Fire Punch",
+    "Fire Blast"
    ]
   },
   {
@@ -5445,9 +5445,9 @@
    },
    "moves": [
     "Magical Leaf",
+    "Stun Spore",
     "Cotton Spore",
-    "Vine Whip",
-    "Stun Spore"
+    "Vine Whip"
    ]
   },
   {
@@ -5465,10 +5465,10 @@
     "Spd": 45
    },
    "moves": [
-    "Scary Face",
-    "Sharpen",
-    "Smokescreen",
-    "Sweet Scent"
+    "Fire Blast",
+    "Will-O-Wisp",
+    "Heat Wave",
+    "Ember"
    ]
   },
   {
@@ -5487,10 +5487,10 @@
     "Spd": 55
    },
    "moves": [
+    "Heat Wave",
     "Vital Throw",
     "Mach Punch",
-    "Bulk Up",
-    "Mega Punch"
+    "Flamethrower"
    ]
   },
   {
@@ -5509,10 +5509,10 @@
     "Spd": 80
    },
    "moves": [
+    "Fire Punch",
     "Mach Punch",
     "Vital Throw",
-    "Bulk Up",
-    "Slam"
+    "Fire Blast"
    ]
   },
   {
@@ -5531,9 +5531,9 @@
    },
    "moves": [
     "Withdraw",
-    "Swords Dance",
-    "Tail Whip",
-    "Tickle"
+    "Egg Bomb",
+    "Pound",
+    "Quick Attack"
    ]
   },
   {
@@ -5555,7 +5555,7 @@
     "Water Gun",
     "Sand Attack",
     "Withdraw",
-    "Thunder Punch"
+    "Scratch"
    ]
   },
   {
@@ -5576,8 +5576,8 @@
    "moves": [
     "Hydro Pump",
     "Sand Attack",
-    "Horn Attack",
-    "Spark"
+    "Tackle",
+    "Body Slam"
    ]
   },
   {
@@ -5597,8 +5597,8 @@
    "moves": [
     "Fake Tears",
     "Feint Attack",
-    "Metal Sound",
-    "Screech"
+    "Double Team",
+    "Flash"
    ]
   },
   {
@@ -5618,8 +5618,8 @@
    "moves": [
     "Feint Attack",
     "Fake Tears",
-    "Mega Kick",
-    "Shadow Punch"
+    "Lick",
+    "Dragon Claw"
    ]
   },
   {
@@ -5638,9 +5638,9 @@
    },
    "moves": [
     "Tail Whip",
-    "Double Team",
-    "Flash",
-    "Glare"
+    "Glare",
+    "Growl",
+    "Growth"
    ]
   },
   {
@@ -5659,9 +5659,9 @@
    },
    "moves": [
     "Tickle",
-    "Growl",
-    "Growth",
-    "Harden"
+    "Harden",
+    "Howl",
+    "Leer"
    ]
   },
   {
@@ -5681,8 +5681,8 @@
    "moves": [
     "Tail Glow",
     "Megahorn",
-    "Dragon Dance",
-    "Howl"
+    "Scary Face",
+    "Sharpen"
    ]
   },
   {
@@ -5702,8 +5702,8 @@
    "moves": [
     "Tail Glow",
     "Megahorn",
-    "Iron Defense",
-    "Leer"
+    "Smokescreen",
+    "Sweet Scent"
    ]
   },
   {
@@ -5724,8 +5724,8 @@
    "moves": [
     "Tail Glow",
     "Wing Attack",
-    "Feather Dance",
-    "Aerial Ace"
+    "Peck",
+    "Drill Peck"
    ]
   },
   {
@@ -5745,8 +5745,8 @@
    "moves": [
     "Tail Glow",
     "Megahorn",
-    "Scary Face",
-    "Sharpen"
+    "Swords Dance",
+    "Tail Whip"
    ]
   },
   {
@@ -5767,8 +5767,8 @@
    "moves": [
     "Megahorn",
     "Acid Armor",
-    "Poison Powder",
-    "Smog"
+    "Sludge Bomb",
+    "Poison Gas"
    ]
   },
   {
@@ -5833,8 +5833,8 @@
    "moves": [
     "Hydro Pump",
     "Magical Leaf",
-    "Vine Whip",
-    "Cotton Spore"
+    "Stun Spore",
+    "Vine Whip"
    ]
   },
   {
@@ -5877,7 +5877,7 @@
     "Vine Whip",
     "Fake Tears",
     "Feint Attack",
-    "Magical Leaf"
+    "Cotton Spore"
    ]
   },
   {
@@ -5920,8 +5920,8 @@
    "moves": [
     "Screech",
     "Peck",
-    "Smokescreen",
-    "Sweet Scent"
+    "Tickle",
+    "Double Team"
    ]
   },
   {
@@ -5942,8 +5942,8 @@
    "moves": [
     "Mega Punch",
     "Drill Peck",
-    "Vise Grip",
-    "Cut"
+    "Extreme Speed",
+    "Strength"
    ]
   },
   {
@@ -5964,8 +5964,8 @@
    "moves": [
     "Withdraw",
     "Feather Dance",
-    "Wing Attack",
-    "Peck"
+    "Aerial Ace",
+    "Wing Attack"
    ]
   },
   {
@@ -5986,8 +5986,8 @@
    "moves": [
     "Water Gun",
     "Feather Dance",
-    "Drill Peck",
-    "Aerial Ace"
+    "Peck",
+    "Drill Peck"
    ]
   },
   {
@@ -6075,7 +6075,7 @@
     "Tail Glow",
     "Withdraw",
     "Megahorn",
-    "Hydro Pump"
+    "Metal Sound"
    ]
   },
   {
@@ -6097,7 +6097,7 @@
     "Megahorn",
     "Hydro Pump",
     "Tail Glow",
-    "Water Gun"
+    "Hyper Voice"
    ]
   },
   {
@@ -6117,8 +6117,8 @@
    "moves": [
     "Stun Spore",
     "Cotton Spore",
-    "Vine Whip",
-    "Magical Leaf"
+    "Magical Leaf",
+    "Vine Whip"
    ]
   },
   {
@@ -6159,9 +6159,9 @@
    },
    "moves": [
     "Slam",
-    "Swords Dance",
-    "Tail Whip",
-    "Tickle"
+    "Screech",
+    "Mega Punch",
+    "Horn Attack"
    ]
   },
   {
@@ -6180,9 +6180,9 @@
    },
    "moves": [
     "Horn Attack",
-    "Egg Bomb",
-    "Pound",
-    "Quick Attack"
+    "Slam",
+    "Mega Kick",
+    "Vise Grip"
    ]
   },
   {
@@ -6201,9 +6201,9 @@
    },
    "moves": [
     "Mega Kick",
-    "Scratch",
-    "Tackle",
-    "Body Slam"
+    "Cut",
+    "Egg Bomb",
+    "Pound"
    ]
   },
   {
@@ -6225,7 +6225,7 @@
     "Tail Glow",
     "Sand Attack",
     "Megahorn",
-    "Thunder Wave"
+    "Dragon Dance"
    ]
   },
   {
@@ -6288,9 +6288,9 @@
    },
    "moves": [
     "Double Team",
-    "Screech",
-    "Swift",
-    "Hyper Voice"
+    "Flash",
+    "Glare",
+    "Growl"
    ]
   },
   {
@@ -6309,9 +6309,9 @@
    },
    "moves": [
     "Vise Grip",
-    "Extreme Speed",
-    "Strength",
-    "Mega Punch"
+    "Swift",
+    "Quick Attack",
+    "Scratch"
    ]
   },
   {
@@ -6330,9 +6330,9 @@
    },
    "moves": [
     "Cut",
-    "Slam",
-    "Horn Attack",
-    "Mega Kick"
+    "Tackle",
+    "Hyper Voice",
+    "Body Slam"
    ]
   },
   {
@@ -6353,7 +6353,7 @@
     "Bulk Up",
     "Vital Throw",
     "Mach Punch",
-    "Metal Sound"
+    "Thunder Punch"
    ]
   },
   {
@@ -6374,7 +6374,7 @@
     "Mach Punch",
     "Vital Throw",
     "Bulk Up",
-    "Dragon Claw"
+    "Spark"
    ]
   },
   {
@@ -6395,8 +6395,8 @@
    "moves": [
     "Flash",
     "Charm",
-    "Double Team",
-    "Glare"
+    "Growth",
+    "Harden"
    ]
   },
   {
@@ -6414,10 +6414,10 @@
     "Spd": 30
    },
    "moves": [
-    "Thunder Shock",
-    "Dragon Dance",
-    "Flash",
-    "Growl"
+    "Howl",
+    "Iron Defense",
+    "Leer",
+    "Scary Face"
    ]
   },
   {
@@ -6436,9 +6436,9 @@
    },
    "moves": [
     "Glare",
-    "Growth",
-    "Harden",
-    "Howl"
+    "Sharpen",
+    "Smokescreen",
+    "Sweet Scent"
    ]
   },
   {
@@ -6457,9 +6457,9 @@
    },
    "moves": [
     "Growl",
-    "Leer",
-    "Scary Face",
-    "Sharpen"
+    "Swords Dance",
+    "Tail Whip",
+    "Tickle"
    ]
   },
   {
@@ -6503,7 +6503,7 @@
     "Iron Defense",
     "Charm",
     "Metal Sound",
-    "Thunder Punch"
+    "Dragon Claw"
    ]
   },
   {
@@ -6524,8 +6524,8 @@
    "moves": [
     "Metal Sound",
     "Iron Defense",
-    "Spark",
-    "Vise Grip"
+    "Thunder Wave",
+    "Screech"
    ]
   },
   {
@@ -6546,8 +6546,8 @@
    "moves": [
     "Iron Defense",
     "Metal Sound",
-    "Cut",
-    "Egg Bomb"
+    "Extreme Speed",
+    "Strength"
    ]
   },
   {
@@ -6568,8 +6568,8 @@
    "moves": [
     "Metal Sound",
     "Iron Defense",
-    "Pound",
-    "Quick Attack"
+    "Mega Punch",
+    "Slam"
    ]
   },
   {
@@ -6632,9 +6632,9 @@
    },
    "moves": [
     "Thunderbolt",
-    "Shock Wave",
-    "Zap Cannon",
-    "Thunder Wave"
+    "Thunder",
+    "Thunder Shock",
+    "Shock Wave"
    ]
   },
   {
@@ -6654,8 +6654,8 @@
    "moves": [
     "Shock Wave",
     "Thunderbolt",
-    "Thunder",
-    "Thunder Shock"
+    "Zap Cannon",
+    "Thunder"
    ]
   },
   {
@@ -6674,9 +6674,9 @@
    },
    "moves": [
     "Zap Cannon",
+    "Thunder Shock",
     "Thunderbolt",
-    "Shock Wave",
-    "Thunder"
+    "Thunder Wave"
    ]
   },
   {
@@ -6695,9 +6695,9 @@
    },
    "moves": [
     "Thunder",
+    "Shock Wave",
     "Zap Cannon",
-    "Thunder Wave",
-    "Thunder Shock"
+    "Thunder Wave"
    ]
   },
   {
@@ -6717,8 +6717,8 @@
    "moves": [
     "Tail Glow",
     "Megahorn",
-    "Smokescreen",
-    "Sweet Scent"
+    "Thunder Punch",
+    "Horn Attack"
    ]
   },
   {
@@ -6760,8 +6760,8 @@
    "moves": [
     "Magical Leaf",
     "Sludge",
-    "Sludge Bomb",
-    "Smog"
+    "Smog",
+    "Sludge Bomb"
    ]
   },
   {
@@ -6780,9 +6780,9 @@
    },
    "moves": [
     "Poison Gas",
+    "Poison Powder",
     "Sludge",
-    "Acid Armor",
-    "Poison Powder"
+    "Acid Armor"
    ]
   },
   {
@@ -6801,9 +6801,9 @@
    },
    "moves": [
     "Sludge Bomb",
+    "Smog",
     "Poison Sting",
-    "Sludge",
-    "Poison Gas"
+    "Sludge"
    ]
   },
   {
@@ -6847,7 +6847,7 @@
     "Hydro Pump",
     "Feint Attack",
     "Fake Tears",
-    "Scratch"
+    "Spark"
    ]
   },
   {
@@ -6868,7 +6868,7 @@
     "Withdraw",
     "Hydro Pump",
     "Water Gun",
-    "Swords Dance"
+    "Mega Kick"
    ]
   },
   {
@@ -6888,8 +6888,8 @@
    "moves": [
     "Water Gun",
     "Hydro Pump",
-    "Withdraw",
-    "Tackle"
+    "Dragon Breath",
+    "Shadow Punch"
    ]
   },
   {
@@ -6908,10 +6908,10 @@
     "Spd": 35
    },
    "moves": [
+    "Will-O-Wisp",
     "Sand Attack",
-    "Tail Whip",
-    "Tickle",
-    "Screech"
+    "Fire Punch",
+    "Heat Wave"
    ]
   },
   {
@@ -6930,10 +6930,10 @@
     "Spd": 40
    },
    "moves": [
+    "Ember",
     "Sand Attack",
-    "Hyper Voice",
-    "Body Slam",
-    "Lick"
+    "Flamethrower",
+    "Fire Punch"
    ]
   },
   {
@@ -6951,10 +6951,10 @@
     "Spd": 20
    },
    "moves": [
-    "Dragon Claw",
-    "Extreme Speed",
-    "Strength",
-    "Mega Punch"
+    "Flamethrower",
+    "Will-O-Wisp",
+    "Ember",
+    "Fire Blast"
    ]
   },
   {
@@ -7015,9 +7015,9 @@
    },
    "moves": [
     "Growth",
-    "Slam",
     "Double Team",
-    "Flash"
+    "Flash",
+    "Glare"
    ]
   },
   {
@@ -7036,9 +7036,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Thunder Punch",
-    "Horn Attack",
-    "Spark"
+    "Vise Grip",
+    "Cut",
+    "Egg Bomb"
    ]
   },
   {
@@ -7101,9 +7101,9 @@
    },
    "moves": [
     "Cotton Spore",
+    "Magical Leaf",
     "Stun Spore",
-    "Vine Whip",
-    "Magical Leaf"
+    "Vine Whip"
    ]
   },
   {
@@ -7146,8 +7146,8 @@
    "moves": [
     "Harden",
     "Wing Attack",
-    "Glare",
-    "Growl"
+    "Growl",
+    "Growth"
    ]
   },
   {
@@ -7188,9 +7188,9 @@
    },
    "moves": [
     "Egg Bomb",
-    "Mega Kick",
-    "Vise Grip",
-    "Cut"
+    "Pound",
+    "Quick Attack",
+    "Scratch"
    ]
   },
   {
@@ -7276,8 +7276,8 @@
    "moves": [
     "Withdraw",
     "Sand Attack",
-    "Growth",
-    "Harden"
+    "Harden",
+    "Howl"
    ]
   },
   {
@@ -7318,9 +7318,9 @@
    },
    "moves": [
     "Withdraw",
-    "Shadow Punch",
-    "Egg Bomb",
-    "Pound"
+    "Tackle",
+    "Body Slam",
+    "Lick"
    ]
   },
   {
@@ -7342,7 +7342,7 @@
     "Water Gun",
     "Feint Attack",
     "Fake Tears",
-    "Quick Attack"
+    "Extreme Speed"
    ]
   },
   {
@@ -7451,8 +7451,8 @@
    "moves": [
     "Megahorn",
     "Tail Glow",
-    "Scratch",
-    "Tackle"
+    "Strength",
+    "Mega Punch"
    ]
   },
   {
@@ -7473,8 +7473,8 @@
    "moves": [
     "Megahorn",
     "Tail Glow",
-    "Body Slam",
-    "Lick"
+    "Slam",
+    "Thunder Punch"
    ]
   },
   {
@@ -7493,9 +7493,9 @@
    },
    "moves": [
     "Withdraw",
-    "Howl",
     "Leer",
-    "Scary Face"
+    "Scary Face",
+    "Sharpen"
    ]
   },
   {
@@ -7514,9 +7514,9 @@
    },
    "moves": [
     "Hydro Pump",
-    "Swift",
     "Hyper Voice",
-    "Thunderbolt"
+    "Water Gun",
+    "Swift"
    ]
   },
   {
@@ -7535,9 +7535,9 @@
    },
    "moves": [
     "Howl",
-    "Sharpen",
     "Smokescreen",
-    "Sweet Scent"
+    "Sweet Scent",
+    "Swords Dance"
    ]
   },
   {
@@ -7555,10 +7555,10 @@
     "Spd": 70
    },
    "moves": [
-    "Swords Dance",
-    "Tail Whip",
-    "Tickle",
-    "Screech"
+    "Fire Blast",
+    "Will-O-Wisp",
+    "Heat Wave",
+    "Ember"
    ]
   },
   {
@@ -7578,8 +7578,8 @@
    "moves": [
     "Water Gun",
     "Hydro Pump",
-    "Withdraw",
-    "Extreme Speed"
+    "Tail Whip",
+    "Tickle"
    ]
   },
   {
@@ -7597,10 +7597,10 @@
     "Spd": 70
    },
    "moves": [
-    "Strength",
-    "Mega Punch",
-    "Slam",
-    "Thunder Punch"
+    "Screech",
+    "Horn Attack",
+    "Spark",
+    "Mega Kick"
    ]
   },
   {
@@ -7619,9 +7619,9 @@
    },
    "moves": [
     "Pound",
-    "Horn Attack",
-    "Mega Kick",
-    "Vise Grip"
+    "Vise Grip",
+    "Cut",
+    "Egg Bomb"
    ]
   },
   {
@@ -7641,8 +7641,8 @@
    "moves": [
     "Shadow Punch",
     "Lick",
-    "Spark",
-    "Cut"
+    "Pound",
+    "Quick Attack"
    ]
   },
   {
@@ -7662,8 +7662,8 @@
    "moves": [
     "Lick",
     "Shadow Punch",
-    "Egg Bomb",
-    "Pound"
+    "Scratch",
+    "Tackle"
    ]
   },
   {
@@ -7704,8 +7704,8 @@
    "moves": [
     "Lick",
     "Shadow Punch",
-    "Quick Attack",
-    "Scratch"
+    "Body Slam",
+    "Flash"
    ]
   },
   {
@@ -7726,8 +7726,8 @@
    "moves": [
     "Stun Spore",
     "Drill Peck",
-    "Feather Dance",
-    "Peck"
+    "Aerial Ace",
+    "Feather Dance"
    ]
   },
   {
@@ -7768,8 +7768,8 @@
    "moves": [
     "Fake Tears",
     "Feint Attack",
-    "Tackle",
-    "Body Slam"
+    "Extreme Speed",
+    "Strength"
    ]
   },
   {
@@ -7808,10 +7808,10 @@
     "Spd": 50
    },
    "moves": [
-    "Flash",
     "Glare",
     "Growl",
-    "Growth"
+    "Growth",
+    "Harden"
    ]
   },
   {
@@ -7829,10 +7829,10 @@
     "Spd": 80
    },
    "moves": [
-    "Shock Wave",
-    "Swift",
-    "Zap Cannon",
-    "Thunder"
+    "Thunder",
+    "Thunder Shock",
+    "Hyper Voice",
+    "Thunderbolt"
    ]
   },
   {
@@ -7852,9 +7852,9 @@
    },
    "moves": [
     "Hydro Pump",
-    "Water Gun",
-    "Harden",
-    "Howl"
+    "Withdraw",
+    "Howl",
+    "Leer"
    ]
   },
   {
@@ -7875,8 +7875,8 @@
    "moves": [
     "Water Gun",
     "Hydro Pump",
-    "Thunder Shock",
-    "Hyper Voice"
+    "Scary Face",
+    "Sharpen"
    ]
   },
   {
@@ -7897,8 +7897,8 @@
    "moves": [
     "Hydro Pump",
     "Water Gun",
-    "Thunderbolt",
-    "Dragon Breath"
+    "Shock Wave",
+    "Swift"
    ]
   },
   {
@@ -7918,8 +7918,8 @@
    "moves": [
     "Water Gun",
     "Withdraw",
-    "Iron Defense",
-    "Leer"
+    "Smokescreen",
+    "Sweet Scent"
    ]
   },
   {
@@ -7938,9 +7938,9 @@
    },
    "moves": [
     "Hydro Pump",
-    "Extreme Speed",
-    "Strength",
-    "Mega Punch"
+    "Mega Punch",
+    "Slam",
+    "Thunder Punch"
    ]
   },
   {
@@ -7959,9 +7959,9 @@
    },
    "moves": [
     "Water Gun",
-    "Shock Wave",
-    "Swift",
-    "Zap Cannon"
+    "Zap Cannon",
+    "Hydro Pump",
+    "Thunder"
    ]
   },
   {
@@ -7981,9 +7981,9 @@
    },
    "moves": [
     "Withdraw",
-    "Slam",
-    "Thunder Punch",
-    "Horn Attack"
+    "Horn Attack",
+    "Spark",
+    "Mega Kick"
    ]
   },
   {
@@ -8002,9 +8002,9 @@
    },
    "moves": [
     "Withdraw",
-    "Scary Face",
-    "Sharpen",
-    "Smokescreen"
+    "Swords Dance",
+    "Tail Whip",
+    "Tickle"
    ]
   },
   {
@@ -8025,7 +8025,7 @@
     "Dragon Dance",
     "Dragon Claw",
     "Dragon Breath",
-    "Sweet Scent"
+    "Metal Sound"
    ]
   },
   {
@@ -8046,7 +8046,7 @@
     "Dragon Claw",
     "Dragon Dance",
     "Dragon Breath",
-    "Spark"
+    "Vise Grip"
    ]
   },
   {
@@ -8152,10 +8152,10 @@
     "Spd": 50
    },
    "moves": [
-    "Mega Kick",
-    "Vise Grip",
     "Cut",
-    "Egg Bomb"
+    "Egg Bomb",
+    "Pound",
+    "Quick Attack"
    ]
   },
   {
@@ -8173,10 +8173,10 @@
     "Spd": 50
    },
    "moves": [
-    "Thunder",
     "Thunder Shock",
     "Hyper Voice",
-    "Thunderbolt"
+    "Thunderbolt",
+    "Screech"
    ]
   },
   {
@@ -8196,8 +8196,8 @@
    "moves": [
     "Metal Sound",
     "Iron Defense",
-    "Swords Dance",
-    "Tail Whip"
+    "Scratch",
+    "Tackle"
    ]
   },
   {
@@ -8281,9 +8281,9 @@
    },
    "moves": [
     "Sand Attack",
-    "Pound",
-    "Quick Attack",
-    "Scratch"
+    "Body Slam",
+    "Extreme Speed",
+    "Strength"
    ]
   },
   {
@@ -8305,7 +8305,7 @@
     "Dragon Claw",
     "Wing Attack",
     "Dragon Breath",
-    "Drill Peck"
+    "Peck"
    ]
   },
   {

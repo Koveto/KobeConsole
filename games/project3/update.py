@@ -1944,6 +1944,73 @@ def resolve_battle_turn(
         )
     )
 
+    simulated_bad_poison_counters = {
+        TEXT_BATTLE_SIDE_0: [],
+        TEXT_BATTLE_SIDE_1: []
+    }
+
+    for pokemon in side_0_team:
+
+        try:
+
+            counter = int(
+                getattr(
+                    pokemon,
+                    "bad_poison_counter",
+                    0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            counter = 0
+
+        simulated_bad_poison_counters[
+            TEXT_BATTLE_SIDE_0
+        ].append(
+            max(
+                0,
+                min(
+                    15,
+                    counter
+                )
+            )
+        )
+
+    for pokemon in side_1_team:
+
+        try:
+
+            counter = int(
+                getattr(
+                    pokemon,
+                    "bad_poison_counter",
+                    0
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            counter = 0
+
+        simulated_bad_poison_counters[
+            TEXT_BATTLE_SIDE_1
+        ].append(
+            max(
+                0,
+                min(
+                    15,
+                    counter
+                )
+            )
+        )
+
     unable_to_act_sides = set()
 
     events = []
@@ -2055,18 +2122,22 @@ def resolve_battle_turn(
 
                 continue
 
+            switch_event = {
+                "type": "SWITCH",
+                "side": side,
+                "from_index": old_index,
+                "to_index": new_index,
+                "pokemon_name": (
+                    team[
+                        new_index
+                    ].nickname
+                ),
+                "reset_bad_poison_counter": True,
+                "bad_poison_counter_after": 0
+            }
+
             events.append(
-                {
-                    "type": "SWITCH",
-                    "side": side,
-                    "from_index": old_index,
-                    "to_index": new_index,
-                    "pokemon_name": (
-                        team[
-                            new_index
-                        ].nickname
-                    )
-                }
+                switch_event
             )
 
             reset_simulated_stat_modifiers(
@@ -2074,6 +2145,25 @@ def resolve_battle_turn(
                 side,
                 old_index
             )
+
+            side_bad_poison_counters = (
+                simulated_bad_poison_counters.get(
+                    side,
+                    []
+                )
+            )
+
+            if (
+                0
+                <= old_index
+                < len(
+                    side_bad_poison_counters
+                )
+            ):
+
+                side_bad_poison_counters[
+                    old_index
+                ] = 0
 
             current_leads[
                 side
@@ -2108,7 +2198,9 @@ def resolve_battle_turn(
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": attacker_index
+                    "pokemon_index": (
+                        attacker_index
+                    )
                 }
             )
 
@@ -2148,7 +2240,9 @@ def resolve_battle_turn(
                     "type": "ACTION_SKIPPED",
                     "side": side,
                     "reason": "FAINTED",
-                    "pokemon_index": attacker_index
+                    "pokemon_index": (
+                        attacker_index
+                    )
                 }
             )
 
@@ -2232,8 +2326,12 @@ def resolve_battle_turn(
                         "type": "ACTION_SKIPPED",
                         "side": side,
                         "reason": "PARALYSIS",
-                        "pokemon_index": attacker_index,
-                        "pokemon_name": attacker.nickname,
+                        "pokemon_index": (
+                            attacker_index
+                        ),
+                        "pokemon_name": (
+                            attacker.nickname
+                        ),
                         "move_index": move_index,
                         "move_name": (
                             attacker.moves[
@@ -2242,7 +2340,9 @@ def resolve_battle_turn(
                         ),
                         "status": "PARALYSIS",
                         "status_chance": 25,
-                        "status_roll": paralysis_roll
+                        "status_roll": (
+                            paralysis_roll
+                        )
                     }
                 )
 
@@ -2284,14 +2384,7 @@ def resolve_battle_turn(
             move_events
         )
 
-    #
-    # END-OF-TURN STATUS DAMAGE
-    #
-    # Only the Pokemon that are active after both selected actions
-    # have resolved receive end-of-turn poison damage.
-    #
-
-    poison_events = (
+    status_damage_events = (
         resolve_battle_end_of_turn_poison(
             current_leads=(
                 current_leads
@@ -2302,6 +2395,9 @@ def resolve_battle_turn(
             simulated_statuses=(
                 simulated_statuses
             ),
+            simulated_bad_poison_counters=(
+                simulated_bad_poison_counters
+            ),
             unable_to_act_sides=(
                 unable_to_act_sides
             )
@@ -2309,7 +2405,7 @@ def resolve_battle_turn(
     )
 
     events.extend(
-        poison_events
+        status_damage_events
     )
 
     side_0_hp = (
@@ -2425,6 +2521,9 @@ def resolve_battle_turn(
             ),
             "statuses": (
                 simulated_statuses
+            ),
+            "bad_poison_counters": (
+                simulated_bad_poison_counters
             )
         },
         "battle_result": battle_result,
@@ -2435,6 +2534,7 @@ def resolve_battle_end_of_turn_poison(
     current_leads,
     simulated_hp,
     simulated_statuses,
+    simulated_bad_poison_counters,
     unable_to_act_sides
 ):
 
@@ -2491,6 +2591,13 @@ def resolve_battle_end_of_turn_poison(
             )
         )
 
+        side_bad_poison_counters = (
+            simulated_bad_poison_counters.get(
+                side,
+                []
+            )
+        )
+
         if not (
             0
             <= pokemon_index
@@ -2503,15 +2610,30 @@ def resolve_battle_end_of_turn_poison(
             < len(
                 side_statuses
             )
+            and
+            0
+            <= pokemon_index
+            < len(
+                side_bad_poison_counters
+            )
         ):
 
             continue
 
-        hp_before = int(
-            side_hp[
-                pokemon_index
-            ]
-        )
+        try:
+
+            hp_before = int(
+                side_hp[
+                    pokemon_index
+                ]
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            continue
 
         if hp_before <= 0:
 
@@ -2527,6 +2649,7 @@ def resolve_battle_end_of_turn_poison(
 
         if status not in (
             "POISON",
+            "BAD_POISON",
             "BURN"
         ):
 
@@ -2538,31 +2661,76 @@ def resolve_battle_end_of_turn_poison(
             ]
         )
 
-        #
-        # Normal poison:
-        #
-        #     1/8 maximum HP
-        #
-        # Burn:
-        #
-        #     1/16 maximum HP
-        #
+        bad_poison_counter_before = None
+        bad_poison_counter_after = None
 
         if status == "POISON":
 
-            damage_divisor = 8
+            status_damage = max(
+                1,
+                math.floor(
+                    pokemon.hp_max
+                    / 8
+                )
+            )
+
+        elif status == "BURN":
+
+            status_damage = max(
+                1,
+                math.floor(
+                    pokemon.hp_max
+                    / 16
+                )
+            )
 
         else:
 
-            damage_divisor = 16
+            try:
 
-        status_damage = max(
-            1,
-            math.floor(
-                pokemon.hp_max
-                / damage_divisor
+                bad_poison_counter_before = int(
+                    side_bad_poison_counters[
+                        pokemon_index
+                    ]
+                )
+
+            except (
+                TypeError,
+                ValueError
+            ):
+
+                bad_poison_counter_before = 0
+
+            bad_poison_counter_before = max(
+                0,
+                min(
+                    15,
+                    bad_poison_counter_before
+                )
             )
-        )
+
+            bad_poison_counter_after = min(
+                15,
+                bad_poison_counter_before
+                + 1
+            )
+
+            side_bad_poison_counters[
+                pokemon_index
+            ] = (
+                bad_poison_counter_after
+            )
+
+            status_damage = max(
+                1,
+                math.floor(
+                    (
+                        pokemon.hp_max
+                        * bad_poison_counter_after
+                    )
+                    / 16
+                )
+            )
 
         status_damage = min(
             hp_before,
@@ -2579,63 +2747,74 @@ def resolve_battle_end_of_turn_poison(
             pokemon_index
         ] = hp_after
 
-        #
-        # Reuse the normal battle-damage state.
-        #
-        # This flashes the Pokemon and scrolls the displayed HP from
-        # hp_before to hp_after.
-        #
+        damage_event = {
+            "type": "DAMAGE",
+            "side": side,
+            "pokemon_index": pokemon_index,
+            "pokemon_name": (
+                pokemon.nickname
+            ),
+            "amount": status_damage,
+            "hp_before": hp_before,
+            "hp_after": hp_after,
+            "cause": status,
+            "status": status,
+            "effectiveness": 1.0,
+            "damage_roll": None,
+            "accuracy": None,
+            "base_accuracy": None,
+            "effective_accuracy": None,
+            "accuracy_roll": None,
+            "accuracy_stage": None,
+            "evasion_stage": None,
+            "net_accuracy_stage": None,
+            "accuracy_multiplier": None,
+            "critical_roll": None,
+            "critical_hit": False
+        }
+
+        if status == "BAD_POISON":
+
+            damage_event[
+                "bad_poison_counter_before"
+            ] = (
+                bad_poison_counter_before
+            )
+
+            damage_event[
+                "bad_poison_counter_after"
+            ] = (
+                bad_poison_counter_after
+            )
 
         events.append(
-            {
-                "type": "DAMAGE",
-                "side": side,
-                "pokemon_index": pokemon_index,
-                "pokemon_name": (
-                    pokemon.nickname
-                ),
-                "amount": status_damage,
-                "hp_before": hp_before,
-                "hp_after": hp_after,
-                "cause": status,
-                "status": status,
-                "effectiveness": 1.0,
-                "damage_roll": None,
-                "accuracy": None,
-                "base_accuracy": None,
-                "effective_accuracy": None,
-                "accuracy_roll": None,
-                "accuracy_stage": None,
-                "evasion_stage": None,
-                "net_accuracy_stage": None,
-                "accuracy_multiplier": None,
-                "critical_roll": None,
-                "critical_hit": False
-            }
+            damage_event
         )
 
-        #
-        # Keep the existing event type for now so the event router
-        # does not need another change.
-        #
-        # initialize_battle_result_text() will inspect "status" and
-        # choose the correct message.
-        #
+        text_event = {
+            "type": "POISON_TEXT",
+            "side": side,
+            "pokemon_index": pokemon_index,
+            "pokemon_name": (
+                pokemon.nickname
+            ),
+            "amount": status_damage,
+            "hp_before": hp_before,
+            "hp_after": hp_after,
+            "cause": status,
+            "status": status
+        }
+
+        if status == "BAD_POISON":
+
+            text_event[
+                "bad_poison_counter"
+            ] = (
+                bad_poison_counter_after
+            )
 
         events.append(
-            {
-                "type": "POISON_TEXT",
-                "side": side,
-                "pokemon_index": pokemon_index,
-                "pokemon_name": (
-                    pokemon.nickname
-                ),
-                "amount": status_damage,
-                "hp_before": hp_before,
-                "hp_after": hp_after,
-                "cause": status,
-                "status": status
-            }
+            text_event
         )
 
         if hp_after <= 0:

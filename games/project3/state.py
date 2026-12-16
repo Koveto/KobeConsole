@@ -586,6 +586,41 @@ def initialize_battle_damage():
         hp_after
     )
 
+    if (
+        event.get(
+            "status"
+        )
+        == "BAD_POISON"
+        and
+        event.get(
+            "bad_poison_counter_after"
+        )
+        is not None
+    ):
+
+        try:
+
+            counter_after = int(
+                event.get(
+                    "bad_poison_counter_after"
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            counter_after = 0
+
+        pokemon.bad_poison_counter = max(
+            0,
+            min(
+                15,
+                counter_after
+            )
+        )
+
 def get_current_battle_turn_event():
 
     events = (
@@ -2541,6 +2576,13 @@ def initialize_battle_switch():
             to_index
         ]
     )
+
+    #
+    # Bad poison remains on the outgoing Pokemon, but its escalating
+    # damage counter resets whenever it leaves battle.
+    #
+
+    outgoing_pokemon.bad_poison_counter = 0
 
     app.BATTLE_switch_side = (
         side

@@ -3898,6 +3898,7 @@ def get_ai_damage_move_stat_effect_score(
             "stat_stage_score": 0.0,
             "paralysis_score": 0.0,
             "poison_score": 0.0,
+            "bad_poison_score": 0.0,
             "burn_score": 0.0,
             "paralysis_evaluation": {
                 "score": 0.0,
@@ -3905,6 +3906,11 @@ def get_ai_damage_move_stat_effect_score(
                 "reason": "NO_EFFECT"
             },
             "poison_evaluation": {
+                "score": 0.0,
+                "eligible": False,
+                "reason": "NO_EFFECT"
+            },
+            "bad_poison_evaluation": {
                 "score": 0.0,
                 "eligible": False,
                 "reason": "NO_EFFECT"
@@ -3949,6 +3955,17 @@ def get_ai_damage_move_stat_effect_score(
         )
     )
 
+    bad_poison_evaluation = (
+        get_ai_bad_poison_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=(
+                minimum_roll_ko
+            )
+        )
+    )
+
     burn_evaluation = (
         get_ai_burn_effect_evaluation(
             attacker=attacker,
@@ -3978,6 +3995,12 @@ def get_ai_damage_move_stat_effect_score(
         ]
     )
 
+    bad_poison_score = (
+        bad_poison_evaluation[
+            "score"
+        ]
+    )
+
     burn_score = (
         burn_evaluation[
             "score"
@@ -3988,6 +4011,7 @@ def get_ai_damage_move_stat_effect_score(
         stat_stage_score
         + paralysis_score
         + poison_score
+        + bad_poison_score
         + burn_score
     )
 
@@ -4007,6 +4031,9 @@ def get_ai_damage_move_stat_effect_score(
         "poison_score": (
             poison_score
         ),
+        "bad_poison_score": (
+            bad_poison_score
+        ),
         "burn_score": (
             burn_score
         ),
@@ -4015,6 +4042,9 @@ def get_ai_damage_move_stat_effect_score(
         ),
         "poison_evaluation": (
             poison_evaluation
+        ),
+        "bad_poison_evaluation": (
+            bad_poison_evaluation
         ),
         "burn_evaluation": (
             burn_evaluation
@@ -4182,6 +4212,15 @@ def get_ai_status_move_evaluation(
         )
     )
 
+    bad_poison_evaluation = (
+        get_ai_bad_poison_effect_evaluation(
+            attacker=attacker,
+            defender=defender,
+            move=move,
+            minimum_roll_ko=False
+        )
+    )
+
     burn_evaluation = (
         get_ai_burn_effect_evaluation(
             attacker=attacker,
@@ -4197,6 +4236,12 @@ def get_ai_status_move_evaluation(
         ]
     )
 
+    bad_poison_score = (
+        bad_poison_evaluation[
+            "score"
+        ]
+    )
+
     burn_score = (
         burn_evaluation[
             "score"
@@ -4205,13 +4250,14 @@ def get_ai_status_move_evaluation(
 
     status_effect_score = (
         poison_score
+        + bad_poison_score
         + burn_score
     )
 
     #
-    # No useful poison or burn effect exists.
+    # This move has no useful poison, bad-poison, or burn effect.
     #
-    # Preserve the existing stat-stage/paralysis evaluation.
+    # Preserve the existing stat-stage or paralysis evaluation.
     #
 
     if status_effect_score <= 0.0:
@@ -4225,12 +4271,20 @@ def get_ai_status_move_evaluation(
         ] = 0.0
 
         result[
+            "bad_poison_score"
+        ] = 0.0
+
+        result[
             "burn_score"
         ] = 0.0
 
         result[
             "poison_evaluation"
         ] = poison_evaluation
+
+        result[
+            "bad_poison_evaluation"
+        ] = bad_poison_evaluation
 
         result[
             "burn_evaluation"
@@ -4274,8 +4328,9 @@ def get_ai_status_move_evaluation(
     )
 
     #
-    # Pure poison and burn moves receive the same contextual
-    # penalties used for the other non-damaging strategies.
+    # Pure poison, bad-poison, and burn moves receive the same
+    # contextual penalties used by the other non-damaging
+    # strategies.
     #
 
     if existing_has_value:
@@ -4327,6 +4382,10 @@ def get_ai_status_move_evaluation(
     ] = poison_score
 
     result[
+        "bad_poison_score"
+    ] = bad_poison_score
+
+    result[
         "burn_score"
     ] = burn_score
 
@@ -4339,8 +4398,394 @@ def get_ai_status_move_evaluation(
     ] = poison_evaluation
 
     result[
+        "bad_poison_evaluation"
+    ] = bad_poison_evaluation
+
+    result[
         "burn_evaluation"
     ] = burn_evaluation
+
+    return result
+
+def get_ai_bad_poison_effect_evaluation(
+    attacker,
+    defender,
+    move,
+    minimum_roll_ko=False
+):
+
+    result = {
+        "score": 0.0,
+        "base_value": 0.0,
+        "effect_chance": 0,
+        "eligible": False,
+        "reason": "NO_BAD_POISON_EFFECT"
+    }
+
+    if (
+        attacker is None
+        or
+        defender is None
+        or
+        move is None
+    ):
+
+        result[
+            "reason"
+        ] = "INVALID"
+
+        return result
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+        return result
+
+    bad_poison_effects = []
+
+    for effect in effects:
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+            continue
+
+        effect_type = str(
+            effect.get(
+                "effect",
+                ""
+            )
+        ).strip().upper()
+
+        requested_status = (
+            normalize_ai_status(
+                effect.get(
+                    "status"
+                )
+            )
+        )
+
+        effect_target = str(
+            effect.get(
+                "target",
+                ""
+            )
+        ).strip().upper()
+
+        if (
+            effect_type
+            != "STATUS"
+            or
+            requested_status
+            != "BAD_POISON"
+            or
+            effect_target
+            != "OPPONENT"
+        ):
+
+            continue
+
+        bad_poison_effects.append(
+            effect
+        )
+
+    if len(
+        bad_poison_effects
+    ) == 0:
+
+        return result
+
+    #
+    # An opponent-targeted bad-poison effect does not occur when
+    # the damaging move's minimum roll already knocks out the
+    # target.
+    #
+
+    if minimum_roll_ko:
+
+        result[
+            "reason"
+        ] = "TARGET_KO"
+
+        return result
+
+    defender_status = (
+        normalize_ai_status(
+            getattr(
+                defender,
+                "status",
+                None
+            )
+        )
+    )
+
+    if defender_status is not None:
+
+        result[
+            "reason"
+        ] = "ALREADY_STATUS"
+
+        return result
+
+    try:
+
+        defender_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in defender.species.types
+        }
+
+    except (
+        AttributeError,
+        TypeError
+    ):
+
+        defender_types = set()
+
+    #
+    # Poison- and Steel-type Pokemon cannot receive bad poison.
+    #
+
+    if "POISON" in defender_types:
+
+        result[
+            "reason"
+        ] = "POISON_IMMUNE"
+
+        return result
+
+    if "STEEL" in defender_types:
+
+        result[
+            "reason"
+        ] = "STEEL_IMMUNE"
+
+        return result
+
+    eligible_effects = []
+
+    for effect in bad_poison_effects:
+
+        is_powder_move = bool(
+            effect.get(
+                "powder_move",
+                False
+            )
+        )
+
+        if (
+            is_powder_move
+            and
+            "GRASS"
+            in defender_types
+        ):
+
+            continue
+
+        blocked_target_types = (
+            effect.get(
+                "blocked_target_types",
+                []
+            )
+        )
+
+        if not isinstance(
+            blocked_target_types,
+            (
+                list,
+                tuple,
+                set
+            )
+        ):
+
+            blocked_target_types = []
+
+        blocked_target_types = {
+            str(
+                type_name
+            ).strip().upper()
+            for type_name
+            in blocked_target_types
+            if str(
+                type_name
+            ).strip()
+            != ""
+        }
+
+        if len(
+            defender_types.intersection(
+                blocked_target_types
+            )
+        ) > 0:
+
+            continue
+
+        eligible_effects.append(
+            effect
+        )
+
+    if len(
+        eligible_effects
+    ) == 0:
+
+        result[
+            "reason"
+        ] = "MOVE_IMMUNITY"
+
+        return result
+
+    if defender.hp_max <= 0:
+
+        defender_hp_percent = 0.0
+
+    else:
+
+        defender_hp_percent = (
+            defender.hp_current
+            / defender.hp_max
+            * 100
+        )
+
+    #
+    # Bad poison deals:
+    #
+    #     First tick:   1/16 maximum HP
+    #     Second tick:  2/16 maximum HP
+    #     Third tick:   3/16 maximum HP
+    #
+    # Three uninterrupted ticks total 6/16, or 37.5% maximum HP.
+    #
+    # The AI values that long-term pressure most highly against a
+    # healthy target. The value falls sharply when direct damage is
+    # likely to finish the target before bad poison escalates.
+    #
+
+    if defender_hp_percent > 75.0:
+
+        base_value = 37.5
+
+    elif defender_hp_percent > 50.0:
+
+        base_value = 30.0
+
+    elif defender_hp_percent > 25.0:
+
+        base_value = 18.0
+
+    elif defender_hp_percent > 12.5:
+
+        base_value = 8.0
+
+    else:
+
+        base_value = 3.0
+
+    effect_groups = {}
+
+    for effect in eligible_effects:
+
+        roll_group = str(
+            effect.get(
+                "roll_group",
+                "PRIMARY"
+            )
+        ).strip().upper()
+
+        if roll_group == "":
+
+            roll_group = "PRIMARY"
+
+        if roll_group not in effect_groups:
+
+            effect_groups[
+                roll_group
+            ] = []
+
+        effect_groups[
+            roll_group
+        ].append(
+            effect
+        )
+
+    total_score = 0.0
+    highest_effect_chance = 0
+
+    for grouped_effects in effect_groups.values():
+
+        if len(
+            grouped_effects
+        ) == 0:
+
+            continue
+
+        try:
+
+            effect_chance = int(
+                grouped_effects[
+                    0
+                ].get(
+                    "chance",
+                    100
+                )
+            )
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+            effect_chance = 100
+
+        effect_chance = max(
+            0,
+            min(
+                100,
+                effect_chance
+            )
+        )
+
+        highest_effect_chance = max(
+            highest_effect_chance,
+            effect_chance
+        )
+
+        total_score += (
+            base_value
+            * effect_chance
+            / 100
+        )
+
+    result[
+        "score"
+    ] = total_score
+
+    result[
+        "base_value"
+    ] = base_value
+
+    result[
+        "effect_chance"
+    ] = highest_effect_chance
+
+    result[
+        "eligible"
+    ] = True
+
+    result[
+        "reason"
+    ] = None
 
     return result
 

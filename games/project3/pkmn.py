@@ -593,6 +593,8 @@ class Pokemon:
             )
         )
 
+        self.bad_poison_counter = 0
+
         if evs is None:
 
             stat_indices = [
@@ -890,6 +892,8 @@ class Pokemon:
         )
 
         self.status = None
+
+        self.bad_poison_counter = 0
 
         self.reset_stat_modifiers()
 

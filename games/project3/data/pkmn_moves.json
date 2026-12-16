@@ -417,6 +417,22 @@
     }
    ]
   },
+  "Toxic": {
+   "type": "Poison",
+   "category": "Status",
+   "accuracy": 90,
+   "power": 0,
+   "note": "100% toxic",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BAD_POISON",
+     "chance": 100,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
   "Meditate": {
    "type": "Psychic",
    "category": "Status",
@@ -999,6 +1015,22 @@
    "accuracy": 100,
    "power": 90,
    "note": ""
+  },
+  "Poison Fang": {
+   "type": "Poison",
+   "category": "Physical",
+   "accuracy": 100,
+   "power": 50,
+   "note": "50% toxic",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BAD_POISON",
+     "chance": 50,
+     "roll_group": "PRIMARY"
+    }
+   ]
   },
   "Fake Tears": {
    "type": "Dark",

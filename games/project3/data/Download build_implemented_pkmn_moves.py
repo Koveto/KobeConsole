@@ -32,9 +32,6 @@ UNSUPPORTED_NOTE_TERMS = (
     "drain",
     "sleep",
     "freeze",
-    "toxic",
-    "badly poison",
-    "bad poison",
     "trap",
     "multi-hit",
     "multi hit",
@@ -192,14 +189,9 @@ def normalize_effect(
         )
     ).strip().upper()
 
-    supported_effect_types = {
-        "STAT_STAGE",
-        "STATUS"
-    }
-
     if (
         effect_type
-        not in supported_effect_types
+        not in SUPPORTED_EFFECT_TYPES
     ):
 
         return None
@@ -234,6 +226,7 @@ def normalize_effect(
         supported_statuses = {
             "PARALYSIS",
             "POISON",
+            "BAD_POISON",
             "BURN"
         }
 

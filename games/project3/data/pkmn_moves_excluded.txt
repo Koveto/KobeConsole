@@ -54,7 +54,6 @@ Fire Spin: note names an unimplemented mechanic
 Earthquake: non-empty note is not backed by implemented metadata
 Fissure: note names an unimplemented mechanic
 Dig: non-empty note is not backed by implemented metadata
-Toxic: note names an unimplemented mechanic
 Confusion: note names an unimplemented mechanic
 Psychic: non-empty note is not backed by implemented metadata
 Hypnosis: note names an unimplemented mechanic
@@ -227,7 +226,6 @@ Mud Sport: Status move has no implemented structured effect
 Ice Ball: non-empty note is not backed by implemented metadata
 Needle Arm: note names an unimplemented mechanic
 Slack Off: note names an unimplemented mechanic
-Poison Fang: note names an unimplemented mechanic
 Crush Claw: non-empty note is not backed by implemented metadata
 Blast Burn: non-empty note is not backed by implemented metadata
 Hydro Cannon: non-empty note is not backed by implemented metadata

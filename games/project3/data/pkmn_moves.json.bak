@@ -863,6 +863,102 @@
    "priority": 2,
    "note": "Priority +2"
   },
+  "Fire Punch": {
+   "type": "Fire",
+   "category": "Physical",
+   "accuracy": 100,
+   "power": 75,
+   "note": "10% burn",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BURN",
+     "chance": 10,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Ember": {
+   "type": "Fire",
+   "category": "Special",
+   "accuracy": 100,
+   "power": 40,
+   "note": "10% burn",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BURN",
+     "chance": 10,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Flamethrower": {
+   "type": "Fire",
+   "category": "Special",
+   "accuracy": 100,
+   "power": 90,
+   "note": "10% burn",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BURN",
+     "chance": 10,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Fire Blast": {
+   "type": "Fire",
+   "category": "Special",
+   "accuracy": 85,
+   "power": 110,
+   "note": "10% burn",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BURN",
+     "chance": 10,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Heat Wave": {
+   "type": "Fire",
+   "category": "Special",
+   "accuracy": 90,
+   "power": 95,
+   "note": "10% burn",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BURN",
+     "chance": 10,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
+  "Will-O-Wisp": {
+   "type": "Fire",
+   "category": "Status",
+   "accuracy": 85,
+   "power": 0,
+   "note": "100% burn",
+   "effects": [
+    {
+     "effect": "STATUS",
+     "target": "OPPONENT",
+     "status": "BURN",
+     "chance": 100,
+     "roll_group": "PRIMARY"
+    }
+   ]
+  },
   "Tail Glow": {
    "type": "Bug",
    "category": "Status",
