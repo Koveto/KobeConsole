@@ -1,0 +1,3717 @@
+{
+ "stats_source": "C:\\0_code\\KobeConsole\\games\\project3\\data\\pkmn_stats.json",
+ "pokemon_count": 392,
+ "slug_collisions": [],
+ "pokemon": [
+  {
+   "list_index": 0,
+   "project_no": 1,
+   "project_name": "Bulbasaur",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "bulbasaur"
+  },
+  {
+   "list_index": 1,
+   "project_no": 2,
+   "project_name": "Ivysaur",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "ivysaur"
+  },
+  {
+   "list_index": 2,
+   "project_no": 3,
+   "project_name": "Venusaur",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "venusaur"
+  },
+  {
+   "list_index": 3,
+   "project_no": 4,
+   "project_name": "Charmander",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "charmander"
+  },
+  {
+   "list_index": 4,
+   "project_no": 5,
+   "project_name": "Charmeleon",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "charmeleon"
+  },
+  {
+   "list_index": 5,
+   "project_no": 6,
+   "project_name": "Charizard",
+   "project_types": [
+    "Fire",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "charizard"
+  },
+  {
+   "list_index": 6,
+   "project_no": 7,
+   "project_name": "Squirtle",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "squirtle"
+  },
+  {
+   "list_index": 7,
+   "project_no": 8,
+   "project_name": "Wartortle",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "wartortle"
+  },
+  {
+   "list_index": 8,
+   "project_no": 9,
+   "project_name": "Blastoise",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "blastoise"
+  },
+  {
+   "list_index": 9,
+   "project_no": 10,
+   "project_name": "Caterpie",
+   "project_types": [
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "caterpie"
+  },
+  {
+   "list_index": 10,
+   "project_no": 11,
+   "project_name": "Metapod",
+   "project_types": [
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "metapod"
+  },
+  {
+   "list_index": 11,
+   "project_no": 12,
+   "project_name": "Butterfree",
+   "project_types": [
+    "Bug",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "butterfree"
+  },
+  {
+   "list_index": 12,
+   "project_no": 13,
+   "project_name": "Weedle",
+   "project_types": [
+    "Bug",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "weedle"
+  },
+  {
+   "list_index": 13,
+   "project_no": 14,
+   "project_name": "Kakuna",
+   "project_types": [
+    "Bug",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "kakuna"
+  },
+  {
+   "list_index": 14,
+   "project_no": 15,
+   "project_name": "Beedrill",
+   "project_types": [
+    "Bug",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "beedrill"
+  },
+  {
+   "list_index": 15,
+   "project_no": 16,
+   "project_name": "Pidgey",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "pidgey"
+  },
+  {
+   "list_index": 16,
+   "project_no": 17,
+   "project_name": "Pidgeotto",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "pidgeotto"
+  },
+  {
+   "list_index": 17,
+   "project_no": 18,
+   "project_name": "Pidgeot",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "pidgeot"
+  },
+  {
+   "list_index": 18,
+   "project_no": 19,
+   "project_name": "Rattata",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "rattata"
+  },
+  {
+   "list_index": 19,
+   "project_no": 20,
+   "project_name": "Raticate",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "raticate"
+  },
+  {
+   "list_index": 20,
+   "project_no": 21,
+   "project_name": "Spearow",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "spearow"
+  },
+  {
+   "list_index": 21,
+   "project_no": 22,
+   "project_name": "Fearow",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "fearow"
+  },
+  {
+   "list_index": 22,
+   "project_no": 23,
+   "project_name": "Ekans",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "ekans"
+  },
+  {
+   "list_index": 23,
+   "project_no": 24,
+   "project_name": "Arbok",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "arbok"
+  },
+  {
+   "list_index": 24,
+   "project_no": 25,
+   "project_name": "Pikachu",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "pikachu"
+  },
+  {
+   "list_index": 25,
+   "project_no": 26,
+   "project_name": "Raichu",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "raichu"
+  },
+  {
+   "list_index": 26,
+   "project_no": 27,
+   "project_name": "Sandshrew",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "sandshrew"
+  },
+  {
+   "list_index": 27,
+   "project_no": 28,
+   "project_name": "Sandslash",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "sandslash"
+  },
+  {
+   "list_index": 28,
+   "project_no": 29,
+   "project_name": "NidoranF",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "nidoranf"
+  },
+  {
+   "list_index": 29,
+   "project_no": 30,
+   "project_name": "Nidorina",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "nidorina"
+  },
+  {
+   "list_index": 30,
+   "project_no": 31,
+   "project_name": "Nidoqueen",
+   "project_types": [
+    "Poison",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "nidoqueen"
+  },
+  {
+   "list_index": 31,
+   "project_no": 32,
+   "project_name": "NidoranM",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "nidoranm"
+  },
+  {
+   "list_index": 32,
+   "project_no": 33,
+   "project_name": "Nidorino",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "nidorino"
+  },
+  {
+   "list_index": 33,
+   "project_no": 34,
+   "project_name": "Nidoking",
+   "project_types": [
+    "Poison",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "nidoking"
+  },
+  {
+   "list_index": 34,
+   "project_no": 35,
+   "project_name": "Clefairy",
+   "project_types": [
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "clefairy"
+  },
+  {
+   "list_index": 35,
+   "project_no": 36,
+   "project_name": "Clefable",
+   "project_types": [
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "clefable"
+  },
+  {
+   "list_index": 36,
+   "project_no": 37,
+   "project_name": "Vulpix",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "vulpix"
+  },
+  {
+   "list_index": 37,
+   "project_no": 38,
+   "project_name": "Ninetales",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "ninetales"
+  },
+  {
+   "list_index": 38,
+   "project_no": 39,
+   "project_name": "Jigglypuff",
+   "project_types": [
+    "Normal",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "jigglypuff"
+  },
+  {
+   "list_index": 39,
+   "project_no": 40,
+   "project_name": "Wigglytuff",
+   "project_types": [
+    "Normal",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "wigglytuff"
+  },
+  {
+   "list_index": 40,
+   "project_no": 41,
+   "project_name": "Zubat",
+   "project_types": [
+    "Poison",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "zubat"
+  },
+  {
+   "list_index": 41,
+   "project_no": 42,
+   "project_name": "Golbat",
+   "project_types": [
+    "Poison",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "golbat"
+  },
+  {
+   "list_index": 42,
+   "project_no": 43,
+   "project_name": "Oddish",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "oddish"
+  },
+  {
+   "list_index": 43,
+   "project_no": 44,
+   "project_name": "Gloom",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "gloom"
+  },
+  {
+   "list_index": 44,
+   "project_no": 45,
+   "project_name": "Vileplume",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "vileplume"
+  },
+  {
+   "list_index": 45,
+   "project_no": 46,
+   "project_name": "Paras",
+   "project_types": [
+    "Bug",
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "paras"
+  },
+  {
+   "list_index": 46,
+   "project_no": 47,
+   "project_name": "Parasect",
+   "project_types": [
+    "Bug",
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "parasect"
+  },
+  {
+   "list_index": 47,
+   "project_no": 48,
+   "project_name": "Venonat",
+   "project_types": [
+    "Bug",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "venonat"
+  },
+  {
+   "list_index": 48,
+   "project_no": 49,
+   "project_name": "Venomoth",
+   "project_types": [
+    "Bug",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "venomoth"
+  },
+  {
+   "list_index": 49,
+   "project_no": 50,
+   "project_name": "Diglett",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "diglett"
+  },
+  {
+   "list_index": 50,
+   "project_no": 51,
+   "project_name": "Dugtrio",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "dugtrio"
+  },
+  {
+   "list_index": 51,
+   "project_no": 52,
+   "project_name": "Meowth",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "meowth"
+  },
+  {
+   "list_index": 52,
+   "project_no": 53,
+   "project_name": "Persian",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "persian"
+  },
+  {
+   "list_index": 53,
+   "project_no": 54,
+   "project_name": "Psyduck",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "psyduck"
+  },
+  {
+   "list_index": 54,
+   "project_no": 55,
+   "project_name": "Golduck",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "golduck"
+  },
+  {
+   "list_index": 55,
+   "project_no": 56,
+   "project_name": "Mankey",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "mankey"
+  },
+  {
+   "list_index": 56,
+   "project_no": 57,
+   "project_name": "Primeape",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "primeape"
+  },
+  {
+   "list_index": 57,
+   "project_no": 58,
+   "project_name": "Growlithe",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "growlithe"
+  },
+  {
+   "list_index": 58,
+   "project_no": 59,
+   "project_name": "Arcanine",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "arcanine"
+  },
+  {
+   "list_index": 59,
+   "project_no": 60,
+   "project_name": "Poliwag",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "poliwag"
+  },
+  {
+   "list_index": 60,
+   "project_no": 61,
+   "project_name": "Poliwhirl",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "poliwhirl"
+  },
+  {
+   "list_index": 61,
+   "project_no": 62,
+   "project_name": "Poliwrath",
+   "project_types": [
+    "Water",
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "poliwrath"
+  },
+  {
+   "list_index": 62,
+   "project_no": 63,
+   "project_name": "Abra",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "abra"
+  },
+  {
+   "list_index": 63,
+   "project_no": 64,
+   "project_name": "Kadabra",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "kadabra"
+  },
+  {
+   "list_index": 64,
+   "project_no": 65,
+   "project_name": "Alakazam",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "alakazam"
+  },
+  {
+   "list_index": 65,
+   "project_no": 66,
+   "project_name": "Machop",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "machop"
+  },
+  {
+   "list_index": 66,
+   "project_no": 67,
+   "project_name": "Machoke",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "machoke"
+  },
+  {
+   "list_index": 67,
+   "project_no": 68,
+   "project_name": "Machamp",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "machamp"
+  },
+  {
+   "list_index": 68,
+   "project_no": 69,
+   "project_name": "Bellsprout",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "bellsprout"
+  },
+  {
+   "list_index": 69,
+   "project_no": 70,
+   "project_name": "Weepinbell",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "weepinbell"
+  },
+  {
+   "list_index": 70,
+   "project_no": 71,
+   "project_name": "Victreebel",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "victreebel"
+  },
+  {
+   "list_index": 71,
+   "project_no": 72,
+   "project_name": "Tentacool",
+   "project_types": [
+    "Water",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "tentacool"
+  },
+  {
+   "list_index": 72,
+   "project_no": 73,
+   "project_name": "Tentacruel",
+   "project_types": [
+    "Water",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "tentacruel"
+  },
+  {
+   "list_index": 73,
+   "project_no": 74,
+   "project_name": "Geodude",
+   "project_types": [
+    "Rock",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "geodude"
+  },
+  {
+   "list_index": 74,
+   "project_no": 75,
+   "project_name": "Graveler",
+   "project_types": [
+    "Rock",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "graveler"
+  },
+  {
+   "list_index": 75,
+   "project_no": 76,
+   "project_name": "Golem",
+   "project_types": [
+    "Rock",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "golem"
+  },
+  {
+   "list_index": 76,
+   "project_no": 77,
+   "project_name": "Ponyta",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "ponyta"
+  },
+  {
+   "list_index": 77,
+   "project_no": 78,
+   "project_name": "Rapidash",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "rapidash"
+  },
+  {
+   "list_index": 78,
+   "project_no": 79,
+   "project_name": "Slowpoke",
+   "project_types": [
+    "Water",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "slowpoke"
+  },
+  {
+   "list_index": 79,
+   "project_no": 80,
+   "project_name": "Slowbro",
+   "project_types": [
+    "Water",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "slowbro"
+  },
+  {
+   "list_index": 80,
+   "project_no": 81,
+   "project_name": "Magnemite",
+   "project_types": [
+    "Electric",
+    "Steel"
+   ],
+   "proposed_pokeapi_slug": "magnemite"
+  },
+  {
+   "list_index": 81,
+   "project_no": 82,
+   "project_name": "Magneton",
+   "project_types": [
+    "Electric",
+    "Steel"
+   ],
+   "proposed_pokeapi_slug": "magneton"
+  },
+  {
+   "list_index": 82,
+   "project_no": 83,
+   "project_name": "Farfetchd",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "farfetchd"
+  },
+  {
+   "list_index": 83,
+   "project_no": 84,
+   "project_name": "Doduo",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "doduo"
+  },
+  {
+   "list_index": 84,
+   "project_no": 85,
+   "project_name": "Dodrio",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "dodrio"
+  },
+  {
+   "list_index": 85,
+   "project_no": 86,
+   "project_name": "Seel",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "seel"
+  },
+  {
+   "list_index": 86,
+   "project_no": 87,
+   "project_name": "Dewgong",
+   "project_types": [
+    "Water",
+    "Ice"
+   ],
+   "proposed_pokeapi_slug": "dewgong"
+  },
+  {
+   "list_index": 87,
+   "project_no": 88,
+   "project_name": "Grimer",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "grimer"
+  },
+  {
+   "list_index": 88,
+   "project_no": 89,
+   "project_name": "Muk",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "muk"
+  },
+  {
+   "list_index": 89,
+   "project_no": 90,
+   "project_name": "Shellder",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "shellder"
+  },
+  {
+   "list_index": 90,
+   "project_no": 91,
+   "project_name": "Cloyster",
+   "project_types": [
+    "Water",
+    "Ice"
+   ],
+   "proposed_pokeapi_slug": "cloyster"
+  },
+  {
+   "list_index": 91,
+   "project_no": 92,
+   "project_name": "Gastly",
+   "project_types": [
+    "Ghost",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "gastly"
+  },
+  {
+   "list_index": 92,
+   "project_no": 93,
+   "project_name": "Haunter",
+   "project_types": [
+    "Ghost",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "haunter"
+  },
+  {
+   "list_index": 93,
+   "project_no": 94,
+   "project_name": "Gengar",
+   "project_types": [
+    "Ghost",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "gengar"
+  },
+  {
+   "list_index": 94,
+   "project_no": 95,
+   "project_name": "Onix",
+   "project_types": [
+    "Rock",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "onix"
+  },
+  {
+   "list_index": 95,
+   "project_no": 96,
+   "project_name": "Drowzee",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "drowzee"
+  },
+  {
+   "list_index": 96,
+   "project_no": 97,
+   "project_name": "Hypno",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "hypno"
+  },
+  {
+   "list_index": 97,
+   "project_no": 98,
+   "project_name": "Krabby",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "krabby"
+  },
+  {
+   "list_index": 98,
+   "project_no": 99,
+   "project_name": "Kingler",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "kingler"
+  },
+  {
+   "list_index": 99,
+   "project_no": 100,
+   "project_name": "Voltorb",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "voltorb"
+  },
+  {
+   "list_index": 100,
+   "project_no": 101,
+   "project_name": "Electrode",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "electrode"
+  },
+  {
+   "list_index": 101,
+   "project_no": 102,
+   "project_name": "Exeggcute",
+   "project_types": [
+    "Grass",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "exeggcute"
+  },
+  {
+   "list_index": 102,
+   "project_no": 103,
+   "project_name": "Exeggutor",
+   "project_types": [
+    "Grass",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "exeggutor"
+  },
+  {
+   "list_index": 103,
+   "project_no": 104,
+   "project_name": "Cubone",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "cubone"
+  },
+  {
+   "list_index": 104,
+   "project_no": 105,
+   "project_name": "Marowak",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "marowak"
+  },
+  {
+   "list_index": 105,
+   "project_no": 106,
+   "project_name": "Hitmonlee",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "hitmonlee"
+  },
+  {
+   "list_index": 106,
+   "project_no": 107,
+   "project_name": "Hitmonchan",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "hitmonchan"
+  },
+  {
+   "list_index": 107,
+   "project_no": 108,
+   "project_name": "Lickitung",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "lickitung"
+  },
+  {
+   "list_index": 108,
+   "project_no": 109,
+   "project_name": "Koffing",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "koffing"
+  },
+  {
+   "list_index": 109,
+   "project_no": 110,
+   "project_name": "Weezing",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "weezing"
+  },
+  {
+   "list_index": 110,
+   "project_no": 111,
+   "project_name": "Rhyhorn",
+   "project_types": [
+    "Ground",
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "rhyhorn"
+  },
+  {
+   "list_index": 111,
+   "project_no": 112,
+   "project_name": "Rhydon",
+   "project_types": [
+    "Ground",
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "rhydon"
+  },
+  {
+   "list_index": 112,
+   "project_no": 113,
+   "project_name": "Chansey",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "chansey"
+  },
+  {
+   "list_index": 113,
+   "project_no": 114,
+   "project_name": "Tangela",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "tangela"
+  },
+  {
+   "list_index": 114,
+   "project_no": 115,
+   "project_name": "Kangaskhan",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "kangaskhan"
+  },
+  {
+   "list_index": 115,
+   "project_no": 116,
+   "project_name": "Horsea",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "horsea"
+  },
+  {
+   "list_index": 116,
+   "project_no": 117,
+   "project_name": "Seadra",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "seadra"
+  },
+  {
+   "list_index": 117,
+   "project_no": 118,
+   "project_name": "Goldeen",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "goldeen"
+  },
+  {
+   "list_index": 118,
+   "project_no": 119,
+   "project_name": "Seaking",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "seaking"
+  },
+  {
+   "list_index": 119,
+   "project_no": 120,
+   "project_name": "Staryu",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "staryu"
+  },
+  {
+   "list_index": 120,
+   "project_no": 121,
+   "project_name": "Starmie",
+   "project_types": [
+    "Water",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "starmie"
+  },
+  {
+   "list_index": 121,
+   "project_no": 122,
+   "project_name": "Mr. Mime",
+   "project_types": [
+    "Psychic",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "mr-mime"
+  },
+  {
+   "list_index": 122,
+   "project_no": 123,
+   "project_name": "Scyther",
+   "project_types": [
+    "Bug",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "scyther"
+  },
+  {
+   "list_index": 123,
+   "project_no": 124,
+   "project_name": "Jynx",
+   "project_types": [
+    "Ice",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "jynx"
+  },
+  {
+   "list_index": 124,
+   "project_no": 125,
+   "project_name": "Electabuzz",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "electabuzz"
+  },
+  {
+   "list_index": 125,
+   "project_no": 126,
+   "project_name": "Magmar",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "magmar"
+  },
+  {
+   "list_index": 126,
+   "project_no": 127,
+   "project_name": "Pinsir",
+   "project_types": [
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "pinsir"
+  },
+  {
+   "list_index": 127,
+   "project_no": 128,
+   "project_name": "Tauros",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "tauros"
+  },
+  {
+   "list_index": 128,
+   "project_no": 129,
+   "project_name": "Magikarp",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "magikarp"
+  },
+  {
+   "list_index": 129,
+   "project_no": 130,
+   "project_name": "Gyarados",
+   "project_types": [
+    "Water",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "gyarados"
+  },
+  {
+   "list_index": 130,
+   "project_no": 131,
+   "project_name": "Lapras",
+   "project_types": [
+    "Water",
+    "Ice"
+   ],
+   "proposed_pokeapi_slug": "lapras"
+  },
+  {
+   "list_index": 131,
+   "project_no": 132,
+   "project_name": "Ditto",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "ditto"
+  },
+  {
+   "list_index": 132,
+   "project_no": 133,
+   "project_name": "Eevee",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "eevee"
+  },
+  {
+   "list_index": 133,
+   "project_no": 134,
+   "project_name": "Vaporeon",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "vaporeon"
+  },
+  {
+   "list_index": 134,
+   "project_no": 135,
+   "project_name": "Jolteon",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "jolteon"
+  },
+  {
+   "list_index": 135,
+   "project_no": 136,
+   "project_name": "Flareon",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "flareon"
+  },
+  {
+   "list_index": 136,
+   "project_no": 137,
+   "project_name": "Porygon",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "porygon"
+  },
+  {
+   "list_index": 137,
+   "project_no": 138,
+   "project_name": "Omanyte",
+   "project_types": [
+    "Rock",
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "omanyte"
+  },
+  {
+   "list_index": 138,
+   "project_no": 139,
+   "project_name": "Omastar",
+   "project_types": [
+    "Rock",
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "omastar"
+  },
+  {
+   "list_index": 139,
+   "project_no": 140,
+   "project_name": "Kabuto",
+   "project_types": [
+    "Rock",
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "kabuto"
+  },
+  {
+   "list_index": 140,
+   "project_no": 141,
+   "project_name": "Kabutops",
+   "project_types": [
+    "Rock",
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "kabutops"
+  },
+  {
+   "list_index": 141,
+   "project_no": 142,
+   "project_name": "Aerodactyl",
+   "project_types": [
+    "Rock",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "aerodactyl"
+  },
+  {
+   "list_index": 142,
+   "project_no": 143,
+   "project_name": "Snorlax",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "snorlax"
+  },
+  {
+   "list_index": 143,
+   "project_no": 144,
+   "project_name": "Articuno",
+   "project_types": [
+    "Ice",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "articuno"
+  },
+  {
+   "list_index": 144,
+   "project_no": 145,
+   "project_name": "Zapdos",
+   "project_types": [
+    "Electric",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "zapdos"
+  },
+  {
+   "list_index": 145,
+   "project_no": 146,
+   "project_name": "Moltres",
+   "project_types": [
+    "Fire",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "moltres"
+  },
+  {
+   "list_index": 146,
+   "project_no": 147,
+   "project_name": "Dratini",
+   "project_types": [
+    "Dragon"
+   ],
+   "proposed_pokeapi_slug": "dratini"
+  },
+  {
+   "list_index": 147,
+   "project_no": 148,
+   "project_name": "Dragonair",
+   "project_types": [
+    "Dragon"
+   ],
+   "proposed_pokeapi_slug": "dragonair"
+  },
+  {
+   "list_index": 148,
+   "project_no": 149,
+   "project_name": "Dragonite",
+   "project_types": [
+    "Dragon",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "dragonite"
+  },
+  {
+   "list_index": 149,
+   "project_no": 150,
+   "project_name": "Mewtwo",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "mewtwo"
+  },
+  {
+   "list_index": 150,
+   "project_no": 151,
+   "project_name": "Mew",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "mew"
+  },
+  {
+   "list_index": 151,
+   "project_no": 152,
+   "project_name": "Chikorita",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "chikorita"
+  },
+  {
+   "list_index": 152,
+   "project_no": 153,
+   "project_name": "Bayleef",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "bayleef"
+  },
+  {
+   "list_index": 153,
+   "project_no": 154,
+   "project_name": "Meganium",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "meganium"
+  },
+  {
+   "list_index": 154,
+   "project_no": 155,
+   "project_name": "Cyndaquil",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "cyndaquil"
+  },
+  {
+   "list_index": 155,
+   "project_no": 156,
+   "project_name": "Quilava",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "quilava"
+  },
+  {
+   "list_index": 156,
+   "project_no": 157,
+   "project_name": "Typhlosion",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "typhlosion"
+  },
+  {
+   "list_index": 157,
+   "project_no": 158,
+   "project_name": "Totodile",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "totodile"
+  },
+  {
+   "list_index": 158,
+   "project_no": 159,
+   "project_name": "Croconaw",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "croconaw"
+  },
+  {
+   "list_index": 159,
+   "project_no": 160,
+   "project_name": "Feraligatr",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "feraligatr"
+  },
+  {
+   "list_index": 160,
+   "project_no": 161,
+   "project_name": "Sentret",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "sentret"
+  },
+  {
+   "list_index": 161,
+   "project_no": 162,
+   "project_name": "Furret",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "furret"
+  },
+  {
+   "list_index": 162,
+   "project_no": 163,
+   "project_name": "Hoothoot",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "hoothoot"
+  },
+  {
+   "list_index": 163,
+   "project_no": 164,
+   "project_name": "Noctowl",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "noctowl"
+  },
+  {
+   "list_index": 164,
+   "project_no": 165,
+   "project_name": "Ledyba",
+   "project_types": [
+    "Bug",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "ledyba"
+  },
+  {
+   "list_index": 165,
+   "project_no": 166,
+   "project_name": "Ledian",
+   "project_types": [
+    "Bug",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "ledian"
+  },
+  {
+   "list_index": 166,
+   "project_no": 167,
+   "project_name": "Spinarak",
+   "project_types": [
+    "Bug",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "spinarak"
+  },
+  {
+   "list_index": 167,
+   "project_no": 168,
+   "project_name": "Ariados",
+   "project_types": [
+    "Bug",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "ariados"
+  },
+  {
+   "list_index": 168,
+   "project_no": 169,
+   "project_name": "Crobat",
+   "project_types": [
+    "Poison",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "crobat"
+  },
+  {
+   "list_index": 169,
+   "project_no": 170,
+   "project_name": "Chinchou",
+   "project_types": [
+    "Water",
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "chinchou"
+  },
+  {
+   "list_index": 170,
+   "project_no": 171,
+   "project_name": "Lantern",
+   "project_types": [
+    "Water",
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "lantern"
+  },
+  {
+   "list_index": 171,
+   "project_no": 172,
+   "project_name": "Pichu",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "pichu"
+  },
+  {
+   "list_index": 172,
+   "project_no": 173,
+   "project_name": "Cleffa",
+   "project_types": [
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "cleffa"
+  },
+  {
+   "list_index": 173,
+   "project_no": 174,
+   "project_name": "Igglybuff",
+   "project_types": [
+    "Normal",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "igglybuff"
+  },
+  {
+   "list_index": 174,
+   "project_no": 175,
+   "project_name": "Togepi",
+   "project_types": [
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "togepi"
+  },
+  {
+   "list_index": 175,
+   "project_no": 176,
+   "project_name": "Togetic",
+   "project_types": [
+    "Fairy",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "togetic"
+  },
+  {
+   "list_index": 176,
+   "project_no": 177,
+   "project_name": "Natu",
+   "project_types": [
+    "Psychic",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "natu"
+  },
+  {
+   "list_index": 177,
+   "project_no": 178,
+   "project_name": "Xatu",
+   "project_types": [
+    "Psychic",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "xatu"
+  },
+  {
+   "list_index": 178,
+   "project_no": 179,
+   "project_name": "Mareep",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "mareep"
+  },
+  {
+   "list_index": 179,
+   "project_no": 180,
+   "project_name": "Flaaffy",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "flaaffy"
+  },
+  {
+   "list_index": 180,
+   "project_no": 181,
+   "project_name": "Ampharos",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "ampharos"
+  },
+  {
+   "list_index": 181,
+   "project_no": 182,
+   "project_name": "Bellossom",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "bellossom"
+  },
+  {
+   "list_index": 182,
+   "project_no": 183,
+   "project_name": "Marill",
+   "project_types": [
+    "Water",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "marill"
+  },
+  {
+   "list_index": 183,
+   "project_no": 184,
+   "project_name": "Azumarill",
+   "project_types": [
+    "Water",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "azumarill"
+  },
+  {
+   "list_index": 184,
+   "project_no": 185,
+   "project_name": "Sudowoodo",
+   "project_types": [
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "sudowoodo"
+  },
+  {
+   "list_index": 185,
+   "project_no": 186,
+   "project_name": "Politoed",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "politoed"
+  },
+  {
+   "list_index": 186,
+   "project_no": 187,
+   "project_name": "Hoppip",
+   "project_types": [
+    "Grass",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "hoppip"
+  },
+  {
+   "list_index": 187,
+   "project_no": 188,
+   "project_name": "Skiploom",
+   "project_types": [
+    "Grass",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "skiploom"
+  },
+  {
+   "list_index": 188,
+   "project_no": 189,
+   "project_name": "Jumpluff",
+   "project_types": [
+    "Grass",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "jumpluff"
+  },
+  {
+   "list_index": 189,
+   "project_no": 190,
+   "project_name": "Aipom",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "aipom"
+  },
+  {
+   "list_index": 190,
+   "project_no": 191,
+   "project_name": "Sunkern",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "sunkern"
+  },
+  {
+   "list_index": 191,
+   "project_no": 192,
+   "project_name": "Sunflora",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "sunflora"
+  },
+  {
+   "list_index": 192,
+   "project_no": 193,
+   "project_name": "Yanma",
+   "project_types": [
+    "Bug",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "yanma"
+  },
+  {
+   "list_index": 193,
+   "project_no": 194,
+   "project_name": "Wooper",
+   "project_types": [
+    "Water",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "wooper"
+  },
+  {
+   "list_index": 194,
+   "project_no": 195,
+   "project_name": "Quagsire",
+   "project_types": [
+    "Water",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "quagsire"
+  },
+  {
+   "list_index": 195,
+   "project_no": 196,
+   "project_name": "Espeon",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "espeon"
+  },
+  {
+   "list_index": 196,
+   "project_no": 197,
+   "project_name": "Umbreon",
+   "project_types": [
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "umbreon"
+  },
+  {
+   "list_index": 197,
+   "project_no": 198,
+   "project_name": "Murkrow",
+   "project_types": [
+    "Dark",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "murkrow"
+  },
+  {
+   "list_index": 198,
+   "project_no": 199,
+   "project_name": "Slowking",
+   "project_types": [
+    "Water",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "slowking"
+  },
+  {
+   "list_index": 199,
+   "project_no": 200,
+   "project_name": "Misdreavus",
+   "project_types": [
+    "Ghost"
+   ],
+   "proposed_pokeapi_slug": "misdreavus"
+  },
+  {
+   "list_index": 200,
+   "project_no": 201,
+   "project_name": "Unown",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "unown"
+  },
+  {
+   "list_index": 201,
+   "project_no": 202,
+   "project_name": "Wobbuffet",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "wobbuffet"
+  },
+  {
+   "list_index": 202,
+   "project_no": 203,
+   "project_name": "Girafarig",
+   "project_types": [
+    "Normal",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "girafarig"
+  },
+  {
+   "list_index": 203,
+   "project_no": 204,
+   "project_name": "Pineco",
+   "project_types": [
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "pineco"
+  },
+  {
+   "list_index": 204,
+   "project_no": 205,
+   "project_name": "Forretress",
+   "project_types": [
+    "Bug",
+    "Steel"
+   ],
+   "proposed_pokeapi_slug": "forretress"
+  },
+  {
+   "list_index": 205,
+   "project_no": 206,
+   "project_name": "Dunsparce",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "dunsparce"
+  },
+  {
+   "list_index": 206,
+   "project_no": 207,
+   "project_name": "Gligar",
+   "project_types": [
+    "Ground",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "gligar"
+  },
+  {
+   "list_index": 207,
+   "project_no": 208,
+   "project_name": "Steelix",
+   "project_types": [
+    "Steel",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "steelix"
+  },
+  {
+   "list_index": 208,
+   "project_no": 209,
+   "project_name": "Snubbull",
+   "project_types": [
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "snubbull"
+  },
+  {
+   "list_index": 209,
+   "project_no": 210,
+   "project_name": "Granbull",
+   "project_types": [
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "granbull"
+  },
+  {
+   "list_index": 210,
+   "project_no": 211,
+   "project_name": "Qwilfish",
+   "project_types": [
+    "Water",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "qwilfish"
+  },
+  {
+   "list_index": 211,
+   "project_no": 212,
+   "project_name": "Scizor",
+   "project_types": [
+    "Bug",
+    "Steel"
+   ],
+   "proposed_pokeapi_slug": "scizor"
+  },
+  {
+   "list_index": 212,
+   "project_no": 213,
+   "project_name": "Shuckle",
+   "project_types": [
+    "Bug",
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "shuckle"
+  },
+  {
+   "list_index": 213,
+   "project_no": 214,
+   "project_name": "Heracross",
+   "project_types": [
+    "Bug",
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "heracross"
+  },
+  {
+   "list_index": 214,
+   "project_no": 215,
+   "project_name": "Sneasel",
+   "project_types": [
+    "Dark",
+    "Ice"
+   ],
+   "proposed_pokeapi_slug": "sneasel"
+  },
+  {
+   "list_index": 215,
+   "project_no": 216,
+   "project_name": "Teddiursa",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "teddiursa"
+  },
+  {
+   "list_index": 216,
+   "project_no": 217,
+   "project_name": "Ursaring",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "ursaring"
+  },
+  {
+   "list_index": 217,
+   "project_no": 218,
+   "project_name": "Slugma",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "slugma"
+  },
+  {
+   "list_index": 218,
+   "project_no": 219,
+   "project_name": "Magcargo",
+   "project_types": [
+    "Fire",
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "magcargo"
+  },
+  {
+   "list_index": 219,
+   "project_no": 220,
+   "project_name": "Swinub",
+   "project_types": [
+    "Ice",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "swinub"
+  },
+  {
+   "list_index": 220,
+   "project_no": 221,
+   "project_name": "Piloswine",
+   "project_types": [
+    "Ice",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "piloswine"
+  },
+  {
+   "list_index": 221,
+   "project_no": 222,
+   "project_name": "Corsola",
+   "project_types": [
+    "Water",
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "corsola"
+  },
+  {
+   "list_index": 222,
+   "project_no": 223,
+   "project_name": "Remoraid",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "remoraid"
+  },
+  {
+   "list_index": 223,
+   "project_no": 224,
+   "project_name": "Octillery",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "octillery"
+  },
+  {
+   "list_index": 224,
+   "project_no": 225,
+   "project_name": "Deliberd",
+   "project_types": [
+    "Ice",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "deliberd"
+  },
+  {
+   "list_index": 225,
+   "project_no": 226,
+   "project_name": "Mantine",
+   "project_types": [
+    "Water",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "mantine"
+  },
+  {
+   "list_index": 226,
+   "project_no": 227,
+   "project_name": "Skarmory",
+   "project_types": [
+    "Steel",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "skarmory"
+  },
+  {
+   "list_index": 227,
+   "project_no": 228,
+   "project_name": "Houndour",
+   "project_types": [
+    "Dark",
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "houndour"
+  },
+  {
+   "list_index": 228,
+   "project_no": 229,
+   "project_name": "Houndoom",
+   "project_types": [
+    "Dark",
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "houndoom"
+  },
+  {
+   "list_index": 229,
+   "project_no": 230,
+   "project_name": "Kingdra",
+   "project_types": [
+    "Water",
+    "Dragon"
+   ],
+   "proposed_pokeapi_slug": "kingdra"
+  },
+  {
+   "list_index": 230,
+   "project_no": 231,
+   "project_name": "Phanpy",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "phanpy"
+  },
+  {
+   "list_index": 231,
+   "project_no": 232,
+   "project_name": "Donphan",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "donphan"
+  },
+  {
+   "list_index": 232,
+   "project_no": 233,
+   "project_name": "Porygon2",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "porygon2"
+  },
+  {
+   "list_index": 233,
+   "project_no": 234,
+   "project_name": "Stantler",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "stantler"
+  },
+  {
+   "list_index": 234,
+   "project_no": 235,
+   "project_name": "Smeargle",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "smeargle"
+  },
+  {
+   "list_index": 235,
+   "project_no": 236,
+   "project_name": "Tyrogue",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "tyrogue"
+  },
+  {
+   "list_index": 236,
+   "project_no": 237,
+   "project_name": "Hitmontop",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "hitmontop"
+  },
+  {
+   "list_index": 237,
+   "project_no": 238,
+   "project_name": "Smoochum",
+   "project_types": [
+    "Ice",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "smoochum"
+  },
+  {
+   "list_index": 238,
+   "project_no": 239,
+   "project_name": "Elekid",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "elekid"
+  },
+  {
+   "list_index": 239,
+   "project_no": 240,
+   "project_name": "Magby",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "magby"
+  },
+  {
+   "list_index": 240,
+   "project_no": 241,
+   "project_name": "Miltank",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "miltank"
+  },
+  {
+   "list_index": 241,
+   "project_no": 242,
+   "project_name": "Blissey",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "blissey"
+  },
+  {
+   "list_index": 242,
+   "project_no": 243,
+   "project_name": "Raikou",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "raikou"
+  },
+  {
+   "list_index": 243,
+   "project_no": 244,
+   "project_name": "Entei",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "entei"
+  },
+  {
+   "list_index": 244,
+   "project_no": 245,
+   "project_name": "Suicune",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "suicune"
+  },
+  {
+   "list_index": 245,
+   "project_no": 246,
+   "project_name": "Larvitar",
+   "project_types": [
+    "Rock",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "larvitar"
+  },
+  {
+   "list_index": 246,
+   "project_no": 247,
+   "project_name": "Pupitar",
+   "project_types": [
+    "Rock",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "pupitar"
+  },
+  {
+   "list_index": 247,
+   "project_no": 248,
+   "project_name": "Tyranitar",
+   "project_types": [
+    "Rock",
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "tyranitar"
+  },
+  {
+   "list_index": 248,
+   "project_no": 249,
+   "project_name": "Lugia",
+   "project_types": [
+    "Psychic",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "lugia"
+  },
+  {
+   "list_index": 249,
+   "project_no": 250,
+   "project_name": "Ho-Oh",
+   "project_types": [
+    "Fire",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "ho-oh"
+  },
+  {
+   "list_index": 250,
+   "project_no": 251,
+   "project_name": "Celebi",
+   "project_types": [
+    "Psychic",
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "celebi"
+  },
+  {
+   "list_index": 251,
+   "project_no": 252,
+   "project_name": "Treecko",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "treecko"
+  },
+  {
+   "list_index": 252,
+   "project_no": 253,
+   "project_name": "Grovyle",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "grovyle"
+  },
+  {
+   "list_index": 253,
+   "project_no": 254,
+   "project_name": "Sceptile",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "sceptile"
+  },
+  {
+   "list_index": 254,
+   "project_no": 255,
+   "project_name": "Torchic",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "torchic"
+  },
+  {
+   "list_index": 255,
+   "project_no": 256,
+   "project_name": "Combusken",
+   "project_types": [
+    "Fire",
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "combusken"
+  },
+  {
+   "list_index": 256,
+   "project_no": 257,
+   "project_name": "Blaziken",
+   "project_types": [
+    "Fire",
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "blaziken"
+  },
+  {
+   "list_index": 257,
+   "project_no": 258,
+   "project_name": "Mudkip",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "mudkip"
+  },
+  {
+   "list_index": 258,
+   "project_no": 259,
+   "project_name": "Marshtomp",
+   "project_types": [
+    "Water",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "marshtomp"
+  },
+  {
+   "list_index": 259,
+   "project_no": 260,
+   "project_name": "Swampert",
+   "project_types": [
+    "Water",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "swampert"
+  },
+  {
+   "list_index": 260,
+   "project_no": 261,
+   "project_name": "Poochyena",
+   "project_types": [
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "poochyena"
+  },
+  {
+   "list_index": 261,
+   "project_no": 262,
+   "project_name": "Mightyena",
+   "project_types": [
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "mightyena"
+  },
+  {
+   "list_index": 262,
+   "project_no": 263,
+   "project_name": "Zigzagoon",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "zigzagoon"
+  },
+  {
+   "list_index": 263,
+   "project_no": 264,
+   "project_name": "Linoone",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "linoone"
+  },
+  {
+   "list_index": 264,
+   "project_no": 265,
+   "project_name": "Wurmple",
+   "project_types": [
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "wurmple"
+  },
+  {
+   "list_index": 265,
+   "project_no": 266,
+   "project_name": "Silcoon",
+   "project_types": [
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "silcoon"
+  },
+  {
+   "list_index": 266,
+   "project_no": 267,
+   "project_name": "Beautifly",
+   "project_types": [
+    "Bug",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "beautifly"
+  },
+  {
+   "list_index": 267,
+   "project_no": 268,
+   "project_name": "Cascoon",
+   "project_types": [
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "cascoon"
+  },
+  {
+   "list_index": 268,
+   "project_no": 269,
+   "project_name": "Dustox",
+   "project_types": [
+    "Bug",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "dustox"
+  },
+  {
+   "list_index": 269,
+   "project_no": 270,
+   "project_name": "Lotad",
+   "project_types": [
+    "Water",
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "lotad"
+  },
+  {
+   "list_index": 270,
+   "project_no": 271,
+   "project_name": "Lombre",
+   "project_types": [
+    "Water",
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "lombre"
+  },
+  {
+   "list_index": 271,
+   "project_no": 272,
+   "project_name": "Ludicolo",
+   "project_types": [
+    "Water",
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "ludicolo"
+  },
+  {
+   "list_index": 272,
+   "project_no": 273,
+   "project_name": "Seedot",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "seedot"
+  },
+  {
+   "list_index": 273,
+   "project_no": 274,
+   "project_name": "Nuzleaf",
+   "project_types": [
+    "Grass",
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "nuzleaf"
+  },
+  {
+   "list_index": 274,
+   "project_no": 275,
+   "project_name": "Shiftry",
+   "project_types": [
+    "Grass",
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "shiftry"
+  },
+  {
+   "list_index": 275,
+   "project_no": 276,
+   "project_name": "Taillow",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "taillow"
+  },
+  {
+   "list_index": 276,
+   "project_no": 277,
+   "project_name": "Swellow",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "swellow"
+  },
+  {
+   "list_index": 277,
+   "project_no": 278,
+   "project_name": "Wingull",
+   "project_types": [
+    "Water",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "wingull"
+  },
+  {
+   "list_index": 278,
+   "project_no": 279,
+   "project_name": "Pelipper",
+   "project_types": [
+    "Water",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "pelipper"
+  },
+  {
+   "list_index": 279,
+   "project_no": 280,
+   "project_name": "Ralts",
+   "project_types": [
+    "Psychic",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "ralts"
+  },
+  {
+   "list_index": 280,
+   "project_no": 281,
+   "project_name": "Kirlia",
+   "project_types": [
+    "Psychic",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "kirlia"
+  },
+  {
+   "list_index": 281,
+   "project_no": 282,
+   "project_name": "Gardevoir",
+   "project_types": [
+    "Psychic",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "gardevoir"
+  },
+  {
+   "list_index": 282,
+   "project_no": 283,
+   "project_name": "Surskit",
+   "project_types": [
+    "Bug",
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "surskit"
+  },
+  {
+   "list_index": 283,
+   "project_no": 284,
+   "project_name": "Masquerain",
+   "project_types": [
+    "Bug",
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "masquerain"
+  },
+  {
+   "list_index": 284,
+   "project_no": 285,
+   "project_name": "Shroomish",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "shroomish"
+  },
+  {
+   "list_index": 285,
+   "project_no": 286,
+   "project_name": "Breloom",
+   "project_types": [
+    "Grass",
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "breloom"
+  },
+  {
+   "list_index": 286,
+   "project_no": 287,
+   "project_name": "Slakoth",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "slakoth"
+  },
+  {
+   "list_index": 287,
+   "project_no": 288,
+   "project_name": "Vigoroth",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "vigoroth"
+  },
+  {
+   "list_index": 288,
+   "project_no": 289,
+   "project_name": "Slaking",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "slaking"
+  },
+  {
+   "list_index": 289,
+   "project_no": 290,
+   "project_name": "Nincada",
+   "project_types": [
+    "Bug",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "nincada"
+  },
+  {
+   "list_index": 290,
+   "project_no": 291,
+   "project_name": "Ninjask",
+   "project_types": [
+    "Bug",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "ninjask"
+  },
+  {
+   "list_index": 291,
+   "project_no": 292,
+   "project_name": "Shedinja",
+   "project_types": [
+    "Bug",
+    "Ghost"
+   ],
+   "proposed_pokeapi_slug": "shedinja"
+  },
+  {
+   "list_index": 292,
+   "project_no": 293,
+   "project_name": "Whismur",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "whismur"
+  },
+  {
+   "list_index": 293,
+   "project_no": 294,
+   "project_name": "Loudred",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "loudred"
+  },
+  {
+   "list_index": 294,
+   "project_no": 295,
+   "project_name": "Exploud",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "exploud"
+  },
+  {
+   "list_index": 295,
+   "project_no": 296,
+   "project_name": "Makuhita",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "makuhita"
+  },
+  {
+   "list_index": 296,
+   "project_no": 297,
+   "project_name": "Hariyama",
+   "project_types": [
+    "Fighting"
+   ],
+   "proposed_pokeapi_slug": "hariyama"
+  },
+  {
+   "list_index": 297,
+   "project_no": 298,
+   "project_name": "Azurill",
+   "project_types": [
+    "Normal",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "azurill"
+  },
+  {
+   "list_index": 298,
+   "project_no": 299,
+   "project_name": "Nosepass",
+   "project_types": [
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "nosepass"
+  },
+  {
+   "list_index": 299,
+   "project_no": 300,
+   "project_name": "Skitty",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "skitty"
+  },
+  {
+   "list_index": 300,
+   "project_no": 301,
+   "project_name": "Delcatty",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "delcatty"
+  },
+  {
+   "list_index": 301,
+   "project_no": 302,
+   "project_name": "Sableye",
+   "project_types": [
+    "Dark",
+    "Ghost"
+   ],
+   "proposed_pokeapi_slug": "sableye"
+  },
+  {
+   "list_index": 302,
+   "project_no": 303,
+   "project_name": "Mawile",
+   "project_types": [
+    "Steel",
+    "Fairy"
+   ],
+   "proposed_pokeapi_slug": "mawile"
+  },
+  {
+   "list_index": 303,
+   "project_no": 304,
+   "project_name": "Aron",
+   "project_types": [
+    "Steel",
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "aron"
+  },
+  {
+   "list_index": 304,
+   "project_no": 305,
+   "project_name": "Lairon",
+   "project_types": [
+    "Steel",
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "lairon"
+  },
+  {
+   "list_index": 305,
+   "project_no": 306,
+   "project_name": "Aggron",
+   "project_types": [
+    "Steel",
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "aggron"
+  },
+  {
+   "list_index": 306,
+   "project_no": 307,
+   "project_name": "Meditite",
+   "project_types": [
+    "Fighting",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "meditite"
+  },
+  {
+   "list_index": 307,
+   "project_no": 308,
+   "project_name": "Medicham",
+   "project_types": [
+    "Fighting",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "medicham"
+  },
+  {
+   "list_index": 308,
+   "project_no": 309,
+   "project_name": "Electrike",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "electrike"
+  },
+  {
+   "list_index": 309,
+   "project_no": 310,
+   "project_name": "Manectric",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "manectric"
+  },
+  {
+   "list_index": 310,
+   "project_no": 311,
+   "project_name": "Plusle",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "plusle"
+  },
+  {
+   "list_index": 311,
+   "project_no": 312,
+   "project_name": "Minun",
+   "project_types": [
+    "Electric"
+   ],
+   "proposed_pokeapi_slug": "minun"
+  },
+  {
+   "list_index": 312,
+   "project_no": 313,
+   "project_name": "Volbeat",
+   "project_types": [
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "volbeat"
+  },
+  {
+   "list_index": 313,
+   "project_no": 314,
+   "project_name": "Illumise",
+   "project_types": [
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "illumise"
+  },
+  {
+   "list_index": 314,
+   "project_no": 315,
+   "project_name": "Roselia",
+   "project_types": [
+    "Grass",
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "roselia"
+  },
+  {
+   "list_index": 315,
+   "project_no": 316,
+   "project_name": "Gulpin",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "gulpin"
+  },
+  {
+   "list_index": 316,
+   "project_no": 317,
+   "project_name": "Swalot",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "swalot"
+  },
+  {
+   "list_index": 317,
+   "project_no": 318,
+   "project_name": "Carvanha",
+   "project_types": [
+    "Water",
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "carvanha"
+  },
+  {
+   "list_index": 318,
+   "project_no": 319,
+   "project_name": "Sharpedo",
+   "project_types": [
+    "Water",
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "sharpedo"
+  },
+  {
+   "list_index": 319,
+   "project_no": 320,
+   "project_name": "Wailmer",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "wailmer"
+  },
+  {
+   "list_index": 320,
+   "project_no": 321,
+   "project_name": "Wailord",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "wailord"
+  },
+  {
+   "list_index": 321,
+   "project_no": 322,
+   "project_name": "Numel",
+   "project_types": [
+    "Fire",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "numel"
+  },
+  {
+   "list_index": 322,
+   "project_no": 323,
+   "project_name": "Camerupt",
+   "project_types": [
+    "Fire",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "camerupt"
+  },
+  {
+   "list_index": 323,
+   "project_no": 324,
+   "project_name": "Torkoal",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "torkoal"
+  },
+  {
+   "list_index": 324,
+   "project_no": 325,
+   "project_name": "Spoink",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "spoink"
+  },
+  {
+   "list_index": 325,
+   "project_no": 326,
+   "project_name": "Grumpig",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "grumpig"
+  },
+  {
+   "list_index": 326,
+   "project_no": 327,
+   "project_name": "Spinda",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "spinda"
+  },
+  {
+   "list_index": 327,
+   "project_no": 328,
+   "project_name": "Trapinch",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "trapinch"
+  },
+  {
+   "list_index": 328,
+   "project_no": 329,
+   "project_name": "Vibrava",
+   "project_types": [
+    "Ground",
+    "Dragon"
+   ],
+   "proposed_pokeapi_slug": "vibrava"
+  },
+  {
+   "list_index": 329,
+   "project_no": 330,
+   "project_name": "Flygon",
+   "project_types": [
+    "Ground",
+    "Dragon"
+   ],
+   "proposed_pokeapi_slug": "flygon"
+  },
+  {
+   "list_index": 330,
+   "project_no": 331,
+   "project_name": "Cacnea",
+   "project_types": [
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "cacnea"
+  },
+  {
+   "list_index": 331,
+   "project_no": 332,
+   "project_name": "Cacturne",
+   "project_types": [
+    "Grass",
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "cacturne"
+  },
+  {
+   "list_index": 332,
+   "project_no": 333,
+   "project_name": "Swablu",
+   "project_types": [
+    "Normal",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "swablu"
+  },
+  {
+   "list_index": 333,
+   "project_no": 334,
+   "project_name": "Altaria",
+   "project_types": [
+    "Dragon",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "altaria"
+  },
+  {
+   "list_index": 334,
+   "project_no": 335,
+   "project_name": "Zangoose",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "zangoose"
+  },
+  {
+   "list_index": 335,
+   "project_no": 336,
+   "project_name": "Seviper",
+   "project_types": [
+    "Poison"
+   ],
+   "proposed_pokeapi_slug": "seviper"
+  },
+  {
+   "list_index": 336,
+   "project_no": 337,
+   "project_name": "Lunatone",
+   "project_types": [
+    "Rock",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "lunatone"
+  },
+  {
+   "list_index": 337,
+   "project_no": 338,
+   "project_name": "Solrock",
+   "project_types": [
+    "Rock",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "solrock"
+  },
+  {
+   "list_index": 338,
+   "project_no": 339,
+   "project_name": "Barboach",
+   "project_types": [
+    "Water",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "barboach"
+  },
+  {
+   "list_index": 339,
+   "project_no": 340,
+   "project_name": "Whiscash",
+   "project_types": [
+    "Water",
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "whiscash"
+  },
+  {
+   "list_index": 340,
+   "project_no": 341,
+   "project_name": "Corphish",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "corphish"
+  },
+  {
+   "list_index": 341,
+   "project_no": 342,
+   "project_name": "Crawdaunt",
+   "project_types": [
+    "Water",
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "crawdaunt"
+  },
+  {
+   "list_index": 342,
+   "project_no": 343,
+   "project_name": "Baltoy",
+   "project_types": [
+    "Ground",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "baltoy"
+  },
+  {
+   "list_index": 343,
+   "project_no": 344,
+   "project_name": "Claydol",
+   "project_types": [
+    "Ground",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "claydol"
+  },
+  {
+   "list_index": 344,
+   "project_no": 345,
+   "project_name": "Lileep",
+   "project_types": [
+    "Rock",
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "lileep"
+  },
+  {
+   "list_index": 345,
+   "project_no": 346,
+   "project_name": "Cradily",
+   "project_types": [
+    "Rock",
+    "Grass"
+   ],
+   "proposed_pokeapi_slug": "cradily"
+  },
+  {
+   "list_index": 346,
+   "project_no": 347,
+   "project_name": "Anorith",
+   "project_types": [
+    "Rock",
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "anorith"
+  },
+  {
+   "list_index": 347,
+   "project_no": 348,
+   "project_name": "Armaldo",
+   "project_types": [
+    "Rock",
+    "Bug"
+   ],
+   "proposed_pokeapi_slug": "armaldo"
+  },
+  {
+   "list_index": 348,
+   "project_no": 349,
+   "project_name": "Feebas",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "feebas"
+  },
+  {
+   "list_index": 349,
+   "project_no": 350,
+   "project_name": "Milotic",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "milotic"
+  },
+  {
+   "list_index": 350,
+   "project_no": 351,
+   "project_name": "Castform",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "castform"
+  },
+  {
+   "list_index": 351,
+   "project_no": 352,
+   "project_name": "CastformSun",
+   "project_types": [
+    "Fire"
+   ],
+   "proposed_pokeapi_slug": "castformsun"
+  },
+  {
+   "list_index": 352,
+   "project_no": 353,
+   "project_name": "CastformRain",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "castformrain"
+  },
+  {
+   "list_index": 353,
+   "project_no": 354,
+   "project_name": "CastformH",
+   "project_types": [
+    "Ice"
+   ],
+   "proposed_pokeapi_slug": "castformh"
+  },
+  {
+   "list_index": 354,
+   "project_no": 355,
+   "project_name": "Kecleon",
+   "project_types": [
+    "Normal"
+   ],
+   "proposed_pokeapi_slug": "kecleon"
+  },
+  {
+   "list_index": 355,
+   "project_no": 356,
+   "project_name": "Shuppet",
+   "project_types": [
+    "Ghost"
+   ],
+   "proposed_pokeapi_slug": "shuppet"
+  },
+  {
+   "list_index": 356,
+   "project_no": 357,
+   "project_name": "Banette",
+   "project_types": [
+    "Ghost"
+   ],
+   "proposed_pokeapi_slug": "banette"
+  },
+  {
+   "list_index": 357,
+   "project_no": 358,
+   "project_name": "Duskull",
+   "project_types": [
+    "Ghost"
+   ],
+   "proposed_pokeapi_slug": "duskull"
+  },
+  {
+   "list_index": 358,
+   "project_no": 359,
+   "project_name": "Dusclops",
+   "project_types": [
+    "Ghost"
+   ],
+   "proposed_pokeapi_slug": "dusclops"
+  },
+  {
+   "list_index": 359,
+   "project_no": 360,
+   "project_name": "Tropius",
+   "project_types": [
+    "Grass",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "tropius"
+  },
+  {
+   "list_index": 360,
+   "project_no": 361,
+   "project_name": "Chimecho",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "chimecho"
+  },
+  {
+   "list_index": 361,
+   "project_no": 362,
+   "project_name": "Absol",
+   "project_types": [
+    "Dark"
+   ],
+   "proposed_pokeapi_slug": "absol"
+  },
+  {
+   "list_index": 362,
+   "project_no": 363,
+   "project_name": "Wynaut",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "wynaut"
+  },
+  {
+   "list_index": 363,
+   "project_no": 364,
+   "project_name": "Snorunt",
+   "project_types": [
+    "Ice"
+   ],
+   "proposed_pokeapi_slug": "snorunt"
+  },
+  {
+   "list_index": 364,
+   "project_no": 365,
+   "project_name": "Glalie",
+   "project_types": [
+    "Ice"
+   ],
+   "proposed_pokeapi_slug": "glalie"
+  },
+  {
+   "list_index": 365,
+   "project_no": 366,
+   "project_name": "Spheal",
+   "project_types": [
+    "Ice",
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "spheal"
+  },
+  {
+   "list_index": 366,
+   "project_no": 367,
+   "project_name": "Sealeo",
+   "project_types": [
+    "Ice",
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "sealeo"
+  },
+  {
+   "list_index": 367,
+   "project_no": 368,
+   "project_name": "Walrein",
+   "project_types": [
+    "Ice",
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "walrein"
+  },
+  {
+   "list_index": 368,
+   "project_no": 369,
+   "project_name": "Clamperl",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "clamperl"
+  },
+  {
+   "list_index": 369,
+   "project_no": 370,
+   "project_name": "Huntail",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "huntail"
+  },
+  {
+   "list_index": 370,
+   "project_no": 371,
+   "project_name": "Gorebyss",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "gorebyss"
+  },
+  {
+   "list_index": 371,
+   "project_no": 372,
+   "project_name": "Relicanth",
+   "project_types": [
+    "Water",
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "relicanth"
+  },
+  {
+   "list_index": 372,
+   "project_no": 373,
+   "project_name": "Luvdisc",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "luvdisc"
+  },
+  {
+   "list_index": 373,
+   "project_no": 374,
+   "project_name": "Bagon",
+   "project_types": [
+    "Dragon"
+   ],
+   "proposed_pokeapi_slug": "bagon"
+  },
+  {
+   "list_index": 374,
+   "project_no": 375,
+   "project_name": "Shelgon",
+   "project_types": [
+    "Dragon"
+   ],
+   "proposed_pokeapi_slug": "shelgon"
+  },
+  {
+   "list_index": 375,
+   "project_no": 376,
+   "project_name": "Salamence",
+   "project_types": [
+    "Dragon",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "salamence"
+  },
+  {
+   "list_index": 376,
+   "project_no": 377,
+   "project_name": "Beldum",
+   "project_types": [
+    "Steel",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "beldum"
+  },
+  {
+   "list_index": 377,
+   "project_no": 378,
+   "project_name": "Metang",
+   "project_types": [
+    "Steel",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "metang"
+  },
+  {
+   "list_index": 378,
+   "project_no": 379,
+   "project_name": "Metagross",
+   "project_types": [
+    "Steel",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "metagross"
+  },
+  {
+   "list_index": 379,
+   "project_no": 380,
+   "project_name": "Regirock",
+   "project_types": [
+    "Rock"
+   ],
+   "proposed_pokeapi_slug": "regirock"
+  },
+  {
+   "list_index": 380,
+   "project_no": 381,
+   "project_name": "Regice",
+   "project_types": [
+    "Ice"
+   ],
+   "proposed_pokeapi_slug": "regice"
+  },
+  {
+   "list_index": 381,
+   "project_no": 382,
+   "project_name": "Registeel",
+   "project_types": [
+    "Steel"
+   ],
+   "proposed_pokeapi_slug": "registeel"
+  },
+  {
+   "list_index": 382,
+   "project_no": 383,
+   "project_name": "Latias",
+   "project_types": [
+    "Dragon",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "latias"
+  },
+  {
+   "list_index": 383,
+   "project_no": 384,
+   "project_name": "Latios",
+   "project_types": [
+    "Dragon",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "latios"
+  },
+  {
+   "list_index": 384,
+   "project_no": 385,
+   "project_name": "Kyogre",
+   "project_types": [
+    "Water"
+   ],
+   "proposed_pokeapi_slug": "kyogre"
+  },
+  {
+   "list_index": 385,
+   "project_no": 386,
+   "project_name": "Groudon",
+   "project_types": [
+    "Ground"
+   ],
+   "proposed_pokeapi_slug": "groudon"
+  },
+  {
+   "list_index": 386,
+   "project_no": 387,
+   "project_name": "Rayquaza",
+   "project_types": [
+    "Dragon",
+    "Flying"
+   ],
+   "proposed_pokeapi_slug": "rayquaza"
+  },
+  {
+   "list_index": 387,
+   "project_no": 388,
+   "project_name": "Jirachi",
+   "project_types": [
+    "Steel",
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "jirachi"
+  },
+  {
+   "list_index": 388,
+   "project_no": 389,
+   "project_name": "Deoxys",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "deoxys"
+  },
+  {
+   "list_index": 389,
+   "project_no": 390,
+   "project_name": "DeoxysAtk",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "deoxysatk"
+  },
+  {
+   "list_index": 390,
+   "project_no": 391,
+   "project_name": "DeoxysDef",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "deoxysdef"
+  },
+  {
+   "list_index": 391,
+   "project_no": 392,
+   "project_name": "DeoxysSpd",
+   "project_types": [
+    "Psychic"
+   ],
+   "proposed_pokeapi_slug": "deoxysspd"
+  }
+ ]
+}
