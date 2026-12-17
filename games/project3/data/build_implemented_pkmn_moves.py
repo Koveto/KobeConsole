@@ -10,6 +10,7 @@ from pathlib import Path
 SUPPORTED_EFFECT_TYPES = {
     "STAT_STAGE",
     "STATUS",
+    "CRITICAL_STAGE",
 }
 
 # Notes that are now represented by structured metadata/effects and are safe.

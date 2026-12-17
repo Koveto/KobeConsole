@@ -1232,6 +1232,37 @@ def get_enemy_ai_action_analysis():
 
             weight = 0.0
 
+        #
+        # Focus Energy cannot be used successfully
+        # while its critical-hit bonus is active.
+        #
+
+        critical_stage_active = (
+            getattr(
+                opponent_pokemon,
+                "critical_stage_modifier",
+                0
+            )
+            > 0
+        )
+
+
+        focus_energy_blocked = (
+            critical_stage_active
+            and
+            any(
+                isinstance(effect, dict)
+                and
+                effect.get("effect")
+                == "CRITICAL_STAGE"
+                for effect in getattr(
+                    move,
+                    "effects",
+                    []
+                )
+            )
+        )
+
         move_choices.append(
             {
                 "type": "MOVE",
@@ -1246,18 +1277,51 @@ def get_enemy_ai_action_analysis():
                 "selectable": True,
                 "removed_by_ko_filter": False,
                 "conditional_probability": 0.0,
-                "final_probability": 0.0
+                "final_probability": 0.0,
+                "focus_energy_blocked": focus_energy_blocked
             }
         )
 
+    #
+    # Remove moves that cannot currently
+    # provide a useful action.
+    #
+
+    eligible_move_choices = [
+        choice
+        for choice in move_choices
+        if not choice.get(
+            "focus_energy_blocked",
+            False
+        )
+    ]
+
+
+    #
+    # If every known move is blocked, preserve
+    # an available action rather than producing
+    # an empty move-selection list.
+    #
+    # Focus Energy may fail in this exceptional case.
+    #
+
+    if not eligible_move_choices:
+
+
+        eligible_move_choices = list(
+            move_choices
+        )
+
+
     best_move_choice = max(
-        move_choices,
+        eligible_move_choices,
         key=lambda choice: (
             choice[
                 "weight"
             ]
         )
     )
+
 
     best_move_weight = (
         best_move_choice[
@@ -1281,7 +1345,7 @@ def get_enemy_ai_action_analysis():
     ko_move_choices = [
         choice
         for choice
-        in move_choices
+        in eligible_move_choices
         if (
             choice[
                 "evaluation"
@@ -1339,7 +1403,7 @@ def get_enemy_ai_action_analysis():
     else:
 
         selectable_move_choices = list(
-            move_choices
+            eligible_move_choices
         )
 
     selectable_move_indices = {
@@ -1367,6 +1431,11 @@ def get_enemy_ai_action_analysis():
             not choice[
                 "selectable"
             ]
+            and
+            not choice.get(
+                "focus_energy_blocked",
+                False
+            )
         )
 
     total_move_weight = sum(
@@ -3833,6 +3902,406 @@ def get_ai_damage_move_evaluation(
         )
     }
 
+def get_ai_critical_stage_move_evaluation(
+    attacker,
+    defender,
+    move
+):
+
+
+    def critical_chance(stage):
+
+
+        stage = max(
+            0,
+            min(
+                3,
+                stage
+            )
+        )
+
+
+        if stage >= 3:
+            return 1.0
+
+
+        return {
+            0: 1.0 / 24.0,
+            1: 1.0 / 8.0,
+            2: 1.0 / 2.0
+        }[stage]
+
+
+    try:
+
+
+        current_bonus = int(
+            getattr(
+                attacker,
+                "critical_stage_modifier",
+                0
+            )
+        )
+
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+
+        current_bonus = 0
+
+
+    current_bonus = max(
+        0,
+        min(
+            2,
+            current_bonus
+        )
+    )
+
+
+    #
+    # Calculate the expected improvement in damage
+    # from the critical-hit bonus.
+    #
+    # Ordinary AI damage evaluations remain unchanged.
+    #
+
+
+    best_damage_gain = 0.0
+    best_expected_damage = 0.0
+    damaging_move_count = 0
+
+
+    for candidate_move in attacker.moves:
+
+
+        if candidate_move.category not in (
+            "Physical",
+            "Special"
+        ):
+
+
+            continue
+
+
+        if candidate_move.power <= 0:
+
+
+            continue
+
+
+        damaging_move_count += 1
+
+
+        normal_damage = calculate_damage(
+            attacker,
+            defender,
+            candidate_move,
+            0.925,
+            critical_hit=False
+        )
+
+
+        critical_damage = calculate_damage(
+            attacker,
+            defender,
+            candidate_move,
+            0.925,
+            critical_hit=True
+        )
+
+
+        try:
+
+
+            move_stage = int(
+                getattr(
+                    candidate_move,
+                    "critical_stage",
+                    0
+                )
+            )
+
+
+        except (
+            TypeError,
+            ValueError
+        ):
+
+
+            move_stage = 0
+
+
+        always_critical = bool(
+            getattr(
+                candidate_move,
+                "always_critical",
+                False
+            )
+        )
+
+
+        if always_critical:
+
+
+            current_chance = 1.0
+            focused_chance = 1.0
+
+
+        else:
+
+
+            current_chance = critical_chance(
+                move_stage + current_bonus
+            )
+
+
+            focused_chance = critical_chance(
+                move_stage + 2
+            )
+
+
+        expected_before = (
+            normal_damage
+            * (1.0 - current_chance)
+            + critical_damage
+            * current_chance
+        )
+
+
+        expected_after = (
+            normal_damage
+            * (1.0 - focused_chance)
+            + critical_damage
+            * focused_chance
+        )
+
+
+        accuracy = get_ai_move_accuracy(
+            attacker,
+            defender,
+            candidate_move
+        )
+
+
+        damage_gain = max(
+            0.0,
+            expected_after - expected_before
+        )
+
+
+        damage_gain *= (
+            accuracy / 100.0
+        )
+
+
+        if defender.hp_max > 0:
+
+
+            damage_gain_percent = (
+                damage_gain
+                / defender.hp_max
+                * 100.0
+            )
+
+
+            expected_damage_percent = (
+                expected_after
+                / defender.hp_max
+                * 100.0
+            )
+
+
+        else:
+
+
+            damage_gain_percent = 0.0
+            expected_damage_percent = 0.0
+
+
+        best_damage_gain = max(
+            best_damage_gain,
+            damage_gain_percent
+        )
+
+
+        best_expected_damage = max(
+            best_expected_damage,
+            expected_damage_percent
+        )
+
+
+    #
+    # Evaluate whether there is time to set up.
+    #
+
+
+    threat = get_ai_best_damage_evaluation(
+        defender,
+        attacker
+    )
+
+
+    incoming_percent = 0.0
+    incoming_possible_ko = False
+    incoming_guaranteed_ko = False
+
+
+    if threat is not None:
+
+
+        threat_evaluation = (
+            threat["evaluation"]
+        )
+
+
+        incoming_percent = (
+            threat_evaluation.get(
+                "expected_percent",
+                0.0
+            )
+        )
+
+
+        incoming_possible_ko = (
+            threat_evaluation.get(
+                "possible_ko",
+                False
+            )
+        )
+
+
+        incoming_guaranteed_ko = (
+            threat_evaluation.get(
+                "guaranteed_ko",
+                False
+            )
+        )
+
+
+    #
+    # Already focused or unable to benefit:
+    # minimum evaluation weight.
+    #
+    # The action selector will separately exclude
+    # an already-active Focus Energy.
+    #
+
+
+    if (
+        current_bonus > 0
+        or damaging_move_count == 0
+        or best_damage_gain <= 0.0
+    ):
+
+
+        setup_score = 0.01
+
+
+    else:
+
+
+        #
+        # Reward a meaningful future damage improvement.
+        # The fixed setup cost prevents small gains from
+        # outweighing immediate attacks too easily.
+        #
+
+
+        setup_score = (
+            4.0
+            + best_damage_gain * 1.5
+        )
+
+
+        if incoming_guaranteed_ko:
+
+
+            setup_score *= 0.08
+
+
+        elif incoming_possible_ko:
+
+
+            setup_score *= 0.35
+
+
+        elif incoming_percent >= 70.0:
+
+
+            setup_score *= 0.55
+
+
+        elif incoming_percent >= 45.0:
+
+
+            setup_score *= 0.75
+
+
+        if attacker.hp_max > 0:
+
+
+            hp_percent = (
+                attacker.hp_current
+                / attacker.hp_max
+                * 100.0
+            )
+
+
+        else:
+
+
+            hp_percent = 0.0
+
+
+        if hp_percent <= 10.0:
+
+
+            setup_score *= 0.25
+
+
+        elif hp_percent <= 25.0:
+
+
+            setup_score *= 0.55
+
+
+        setup_score = max(
+            0.01,
+            setup_score
+        )
+
+
+    return {
+        "kind": "CRITICAL_STAGE",
+        "min_percent": 0.0,
+        "max_percent": 0.0,
+        "average_percent": 0.0,
+        "expected_percent": setup_score,
+        "accuracy": 100,
+        "possible_ko": False,
+        "guaranteed_ko": False,
+        "weight": setup_score,
+        "applied_stages": (
+            0 if current_bonus > 0 else 2
+        ),
+        "critical_stage_active": (
+            current_bonus > 0
+        ),
+        "critical_damage_gain": (
+            best_damage_gain
+        ),
+        "focused_expected_damage": (
+            best_expected_damage
+        ),
+        "damaging_move_count": (
+            damaging_move_count
+        )
+    }
+
 def get_ai_damage_move_stat_effect_score(
     attacker,
     defender,
@@ -4628,6 +5097,50 @@ def get_ai_status_move_evaluation(
     defender,
     move
 ):
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+
+    if isinstance(
+        effects,
+        list
+    ):
+
+
+        for effect in effects:
+
+
+            if not isinstance(
+                effect,
+                dict
+            ):
+
+
+                continue
+
+
+            if (
+                str(
+                    effect.get(
+                        "effect",
+                        ""
+                    )
+                ).upper()
+                == "CRITICAL_STAGE"
+            ):
+
+
+                return (
+                    get_ai_critical_stage_move_evaluation(
+                        attacker,
+                        defender,
+                        move
+                    )
+                )
 
     base_evaluation = (
         get_ai_stat_move_evaluation(
@@ -6356,6 +6869,8 @@ def reset_battle_side_active_stat_modifiers(
 
         pokemon.accuracy_modifier = 0
         pokemon.evasion_modifier = 0
+
+        pokemon.critical_stage_modifier = 0
 
 def get_battle_action_priority(
     side,
@@ -8228,13 +8743,222 @@ def load_moves():
             )
         )
 
-def roll_battle_move_critical(
-    move
+def resolve_battle_critical_stage_effect(
+    side,
+    pokemon_index,
+    move_index,
+    move,
+    simulated_stat_modifiers
 ):
+
+
+    effects = getattr(
+        move,
+        "effects",
+        []
+    )
+
+
+    if not isinstance(
+        effects,
+        list
+    ):
+
+
+        return []
+
+
+    critical_effect = None
+
+
+    for effect in effects:
+
+
+        if not isinstance(
+            effect,
+            dict
+        ):
+
+
+            continue
+
+
+        if (
+            effect.get(
+                "effect"
+            )
+            == "CRITICAL_STAGE"
+            and
+            effect.get(
+                "target"
+            )
+            == "SELF"
+        ):
+
+
+            critical_effect = effect
+            break
+
+
+    if critical_effect is None:
+
+
+        return []
+
+
+    side_modifiers = (
+        simulated_stat_modifiers.get(
+            side,
+            []
+        )
+    )
+
+
+    if not (
+        0
+        <= pokemon_index
+        < len(
+            side_modifiers
+        )
+    ):
+
+
+        return []
+
+
+    modifiers = (
+        side_modifiers[
+            pokemon_index
+        ]
+    )
+
+
+    if not isinstance(
+        modifiers,
+        dict
+    ):
+
+
+        return []
+
 
     try:
 
-        critical_stage = int(
+
+        old_stage = int(
+            modifiers.get(
+                "CRIT",
+                0
+            )
+        )
+
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+
+        old_stage = 0
+
+
+    old_stage = max(
+        0,
+        min(
+            2,
+            old_stage
+        )
+    )
+
+
+    try:
+
+
+        requested_stages = int(
+            critical_effect.get(
+                "stages",
+                0
+            )
+        )
+
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+
+        requested_stages = 0
+
+
+    requested_stages = max(
+        0,
+        requested_stages
+    )
+
+
+    #
+    # Focus Energy does not stack.
+    #
+
+
+    if old_stage > 0:
+
+
+        new_stage = old_stage
+        applied = False
+
+
+    else:
+
+
+        new_stage = min(
+            2,
+            requested_stages
+        )
+
+
+        applied = (
+            new_stage > old_stage
+        )
+
+
+    modifiers[
+        "CRIT"
+    ] = new_stage
+
+
+    return [
+        {
+            "type": "CRITICAL_STAGE_CHANGE",
+            "side": side,
+            "pokemon_index": pokemon_index,
+            "move_index": move_index,
+            "move_name": move.name,
+            "old_stage": old_stage,
+            "new_stage": new_stage,
+            "applied_stages": (
+                new_stage - old_stage
+            ),
+            "applied": applied
+        }
+    ]
+
+def roll_battle_move_critical(
+    attacker,
+    move
+):
+
+
+    #
+    # Read the move's inherent critical-hit stage.
+    #
+
+
+    try:
+
+
+        move_critical_stage = int(
             getattr(
                 move,
                 "critical_stage",
@@ -8242,20 +8966,57 @@ def roll_battle_move_critical(
             )
         )
 
+
     except (
         TypeError,
         ValueError
     ):
 
-        critical_stage = 0
+
+        move_critical_stage = 0
+
+
+    #
+    # Read the attacker's temporary critical-hit bonus.
+    #
+
+
+    try:
+
+
+        attacker_critical_stage = int(
+            getattr(
+                attacker,
+                "critical_stage_modifier",
+                0
+            )
+        )
+
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+
+        attacker_critical_stage = 0
+
+
+    #
+    # Combine the move's critical stage with the
+    # attacker's temporary bonus.
+    #
+
 
     critical_stage = max(
         0,
         min(
             3,
-            critical_stage
+            move_critical_stage
+            + attacker_critical_stage
         )
     )
+
 
     always_critical = bool(
         getattr(
@@ -8265,15 +9026,18 @@ def roll_battle_move_critical(
         )
     )
 
+
     #
-    # Guaranteed-critical moves bypass the random roll.
+    # Stage 3 guarantees a critical hit.
     #
+
 
     if (
         always_critical
         or
         critical_stage >= 3
     ):
+
 
         return {
             "critical_hit": True,
@@ -8283,19 +9047,13 @@ def roll_battle_move_critical(
             "critical_roll_max": None
         }
 
-    #
-    # Modern critical-hit stages:
-    #
-    # Stage 0: 1 in 24
-    # Stage 1: 1 in 8
-    # Stage 2: 1 in 2
-    #
 
     critical_roll_maximums = {
         0: 24,
         1: 8,
         2: 2
     }
+
 
     critical_roll_max = (
         critical_roll_maximums.get(
@@ -8304,12 +9062,14 @@ def roll_battle_move_critical(
         )
     )
 
+
     critical_roll = (
         random.randint(
             1,
             critical_roll_max
         )
     )
+
 
     return {
         "critical_hit": (

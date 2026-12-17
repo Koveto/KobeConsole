@@ -681,6 +681,22 @@
     }
    ]
   },
+  "Focus Energy": {
+   "type": "Normal",
+   "category": "Status",
+   "accuracy": 0,
+   "power": 0,
+   "note": "+2 crit",
+   "description": "Raises critical-hit rate.",
+   "effects": [
+    {
+     "effect": "CRITICAL_STAGE",
+     "target": "SELF",
+     "stages": 2,
+     "chance": 100
+    }
+   ]
+  },
   "Egg Bomb": {
    "type": "Normal",
    "category": "Physical",

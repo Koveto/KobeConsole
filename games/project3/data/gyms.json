@@ -1,167 +1,148 @@
 {
     "gyms": [
-
         {
             "type": "Normal",
             "challengers": [
-                "ARCHIE",
-                "STEVEN",
-                "MAY"
+                "KENZO",
+                "KIMI",
+                "MASTER RYU"
             ]
         },
-
         {
             "type": "Fire",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "MARINA",
+                "MISTY",
+                "WALLACE2"
             ]
         },
-
         {
             "type": "Water",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "ERIKA",
+                "WATTSON",
+                "SPARK"
             ]
         },
-
         {
             "type": "Grass",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "WINONA",
+                "EMBER",
+                "FLANNERY"
             ]
         },
-
         {
             "type": "Electric",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "GRAHAM",
+                "BOULDER",
+                "GIOVANNI"
             ]
         },
-
         {
             "type": "Ice",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "MAGMA JOE",
+                "BRUNO",
+                "BLAINE"
             ]
         },
-
         {
             "type": "Fighting",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "SKYE",
+                "ORION",
+                "SABRINA"
             ]
         },
-
         {
             "type": "Poison",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "SELENE",
+                "TATE&LIZA",
+                "ORACLE"
             ]
         },
-
         {
             "type": "Ground",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "SCOUT MAX",
+                "JUAN",
+                "TORREN"
             ]
         },
-
         {
             "type": "Flying",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "RIFF",
+                "LT SURGE",
+                "GLACIA"
             ]
         },
-
         {
             "type": "Psychic",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "AXEL",
+                "ACE FINN",
+                "PHOEBE"
             ]
         },
-
         {
             "type": "Bug",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "MAGNUS",
+                "TABITHA",
+                "MAXIE"
             ]
         },
-
         {
             "type": "Rock",
             "challengers": [
-                "MAXIE",
-                "RED",
+                "AQUA NORA",
+                "KAIRO",
                 "ARCHIE"
             ]
         },
-
         {
             "type": "Ghost",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "KAGE",
+                "HEX",
+                "MORWEN"
             ]
         },
-
         {
             "type": "Dragon",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "DRAKE",
+                "DUO ELITE",
+                "LANCE"
             ]
         },
-
         {
             "type": "Dark",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "BRAWLY",
+                "GRETA",
+                "MASTER MEI"
             ]
         },
-
         {
             "type": "Steel",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "ROCCO",
+                "SHIRO",
+                "ACE ZEKE"
             ]
         },
-
         {
             "type": "Fairy",
             "challengers": [
-                "MAXIE",
-                "RED",
-                "ARCHIE"
+                "ROCKET J",
+                "BLAZE",
+                "KOGA"
             ]
         }
-
     ]
 }

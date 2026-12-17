@@ -2589,6 +2589,15 @@ def initialize_battle_switch():
 
     outgoing_pokemon.bad_poison_counter = 0
 
+
+    #
+    # Clear temporary battle stat modifiers when switching out.
+    #
+    # This includes Focus Energy's critical-hit bonus.
+    #
+
+    outgoing_pokemon.reset_stat_modifiers()
+
     app.BATTLE_switch_side = (
         side
     )
@@ -2961,58 +2970,55 @@ def get_battle_detail_stat_lines(
     pokemon
 ):
 
+
     if pokemon is None:
+
 
         return []
 
+
     trainer_name = str(
         trainer_name
-        or
-        "TRAINER"
+        or "TRAINER"
     ).strip().upper()
+
 
     pokemon_name = str(
         pokemon.nickname
-        or
-        pokemon.species_name
+        or pokemon.species_name
     ).strip().upper()
 
+
     stat_names = (
-        (
-            "ATK",
-            "ATK"
-        ),
-        (
-            "DEF",
-            "DEF"
-        ),
-        (
-            "SPA",
-            "SPA"
-        ),
-        (
-            "SPD",
-            "SPD"
-        ),
-        (
-            "SPE",
-            "SPE"
-        ),
-        (
-            "ACC",
-            "ACC"
-        ),
-        (
-            "EVA",
-            "EVA"
-        )
+        ("ATK", "ATK"),
+        ("DEF", "DEF"),
+        ("SPA", "SPA"),
+        ("SPD", "SPD"),
+        ("SPE", "SPE"),
+        ("ACC", "ACC"),
+        ("EVA", "EVA")
     )
+
 
     lines = []
 
+
+    combined_name = (
+        f"{trainer_name} "
+        f"{pokemon_name}"
+    )
+
+
+    #
+    # Ordinary temporary stat modifiers.
+    #
+
+
     for stat_name, display_name in stat_names:
 
+
         try:
+
 
             stage = int(
                 pokemon.get_stat_modifier(
@@ -3020,17 +3026,22 @@ def get_battle_detail_stat_lines(
                 )
             )
 
+
         except (
             AttributeError,
             TypeError,
             ValueError
         ):
 
+
             stage = 0
+
 
         if stage == 0:
 
+
             continue
+
 
         percentage = (
             get_battle_stage_percentage(
@@ -3039,44 +3050,89 @@ def get_battle_detail_stat_lines(
             )
         )
 
+
         suffix = (
             f" {display_name} "
             f"{percentage}%"
         )
 
-        #
-        # Battle Details uses a maximum of 28 characters.
-        #
-        # Preserve the stat and percentage at the end of the line.
-        # If necessary, shorten only the trainer/Pokémon portion.
-        #
 
         available_name_characters = max(
             1,
             28
-            - len(
-                suffix
-            )
+            - len(suffix)
             - 1
         )
 
-        combined_name = (
-            f"{trainer_name} "
-            f"{pokemon_name}"
-        )
 
-        combined_name = (
+        shortened_name = (
             combined_name[
                 :available_name_characters
             ].rstrip()
         )
 
+
         lines.append(
-            (
-                f"{combined_name}"
-                f"{suffix}"
+            f"{shortened_name}{suffix}"
+        )
+
+
+    #
+    # Temporary critical-hit rate bonus.
+    #
+    # Focus Energy grants +2 critical stages.
+    # This is separate from ordinary stat modifiers.
+    #
+
+
+    try:
+
+
+        critical_stage = int(
+            getattr(
+                pokemon,
+                "critical_stage_modifier",
+                0
             )
         )
+
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+
+        critical_stage = 0
+
+
+    if critical_stage > 0:
+
+
+        suffix = (
+            f" CRIT +{critical_stage}"
+        )
+
+
+        available_name_characters = max(
+            1,
+            28
+            - len(suffix)
+            - 1
+        )
+
+
+        shortened_name = (
+            combined_name[
+                :available_name_characters
+            ].rstrip()
+        )
+
+
+        lines.append(
+            f"{shortened_name}{suffix}"
+        )
+
 
     return lines
 
@@ -3227,24 +3283,38 @@ def get_battle_stat_change_text(
 
 def initialize_battle_stat_change_text():
 
+
     event = (
         get_current_battle_turn_event()
     )
 
+
     app.BATTLE_current_event = (
         event
     )
+
 
     if not isinstance(
         event,
         dict
     ):
 
+
         start_battle_text(
             ""
         )
 
+
         return
+
+
+    event_type = str(
+        event.get(
+            "type",
+            ""
+        )
+    ).upper()
+
 
     side = (
         event.get(
@@ -3252,7 +3322,9 @@ def initialize_battle_stat_change_text():
         )
     )
 
+
     try:
+
 
         pokemon_index = int(
             event.get(
@@ -3260,20 +3332,18 @@ def initialize_battle_stat_change_text():
             )
         )
 
+
     except (
         TypeError,
         ValueError
     ):
 
+
         pokemon_index = None
 
-    stat_name = (
-        event.get(
-            "stat"
-        )
-    )
 
     try:
+
 
         new_stage = int(
             event.get(
@@ -3282,12 +3352,15 @@ def initialize_battle_stat_change_text():
             )
         )
 
+
     except (
         TypeError,
         ValueError
     ):
 
+
         new_stage = 0
+
 
     team = (
         get_battle_side_team(
@@ -3295,15 +3368,16 @@ def initialize_battle_stat_change_text():
         )
     )
 
+
+    pokemon = None
+
+
     if (
         pokemon_index is not None
         and
-        0
-        <= pokemon_index
-        < len(
-            team
-        )
+        0 <= pokemon_index < len(team)
     ):
+
 
         pokemon = (
             team[
@@ -3311,12 +3385,82 @@ def initialize_battle_stat_change_text():
             ]
         )
 
+
+    #
+    # FOCUS ENERGY / CRITICAL STAGE
+    #
+
+
+    if event_type == "CRITICAL_STAGE_CHANGE":
+
+
+        applied = bool(
+            event.get(
+                "applied",
+                False
+            )
+        )
+
+
+        if pokemon is not None:
+
+
+            pokemon.critical_stage_modifier = max(
+                0,
+                min(
+                    2,
+                    new_stage
+                )
+            )
+
+
+        if applied:
+
+
+            text = (
+                "CRITICAL-HIT RATIO ROSE!"
+            )
+
+
+        else:
+
+
+            text = (
+                "BUT IT FAILED!"
+            )
+
+
+        start_battle_text(
+            text
+        )
+
+
+        return
+
+
+    #
+    # ORDINARY STAT STAGES
+    #
+
+
+    stat_name = (
+        event.get(
+            "stat"
+        )
+    )
+
+
+    if pokemon is not None:
+
+
         try:
+
 
             pokemon.set_stat_modifier(
                 stat_name,
                 new_stage
             )
+
 
         except (
             AttributeError,
@@ -3324,7 +3468,9 @@ def initialize_battle_stat_change_text():
             ValueError
         ):
 
+
             pass
+
 
     start_battle_text(
         get_battle_stat_change_text(

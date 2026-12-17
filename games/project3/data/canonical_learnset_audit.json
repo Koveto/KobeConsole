@@ -4,9 +4,9 @@
   "pokemon_audited": 392,
   "pokemon_unmatched": 0,
   "type_mismatches": 0,
-  "implemented_move_assignments": 1960,
-  "unique_unimplemented_moves": 386,
-  "pokemon_with_fewer_than_four": 106,
+  "implemented_move_assignments": 2005,
+  "unique_unimplemented_moves": 385,
+  "pokemon_with_fewer_than_four": 101,
   "project_move_name_collisions": {}
  },
  "pokemon": [
@@ -1034,6 +1034,12 @@
    "selected_version_group": "ultra-sun-ultra-moon",
    "implemented_moves": [
     {
+     "level": 20,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 38,
      "order": 0,
      "move_slug": "agility",
@@ -1060,11 +1066,6 @@
      "level": 17,
      "order": 0,
      "move_slug": "pursuit"
-    },
-    {
-     "level": 20,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 23,
@@ -1392,14 +1393,15 @@
      "order": 0,
      "move_slug": "quick-attack",
      "project_move_name": "Quick Attack"
-    }
-   ],
-   "unimplemented_moves": [
+    },
     {
      "level": 7,
      "order": 0,
-     "move_slug": "focus-energy"
-    },
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    }
+   ],
+   "unimplemented_moves": [
     {
      "level": 10,
      "order": 0,
@@ -1484,14 +1486,15 @@
      "order": 5,
      "move_slug": "quick-attack",
      "project_move_name": "Quick Attack"
-    }
-   ],
-   "unimplemented_moves": [
+    },
     {
      "level": 1,
      "order": 6,
-     "move_slug": "focus-energy"
-    },
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    }
+   ],
+   "unimplemented_moves": [
     {
      "level": 10,
      "order": 0,
@@ -1578,6 +1581,12 @@
      "project_move_name": "Agility"
     },
     {
+     "level": 29,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 36,
      "order": 0,
      "move_slug": "drill-peck",
@@ -1604,11 +1613,6 @@
      "level": 22,
      "order": 0,
      "move_slug": "assurance"
-    },
-    {
-     "level": 29,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 32,
@@ -1656,6 +1660,12 @@
      "project_move_name": "Agility"
     },
     {
+     "level": 32,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 41,
      "order": 0,
      "move_slug": "drill-peck",
@@ -1692,11 +1702,6 @@
      "level": 23,
      "order": 0,
      "move_slug": "assurance"
-    },
-    {
-     "level": 32,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 36,
@@ -2673,6 +2678,12 @@
      "project_move_name": "Peck"
     },
     {
+     "level": 10,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 30,
      "order": 0,
      "move_slug": "horn-attack",
@@ -2686,11 +2697,6 @@
     }
    ],
    "unimplemented_moves": [
-    {
-     "level": 10,
-     "order": 0,
-     "move_slug": "focus-energy"
-    },
     {
      "level": 15,
      "order": 0,
@@ -2755,6 +2761,12 @@
      "project_move_name": "Peck"
     },
     {
+     "level": 1,
+     "order": 4,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 36,
      "order": 0,
      "move_slug": "horn-attack",
@@ -2768,11 +2780,6 @@
     }
    ],
    "unimplemented_moves": [
-    {
-     "level": 1,
-     "order": 4,
-     "move_slug": "focus-energy"
-    },
     {
      "level": 15,
      "order": 0,
@@ -2853,6 +2860,12 @@
      "order": 13,
      "move_slug": "peck",
      "project_move_name": "Peck"
+    },
+    {
+     "level": 1,
+     "order": 14,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
     }
    ],
    "unimplemented_moves": [
@@ -2890,11 +2903,6 @@
      "level": 1,
      "order": 10,
      "move_slug": "earth-power"
-    },
-    {
-     "level": 1,
-     "order": 14,
-     "move_slug": "focus-energy"
     }
    ],
    "temporary_noncanonical_moves": []
@@ -4746,6 +4754,12 @@
      "project_move_name": "Leer"
     },
     {
+     "level": 1,
+     "order": 3,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 22,
      "order": 0,
      "move_slug": "cross-chop",
@@ -4759,11 +4773,6 @@
     }
    ],
    "unimplemented_moves": [
-    {
-     "level": 1,
-     "order": 3,
-     "move_slug": "focus-energy"
-    },
     {
      "level": 1,
      "order": 4,
@@ -4842,6 +4851,12 @@
      "project_move_name": "Leer"
     },
     {
+     "level": 1,
+     "order": 4,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 22,
      "order": 0,
      "move_slug": "cross-chop",
@@ -4859,11 +4874,6 @@
      "level": 1,
      "order": 3,
      "move_slug": "fling"
-    },
-    {
-     "level": 1,
-     "order": 4,
-     "move_slug": "focus-energy"
     },
     {
      "level": 5,
@@ -5508,6 +5518,12 @@
      "project_move_name": "Leer"
     },
     {
+     "level": 4,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 20,
      "order": 0,
      "move_slug": "scary-face",
@@ -5543,11 +5559,6 @@
      "level": 1,
      "order": 1,
      "move_slug": "low-kick"
-    },
-    {
-     "level": 4,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 8,
@@ -5601,6 +5612,12 @@
      "project_move_name": "Leer"
     },
     {
+     "level": 1,
+     "order": 3,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 20,
      "order": 0,
      "move_slug": "scary-face",
@@ -5636,11 +5653,6 @@
      "level": 1,
      "order": 1,
      "move_slug": "low-kick"
-    },
-    {
-     "level": 1,
-     "order": 3,
-     "move_slug": "focus-energy"
     },
     {
      "level": 1,
@@ -5694,6 +5706,12 @@
      "project_move_name": "Leer"
     },
     {
+     "level": 1,
+     "order": 4,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 20,
      "order": 0,
      "move_slug": "scary-face",
@@ -5734,11 +5752,6 @@
      "level": 1,
      "order": 2,
      "move_slug": "low-kick"
-    },
-    {
-     "level": 1,
-     "order": 4,
-     "move_slug": "focus-energy"
     },
     {
      "level": 1,
@@ -9057,6 +9070,12 @@
      "order": 0,
      "move_slug": "tail-whip",
      "project_move_name": "Tail Whip"
+    },
+    {
+     "level": 32,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
     }
    ],
    "unimplemented_moves": [
@@ -9094,11 +9113,6 @@
      "level": 29,
      "order": 0,
      "move_slug": "bone-rush"
-    },
-    {
-     "level": 32,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 36,
@@ -9141,6 +9155,12 @@
      "order": 3,
      "move_slug": "tail-whip",
      "project_move_name": "Tail Whip"
+    },
+    {
+     "level": 36,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
     }
    ],
    "unimplemented_moves": [
@@ -9180,11 +9200,6 @@
      "move_slug": "bone-rush"
     },
     {
-     "level": 36,
-     "order": 0,
-     "move_slug": "focus-energy"
-    },
-    {
      "level": 42,
      "order": 0,
      "move_slug": "endeavor"
@@ -9221,6 +9236,12 @@
      "project_move_name": "Tackle"
     },
     {
+     "level": 1,
+     "order": 4,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 32,
      "order": 0,
      "move_slug": "mega-kick",
@@ -9242,11 +9263,6 @@
      "level": 1,
      "order": 3,
      "move_slug": "helping-hand"
-    },
-    {
-     "level": 1,
-     "order": 4,
-     "move_slug": "focus-energy"
     },
     {
      "level": 1,
@@ -9325,6 +9341,12 @@
      "project_move_name": "Tackle"
     },
     {
+     "level": 1,
+     "order": 5,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 4,
      "order": 0,
      "move_slug": "mach-punch",
@@ -9381,11 +9403,6 @@
      "level": 1,
      "order": 4,
      "move_slug": "fake-out"
-    },
-    {
-     "level": 1,
-     "order": 5,
-     "move_slug": "focus-energy"
     },
     {
      "level": 8,
@@ -10119,6 +10136,12 @@
      "order": 0,
      "move_slug": "growl",
      "project_move_name": "Growl"
+    },
+    {
+     "level": 20,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
     }
    ],
    "unimplemented_moves": [
@@ -10136,11 +10159,6 @@
      "level": 16,
      "order": 0,
      "move_slug": "stomp"
-    },
-    {
-     "level": 20,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 24,
@@ -10211,6 +10229,12 @@
      "project_move_name": "Smokescreen"
     },
     {
+     "level": 15,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 20,
      "order": 0,
      "move_slug": "dragon-breath",
@@ -10246,11 +10270,6 @@
      "level": 10,
      "order": 0,
      "move_slug": "twister"
-    },
-    {
-     "level": 15,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 35,
@@ -10296,6 +10315,12 @@
      "project_move_name": "Smokescreen"
     },
     {
+     "level": 15,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 20,
      "order": 0,
      "move_slug": "dragon-breath",
@@ -10331,11 +10356,6 @@
      "level": 1,
      "order": 4,
      "move_slug": "twister"
-    },
-    {
-     "level": 15,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 37,
@@ -10866,6 +10886,12 @@
      "project_move_name": "Slash"
     },
     {
+     "level": 28,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 32,
      "order": 0,
      "move_slug": "agility",
@@ -10893,11 +10919,6 @@
      "level": 20,
      "order": 0,
      "move_slug": "double-hit"
-    },
-    {
-     "level": 28,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 36,
@@ -11215,6 +11236,12 @@
      "project_move_name": "Harden"
     },
     {
+     "level": 4,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 28,
      "order": 0,
      "move_slug": "vital-throw",
@@ -11238,11 +11265,6 @@
      "level": 1,
      "order": 1,
      "move_slug": "vice-grip"
-    },
-    {
-     "level": 4,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 8,
@@ -15119,6 +15141,12 @@
      "project_move_name": "String Shot"
     },
     {
+     "level": 1,
+     "order": 6,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 12,
      "order": 0,
      "move_slug": "scary-face",
@@ -15152,11 +15180,6 @@
      "level": 1,
      "order": 5,
      "move_slug": "bug-bite"
-    },
-    {
-     "level": 1,
-     "order": 6,
-     "move_slug": "focus-energy"
     },
     {
      "level": 8,
@@ -19174,6 +19197,12 @@
      "project_move_name": "Slash"
     },
     {
+     "level": 28,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 32,
      "order": 0,
      "move_slug": "iron-defense",
@@ -19216,11 +19245,6 @@
      "level": 20,
      "order": 0,
      "move_slug": "double-hit"
-    },
-    {
-     "level": 28,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 36,
@@ -20148,6 +20172,12 @@
      "project_move_name": "Water Gun"
     },
     {
+     "level": 8,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 20,
      "order": 0,
      "move_slug": "bubble-beam",
@@ -20176,11 +20206,6 @@
      "level": 4,
      "order": 0,
      "move_slug": "water-pulse"
-    },
-    {
-     "level": 8,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 12,
@@ -20227,6 +20252,12 @@
      "order": 5,
      "move_slug": "water-gun",
      "project_move_name": "Water Gun"
+    },
+    {
+     "level": 1,
+     "order": 8,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
     },
     {
      "level": 20,
@@ -20277,11 +20308,6 @@
      "level": 1,
      "order": 7,
      "move_slug": "water-pulse"
-    },
-    {
-     "level": 1,
-     "order": 8,
-     "move_slug": "focus-energy"
     },
     {
      "level": 12,
@@ -20763,6 +20789,12 @@
      "project_move_name": "Smokescreen"
     },
     {
+     "level": 15,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 20,
      "order": 0,
      "move_slug": "dragon-breath",
@@ -20808,11 +20840,6 @@
      "level": 1,
      "order": 6,
      "move_slug": "yawn"
-    },
-    {
-     "level": 15,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 37,
@@ -21215,14 +21242,15 @@
      "order": 1,
      "move_slug": "tackle",
      "project_move_name": "Tackle"
-    }
-   ],
-   "unimplemented_moves": [
+    },
     {
      "level": 1,
      "order": 2,
-     "move_slug": "focus-energy"
-    },
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    }
+   ],
+   "unimplemented_moves": [
     {
      "level": 1,
      "order": 3,
@@ -21248,6 +21276,12 @@
      "order": 1,
      "move_slug": "tackle",
      "project_move_name": "Tackle"
+    },
+    {
+     "level": 1,
+     "order": 4,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
     },
     {
      "level": 4,
@@ -21277,11 +21311,6 @@
      "level": 1,
      "order": 3,
      "move_slug": "helping-hand"
-    },
-    {
-     "level": 1,
-     "order": 4,
-     "move_slug": "focus-energy"
     },
     {
      "level": 1,
@@ -23034,6 +23063,12 @@
      "project_move_name": "Slash"
     },
     {
+     "level": 27,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 30,
      "order": 0,
      "move_slug": "flamethrower",
@@ -23061,11 +23096,6 @@
      "level": 24,
      "order": 0,
      "move_slug": "bounce"
-    },
-    {
-     "level": 27,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 36,
@@ -23130,6 +23160,12 @@
      "project_move_name": "Slash"
     },
     {
+     "level": 35,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 45,
      "order": 0,
      "move_slug": "bulk-up",
@@ -23156,11 +23192,6 @@
      "level": 30,
      "order": 0,
      "move_slug": "bounce"
-    },
-    {
-     "level": 35,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 40,
@@ -23224,6 +23255,12 @@
      "project_move_name": "Slash"
     },
     {
+     "level": 35,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 42,
      "order": 0,
      "move_slug": "bulk-up",
@@ -23255,11 +23292,6 @@
      "level": 30,
      "order": 0,
      "move_slug": "bounce"
-    },
-    {
-     "level": 35,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 49,
@@ -24648,6 +24680,12 @@
      "project_move_name": "Growl"
     },
     {
+     "level": 5,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 9,
      "order": 0,
      "move_slug": "quick-attack",
@@ -24679,11 +24717,6 @@
     }
    ],
    "unimplemented_moves": [
-    {
-     "level": 5,
-     "order": 0,
-     "move_slug": "focus-energy"
-    },
     {
      "level": 25,
      "order": 0,
@@ -24733,6 +24766,12 @@
     },
     {
      "level": 1,
+     "order": 6,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
+     "level": 1,
      "order": 7,
      "move_slug": "quick-attack",
      "project_move_name": "Quick Attack"
@@ -24777,11 +24816,6 @@
      "level": 1,
      "order": 3,
      "move_slug": "pluck"
-    },
-    {
-     "level": 1,
-     "order": 6,
-     "move_slug": "focus-energy"
     },
     {
      "level": 27,
@@ -25715,6 +25749,12 @@
      "project_move_name": "Scratch"
     },
     {
+     "level": 1,
+     "order": 2,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 23,
      "order": 0,
      "move_slug": "slash",
@@ -25722,11 +25762,6 @@
     }
    ],
    "unimplemented_moves": [
-    {
-     "level": 1,
-     "order": 2,
-     "move_slug": "focus-energy"
-    },
     {
      "level": 1,
      "order": 3,
@@ -26423,6 +26458,12 @@
      "project_move_name": "Tackle"
     },
     {
+     "level": 1,
+     "order": 2,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 4,
      "order": 0,
      "move_slug": "sand-attack",
@@ -26436,11 +26477,6 @@
     }
    ],
    "unimplemented_moves": [
-    {
-     "level": 1,
-     "order": 2,
-     "move_slug": "focus-energy"
-    },
     {
      "level": 7,
      "order": 0,
@@ -26529,6 +26565,12 @@
      "project_move_name": "Tackle"
     },
     {
+     "level": 1,
+     "order": 3,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 22,
      "order": 0,
      "move_slug": "bulk-up",
@@ -26536,11 +26578,6 @@
     }
    ],
    "unimplemented_moves": [
-    {
-     "level": 1,
-     "order": 3,
-     "move_slug": "focus-energy"
-    },
     {
      "level": 1,
      "order": 4,
@@ -28524,6 +28561,12 @@
      "project_move_name": "Poison Fang"
     },
     {
+     "level": 8,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 12,
      "order": 0,
      "move_slug": "scary-face",
@@ -28547,11 +28590,6 @@
      "level": 1,
      "order": 1,
      "move_slug": "aqua-jet"
-    },
-    {
-     "level": 8,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 16,
@@ -28612,6 +28650,12 @@
      "project_move_name": "Poison Fang"
     },
     {
+     "level": 1,
+     "order": 6,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 12,
      "order": 0,
      "move_slug": "scary-face",
@@ -28640,11 +28684,6 @@
      "level": 1,
      "order": 3,
      "move_slug": "aqua-jet"
-    },
-    {
-     "level": 1,
-     "order": 6,
-     "move_slug": "focus-energy"
     },
     {
      "level": 16,
@@ -28909,6 +28948,12 @@
      "project_move_name": "Ember"
     },
     {
+     "level": 8,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 19,
      "order": 0,
      "move_slug": "amnesia",
@@ -28922,11 +28967,6 @@
     }
    ],
    "unimplemented_moves": [
-    {
-     "level": 8,
-     "order": 0,
-     "move_slug": "focus-energy"
-    },
     {
      "level": 12,
      "order": 0,
@@ -28996,6 +29036,12 @@
      "project_move_name": "Ember"
     },
     {
+     "level": 1,
+     "order": 5,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 19,
      "order": 0,
      "move_slug": "amnesia",
@@ -29012,11 +29058,6 @@
      "level": 1,
      "order": 4,
      "move_slug": "fissure"
-    },
-    {
-     "level": 1,
-     "order": 5,
-     "move_slug": "focus-energy"
     },
     {
      "level": 1,
@@ -32516,6 +32557,12 @@
      "project_move_name": "Slash"
     },
     {
+     "level": 35,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 45,
      "order": 0,
      "move_slug": "swords-dance",
@@ -32542,11 +32589,6 @@
      "level": 30,
      "order": 0,
      "move_slug": "night-slash"
-    },
-    {
-     "level": 35,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 40,
@@ -33548,6 +33590,12 @@
      "project_move_name": "Dragon Claw"
     },
     {
+     "level": 40,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 45,
      "order": 0,
      "move_slug": "flamethrower",
@@ -33574,11 +33622,6 @@
      "level": 35,
      "order": 0,
      "move_slug": "zen-headbutt"
-    },
-    {
-     "level": 40,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 50,
@@ -33631,6 +33674,12 @@
      "project_move_name": "Dragon Claw"
     },
     {
+     "level": 46,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
+    },
+    {
      "level": 53,
      "order": 0,
      "move_slug": "flamethrower",
@@ -33662,11 +33711,6 @@
      "level": 39,
      "order": 0,
      "move_slug": "zen-headbutt"
-    },
-    {
-     "level": 46,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 60,
@@ -33717,6 +33761,12 @@
      "order": 0,
      "move_slug": "dragon-claw",
      "project_move_name": "Dragon Claw"
+    },
+    {
+     "level": 46,
+     "order": 0,
+     "move_slug": "focus-energy",
+     "project_move_name": "Focus Energy"
     },
     {
      "level": 55,
@@ -33770,11 +33820,6 @@
      "level": 39,
      "order": 0,
      "move_slug": "zen-headbutt"
-    },
-    {
-     "level": 46,
-     "order": 0,
-     "move_slug": "focus-energy"
     },
     {
      "level": 73,
@@ -35209,20 +35254,10 @@
    "project_name": "Beedrill",
    "project_no": 15,
    "version_group": "ultra-sun-ultra-moon",
-   "implemented_move_count": 1,
+   "implemented_move_count": 2,
    "implemented_moves": [
+    "Focus Energy",
     "Agility"
-   ]
-  },
-  {
-   "project_name": "Rattata",
-   "project_no": 19,
-   "version_group": "ultra-sun-ultra-moon",
-   "implemented_move_count": 3,
-   "implemented_moves": [
-    "Tackle",
-    "Tail Whip",
-    "Quick Attack"
    ]
   },
   {
@@ -35413,41 +35448,33 @@
    "project_name": "Cubone",
    "project_no": 104,
    "version_group": "sword-shield",
-   "implemented_move_count": 2,
+   "implemented_move_count": 3,
    "implemented_moves": [
     "Growl",
-    "Tail Whip"
+    "Tail Whip",
+    "Focus Energy"
    ]
   },
   {
    "project_name": "Marowak",
    "project_no": 105,
    "version_group": "sword-shield",
-   "implemented_move_count": 2,
+   "implemented_move_count": 3,
    "implemented_moves": [
     "Growl",
-    "Tail Whip"
+    "Tail Whip",
+    "Focus Energy"
    ]
   },
   {
    "project_name": "Hitmonlee",
    "project_no": 106,
    "version_group": "scarlet-violet",
-   "implemented_move_count": 2,
-   "implemented_moves": [
-    "Tackle",
-    "Mega Kick"
-   ]
-  },
-  {
-   "project_name": "Kangaskhan",
-   "project_no": 115,
-   "version_group": "sword-shield",
    "implemented_move_count": 3,
    "implemented_moves": [
-    "Pound",
-    "Tail Whip",
-    "Growl"
+    "Tackle",
+    "Focus Energy",
+    "Mega Kick"
    ]
   },
   {
@@ -35709,20 +35736,10 @@
    "project_name": "Tyrogue",
    "project_no": 236,
    "version_group": "scarlet-violet",
-   "implemented_move_count": 1,
-   "implemented_moves": [
-    "Tackle"
-   ]
-  },
-  {
-   "project_name": "Hitmontop",
-   "project_no": 237,
-   "version_group": "scarlet-violet",
-   "implemented_move_count": 3,
+   "implemented_move_count": 2,
    "implemented_moves": [
     "Tackle",
-    "Quick Attack",
-    "Agility"
+    "Focus Energy"
    ]
   },
   {
@@ -35860,9 +35877,10 @@
    "project_name": "Vigoroth",
    "project_no": 288,
    "version_group": "scarlet-violet",
-   "implemented_move_count": 2,
+   "implemented_move_count": 3,
    "implemented_moves": [
     "Scratch",
+    "Focus Energy",
     "Slash"
    ]
   },
@@ -35897,28 +35915,6 @@
     "Scratch",
     "Sand Attack",
     "Harden"
-   ]
-  },
-  {
-   "project_name": "Makuhita",
-   "project_no": 296,
-   "version_group": "scarlet-violet",
-   "implemented_move_count": 3,
-   "implemented_moves": [
-    "Tackle",
-    "Sand Attack",
-    "Bulk Up"
-   ]
-  },
-  {
-   "project_name": "Hariyama",
-   "project_no": 297,
-   "version_group": "scarlet-violet",
-   "implemented_move_count": 3,
-   "implemented_moves": [
-    "Sand Attack",
-    "Tackle",
-    "Bulk Up"
    ]
   },
   {

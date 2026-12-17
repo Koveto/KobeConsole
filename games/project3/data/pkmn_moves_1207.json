@@ -1080,13 +1080,22 @@
    "power": 0,
    "note": "reduce physical damage 50% 5 turns"
   },
-  "Focus Energy": {
-   "type": "Normal",
-   "category": "Status",
-   "accuracy": 0,
-   "power": 0,
-   "note": "+1 crit"
-  },
+"Focus Energy": {
+    "type": "Normal",
+    "category": "Status",
+    "accuracy": 0,
+    "power": 0,
+    "note": "+2 crit",
+    "description": "Raises critical-hit rate.",
+    "effects": [
+        {
+            "effect": "CRITICAL_STAGE",
+            "target": "SELF",
+            "stages": 2,
+            "chance": 100
+        }
+    ]
+},
   "Bide": {
    "type": "Normal",
    "category": "Physical",

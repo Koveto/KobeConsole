@@ -341,6 +341,7 @@
     "Spd": 75
    },
    "moves": [
+    "Focus Energy",
     "Agility"
    ]
   },
@@ -433,7 +434,8 @@
    "moves": [
     "Tackle",
     "Tail Whip",
-    "Quick Attack"
+    "Quick Attack",
+    "Focus Energy"
    ]
   },
   {
@@ -455,7 +457,8 @@
     "Swords Dance",
     "Tackle",
     "Tail Whip",
-    "Quick Attack"
+    "Quick Attack",
+    "Focus Energy"
    ]
   },
   {
@@ -479,6 +482,7 @@
     "Leer",
     "Aerial Ace",
     "Agility",
+    "Focus Energy",
     "Drill Peck"
    ]
   },
@@ -503,6 +507,7 @@
     "Leer",
     "Aerial Ace",
     "Agility",
+    "Focus Energy",
     "Drill Peck"
    ]
   },
@@ -741,6 +746,7 @@
     "Leer",
     "Poison Sting",
     "Peck",
+    "Focus Energy",
     "Horn Attack",
     "Toxic"
    ]
@@ -763,6 +769,7 @@
     "Leer",
     "Poison Sting",
     "Peck",
+    "Focus Energy",
     "Horn Attack",
     "Toxic"
    ]
@@ -788,7 +795,8 @@
     "Toxic",
     "Leer",
     "Poison Sting",
-    "Peck"
+    "Peck",
+    "Focus Energy"
    ]
   },
   {
@@ -1282,6 +1290,7 @@
    "moves": [
     "Scratch",
     "Leer",
+    "Focus Energy",
     "Cross Chop",
     "Screech"
    ]
@@ -1303,6 +1312,7 @@
    "moves": [
     "Scratch",
     "Leer",
+    "Focus Energy",
     "Cross Chop",
     "Screech"
    ]
@@ -1495,6 +1505,7 @@
    },
    "moves": [
     "Leer",
+    "Focus Energy",
     "Scary Face",
     "Vital Throw",
     "Strength",
@@ -1518,6 +1529,7 @@
    },
    "moves": [
     "Leer",
+    "Focus Energy",
     "Scary Face",
     "Vital Throw",
     "Strength",
@@ -1541,6 +1553,7 @@
    },
    "moves": [
     "Leer",
+    "Focus Energy",
     "Scary Face",
     "Vital Throw",
     "Strength",
@@ -2368,7 +2381,8 @@
    },
    "moves": [
     "Growl",
-    "Tail Whip"
+    "Tail Whip",
+    "Focus Energy"
    ]
   },
   {
@@ -2387,7 +2401,8 @@
    },
    "moves": [
     "Growl",
-    "Tail Whip"
+    "Tail Whip",
+    "Focus Energy"
    ]
   },
   {
@@ -2406,6 +2421,7 @@
    },
    "moves": [
     "Tackle",
+    "Focus Energy",
     "Mega Kick"
    ]
   },
@@ -2425,6 +2441,7 @@
    },
    "moves": [
     "Tackle",
+    "Focus Energy",
     "Mach Punch",
     "Thunder Punch",
     "Ice Punch",
@@ -2612,7 +2629,8 @@
    "moves": [
     "Pound",
     "Tail Whip",
-    "Growl"
+    "Growl",
+    "Focus Energy"
    ]
   },
   {
@@ -2633,6 +2651,7 @@
     "Leer",
     "Water Gun",
     "Smokescreen",
+    "Focus Energy",
     "Dragon Breath",
     "Bubble Beam",
     "Agility",
@@ -2658,6 +2677,7 @@
     "Leer",
     "Water Gun",
     "Smokescreen",
+    "Focus Energy",
     "Dragon Breath",
     "Bubble Beam",
     "Agility",
@@ -2801,6 +2821,7 @@
     "Wing Attack",
     "Double Team",
     "Slash",
+    "Focus Energy",
     "Agility",
     "Swords Dance"
    ]
@@ -2901,6 +2922,7 @@
    },
    "moves": [
     "Harden",
+    "Focus Energy",
     "Vital Throw",
     "Strength",
     "Swords Dance"
@@ -3857,6 +3879,7 @@
     "Swords Dance",
     "Poison Sting",
     "String Shot",
+    "Focus Energy",
     "Scary Face",
     "Agility",
     "Psychic"
@@ -4840,6 +4863,7 @@
     "Quick Attack",
     "Double Team",
     "Slash",
+    "Focus Energy",
     "Iron Defense",
     "Swords Dance"
    ]
@@ -5086,6 +5110,7 @@
    },
    "moves": [
     "Water Gun",
+    "Focus Energy",
     "Bubble Beam",
     "Ice Beam",
     "Hydro Pump"
@@ -5107,6 +5132,7 @@
    },
    "moves": [
     "Water Gun",
+    "Focus Energy",
     "Bubble Beam",
     "Ice Beam",
     "Hydro Pump"
@@ -5247,6 +5273,7 @@
     "Leer",
     "Water Gun",
     "Smokescreen",
+    "Focus Energy",
     "Dragon Breath",
     "Bubble Beam",
     "Agility",
@@ -5375,7 +5402,8 @@
     "Spd": 35
    },
    "moves": [
-    "Tackle"
+    "Tackle",
+    "Focus Energy"
    ]
   },
   {
@@ -5394,6 +5422,7 @@
    },
    "moves": [
     "Tackle",
+    "Focus Energy",
     "Quick Attack",
     "Agility"
    ]
@@ -5815,6 +5844,7 @@
     "Sand Attack",
     "Aerial Ace",
     "Slash",
+    "Focus Energy",
     "Flamethrower",
     "Feather Dance"
    ]
@@ -5842,6 +5872,7 @@
     "Sand Attack",
     "Aerial Ace",
     "Slash",
+    "Focus Energy",
     "Bulk Up"
    ]
   },
@@ -5867,6 +5898,7 @@
     "Sand Attack",
     "Aerial Ace",
     "Slash",
+    "Focus Energy",
     "Bulk Up"
    ]
   },
@@ -6268,6 +6300,7 @@
    "moves": [
     "Peck",
     "Growl",
+    "Focus Energy",
     "Quick Attack",
     "Wing Attack",
     "Double Team",
@@ -6293,6 +6326,7 @@
    "moves": [
     "Peck",
     "Growl",
+    "Focus Energy",
     "Quick Attack",
     "Wing Attack",
     "Double Team",
@@ -6549,6 +6583,7 @@
    },
    "moves": [
     "Scratch",
+    "Focus Energy",
     "Slash"
    ]
   },
@@ -6720,6 +6755,7 @@
    },
    "moves": [
     "Tackle",
+    "Focus Energy",
     "Sand Attack",
     "Bulk Up"
    ]
@@ -6741,6 +6777,7 @@
    "moves": [
     "Sand Attack",
     "Tackle",
+    "Focus Energy",
     "Bulk Up"
    ]
   },
@@ -7206,6 +7243,7 @@
    "moves": [
     "Leer",
     "Poison Fang",
+    "Focus Energy",
     "Scary Face",
     "Screech",
     "Agility"
@@ -7230,6 +7268,7 @@
     "Slash",
     "Leer",
     "Poison Fang",
+    "Focus Energy",
     "Scary Face",
     "Screech",
     "Agility"
@@ -7298,6 +7337,7 @@
     "Tackle",
     "Growl",
     "Ember",
+    "Focus Energy",
     "Amnesia",
     "Flamethrower"
    ]
@@ -7321,6 +7361,7 @@
     "Tackle",
     "Growl",
     "Ember",
+    "Focus Energy",
     "Amnesia"
    ]
   },
@@ -8158,6 +8199,7 @@
     "Leer",
     "Double Team",
     "Slash",
+    "Focus Energy",
     "Swords Dance"
    ]
   },
@@ -8419,6 +8461,7 @@
     "Dragon Breath",
     "Scary Face",
     "Dragon Claw",
+    "Focus Energy",
     "Flamethrower"
    ]
   },
@@ -8442,6 +8485,7 @@
     "Dragon Breath",
     "Scary Face",
     "Dragon Claw",
+    "Focus Energy",
     "Flamethrower"
    ]
   },
@@ -8466,6 +8510,7 @@
     "Leer",
     "Scary Face",
     "Dragon Claw",
+    "Focus Energy",
     "Flamethrower"
    ]
   },

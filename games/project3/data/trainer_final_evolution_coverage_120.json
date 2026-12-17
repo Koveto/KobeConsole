@@ -1,0 +1,133 @@
+{
+  "definition": "Fully evolved = terminal form among species 1-392 in project, excluding special alternate forms",
+  "target_count": 211,
+  "represented_count": 180,
+  "remaining_count": 31,
+  "remaining": [
+    {
+      "species_no": 57,
+      "name": "Primeape"
+    },
+    {
+      "species_no": 83,
+      "name": "Farfetchd"
+    },
+    {
+      "species_no": 85,
+      "name": "Dodrio"
+    },
+    {
+      "species_no": 105,
+      "name": "Marowak"
+    },
+    {
+      "species_no": 108,
+      "name": "Lickitung"
+    },
+    {
+      "species_no": 128,
+      "name": "Tauros"
+    },
+    {
+      "species_no": 144,
+      "name": "Articuno"
+    },
+    {
+      "species_no": 145,
+      "name": "Zapdos"
+    },
+    {
+      "species_no": 146,
+      "name": "Moltres"
+    },
+    {
+      "species_no": 150,
+      "name": "Mewtwo"
+    },
+    {
+      "species_no": 151,
+      "name": "Mew"
+    },
+    {
+      "species_no": 157,
+      "name": "Typhlosion"
+    },
+    {
+      "species_no": 176,
+      "name": "Togetic"
+    },
+    {
+      "species_no": 190,
+      "name": "Aipom"
+    },
+    {
+      "species_no": 203,
+      "name": "Girafarig"
+    },
+    {
+      "species_no": 205,
+      "name": "Forretress"
+    },
+    {
+      "species_no": 206,
+      "name": "Dunsparce"
+    },
+    {
+      "species_no": 207,
+      "name": "Gligar"
+    },
+    {
+      "species_no": 211,
+      "name": "Qwilfish"
+    },
+    {
+      "species_no": 215,
+      "name": "Sneasel"
+    },
+    {
+      "species_no": 217,
+      "name": "Ursaring"
+    },
+    {
+      "species_no": 221,
+      "name": "Piloswine"
+    },
+    {
+      "species_no": 225,
+      "name": "Deliberd"
+    },
+    {
+      "species_no": 234,
+      "name": "Stantler"
+    },
+    {
+      "species_no": 249,
+      "name": "Lugia"
+    },
+    {
+      "species_no": 250,
+      "name": "Ho-Oh"
+    },
+    {
+      "species_no": 251,
+      "name": "Celebi"
+    },
+    {
+      "species_no": 299,
+      "name": "Nosepass"
+    },
+    {
+      "species_no": 317,
+      "name": "Swalot"
+    },
+    {
+      "species_no": 388,
+      "name": "Jirachi"
+    },
+    {
+      "species_no": 389,
+      "name": "Deoxys"
+    }
+  ],
+  "note": "Provisional manual evolution mapping, review before final 162 trainer promotion."
+}

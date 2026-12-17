@@ -723,6 +723,12 @@ class Pokemon:
 
         self.accuracy_modifier = 0
         self.evasion_modifier = 0
+        #
+        # Temporary critical-hit stage bonus.
+        # Focus Energy grants +2 until switching out.
+        #
+
+        self.critical_stage_modifier = 0
 
         if (
             is_shiny
@@ -1491,14 +1497,28 @@ class Pokemon:
         self
     ):
 
+
         self.attack_modifier = 0
         self.defense_modifier = 0
         self.special_attack_modifier = 0
         self.special_defense_modifier = 0
         self.speed_modifier = 0
 
+
         self.accuracy_modifier = 0
         self.evasion_modifier = 0
+
+
+        #
+        # Reset temporary critical-hit bonuses.
+        #
+        # Focus Energy grants +2 critical stages.
+        # Switching out removes the bonus.
+        #
+
+
+        self.critical_stage_modifier = 0
+
 
     def get_effective_stat(
         self,

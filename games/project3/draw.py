@@ -3711,9 +3711,9 @@ def draw_BATTLE_INFO_SELECT():
         COLOR_WHITE,
         (
             0,
-            129,
+            145,
             W_SCREEN_LOGICAL,
-            31
+            115
         )
     )
 
@@ -3722,11 +3722,11 @@ def draw_BATTLE_INFO_SELECT():
         COLOR_BLACK,
         (
             0,
-            128
+            128+16
         ),
         (
             W_SCREEN_LOGICAL,
-            128
+            128+16
         )
     )
 
@@ -3744,7 +3744,7 @@ def draw_BATTLE_INFO_SELECT():
                 app.screen,
                 "NO ACTIVE POKEMON",
                 8,
-                135
+                135+10
             )
 
         else:
@@ -3753,14 +3753,14 @@ def draw_BATTLE_INFO_SELECT():
                 app.screen,
                 player_pokemon.nickname,
                 8,
-                135
+                135+10
             )
 
             app.font0.draw_text(
                 app.screen,
                 "TEMPORARY CONDITIONS",
                 112,
-                135
+                135+10
             )
 
         return
@@ -3842,7 +3842,7 @@ def draw_BATTLE_INFO_SELECT():
             app.screen,
             selected_pokemon.nickname,
             8,
-            135
+            135+10
         )
 
         app.font0.draw_text(
@@ -3853,7 +3853,7 @@ def draw_BATTLE_INFO_SELECT():
                 f"/{selected_pokemon.hp_max}"
             ),
             112,
-            135
+            135+10
         )
 
     elif selected_is_empty:
@@ -3862,7 +3862,7 @@ def draw_BATTLE_INFO_SELECT():
             app.screen,
             "EMPTY SLOT",
             8,
-            135
+            135+10
         )
 
     else:
@@ -3871,7 +3871,7 @@ def draw_BATTLE_INFO_SELECT():
             app.screen,
             "UNKNOWN POKEMON",
             8,
-            135
+            135+10
         )
 
 def draw_BATTLE_INTRO_POKEMON_APPEAR():

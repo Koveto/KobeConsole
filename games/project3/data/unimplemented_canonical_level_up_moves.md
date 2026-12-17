@@ -8,9 +8,9 @@ This report was generated without modifying `pkmn_stats.json`.
 - Pokémon successfully audited: 392
 - Unmatched Pokémon: 0
 - Type mismatches requiring review: 0
-- Implemented canonical move assignments: 1960
-- Unique unimplemented canonical moves: 386
-- Pokémon with fewer than four implemented canonical moves: 106
+- Implemented canonical move assignments: 2005
+- Unique unimplemented canonical moves: 385
+- Pokémon with fewer than four implemented canonical moves: 101
 
 ## Unmatched Pokémon
 
@@ -753,12 +753,6 @@ This report was generated without modifying `pkmn_stats.json`.
 - PokéAPI slug: `fly`
 - Pokémon count: 2
 - Pokémon: Rayquaza, Salamence
-
-### Focus Energy
-
-- PokéAPI slug: `focus-energy`
-- Pokémon count: 45
-- Pokémon: Absol, Ariados, Bagon, Beedrill, Blaziken, Camerupt, Carvanha, Combusken, Cubone, Fearow, Hariyama, Hitmonchan, Hitmonlee, Hitmontop, Horsea, Kangaskhan, Kingdra, Machamp, Machoke, Machop, Makuhita, Mankey, Marowak, Nidoking, NidoranM, Nidorino, Numel, Octillery, Pinsir, Primeape, Raticate, Rattata, Remoraid, Salamence, Scizor, Scyther, Seadra, Sharpedo, Shelgon, Spearow, Swellow, Taillow, Torchic, Tyrogue, Vigoroth
 
 ### Focus Punch
 
@@ -2344,8 +2338,7 @@ This report was generated without modifying `pkmn_stats.json`.
 - Metapod (sword-shield): 1 implemented moves - Harden
 - Weedle (ultra-sun-ultra-moon): 2 implemented moves - Poison Sting, String Shot
 - Kakuna (ultra-sun-ultra-moon): 1 implemented moves - Harden
-- Beedrill (ultra-sun-ultra-moon): 1 implemented moves - Agility
-- Rattata (ultra-sun-ultra-moon): 3 implemented moves - Tackle, Tail Whip, Quick Attack
+- Beedrill (ultra-sun-ultra-moon): 2 implemented moves - Focus Energy, Agility
 - Clefable (scarlet-violet): 1 implemented moves - Moonblast
 - Ninetales (scarlet-violet): 3 implemented moves - Quick Attack, Flamethrower, Tail Whip
 - Zubat (sword-shield): 2 implemented moves - Poison Fang, Air Cutter
@@ -2364,10 +2357,9 @@ This report was generated without modifying `pkmn_stats.json`.
 - Gengar (scarlet-violet): 3 implemented moves - Shadow Punch, Lick, Hypnosis
 - Exeggcute (scarlet-violet): 1 implemented moves - Hypnosis
 - Exeggutor (scarlet-violet): 1 implemented moves - Hypnosis
-- Cubone (sword-shield): 2 implemented moves - Growl, Tail Whip
-- Marowak (sword-shield): 2 implemented moves - Growl, Tail Whip
-- Hitmonlee (scarlet-violet): 2 implemented moves - Tackle, Mega Kick
-- Kangaskhan (sword-shield): 3 implemented moves - Pound, Tail Whip, Growl
+- Cubone (sword-shield): 3 implemented moves - Growl, Tail Whip, Focus Energy
+- Marowak (sword-shield): 3 implemented moves - Growl, Tail Whip, Focus Energy
+- Hitmonlee (scarlet-violet): 3 implemented moves - Tackle, Focus Energy, Mega Kick
 - Mr. Mime (sword-shield): 2 implemented moves - Pound, Psychic
 - Magikarp (scarlet-violet): 1 implemented moves - Tackle
 - Ditto (scarlet-violet): 1 implemented moves - Tackle
@@ -2393,8 +2385,7 @@ This report was generated without modifying `pkmn_stats.json`.
 - Shuckle (sword-shield): 1 implemented moves - Withdraw
 - Deliberd (scarlet-violet): 1 implemented moves - Drill Peck
 - Smeargle (scarlet-violet): 1 implemented moves - Tackle
-- Tyrogue (scarlet-violet): 1 implemented moves - Tackle
-- Hitmontop (scarlet-violet): 3 implemented moves - Tackle, Quick Attack, Agility
+- Tyrogue (scarlet-violet): 2 implemented moves - Tackle, Focus Energy
 - Lugia (scarlet-violet): 3 implemented moves - Calm Mind, Aeroblast, Hydro Pump
 - Ho-Oh (scarlet-violet): 3 implemented moves - Calm Mind, Sacred Fire, Fire Blast
 - Celebi (sword-shield): 1 implemented moves - Magical Leaf
@@ -2408,12 +2399,10 @@ This report was generated without modifying `pkmn_stats.json`.
 - Seedot (scarlet-violet): 3 implemented moves - Tackle, Harden, Growth
 - Shiftry (scarlet-violet): 2 implemented moves - Leaf Blade, Air Cutter
 - Slakoth (scarlet-violet): 2 implemented moves - Scratch, Amnesia
-- Vigoroth (scarlet-violet): 2 implemented moves - Scratch, Slash
+- Vigoroth (scarlet-violet): 3 implemented moves - Scratch, Focus Energy, Slash
 - Slaking (scarlet-violet): 3 implemented moves - Scratch, Amnesia, Mega Kick
 - Nincada (sword-shield): 3 implemented moves - Sand Attack, Scratch, Harden
 - Shedinja (sword-shield): 3 implemented moves - Scratch, Sand Attack, Harden
-- Makuhita (scarlet-violet): 3 implemented moves - Tackle, Sand Attack, Bulk Up
-- Hariyama (scarlet-violet): 3 implemented moves - Sand Attack, Tackle, Bulk Up
 - Delcatty (ultra-sun-ultra-moon): 1 implemented moves - Sing
 - Sableye (scarlet-violet): 2 implemented moves - Scratch, Leer
 - Meditite (scarlet-violet): 1 implemented moves - Calm Mind

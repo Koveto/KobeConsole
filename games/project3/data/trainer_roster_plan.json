@@ -1,0 +1,1312 @@
+{
+  "purpose": "Trainer sprite planning manifest for project3; not an active trainers.json replacement",
+  "sprite_count_claimed": 162,
+  "listed_sprite_descriptions": 162,
+  "index_assumption": "Descriptions are provisionally numbered in the supplied order starting at zero. Verify the actual sprite sheet before generating active trainers.",
+  "requirements": {
+    "name_max_characters": 10,
+    "team_size": 6,
+    "prefer_fully_evolved": true,
+    "species_source": "data/pkmn_stats.json",
+    "move_source": "data/pkmn_moves.json",
+    "moves_should_be_legal_for_species": true
+  },
+  "trainer_entries": [
+    {
+      "sprite": 0,
+      "sprite_description": "ruby",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 1,
+      "sprite_description": "sapphire",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 2,
+      "sprite_description": "brendan",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 3,
+      "sprite_description": "may",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 4,
+      "sprite_description": "red",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 5,
+      "sprite_description": "leaf",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 6,
+      "sprite_description": "steven",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 7,
+      "sprite_description": "maxie",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 8,
+      "sprite_description": "archie",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 9,
+      "sprite_description": "roxanne",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 10,
+      "sprite_description": "brawly",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 11,
+      "sprite_description": "wattson",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 12,
+      "sprite_description": "flannery",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 13,
+      "sprite_description": "norman",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 14,
+      "sprite_description": "winona",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 15,
+      "sprite_description": "tate and liza",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 16,
+      "sprite_description": "wallace",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 17,
+      "sprite_description": "sidney",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 18,
+      "sprite_description": "phoebe",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 19,
+      "sprite_description": "glacia",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 20,
+      "sprite_description": "drake",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 21,
+      "sprite_description": "birch",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 22,
+      "sprite_description": "wally",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 23,
+      "sprite_description": "juan",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 24,
+      "sprite_description": "wallace",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 25,
+      "sprite_description": "blue",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 26,
+      "sprite_description": "blue",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 27,
+      "sprite_description": "blue",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 28,
+      "sprite_description": "brock",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 29,
+      "sprite_description": "misty",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 30,
+      "sprite_description": "lt surge",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 31,
+      "sprite_description": "erika",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 32,
+      "sprite_description": "koga",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 33,
+      "sprite_description": "sabrina",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 34,
+      "sprite_description": "blaine",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 35,
+      "sprite_description": "giovanni",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 36,
+      "sprite_description": "lorelei",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 37,
+      "sprite_description": "bruno",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 38,
+      "sprite_description": "agatha",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 39,
+      "sprite_description": "lance",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 40,
+      "sprite_description": "female swimmer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 41,
+      "sprite_description": "caped guy",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 42,
+      "sprite_description": "birdkeeper",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 43,
+      "sprite_description": "ninja kid",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 44,
+      "sprite_description": "umbrella girl",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 45,
+      "sprite_description": "bug catcher guy",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 46,
+      "sprite_description": "ship muscular guy",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 47,
+      "sprite_description": "nerd guy",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 48,
+      "sprite_description": "girl that takes care of pkmn",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 49,
+      "sprite_description": "guy ranger",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 50,
+      "sprite_description": "girl ranger",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 51,
+      "sprite_description": "male team magma admin",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 52,
+      "sprite_description": "female team magma admin",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 53,
+      "sprite_description": "female sundress",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 54,
+      "sprite_description": "male explorer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 55,
+      "sprite_description": "male pro",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 56,
+      "sprite_description": "female pro",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 57,
+      "sprite_description": "male pokefan",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 58,
+      "sprite_description": "fire wielding guy",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 59,
+      "sprite_description": "boy scout",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 60,
+      "sprite_description": "girl scout",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 61,
+      "sprite_description": "male psychic",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 62,
+      "sprite_description": "female psychic",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 63,
+      "sprite_description": "female kid",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 64,
+      "sprite_description": "father with child",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 65,
+      "sprite_description": "brother and sister swimmers",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 66,
+      "sprite_description": "husband and wife elderly martial arts",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 67,
+      "sprite_description": "male team aqua admin",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 68,
+      "sprite_description": "female team aqua admin",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 69,
+      "sprite_description": "male biker",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 70,
+      "sprite_description": "male team aqua",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 71,
+      "sprite_description": "two kids",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 72,
+      "sprite_description": "female swimmer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 73,
+      "sprite_description": "male kid bug catcher",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 74,
+      "sprite_description": "male schoolkid",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 75,
+      "sprite_description": "male rich kid",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 76,
+      "sprite_description": "female two schoolgirls",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 77,
+      "sprite_description": "male martial artist",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 78,
+      "sprite_description": "male team magma",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 79,
+      "sprite_description": "female team aqua",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 80,
+      "sprite_description": "female kid swimmer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 81,
+      "sprite_description": "wizard hat kid",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 82,
+      "sprite_description": "nurse girl",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 83,
+      "sprite_description": "male kid route 1",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 84,
+      "sprite_description": "male team aqua",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 85,
+      "sprite_description": "wizard hat kid",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 86,
+      "sprite_description": "sailor man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 87,
+      "sprite_description": "pro man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 88,
+      "sprite_description": "psychic woman",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 89,
+      "sprite_description": "lass lady",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 90,
+      "sprite_description": "team magma girl",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 91,
+      "sprite_description": "photographer duo",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 92,
+      "sprite_description": "schoolgirl",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 93,
+      "sprite_description": "youngster guy kid",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 94,
+      "sprite_description": "salon maiden anabel",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 95,
+      "sprite_description": "dome ace tucker",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 96,
+      "sprite_description": "palace maven spenser",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 97,
+      "sprite_description": "arena tycoon greta",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 98,
+      "sprite_description": "factory head noland",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 99,
+      "sprite_description": "pike queen lucy",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 100,
+      "sprite_description": "pyramid king brandon",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 101,
+      "sprite_description": "hiker man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 102,
+      "sprite_description": "beauty woman",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 103,
+      "sprite_description": "swimmer man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 104,
+      "sprite_description": "kid swimmer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 105,
+      "sprite_description": "kid couple",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 106,
+      "sprite_description": "guitarist man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 107,
+      "sprite_description": "bug catcher guy kid",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 108,
+      "sprite_description": "sailor man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 109,
+      "sprite_description": "boy scout",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 110,
+      "sprite_description": "girl scout",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 111,
+      "sprite_description": "pokemaniac guy",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 112,
+      "sprite_description": "nerd guy",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 113,
+      "sprite_description": "hiker man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 114,
+      "sprite_description": "biker man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 115,
+      "sprite_description": "man with a bug scavenger",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 116,
+      "sprite_description": "construction worker",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 117,
+      "sprite_description": "fisher man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 118,
+      "sprite_description": "male swimmer athletic",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 119,
+      "sprite_description": "female swimmer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 120,
+      "sprite_description": "male biker",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 121,
+      "sprite_description": "male homeless",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 122,
+      "sprite_description": "female beauty rich",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 123,
+      "sprite_description": "psychic adult",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 124,
+      "sprite_description": "psychic adult",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 125,
+      "sprite_description": "electrician teen",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 126,
+      "sprite_description": "juggler man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 127,
+      "sprite_description": "man with whip",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 128,
+      "sprite_description": "birdkeeper man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 129,
+      "sprite_description": "martial arts man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 130,
+      "sprite_description": "lab assistant man",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 131,
+      "sprite_description": "team rocket male",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 132,
+      "sprite_description": "team rocket female",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 133,
+      "sprite_description": "ace trainer male",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 134,
+      "sprite_description": "ace trainer female",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 135,
+      "sprite_description": "gentleman",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 136,
+      "sprite_description": "ghost fanatic woman",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 137,
+      "sprite_description": "twin girls",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 138,
+      "sprite_description": "martial art girl",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 139,
+      "sprite_description": "pokemon caretaker girl",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 140,
+      "sprite_description": "woman in dress",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 141,
+      "sprite_description": "woman in old 1800s clothes",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 142,
+      "sprite_description": "male ranger",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 143,
+      "sprite_description": "female ranger",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 144,
+      "sprite_description": "artist",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 145,
+      "sprite_description": "man scavenger",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 146,
+      "sprite_description": "female kid swimmer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 147,
+      "sprite_description": "mother and son swimmers",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 148,
+      "sprite_description": "martial artist couple",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 149,
+      "sprite_description": "ace trainer couple",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 150,
+      "sprite_description": "couple in love",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 151,
+      "sprite_description": "gentleman",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 152,
+      "sprite_description": "fisher",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 153,
+      "sprite_description": "woman in 1800 attire",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 154,
+      "sprite_description": "female swimmer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 155,
+      "sprite_description": "male swimmer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 156,
+      "sprite_description": "female ace fighting trainer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 157,
+      "sprite_description": "female biker",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 158,
+      "sprite_description": "male swimmer",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 159,
+      "sprite_description": "elderly woman with wailmers",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 160,
+      "sprite_description": "male adult martial artist",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    },
+    {
+      "sprite": 161,
+      "sprite_description": "female adult martial artist",
+      "trainer_name": null,
+      "team_species_numbers": [],
+      "status": "NEEDS_TEAM",
+      "mapping_verified": false
+    }
+  ]
+}

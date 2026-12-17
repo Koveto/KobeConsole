@@ -969,6 +969,7 @@ def roll_battle_move_damage(
 
     critical_result = (
         roll_battle_move_critical(
+            attacker,
             move
         )
     )
@@ -1388,6 +1389,63 @@ def resolve_battle_move_events(
         events.extend(
             status_events
         )
+
+
+        critical_stage_events = (
+            resolve_battle_critical_stage_effect(
+                side=side,
+                pokemon_index=attacker_index,
+                move_index=move_index,
+                move=move,
+                simulated_stat_modifiers=(
+                    simulated_stat_modifiers
+                )
+            )
+        )
+
+
+        #
+        # Play the existing BUFF animation when the
+        # critical-hit bonus successfully increases.
+        #
+        # Repeated Focus Energy uses should fail
+        # without playing the animation.
+        #
+
+        for critical_event in critical_stage_events:
+
+
+            if not critical_event.get(
+                "applied",
+                False
+            ):
+
+
+                continue
+
+
+            events.append(
+                {
+                    "type": "MOVE_ANIMATION",
+                    "side": side,
+                    "source_side": side,
+                    "pokemon_index": attacker_index,
+                    "source_index": attacker_index,
+                    "move_index": move_index,
+                    "move_name": move.name,
+                    "move_type": move.type,
+                    "category": move.category,
+                    "animation": "BUFF",
+                    "stat_names": ["CRIT"],
+                    "secondary_effect": True
+                }
+            )
+
+
+        events.extend(
+            critical_stage_events
+        )
+
 
         return events
 
@@ -3726,13 +3784,18 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
         return
 
-    if event_type == "STAT_STAGE_CHANGE":
+    if event_type in (
+        "STAT_STAGE_CHANGE",
+        "CRITICAL_STAGE_CHANGE"
+    ):
 
         app.BATTLE_current_event = event
+
 
         change_state(
             BATTLE_STAT_CHANGE_TEXT
         )
+
 
         return
 
@@ -4967,7 +5030,9 @@ def get_pokemon_stat_modifier_snapshot(
     pokemon
 ):
 
+
     if pokemon is None:
+
 
         return {
             "ATK": 0,
@@ -4976,8 +5041,40 @@ def get_pokemon_stat_modifier_snapshot(
             "SPD": 0,
             "SPE": 0,
             "ACC": 0,
-            "EVA": 0
+            "EVA": 0,
+            "CRIT": 0
         }
+
+
+    try:
+
+
+        critical_stage = int(
+            getattr(
+                pokemon,
+                "critical_stage_modifier",
+                0
+            )
+        )
+
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+
+        critical_stage = 0
+
+
+    critical_stage = max(
+        0,
+        min(
+            2,
+            critical_stage
+        )
+    )
+
 
     return {
         "ATK": (
@@ -5014,7 +5111,8 @@ def get_pokemon_stat_modifier_snapshot(
             pokemon.get_stat_modifier(
                 "EVA"
             )
-        )
+        ),
+        "CRIT": critical_stage
     }
 
 def build_simulated_battle_stat_modifiers(
@@ -5043,18 +5141,22 @@ def reset_simulated_stat_modifiers(
     pokemon_index
 ):
 
+
     side_modifiers = (
         simulated_stat_modifiers.get(
             side
         )
     )
 
+
     if not isinstance(
         side_modifiers,
         list
     ):
 
+
         return
+
 
     if not (
         0
@@ -5064,7 +5166,9 @@ def reset_simulated_stat_modifiers(
         )
     ):
 
+
         return
+
 
     side_modifiers[
         pokemon_index
@@ -5075,7 +5179,8 @@ def reset_simulated_stat_modifiers(
         "SPD": 0,
         "SPE": 0,
         "ACC": 0,
-        "EVA": 0
+        "EVA": 0,
+        "CRIT": 0
     }
 
 def build_simulated_battle_pokemon(
@@ -5083,18 +5188,22 @@ def build_simulated_battle_pokemon(
     simulated_modifiers
 ):
 
+
     simulated_pokemon = (
         copy.copy(
             pokemon
         )
     )
 
+
     if not isinstance(
         simulated_modifiers,
         dict
     ):
 
+
         simulated_modifiers = {}
+
 
     simulated_pokemon.attack_modifier = (
         Pokemon.normalize_modifier(
@@ -5105,6 +5214,7 @@ def build_simulated_battle_pokemon(
         )
     )
 
+
     simulated_pokemon.defense_modifier = (
         Pokemon.normalize_modifier(
             simulated_modifiers.get(
@@ -5113,6 +5223,7 @@ def build_simulated_battle_pokemon(
             )
         )
     )
+
 
     simulated_pokemon.special_attack_modifier = (
         Pokemon.normalize_modifier(
@@ -5123,6 +5234,7 @@ def build_simulated_battle_pokemon(
         )
     )
 
+
     simulated_pokemon.special_defense_modifier = (
         Pokemon.normalize_modifier(
             simulated_modifiers.get(
@@ -5131,6 +5243,7 @@ def build_simulated_battle_pokemon(
             )
         )
     )
+
 
     simulated_pokemon.speed_modifier = (
         Pokemon.normalize_modifier(
@@ -5141,6 +5254,7 @@ def build_simulated_battle_pokemon(
         )
     )
 
+
     simulated_pokemon.accuracy_modifier = (
         Pokemon.normalize_modifier(
             simulated_modifiers.get(
@@ -5150,6 +5264,7 @@ def build_simulated_battle_pokemon(
         )
     )
 
+
     simulated_pokemon.evasion_modifier = (
         Pokemon.normalize_modifier(
             simulated_modifiers.get(
@@ -5158,6 +5273,43 @@ def build_simulated_battle_pokemon(
             )
         )
     )
+
+
+    #
+    # Temporary critical-hit stage bonus.
+    #
+    # This is separate from ordinary stat stages.
+    #
+
+
+    try:
+
+
+        critical_stage = int(
+            simulated_modifiers.get(
+                "CRIT",
+                0
+            )
+        )
+
+
+    except (
+        TypeError,
+        ValueError
+    ):
+
+
+        critical_stage = 0
+
+
+    simulated_pokemon.critical_stage_modifier = max(
+        0,
+        min(
+            2,
+            critical_stage
+        )
+    )
+
 
     return simulated_pokemon
 
@@ -7033,7 +7185,11 @@ def mirror_battle_turn_resolution(
 
         for state_name in (
             "leads",
-            "hp"
+            "hp",
+            "stat_modifiers",
+            "statuses",
+            "bad_poison_counters",
+            "sleep_counters"
         ):
 
             state_data = (
