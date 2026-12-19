@@ -448,76 +448,89 @@ def choose_ai_battle_action():
 
 def get_ai_best_damage_evaluation(
     attacker,
-    defender
+    defender,
+    damage_only=False
 ):
 
     if (
         attacker is None
-        or
-        defender is None
+        or defender is None
     ):
-
         return None
 
-    moves = (
-        attacker.moves[
-            :4
-        ]
-    )
+    moves = attacker.moves[:4]
 
-    if len(
-        moves
-    ) == 0:
-
+    if len(moves) == 0:
         return None
 
     best_evaluation = None
     best_move_index = None
 
-    for move_index, move in enumerate(
-        moves
-    ):
+    for move_index, move in enumerate(moves):
 
-        if (
-            move.category
-            not in (
-                "Physical",
-                "Special"
-            )
-        ):
-
+        if move.category not in ("Physical", "Special"):
             continue
 
-        evaluation = (
-            get_ai_damage_move_evaluation(
+        if damage_only:
+
+            #
+            # Evaluate raw damage without evaluating
+            # secondary effects.
+            #
+            # This prevents recursive AI evaluations
+            # when estimating an opponent's threat.
+            #
+
+            try:
+                estimated_damage = calculate_damage(
+                    attacker,
+                    defender,
+                    move,
+                    0.925,
+                    critical_hit=False
+                )
+
+            except Exception:
+                estimated_damage = 0
+
+            if defender.hp_max <= 0:
+                estimated_percent = 0.0
+
+            else:
+                estimated_percent = (
+                    estimated_damage
+                    / defender.hp_max
+                    * 100
+                )
+
+            evaluation = {
+                "estimated_damage": estimated_damage,
+                "estimated_percent": estimated_percent,
+                "expected_percent": estimated_percent,
+                "weight": estimated_percent
+            }
+
+        else:
+
+            #
+            # Normal AI evaluation remains unchanged.
+            #
+
+            evaluation = get_ai_damage_move_evaluation(
                 attacker,
                 defender,
                 move
             )
-        )
 
         if (
             best_evaluation is None
-            or
-            evaluation[
-                "weight"
-            ]
-            >
-            best_evaluation[
-                "weight"
-            ]
+            or evaluation["weight"] > best_evaluation["weight"]
         ):
 
-            best_evaluation = (
-                evaluation
-            )
-
-            best_move_index = (
-                move_index
-            )
+            best_evaluation = evaluation
+            best_move_index = move_index
 
     if best_evaluation is None:
-
         return None
 
     return {
@@ -4943,7 +4956,8 @@ def get_ai_sleep_effect_evaluation(
     defender_threat = (
         get_ai_best_damage_evaluation(
             defender,
-            attacker
+            attacker,
+            damage_only=True
         )
     )
 
@@ -5660,7 +5674,8 @@ def get_ai_freeze_effect_evaluation(
     defender_threat = (
         get_ai_best_damage_evaluation(
             defender,
-            attacker
+            attacker,
+            damage_only=True
         )
     )
 
@@ -7558,14 +7573,31 @@ TYPE_CHART = {
     "Normal": {
         "Rock": 0.5, "Ghost": 0.0, "Steel": 0.5
     },
+    "Fire": {
+        "Fire": 0.5, "Water": 0.5, "Grass": 2.0, "Ice": 2.0,
+        "Bug": 2.0, "Rock": 0.5, "Dragon": 0.5, "Steel": 2.0
+    },
+    "Water": {
+        "Fire": 2.0, "Water": 0.5, "Grass": 0.5, "Ground": 2.0,
+        "Rock": 2.0, "Dragon": 0.5
+    },
+    "Electric": {
+        "Flying": 2.0, "Ground": 0.0, "Water": 2.0, "Grass": 0.5,
+        "Electric": 0.5, "Dragon": 0.5
+    },
+    "Grass": {
+        "Flying": 0.5, "Poison": 0.5, "Ground": 2.0, "Rock": 2.0,
+        "Bug": 0.5, "Steel": 0.5, "Fire": 0.5, "Water": 2.0,
+        "Grass": 0.5, "Dragon": 0.5
+    },
+    "Ice": {
+        "Flying": 2.0, "Ground": 2.0, "Steel": 0.5, "Fire": 0.5,
+        "Water": 0.5, "Grass": 2.0, "Ice": 0.5, "Dragon": 2.0
+    },
     "Fighting": {
         "Normal": 2.0, "Flying": 0.5, "Poison": 0.5, "Rock": 2.0,
         "Bug": 0.5, "Ghost": 0.0, "Steel": 2.0, "Psychic": 0.5,
         "Ice": 2.0, "Dark": 2.0, "Fairy": 0.5
-    },
-    "Flying": {
-        "Fighting": 2.0, "Rock": 0.5, "Bug": 2.0, "Steel": 2.0,
-        "Grass": 2.0, "Electric": 0.5
     },
     "Poison": {
         "Poison": 0.5, "Ground": 0.5, "Rock": 0.5, "Ghost": 0.5,
@@ -7575,46 +7607,25 @@ TYPE_CHART = {
         "Flying": 0.0, "Poison": 2.0, "Rock": 2.0, "Bug": 0.5,
         "Steel": 2.0, "Fire": 2.0, "Grass": 0.5, "Electric": 2.0
     },
-    "Rock": {
-        "Fighting": 0.5, "Flying": 2.0, "Ground": 0.5, "Bug": 2.0,
-        "Steel": 0.5, "Fire": 2.0, "Ice": 2.0
+    "Flying": {
+        "Fighting": 2.0, "Rock": 0.5, "Bug": 2.0, "Steel": 0.5,
+        "Grass": 2.0, "Electric": 0.5
+    },
+    "Psychic": {
+        "Fighting": 2.0, "Poison": 2.0, "Steel": 0.5, "Psychic": 0.5,
+        "Dark": 0.0
     },
     "Bug": {
         "Fighting": 0.5, "Flying": 0.5, "Poison": 0.5, "Ghost": 0.5,
         "Steel": 0.5, "Fire": 0.5, "Grass": 2.0, "Psychic": 2.0,
         "Dark": 2.0, "Fairy": 0.5
     },
+    "Rock": {
+        "Fighting": 0.5, "Flying": 2.0, "Ground": 0.5, "Bug": 2.0,
+        "Steel": 0.5, "Fire": 2.0, "Ice": 2.0
+    },
     "Ghost": {
         "Normal": 0.0, "Ghost": 2.0, "Psychic": 2.0, "Dark": 0.5
-    },
-    "Steel": {
-        "Rock": 2.0, "Steel": 0.5, "Fire": 0.5, "Water": 0.5,
-        "Electric": 0.5, "Ice": 2.0, "Fairy": 2.0
-    },
-    "Fire": {
-        "Fire": 0.5, "Water": 0.5, "Grass": 2.0, "Ice": 2.0,
-        "Bug": 2.0, "Rock": 0.5, "Dragon": 0.5, "Steel": 2.0
-    },
-    "Water": {
-        "Fire": 2.0, "Water": 0.5, "Grass": 0.5, "Ground": 2.0,
-        "Rock": 2.0, "Dragon": 0.5
-    },
-    "Grass": {
-        "Flying": 0.5, "Poison": 0.5, "Ground": 2.0, "Rock": 2.0,
-        "Bug": 0.5, "Steel": 0.5, "Fire": 0.5, "Water": 2.0,
-        "Grass": 0.5, "Dragon": 0.5
-    },
-    "Electric": {
-        "Flying": 2.0, "Ground": 0.0, "Water": 2.0, "Grass": 0.5,
-        "Electric": 0.5, "Dragon": 0.5
-    },
-    "Psychic": {
-        "Fighting": 2.0, "Poison": 2.0, "Steel": 0.5, "Psychic": 0.5,
-        "Dark": 0.0
-    },
-    "Ice": {
-        "Flying": 2.0, "Ground": 2.0, "Steel": 0.5, "Fire": 0.5,
-        "Water": 0.5, "Grass": 2.0, "Ice": 0.5, "Dragon": 2.0
     },
     "Dragon": {
         "Steel": 0.5, "Dragon": 2.0, "Fairy": 0.0
@@ -7622,6 +7633,10 @@ TYPE_CHART = {
     "Dark": {
         "Fighting": 0.5, "Ghost": 2.0, "Psychic": 2.0, "Dark": 0.5,
         "Fairy": 0.5
+    },
+    "Steel": {
+        "Rock": 2.0, "Steel": 0.5, "Fire": 0.5, "Water": 0.5,
+        "Electric": 0.5, "Ice": 2.0, "Fairy": 2.0
     },
     "Fairy": {
         "Fighting": 2.0, "Poison": 0.5, "Steel": 0.5, "Fire": 0.5,
