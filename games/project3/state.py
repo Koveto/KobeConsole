@@ -2383,6 +2383,7 @@ def initialize_single_menu_trainer():
     app.SINGLE_MENU_TRAINER_hold_direction = 0
     app.SINGLE_MENU_TRAINER_hold_start_time = 0
     app.SINGLE_MENU_TRAINER_repeat_time = 0
+    app.SINGLE_MENU_TRAINER_browsing = False
 
     app.single_battle_mode = None
     app.selected_trainer_data = None

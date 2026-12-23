@@ -7473,6 +7473,123 @@ def draw_SINGLE_MENU_TRAINER():
 
     app.screen.fill(COLOR_WHITE)
 
+    #
+    # Trainer browser.
+    #
+
+    if app.SINGLE_MENU_TRAINER_browsing:
+
+        trainers = app.trainers_data or []
+
+        app.font0.draw_text(
+            app.screen,
+            "SELECT TRAINER",
+            10,
+            5
+        )
+
+        if not trainers:
+            return
+
+        selected_index = max(
+            0,
+            min(
+                app.SINGLE_MENU_TRAINER_selected_trainer,
+                len(trainers) - 1
+            )
+        )
+
+        visible_rows = 6
+
+        start_index = (
+            selected_index // visible_rows
+        ) * visible_rows
+
+        end_index = min(
+            len(trainers),
+            start_index + visible_rows
+        )
+
+        defeated_trainers = get_trainer_defeats()
+
+        for trainer_index in range(
+            start_index,
+            end_index
+        ):
+
+            trainer = trainers[trainer_index]
+
+            row = trainer_index - start_index
+            y = 24 + row * 17
+
+            if trainer_index == selected_index:
+
+                app.screen.blit(
+                    cursor,
+                    (4, y)
+                )
+
+            app.font0.draw_text(
+                app.screen,
+                trainer["name"],
+                16,
+                y
+            )
+
+            if trainer["name"] in defeated_trainers:
+
+                app.font0.draw_text(
+                    app.screen,
+                    "*",
+                    104,
+                    y
+                )
+
+        #
+        # Selected trainer preview.
+        #
+
+        trainer = trainers[selected_index]
+
+        app.font0.draw_text(
+            app.screen,
+            f"{selected_index + 1}/{len(trainers)}",
+            128,
+            5
+        )
+
+        app.screen.blit(
+            get_trainer_sprite(
+                trainer["sprite"]
+            ),
+            (88, 96)
+        )
+
+        if app.option_omniscient:
+
+            preview_team = (
+                app.SINGLE_MENU_TRAINER_preview_team
+            )
+
+            for i, pokemon in enumerate(preview_team):
+
+                column = i % 2
+                row = i // 2
+
+                x = 128 + column * 48
+                y = row * 48
+
+                app.screen.blit(
+                    get_display_sprite(pokemon),
+                    (x, y)
+                )
+
+        return
+
+    #
+    # Ordinary Trainer Battle menu.
+    #
+
     app.font0.draw_text(
         app.screen,
         "TRAINER BATTLE",
@@ -7506,56 +7623,23 @@ def draw_SINGLE_MENU_TRAINER():
         )
 
     app.screen.blit(
-        get_trainer_sprite(app.player_sprite),
+        get_trainer_sprite(
+            app.player_sprite
+        ),
         (4, 96)
     )
 
-    trainer = (
-        app.trainers_data[
-            app.SINGLE_MENU_TRAINER_selected_trainer
-        ]
-    )
-
-    trainer_name = trainer["name"]
-
-    preview_team = []
-
-    selected_option = (
-        app.SINGLE_MENU_TRAINER_index
-    )
-
-    if selected_option == 0:
-
-        pass
-
-    elif selected_option == 1:
-
-        app.font0.draw_text(
-            app.screen,
-            "RANDOM",
-            68,
-            80
-        )
-
-    elif selected_option == 2:
-
-        app.screen.blit(
-            get_trainer_sprite(app.player_sprite),
-            (68, 96)
-        )
+    if app.SINGLE_MENU_TRAINER_index == 2:
 
         if (
-            len(app.teams_data) > 0
-            and
             app.SINGLE_MENU_TRAINER_selected_team
             is not None
+            and app.teams_data
         ):
 
-            selected_team = (
-                app.teams_data[
-                    app.SINGLE_MENU_TRAINER_selected_team
-                ]
-            )
+            selected_team = app.teams_data[
+                app.SINGLE_MENU_TRAINER_selected_team
+            ]
 
             app.font0.draw_text(
                 app.screen,
@@ -7564,60 +7648,36 @@ def draw_SINGLE_MENU_TRAINER():
                 80
             )
 
-            preview_team = (
-                app.SINGLE_MENU_TRAINER_my_team_preview
+            app.screen.blit(
+                get_trainer_sprite(
+                    app.player_sprite
+                ),
+                (68, 96)
             )
 
-    else:
+            for i, pokemon in enumerate(
+                app.SINGLE_MENU_TRAINER_my_team_preview
+            ):
+
+                column = i % 2
+                row = i // 2
+
+                x = 128 + column * 48
+                y = row * 48
+
+                app.screen.blit(
+                    get_display_sprite(pokemon),
+                    (x, y)
+                )
+
+    elif app.SINGLE_MENU_TRAINER_index == 3:
 
         app.font0.draw_text(
             app.screen,
-            trainer_name,
+            "BROWSE TRAINERS",
             68,
             80
         )
-
-        if trainer_name in get_trainer_defeats():
-
-            app.font0.draw_text(
-                app.screen,
-                "DEFEATED",
-                68,
-                90
-            )
-
-        app.screen.blit(
-            get_trainer_sprite(trainer["sprite"]),
-            (68, 96)
-        )
-
-        preview_team = (
-            app.SINGLE_MENU_TRAINER_preview_team
-        )
-
-    show_preview = (
-        selected_option == 2
-        or
-        (
-            selected_option == 3
-            and app.option_omniscient
-        )
-    )
-
-    if show_preview:
-
-        for i, pokemon in enumerate(preview_team):
-
-            column = i % 2
-            row = i // 2
-
-            x = 128 + column * 48
-            y = row * 48
-
-            app.screen.blit(
-                get_display_sprite(pokemon),
-                (x, y)
-            )
 
 def draw_SINGLE_MENU():
 

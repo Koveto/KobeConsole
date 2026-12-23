@@ -4803,6 +4803,91 @@ def handle_event_BATTLE_END(
 
 def handle_event_SINGLE_MENU_TRAINER(event):
 
+    #
+    # Dedicated trainer browser.
+    #
+
+    if app.SINGLE_MENU_TRAINER_browsing:
+
+        trainers = app.trainers_data or []
+
+        if not trainers:
+
+            if is_cancel(event):
+                app.SINGLE_MENU_TRAINER_browsing = False
+
+            return
+
+        if is_up(event):
+
+            move_single_menu_trainer_selection(-1)
+
+        elif is_down(event):
+
+            move_single_menu_trainer_selection(1)
+
+        elif is_left(event):
+
+            move_single_menu_trainer_selection(-6)
+
+        elif is_right(event):
+
+            move_single_menu_trainer_selection(6)
+
+        elif is_cancel(event):
+
+            app.SINGLE_MENU_TRAINER_browsing = False
+
+            app.SINGLE_MENU_TRAINER_hold_direction = 0
+            app.SINGLE_MENU_TRAINER_hold_start_time = 0
+            app.SINGLE_MENU_TRAINER_repeat_time = 0
+
+        elif is_confirm(event):
+
+            app.single_battle_mode = "TRAINER"
+
+            app.selected_trainer_data = trainers[
+                app.SINGLE_MENU_TRAINER_selected_trainer
+            ]
+
+            app.allow_team_change = True
+            app.allow_lead_change = True
+
+            app.SINGLE_MENU_TRAINER_browsing = False
+            app.restore_single_menu_trainer = True
+
+            open_team_select(
+                mode="BATTLE",
+                return_state=SINGLE_MENU_TRAINER
+            )
+
+        elif is_cvxy(event):
+
+            if not app.option_omniscient:
+                return
+
+            trainer = trainers[
+                app.SINGLE_MENU_TRAINER_selected_trainer
+            ]
+
+            save_data = load_save()
+
+            save_data["teams"].insert(
+                0,
+                {
+                    "name": trainer["name"],
+                    "pokemon": trainer["team"]
+                }
+            )
+
+            save_save(save_data)
+
+        return
+
+    #
+    # Main Trainer Battle menu.
+    #
+
     if is_up(event):
 
         app.SINGLE_MENU_TRAINER_index = max(
@@ -4826,6 +4911,24 @@ def handle_event_SINGLE_MENU_TRAINER(event):
         selected_option = (
             app.SINGLE_MENU_TRAINER_index
         )
+
+        #
+        # Trainer opens the browser rather than
+        # immediately starting team selection.
+        #
+
+        if selected_option == 3:
+
+            if not app.trainers_data:
+                return
+
+            app.SINGLE_MENU_TRAINER_browsing = True
+
+            app.SINGLE_MENU_TRAINER_hold_direction = 0
+            app.SINGLE_MENU_TRAINER_hold_start_time = 0
+            app.SINGLE_MENU_TRAINER_repeat_time = 0
+
+            return
 
         if selected_option == 0:
 
@@ -4854,18 +4957,12 @@ def handle_event_SINGLE_MENU_TRAINER(event):
             ):
                 return
 
-        else:
-
-            app.single_battle_mode = "TRAINER"
-
         if not app.trainers_data:
             return
 
-        trainer = (
-            app.trainers_data[
-                app.SINGLE_MENU_TRAINER_selected_trainer
-            ]
-        )
+        trainer = app.trainers_data[
+            app.SINGLE_MENU_TRAINER_selected_trainer
+        ]
 
         app.selected_trainer_data = trainer
 
@@ -4898,33 +4995,13 @@ def handle_event_SINGLE_MENU_TRAINER(event):
                 app.SINGLE_MENU_TRAINER_selected_team - 1
             )
 
-            selected_team = (
-                app.teams_data[
-                    app.SINGLE_MENU_TRAINER_selected_team
-                ]
-            )
+            selected_team = app.teams_data[
+                app.SINGLE_MENU_TRAINER_selected_team
+            ]
 
             app.SINGLE_MENU_TRAINER_my_team_preview = [
                 Pokemon.from_dict(pokemon_data)
                 for pokemon_data in selected_team["pokemon"]
-            ]
-
-        elif app.SINGLE_MENU_TRAINER_index == 3:
-
-            app.SINGLE_MENU_TRAINER_selected_trainer = max(
-                0,
-                app.SINGLE_MENU_TRAINER_selected_trainer - 1
-            )
-
-            trainer = (
-                app.trainers_data[
-                    app.SINGLE_MENU_TRAINER_selected_trainer
-                ]
-            )
-
-            app.SINGLE_MENU_TRAINER_preview_team = [
-                Pokemon.from_dict(pokemon_data)
-                for pokemon_data in trainer["team"]
             ]
 
     elif is_right(event):
@@ -4941,60 +5018,14 @@ def handle_event_SINGLE_MENU_TRAINER(event):
                 app.SINGLE_MENU_TRAINER_selected_team + 1
             )
 
-            selected_team = (
-                app.teams_data[
-                    app.SINGLE_MENU_TRAINER_selected_team
-                ]
-            )
+            selected_team = app.teams_data[
+                app.SINGLE_MENU_TRAINER_selected_team
+            ]
 
             app.SINGLE_MENU_TRAINER_my_team_preview = [
                 Pokemon.from_dict(pokemon_data)
                 for pokemon_data in selected_team["pokemon"]
             ]
-
-        elif app.SINGLE_MENU_TRAINER_index == 3:
-
-            app.SINGLE_MENU_TRAINER_selected_trainer = min(
-                len(app.trainers_data) - 1,
-                app.SINGLE_MENU_TRAINER_selected_trainer + 1
-            )
-
-            trainer = (
-                app.trainers_data[
-                    app.SINGLE_MENU_TRAINER_selected_trainer
-                ]
-            )
-
-            app.SINGLE_MENU_TRAINER_preview_team = [
-                Pokemon.from_dict(pokemon_data)
-                for pokemon_data in trainer["team"]
-            ]
-
-    elif is_cvxy(event):
-
-        if (
-            app.option_omniscient
-            and
-            app.SINGLE_MENU_TRAINER_index == 3
-        ):
-
-            trainer = (
-                app.trainers_data[
-                    app.SINGLE_MENU_TRAINER_selected_trainer
-                ]
-            )
-
-            save_data = load_save()
-
-            save_data["teams"].insert(
-                0,
-                {
-                    "name": trainer["name"],
-                    "pokemon": trainer["team"]
-                }
-            )
-
-            save_save(save_data)
 
 def generate_test_teams():
 
@@ -6401,10 +6432,7 @@ def move_single_menu_trainer_selection(
     direction
 ):
 
-    if (
-        app.SINGLE_MENU_TRAINER_index
-        != 3
-    ):
+    if not app.SINGLE_MENU_TRAINER_browsing:
         return
 
     trainers = (

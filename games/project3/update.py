@@ -182,7 +182,7 @@ def update():
 
 def update_SINGLE_MENU_TRAINER():
 
-    if app.SINGLE_MENU_TRAINER_index != 3:
+    if not app.SINGLE_MENU_TRAINER_browsing:
 
         app.SINGLE_MENU_TRAINER_hold_direction = 0
         app.SINGLE_MENU_TRAINER_hold_start_time = 0
@@ -190,7 +190,7 @@ def update_SINGLE_MENU_TRAINER():
 
         return
 
-    direction = get_single_menu_trainer_hold_direction()
+    direction = get_options_music_hold_direction()
 
     if direction == 0:
 
