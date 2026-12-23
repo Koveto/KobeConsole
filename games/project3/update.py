@@ -7369,35 +7369,22 @@ def mirror_battle_turn_resolution(
 
 def update_BATTLE_PRE_TURN():
 
-    if (
-        is_multiplayer_battle()
-        and
-        app.connection_socket
-        is None
-    ):
-
-        handle_multiplayer_disconnect()
-
-        return
+    #
+    # Check multiplayer connectivity without consuming
+    # packets intended for other battle states.
+    #
 
     if is_multiplayer_battle():
 
-        for packet in recv_packets():
+        if app.connection_socket is None:
 
-            packet_type = (
-                packet.get(
-                    "type"
-                )
-            )
+            handle_multiplayer_disconnect()
 
-            if (
-                packet_type
-                == "DISCONNECT"
-            ):
+            return
 
-                handle_multiplayer_disconnect()
-
-                return
+    #
+    # Initialize the next command selection.
+    #
 
     app.BATTLE_COMMAND_row = 0
     app.BATTLE_COMMAND_column = 0

@@ -1,0 +1,42 @@
+Trainers: 162
+Replacements: 37
+Original Pokemon movesets updated: 829
+
+Replacements:
+RUBY: Claydol -> Groudon
+STEVEN: Claydol -> Groudon
+STEVEN: Cradily -> Sceptile
+TATE&LIZA: Claydol -> Groudon
+PHOEBE: Banette -> Kyogre
+PHOEBE: Misdreavus -> Mewtwo
+WALLY: Delcatty -> Slaking
+BLUE1: Exeggutor -> Sceptile
+BLUE2: Exeggutor -> Venusaur
+AGATHA: Misdreavus -> Slaking
+AGATHA: Banette -> Dusclops
+BECKETT: Beedrill -> Weezing
+GRAHAM: Claydol -> Mewtwo
+JUNIPER: Delcatty -> Slaking
+LUCY: Delcatty -> Slaking
+BUGSY JR: Beedrill -> Venusaur
+MORGAN: Misdreavus -> Dusclops
+MORGAN: Banette -> Sableye
+HEX: Misdreavus -> Dusclops
+ASTRA: Chimecho -> Slaking
+LASS ELLA: Delcatty -> Slaking
+SOPHIE: Dustox -> Gengar
+LUCY PIKE: Shuckle -> Regirock
+NOLAN: Claydol -> Groudon
+SAGE: Chimecho -> Groudon
+DR ELM: Claydol -> Groudon
+ROCKET J: Marowak -> Groudon
+ROCKET R: Wobbuffet -> Latios
+ROCKET R: Misdreavus -> Dusclops
+ROCKET R: Delcatty -> Slaking
+MORWEN: Banette -> Ho-Oh
+MORWEN: Misdreavus -> Kyogre
+MORWEN: Duskull -> Regirock
+LADY ROSE: Mawile -> Registeel
+RANGER E: Mawile -> Clefable
+SCROUNGE: Dunsparce -> Slaking
+SCROUNGE: Shuckle -> Heracross
