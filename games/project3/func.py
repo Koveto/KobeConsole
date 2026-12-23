@@ -6209,18 +6209,38 @@ def heal_battle_team(
 ):
 
     if team is None:
-
         return
 
     for pokemon in team:
 
         if pokemon is None:
-
             continue
+
+        #
+        # Restore HP.
+        #
 
         pokemon.hp_current = (
             pokemon.hp_max
         )
+
+        #
+        # Cure persistent status conditions.
+        #
+
+        pokemon.status = None
+
+        #
+        # Reset status-related counters.
+        #
+
+        pokemon.bad_poison_counter = 0
+
+        #
+        # Clear temporary battle modifiers.
+        #
+
+        pokemon.reset_stat_modifiers()
 
 def reset_battle_revealed_information():
 

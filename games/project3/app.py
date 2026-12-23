@@ -146,6 +146,9 @@ class App:
         self.SINGLE_MENU_TRAINER_selected_team = 0
         self.SINGLE_MENU_TRAINER_preview_team = []
         self.SINGLE_MENU_TRAINER_my_team_preview = []
+        self.SINGLE_MENU_TRAINER_hold_direction = 0
+        self.SINGLE_MENU_TRAINER_hold_start_time = 0
+        self.SINGLE_MENU_TRAINER_repeat_time = 0
         
         self.SINGLE_DEFEND_GYM_index = 0
         self.SINGLE_DEFEND_GYM_scroll = 0

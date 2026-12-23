@@ -176,6 +176,131 @@ def update():
 
         update_BATTLE_DETAILS()
 
+    elif app.state == SINGLE_MENU_TRAINER:
+
+        update_SINGLE_MENU_TRAINER()
+
+def update_SINGLE_MENU_TRAINER():
+
+    if app.SINGLE_MENU_TRAINER_index != 3:
+
+        app.SINGLE_MENU_TRAINER_hold_direction = 0
+        app.SINGLE_MENU_TRAINER_hold_start_time = 0
+        app.SINGLE_MENU_TRAINER_repeat_time = 0
+
+        return
+
+    direction = get_single_menu_trainer_hold_direction()
+
+    if direction == 0:
+
+        app.SINGLE_MENU_TRAINER_hold_direction = 0
+        app.SINGLE_MENU_TRAINER_hold_start_time = 0
+        app.SINGLE_MENU_TRAINER_repeat_time = 0
+
+        return
+
+    current_time = pygame.time.get_ticks()
+
+    if (
+        direction
+        != app.SINGLE_MENU_TRAINER_hold_direction
+    ):
+
+        app.SINGLE_MENU_TRAINER_hold_direction = direction
+        app.SINGLE_MENU_TRAINER_hold_start_time = current_time
+        app.SINGLE_MENU_TRAINER_repeat_time = current_time
+
+        return
+
+    held_time = (
+        current_time
+        - app.SINGLE_MENU_TRAINER_hold_start_time
+    )
+
+    since_last_repeat = (
+        current_time
+        - app.SINGLE_MENU_TRAINER_repeat_time
+    )
+
+    if (
+        held_time < NUM_MENU_HOLD_INITIAL_DELAY
+        or
+        since_last_repeat < NUM_MENU_HOLD_REPEAT_DELAY
+    ):
+        return
+
+    move_single_menu_trainer_selection(
+        direction
+    )
+
+    app.SINGLE_MENU_TRAINER_repeat_time = current_time
+
+def get_single_menu_trainer_hold_direction():
+
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_LEFT]:
+        return -1
+
+    if keys[pygame.K_RIGHT]:
+        return 1
+
+    if pygame.joystick.get_count() == 0:
+        return 0
+
+    joystick = pygame.joystick.Joystick(0)
+
+    if not joystick.get_init():
+        joystick.init()
+
+    if (
+        joystick.get_numaxes()
+        > CONTROLLER_LEFT_STICK_X_AXIS
+    ):
+
+        horizontal_axis = joystick.get_axis(
+            CONTROLLER_LEFT_STICK_X_AXIS
+        )
+
+        if horizontal_axis < -STICK_PRESS_THRESHOLD:
+            return -1
+
+        if horizontal_axis > STICK_PRESS_THRESHOLD:
+            return 1
+
+    if IS_LINUX and joystick.get_numhats() > 0:
+
+        hat_x, hat_y = joystick.get_hat(0)
+
+        if hat_x < 0:
+            return -1
+
+        if hat_x > 0:
+            return 1
+
+    if IS_WINDOWS:
+
+        if (
+            joystick.get_numbuttons()
+            > CONTROLLER_DPAD_LEFT
+            and joystick.get_button(
+                CONTROLLER_DPAD_LEFT
+            )
+        ):
+            return -1
+
+        if (
+            joystick.get_numbuttons()
+            > CONTROLLER_DPAD_RIGHT
+            and joystick.get_button(
+                CONTROLLER_DPAD_RIGHT
+            )
+        ):
+            return 1
+
+    return 0
+
 def update_enemy_ai_debug_popup():
 
     battle_debug_states = (

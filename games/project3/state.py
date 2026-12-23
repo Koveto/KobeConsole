@@ -992,12 +992,49 @@ def initialize_battle_start(
     app.BATTLE_advance_requested = False
 
     #
-    # Every battle begins with fully healed teams.
+    # Ordinary battles begin with fully healed teams.
+    #
+    # Endless Battle preserves the player's HP and
+    # persistent status after the first victory.
     #
 
-    heal_battle_team(
-        app.player_team
+    continuing_endless = (
+        app.game_mode == "ENDLESS"
+        and app.endless_active
+        and app.endless_wins > 0
+        and not is_multiplayer_battle()
     )
+
+    if continuing_endless:
+
+        #
+        # Preserve HP, fainting, and persistent status.
+        # Remove temporary battle stat modifiers.
+        #
+
+        for pokemon in app.player_team or []:
+
+            if pokemon is None:
+                continue
+
+            pokemon.reset_stat_modifiers()
+
+            pokemon.bad_poison_counter = 0
+
+    else:
+
+        #
+        # New Endless runs and ordinary battles
+        # begin fully healed.
+        #
+
+        heal_battle_team(
+            app.player_team
+        )
+
+    #
+    # Every opponent begins fully healed.
+    #
 
     heal_battle_team(
         app.opponent_team
@@ -2343,6 +2380,9 @@ def initialize_single_menu_trainer():
         return
 
     app.SINGLE_MENU_TRAINER_index = 0
+    app.SINGLE_MENU_TRAINER_hold_direction = 0
+    app.SINGLE_MENU_TRAINER_hold_start_time = 0
+    app.SINGLE_MENU_TRAINER_repeat_time = 0
 
     app.single_battle_mode = None
     app.selected_trainer_data = None
