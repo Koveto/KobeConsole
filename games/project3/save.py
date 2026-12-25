@@ -143,37 +143,34 @@ def load_options():
 
 def reset_save_preserving_music():
 
-    old_save_data = (
-        load_save()
-    )
+    old_save_data = load_save()
 
-    old_music_data = (
-        copy.deepcopy(
-            old_save_data.get(
-                "music",
-                {}
-            )
+    old_music_data = copy.deepcopy(
+        old_save_data.get(
+            "music",
+            {}
         )
     )
 
-    if not isinstance(
-        old_music_data,
-        dict
-    ):
+    old_teams = copy.deepcopy(
+        old_save_data.get(
+            "teams",
+            []
+        )
+    )
 
+    if not isinstance(old_music_data, dict):
         old_music_data = {}
+
+    if not isinstance(old_teams, list):
+        old_teams = []
 
     reset_save()
 
-    new_save_data = (
-        load_save()
-    )
+    new_save_data = load_save()
 
-    new_save_data[
-        "music"
-    ] = (
-        old_music_data
-    )
+    new_save_data["music"] = old_music_data
+    new_save_data["teams"] = old_teams
 
     save_save(
         new_save_data

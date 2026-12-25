@@ -274,6 +274,7 @@ def main():
             "teams"
         ]
     )
+    generate_test_teams()
 
     app.muted = bool(
         app.option_mute

@@ -1276,6 +1276,48 @@ def resolve_battle_move_events(
     )
 
     #
+    # Apply the current simulated major statuses to the
+    # temporary Pokemon copies.
+    #
+    # This ensures a status inflicted by the first action
+    # is visible when calculating the second action.
+    #
+
+    attacker_statuses = (
+        simulated_statuses.get(
+            side,
+            []
+        )
+    )
+
+    defender_statuses = (
+        simulated_statuses.get(
+            opposing_side,
+            []
+        )
+    )
+
+    if (
+        0 <= attacker_index < len(attacker_statuses)
+    ):
+
+        simulated_attacker.status = (
+            Pokemon.normalize_status(
+                attacker_statuses[attacker_index]
+            )
+        )
+
+    if (
+        0 <= defender_index < len(defender_statuses)
+    ):
+
+        simulated_defender.status = (
+            Pokemon.normalize_status(
+                defender_statuses[defender_index]
+            )
+        )
+
+    #
     # STATUS MOVE PATH
     #
 

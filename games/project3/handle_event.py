@@ -5027,47 +5027,143 @@ def handle_event_SINGLE_MENU_TRAINER(event):
                 for pokemon_data in selected_team["pokemon"]
             ]
 
+
 def generate_test_teams():
 
     load_species()
 
     save_data = load_save()
 
-    teams = []
+    #
+    # Never replace existing saved teams.
+    #
 
-    species_list = list(
-        SPECIES.keys()
+    existing_teams = save_data.get(
+        "teams",
+        []
     )
 
-    for team_index in range(10):
+    if existing_teams:
+        return
+
+    #
+    # Calculate BST for every available species.
+    #
+
+    ranked_pokemon = []
+
+    for species_number in SPECIES.keys():
+
+        pokemon = Pokemon.from_species_number(
+            species_number
+        )
+
+        bst = (
+            pokemon.hp_base
+            + pokemon.attack_base
+            + pokemon.defense_base
+            + pokemon.special_attack_base
+            + pokemon.special_defense_base
+            + pokemon.speed_base
+        )
+
+        ranked_pokemon.append(
+            (
+                bst,
+                species_number,
+                pokemon
+            )
+        )
+
+    #
+    # Highest BST first.
+    # Pokédex number breaks ties.
+    #
+
+    ranked_pokemon.sort(
+        key=lambda entry: (
+            -entry[0],
+            entry[1]
+        )
+    )
+
+    teams = []
+
+    #
+    # Strongest six Pokémon overall.
+    #
+
+    strongest_team = {
+        "name": "Strongest Team",
+        "pokemon": []
+    }
+
+    for bst, species_number, pokemon in ranked_pokemon[:6]:
+
+        strongest_team["pokemon"].append(
+            pokemon.to_dict()
+        )
+
+    teams.append(
+        strongest_team
+    )
+
+    #
+    # Strongest six Pokémon of each type.
+    # Dual-type Pokémon qualify for both types.
+    #
+
+    types = [
+        "Normal",
+        "Fighting",
+        "Flying",
+        "Poison",
+        "Ground",
+        "Rock",
+        "Bug",
+        "Ghost",
+        "Steel",
+        "Fire",
+        "Water",
+        "Grass",
+        "Electric",
+        "Psychic",
+        "Ice",
+        "Dragon",
+        "Dark",
+        "Fairy"
+    ]
+
+    for pokemon_type in types:
 
         team = {
-            "name":
-                f"Test Team {team_index + 1}",
+            "name": f"{pokemon_type} Team",
             "pokemon": []
         }
 
-        for _ in range(6):
+        for bst, species_number, pokemon in ranked_pokemon:
 
-            pokemon = (
-                Pokemon.from_species_number(
-                    random.choice(
-                        species_list
-                    )
-                )
-            )
+            if pokemon_type not in pokemon.species.types:
+                continue
 
             team["pokemon"].append(
                 pokemon.to_dict()
+            )
+
+            if len(team["pokemon"]) == 6:
+                break
+
+        if len(team["pokemon"]) != 6:
+
+            raise ValueError(
+                f"Not enough Pokémon for {pokemon_type} Team"
             )
 
         teams.append(
             team
         )
 
-    save_data[
-        "teams"
-    ] = teams
+    save_data["teams"] = teams
 
     save_save(
         save_data
@@ -7837,6 +7933,16 @@ def handle_event_TEAM_PREVIEW(
     elif is_confirm(
         event
     ):
+        #
+        # Once multiplayer readiness has been sent,
+        # the selected lead is locked.
+        #
+
+        if (
+            app.connection_socket is not None
+            and app.player_lead is not None
+        ):
+            return
 
         if (
             app.TEAM_PREVIEW_column
