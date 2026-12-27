@@ -396,6 +396,42 @@ for joystick_index in range(
 
     joystick.init()
 
+#
+# Known controller identities.
+#
+
+SWITCH_2_PRO_WINDOWS_GUID = (
+    "0300bbe87e0500006920000000000000"
+)
+
+POWERA_WINDOWS_GUID = (
+    "0300c6a9d620000011a7000000026800"
+)
+
+
+def get_controller_profile():
+
+    controller = get_controller()
+
+    if controller is None:
+        return "NONE"
+
+    guid = controller.get_guid()
+
+    if (
+        IS_WINDOWS
+        and guid == SWITCH_2_PRO_WINDOWS_GUID
+    ):
+        return "SWITCH_2_PRO_WINDOWS"
+
+    if (
+        IS_WINDOWS
+        and guid == POWERA_WINDOWS_GUID
+    ):
+        return "POWERA_WINDOWS"
+
+    return "DEFAULT"
+
 
 def set_active_input_device(
     input_device
