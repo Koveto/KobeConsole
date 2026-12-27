@@ -149,8 +149,17 @@ def load_controller_settings():
 
 
 def save_controller_settings():
+    # Persist stable GUIDs, never transient joystick instance IDs.
+    persistent_players = {}
+    for player, device in PLAYER_DEVICES.items():
+        if isinstance(device, int):
+            joy = DEVICES.get(device)
+            if joy is not None:
+                persistent_players[str(player)] = joy.get_guid()
+        elif isinstance(device, str):
+            persistent_players[str(player)] = device
     data = {'version': 1, 'profiles': OVERRIDES,
-            'players': {str(k): v for k, v in PLAYER_DEVICES.items()}}
+            'players': persistent_players}
     temporary = SETTINGS_PATH.with_suffix('.json.tmp')
     with temporary.open('w', encoding='utf-8') as file:
         json.dump(data, file, indent=2)
