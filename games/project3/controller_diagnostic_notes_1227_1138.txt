@@ -1,0 +1,140 @@
+These tests were performed on the pi....
+
+TRIAL 1: connected to keyboard, mouse, powera​‌
+detected devices 1​‌
+ID 0 PowerA Core (Plus) Wired Controller​‌
+GUID 0300c6a9d620000011a7000011010000​‌
+14 buttons / 4 axes / 1 hats​‌
+left stick left = instance=0 AXIS 0 value = negative​‌
+left stick up = instance=0 AXIS 1 value = negative​‌
+right stick right = instance=0 AXIS 2 value=positive​‌
+right stick down = instance=0 AXIS 3 value=positive​‌
+A = button 2​‌
+B = button 1​‌
+Y = button 0​‌
+X = button 3​‌
+dpad right = instance=0 HAT 0 value=(1,0)​‌
+dpad down = instance=0 HAT 0 value=(0,-1)​‌
+dpad left = instance=0 HAT 0 value=(-1,0)​‌
+dpad up = instance=0 HAT 0 value=(0,1)​‌
+plus = button 9​‌
+minus = button 8​‌
+home = button 12​‌
+screenshot = button 13​‌
+L = button 4​‌
+R = button 5​‌
+ZL = button 6​‌
+ZR = button 7​‌
+left stick press = button 10​‌
+right stick press = button 11​‌
+
+TRIAL 2: connected to keyboard, mouse, switch 2 pro​‌
+detected devices 1​‌
+ID 1: Nintendo Switch 2 Pro Controller​‌
+GUID 030002697e0500006920000011010000​‌
+21 buttons / 4 axes / 0 hats​‌
+none of the joysticks or buttons seem to cause any events. i see that at one point it got connected to my switch 2. every time i hit the disconnect button on the controller, it connected to the pi again and generated a new id: id 2 and id 3.​‌
+
+TRIAL 3: connected to keyboard, mouse, switch 1 pro
+detected devices 1​‌
+ID 4: Nintendo Pro Controller​‌
+GUID 0300bb977e0500000920000011810000​‌
+14 buttons / 4 axes / 1 hats​‌
+left stick left = instance=4 AXIS 0 VALUE NEGATIVE​‌
+LEFT STICK UP = INSTANCE=4 AXIS 1 VALUE NEGATIVE​‌
+RIGHT STICK RIGHT = AXIS 2 VALUE POSITIVE​‌
+RIGHT STICK DOWN = AXIS 3 VALUE POSITIVE​‌
+DPAD RIGHT = HAT 0 VALUE 1,0​‌
+DPAD DOWN = HAT 0 0,-1​‌
+A = BUTTON 1​‌
+B = BUTTON 0​‌
+Y = BUTTON 3​‌
+X = BUTTON 2​‌
+PLUS = BUTTON 10​‌
+MINUS = BUTTON 9​‌
+HOME = BUTTON 11​‌
+SCREENSHOT = BUTTON 4​‌
+LEFT STICK BTN = BUTTON 12​‌
+RIGHT STICK BTN = BUTTON 13​‌
+L = BUTTON 5​‌
+R = BUTTON 6​‌
+ZL = BUTTON 7​‌
+ZR = BUTTON 8​‌
+
+TRIAL 4: switch 1 pro, SWITCH 2 PRO
+detected devices 2​‌
+assigned ids 5 and 6.  reads switch 1 pro events but not switch 2 pro events. switch 2 pro tries to connect to console.​‌
+
+TRIAL 5: switch 1 pro, powera
+detected devices 2​‌
+both connect and create events. instance number correctly reported
+
+These tests were performed on the pc....
+
+TRIAL 6: connected to powera​‌
+detected devices 1​‌
+ID 0 PowerA Core (Plus) Wired Controller​‌
+GUID 0300c6a9d620000011a7000000026800​‌
+20 buttons / 6 axes / 0 hats​‌
+left stick left = instance=0 AXIS 0 value = negative​‌
+left stick up = instance=0 AXIS 1 value = negative​‌
+right stick right = instance=0 AXIS 2 value=positive​‌
+right stick down = instance=0 AXIS 3 value=positive​‌
+A = button 0​‌
+B = button 1​‌
+Y = button 3​‌
+X = button 2​‌
+dpad right = button 14​‌
+dpad down = button 12​‌
+dpad left = button 13​‌
+dpad up = button 11​‌
+plus = button 6​‌
+minus = button 4​‌
+home = button 5 (opens steam)​‌
+screenshot = button 15​‌
+L = button 9​‌
+R = button 10​‌
+ZL = axis 4 value=1 then value=-1​‌
+ZR = axis 5 value=-1 then value=1 then value=-1​‌
+left stick press = button 7​‌
+right stick press = button 8​‌
+
+TRIAL 7: connected to switch 2 pro​‌
+detected devices 1​‌
+ID 1: If_Hid​‌
+GUID 0300bbe87e0500006920000000000000​‌
+21 buttons / 4 axes / 0 hats​‌
+left stick left = AXIS 0 value = negative​‌
+left stick up = AXIS 1 value = positive​‌
+right stick right = AXIS 2 value=positive​‌
+right stick down = AXIS 3 value=negative​‌
+A = button 1​‌
+B = button 0​‌
+Y = button 2​‌
+X = button 3​‌
+dpad right = button 9​‌
+dpad down = button 8​‌
+dpad left = button 10​‌
+dpad up = button 11​‌
+plus = button 6​‌
+minus = button 14​‌
+home = button 16 (opens steam)​‌
+screenshot = button 17​‌
+L = button 12​‌
+R = button 4​‌
+ZL = button 13​‌
+ZR = button 5​‌
+left stick press = button 15​‌
+right stick press = button 7
+C = button 12
+back left btn = button 19
+back right btn = button 18
+
+TRIAL 8: connected to switch 1 pro
+detected devices 0​‌
+
+TRIAL 9: switch 2 pro, powera
+detected devices 2​‌
+both connect and create events. instance number correctly reported
+
+i noticed that at least one GUID was different than it was on the pc, right? i documented this all myself using your controller_pi_diagnostic.py program. if it created files, we'll want to be careful and make sure that we can still run the update utility that we have been using to pull changes from git to the pi. i didnt use the created files-- just the window your program created. we want a robust input manager program. i can see a future where one player uses keyboard to play and the other uses a controller. we'll want a way to change what button is assigned to what on each controller and save your configuration for the next use. we'll want it so that, if i get a new controller, this process is hypothetically easier. we can make it a separate "game" in our games folder if needed. right now, i have an input_manager in the root directory of KobeConsole, used for the launcher, and an identical input_manager in the root directory of KobeConsole/games/project3, local to my pokemon game. if we're making all these changes, maybe it's better to make one input_manager? the idea behind the local input_manager was that i could copy/paste the project3 directory to its own location and it doesn't depend on kobeconsole for anything. before any of that, though, we want to make note of the tests i did. and if we make a local save for controller settings, we need git to ignore it so it doesnt screw with our pull system.
