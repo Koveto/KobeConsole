@@ -13,3 +13,7 @@ __pycache__/
 /games/project3/data/music.json
 /games/project3/data/options.json
 /games/project3/data/player.json
+
+# Generated controller logs and local settings
+controller_diagnostic_log.txt
+controller_settings.json
