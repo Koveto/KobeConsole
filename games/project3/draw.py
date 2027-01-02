@@ -2731,6 +2731,10 @@ def draw_BATTLE_AI_FORCE_SWITCH():
 
 def draw_BATTLE_CALCULATOR_SELECT():
 
+    old_section = (
+        app.BATTLE_INFO_SELECT_section
+    )
+
     old_row = (
         app.BATTLE_INFO_SELECT_row
     )
@@ -2747,7 +2751,15 @@ def draw_BATTLE_CALCULATOR_SELECT():
         app.BATTLE_CALCULATOR_SELECT_column
     )
 
+    app.BATTLE_INFO_SELECT_section = (
+        "TEAM"
+    )
+
     draw_BATTLE_INFO_SELECT()
+
+    app.BATTLE_INFO_SELECT_section = (
+        old_section
+    )
 
     app.BATTLE_INFO_SELECT_row = (
         old_row

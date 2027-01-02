@@ -508,27 +508,34 @@ def draw_launcher():
         // 2
     )
 
+    # Show every card when there are seven or fewer games.
+    # With more games, keep a seven-card window around selection.
     spacing = 220
+    visible_count = min(
+        7,
+        len(games)
+    )
+    first_visible = max(
+        0,
+        min(
+            selected_index - visible_count // 2,
+            len(games) - visible_count
+        )
+    )
+    first_card_x = (
+        center_x
+        - (visible_count - 1) * spacing // 2
+    )
 
-    for index, game in enumerate(
-        games
+    for index in range(
+        first_visible,
+        first_visible + visible_count
     ):
 
-        offset = (
-            index
-            - selected_index
-        )
-
-        if abs(
-            offset
-        ) > 2:
-
-            continue
-
+        game = games[index]
         card_x = (
-            center_x
-            + offset
-            * spacing
+            first_card_x
+            + (index - first_visible) * spacing
         )
 
         if (

@@ -8664,12 +8664,53 @@ def load_species():
             name=species_data["name"].upper(),
             types=species_data["types"],
             stats=species_data["stats"],
-            moves=species_data["moves"]
+            moves=species_data["moves"],
+            evolution=species_data.get("evolution")
         )
 
         SPECIES[
             species.no
         ] = species
+
+    # Resolve ancestry only after every species has been loaded.
+    # Preserve each species' canonical moves; never inherit from siblings.
+    species_by_name = {
+        species.name: species
+        for species in SPECIES.values()
+    }
+
+    def collect_available_moves(species, visiting):
+        if species.name in visiting:
+            raise ValueError(
+                f"Evolution cycle involving {species.name}"
+            )
+
+        result = list(species.moves)
+        parent_name = species.evolution.get("from")
+
+        if parent_name is not None:
+            parent = species_by_name.get(str(parent_name).upper())
+            if parent is None:
+                raise ValueError(
+                    f"Missing evolution parent {parent_name} for {species.name}"
+                )
+            result.extend(
+                collect_available_moves(
+                    parent,
+                    visiting | {species.name}
+                )
+            )
+
+        # Preserve the evolved species' move order, then append ancestor
+        # moves in order, without duplicates.
+        return list(dict.fromkeys(result))
+
+    for species in SPECIES.values():
+        species.available_moves = collect_available_moves(
+            species,
+            set()
+        )
+
 def get_species(pokedex_number):
     load_species()
     return SPECIES.get(pokedex_number)

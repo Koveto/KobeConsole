@@ -6,7 +6,8 @@ class PokemonSpecies:
         name,
         types,
         stats,
-        moves
+        moves,
+        evolution=None
     ):
 
         self.no = no
@@ -17,3 +18,12 @@ class PokemonSpecies:
         self.stats = stats
 
         self.moves = moves
+
+        self.evolution = (
+            evolution
+            if isinstance(evolution, dict)
+            else {"from": None, "to": []}
+        )
+
+        # Species.moves stays canonical; this is populated by load_species.
+        self.available_moves = list(moves)

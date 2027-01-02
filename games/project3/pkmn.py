@@ -680,7 +680,11 @@ class Pokemon:
 
         self.learnset = (
             Pokemon.build_unique_move_list(
-                species.moves
+                getattr(
+                    species,
+                    "available_moves",
+                    species.moves
+                )
             )
         )
 
@@ -1726,7 +1730,11 @@ class Pokemon:
 
         self.learnset = (
             Pokemon.build_unique_move_list(
-                species.moves
+                getattr(
+                    species,
+                    "available_moves",
+                    species.moves
+                )
             )
         )
 

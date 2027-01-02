@@ -9325,6 +9325,8 @@ def update_TEAM_PREVIEW():
         app.player_lead
         is not None
         and
+        app.TEAM_PREVIEW_ready_sent
+        and
         app.TEAM_PREVIEW_opponent_ready
     ):
 

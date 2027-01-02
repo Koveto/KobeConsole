@@ -8,6 +8,7 @@ This guide sets up a new Raspberry Pi to:
 Use a unique hostname for each Pi:
 - kobepi-1
 - kobepi-2
+- kobepi-3
 
 ==================================================
 1. WRITE RASPBERRY PI OS
@@ -21,7 +22,7 @@ Choose:
 - Storage: the Pi's microSD card
 
 In OS customisation, set:
-- Hostname: kobepi-1 or kobepi-2
+- Hostname: kobepi-1, kobepi-2, or kobepi-3 (use a unique name)
 - Username and password
 - Wi-Fi name and password
 - Correct Wi-Fi country, locale, and time zone
@@ -58,6 +59,14 @@ cd "$HOME/KobeConsole"
 python3 launcher.py
 
 Confirm that the launcher opens. Quit the launcher before continuing.
+
+If a full clone stalls on a new installation, stop that attempt before trying a shallow clone:
+
+cd "$HOME"
+git clone --depth 1 https://github.com/Koveto/KobeConsole.git
+
+Only run this when the KobeConsole destination directory does not already exist.
+If it exists, inspect it before renaming or removing it; do not delete local files blindly.
 
 If the repository already exists, update it instead:
 
@@ -145,7 +154,9 @@ Manual fallback:
 cd "$HOME/KobeConsole"
 git pull --ff-only
 
-If Git says local changes would be overwritten and no Pi-side changes need to be kept:
+If Git reports local changes, inspect and back up anything important first.
+The following commands are destructive and should be a last resort, not routine update steps.
+Only use them if you intentionally want to discard local repository changes:
 
 cd "$HOME/KobeConsole"
 git fetch origin
@@ -179,7 +190,28 @@ After setup, verify:
 7. Online Host or Online Join can reach the relay while `online_relay_server.py` is running on the Windows computer.
 
 ==================================================
-9. TROUBLESHOOTING
+9. VERIFIED DEVICE STATUS (REVISION 26 HANDOFF)
+==================================================
+
+kobepi-3 (third Raspberry Pi 5):
+- Raspberry Pi OS 64-bit with desktop installed.
+- KobeConsole cloned and launched successfully; shallow clone succeeded after a stalled full clone.
+- KobeConsole automatically launches after desktop login.
+- Tailscale installed and authenticated; ping to the Windows relay succeeded.
+
+Optional checks not yet explicitly confirmed on kobepi-3:
+- Controller remapping and saved binding persistence.
+- Launcher Update and Fresh Install recovery (do not test destructively without need).
+- Online Host/Join with the Windows relay server running.
+
+Revision 26 controller compatibility reported during testing:
+- PowerA wired: works on Windows and Raspberry Pi.
+- Switch 1 Pro: works on Raspberry Pi, not on Windows in testing.
+- Switch 2 Pro: works on Windows, not on Raspberry Pi in testing.
+These are observed results, not permanent compatibility guarantees.
+
+==================================================
+10. TROUBLESHOOTING
 ==================================================
 
 Launcher does not start after reboot:
