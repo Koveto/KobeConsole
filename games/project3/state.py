@@ -80,6 +80,29 @@ def initialize_battle_result_text():
         )
     ).upper()
 
+    if event_type == "HEAL_FAILED":
+        start_battle_text("BUT IT FAILED!")
+        return
+
+    if event_type == "HEAL_TEXT":
+        pokemon_name = str(event.get("pokemon_name", "POKEMON")).upper()
+        start_battle_text(f"{pokemon_name}\nRESTORED HP!")
+        return
+
+    if event_type in ("CONFUSION_TEXT", "CONFUSION_HURT", "CONFUSION_END", "CONFUSION_APPLIED", "CONFUSION_FAILED"):
+        pokemon_name = str(event.get("pokemon_name", "POKEMON")).upper()
+        if event_type == "CONFUSION_TEXT":
+            start_battle_text(f"{pokemon_name} IS\nCONFUSED!")
+        elif event_type == "CONFUSION_HURT":
+            start_battle_text("IT HURT ITSELF\nIN CONFUSION!")
+        elif event_type == "CONFUSION_END":
+            start_battle_text(f"{pokemon_name} SNAPPED\nOUT OF CONFUSION!")
+        elif event_type == "CONFUSION_APPLIED":
+            start_battle_text(f"{pokemon_name} BECAME\nCONFUSED!")
+        else:
+            start_battle_text("BUT IT FAILED!")
+        return
+
     if event_type == "ACTION_SKIPPED":
 
         reason = str(
@@ -119,16 +142,24 @@ def initialize_battle_result_text():
             return
 
         if reason == "FREEZE":
-
             start_battle_text(
                 (
                     f"{pokemon_name} IS\n"
                     "FROZEN SOLID!"
                 )
             )
-
             return
-
+        if reason == "FAKE_OUT_FAILED":
+            start_battle_text("BUT IT FAILED!")
+            return
+        if reason == "FLINCH":
+            start_battle_text(
+                (
+                    f"{pokemon_name} FLINCHED\n"
+                    "AND COULDN'T MOVE!"
+                )
+            )
+            return
         start_battle_text(
             ""
         )
@@ -553,7 +584,7 @@ def initialize_battle_damage():
     hp_after = max(
         0,
         min(
-            hp_before,
+            pokemon.hp_max if event.get("type") == "HEAL" else hp_before,
             hp_after
         )
     )
@@ -990,6 +1021,12 @@ def initialize_battle_start(
 
     app.BATTLE_background_index = None
 
+    # Volatile confusion is battle-only, never saved to Pokemon.
+    app.BATTLE_confusion_turns = {
+        TEXT_BATTLE_SIDE_0: {},
+        TEXT_BATTLE_SIDE_1: {}
+    }
+
     app.BATTLE_advance_requested = False
 
     #
@@ -1057,6 +1094,10 @@ def initialize_battle_start(
     # Pending actions and resolved-turn data.
     #
 
+    app.BATTLE_fake_out_eligible = {
+        TEXT_BATTLE_SIDE_0: True,
+        TEXT_BATTLE_SIDE_1: True
+    }
     app.BATTLE_player_pending_action = None
     app.BATTLE_opponent_pending_action = None
     app.BATTLE_ai_last_action_was_voluntary_switch = False
@@ -2960,6 +3001,11 @@ def build_battle_details_lines(
         )
     )
 
+    opponent_lead = app.opponent_lead
+    confusion = getattr(app, "BATTLE_confusion_turns", {})
+    if opponent_pokemon is not None and confusion.get(TEXT_BATTLE_SIDE_1, {}).get(opponent_lead, 0) > 0:
+        lines.append(f"{opponent_pokemon.nickname.upper()}: CONFUSED")
+
     player_pokemon = (
         get_battle_side_active_pokemon(
             TEXT_BATTLE_SIDE_0
@@ -2977,6 +3023,10 @@ def build_battle_details_lines(
             pokemon=player_pokemon
         )
     )
+
+    player_lead = app.player_lead
+    if player_pokemon is not None and confusion.get(TEXT_BATTLE_SIDE_0, {}).get(player_lead, 0) > 0:
+        lines.append(f"{player_pokemon.nickname.upper()}: CONFUSED")
 
     #
     # Future side-specific conditions belong here.

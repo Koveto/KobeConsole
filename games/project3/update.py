@@ -1614,6 +1614,42 @@ def resolve_battle_move_events(
         )
 
 
+        # Direct self-healing uses the existing animated HEAL event.
+        direct_heal = next(
+            (effect for effect in move_effects
+             if isinstance(effect, dict)
+             and str(effect.get("effect", "")).upper() == "DIRECT_HEAL"
+             and str(effect.get("target", "")).upper() == "SELF"),
+            None
+        )
+        if direct_heal is not None:
+            hp_before = simulated_hp[side][attacker_index]
+            if hp_before >= attacker.hp_max:
+                events.append({
+                    "type": "HEAL_FAILED", "side": side,
+                    "pokemon_index": attacker_index,
+                    "pokemon_name": attacker.nickname
+                })
+            else:
+                fraction = float(direct_heal.get("fraction", 0.5))
+                recovered = max(1, int(attacker.hp_max * fraction))
+                hp_after = min(attacker.hp_max, hp_before + recovered)
+                simulated_hp[side][attacker_index] = hp_after
+                events.append({
+                    "type": "HEAL", "side": side,
+                    "pokemon_index": attacker_index,
+                    "pokemon_name": attacker.nickname,
+                    "move_name": move.name,
+                    "amount": hp_after - hp_before,
+                    "hp_before": hp_before, "hp_after": hp_after
+                })
+                events.append({
+                    "type": "HEAL_TEXT", "side": side,
+                    "pokemon_index": attacker_index,
+                    "pokemon_name": attacker.nickname
+                })
+
+
         return events
 
     #
@@ -1851,6 +1887,44 @@ def resolve_battle_move_events(
                 "effectiveness": effectiveness
             }
         )
+
+    # Drain healing is resolved by the authoritative turn simulation.
+    # Use actual HP removed from the defender, not uncapped damage.
+    drain_effect = next(
+        (
+            effect for effect in getattr(move, "effects", [])
+            if str(effect.get("effect", "")).upper() == "DRAIN"
+        ),
+        None
+    )
+
+    if drain_effect is not None and damage > 0 and effectiveness != 0.0:
+        attacker_hp_before = simulated_hp[side][attacker_index]
+        heal_fraction = float(drain_effect.get("fraction", 0.5))
+        raw_healing = max(1, int(damage * heal_fraction))
+        attacker_hp_after = min(
+            attacker.hp_max,
+            attacker_hp_before + raw_healing
+        )
+        if attacker_hp_after > attacker_hp_before:
+            simulated_hp[side][attacker_index] = attacker_hp_after
+            events.append({
+                "type": "HEAL",
+                "side": side,
+                "pokemon_index": attacker_index,
+                "pokemon_name": attacker.nickname,
+                "move_name": move.name,
+                "amount": attacker_hp_after - attacker_hp_before,
+                "hp_before": attacker_hp_before,
+                "hp_after": attacker_hp_after
+            })
+
+            events.append({
+                "type": "HEAL_TEXT",
+                "side": side,
+                "pokemon_index": attacker_index,
+                "pokemon_name": attacker.nickname
+            })
 
     #
     # A frozen target thaws after taking damage from a damaging
@@ -2176,6 +2250,12 @@ def resolve_battle_turn(
         )
     )
 
+    existing_confusion = getattr(app, "BATTLE_confusion_turns", {})
+    simulated_confusion = {
+        TEXT_BATTLE_SIDE_0: dict(existing_confusion.get(TEXT_BATTLE_SIDE_0, {})),
+        TEXT_BATTLE_SIDE_1: dict(existing_confusion.get(TEXT_BATTLE_SIDE_1, {}))
+    }
+
     simulated_bad_poison_counters = {
         TEXT_BATTLE_SIDE_0: [],
         TEXT_BATTLE_SIDE_1: []
@@ -2251,10 +2331,10 @@ def resolve_battle_turn(
     )
 
     unable_to_act_sides = set()
-
+    # Flinch belongs to this resolved turn only, never to saved Pokemon.
+    flinched_sides = {}
     events = []
-
-    for ordered_entry in ordered_actions:
+    for ordered_index, ordered_entry in enumerate(ordered_actions):
 
         if not isinstance(
             ordered_entry,
@@ -2377,6 +2457,14 @@ def resolve_battle_turn(
                 }
             )
 
+            if simulated_confusion[side].pop(old_index, 0) > 0:
+                events.append({
+                    "type": "CONFUSION_SET",
+                    "side": side,
+                    "pokemon_index": old_index,
+                    "turns": 0
+                })
+
             reset_simulated_stat_modifiers(
                 simulated_stat_modifiers,
                 side,
@@ -2413,9 +2501,7 @@ def resolve_battle_turn(
             continue
 
         if action_type != "MOVE":
-
             continue
-
         attacker_index = (
             current_leads[
                 side
@@ -2515,9 +2601,40 @@ def resolve_battle_turn(
                 attacker.moves
             )
         ):
-
             continue
-
+        # Fake Out is usable only on the first turn of an entry.
+        if (
+            attacker.moves[move_index].name == "Fake Out"
+            and not getattr(app, "BATTLE_fake_out_eligible", {}).get(side, False)
+        ):
+            events.append({
+                "type": "ACTION_SKIPPED",
+                "side": side,
+                "reason": "FAKE_OUT_FAILED",
+                "pokemon_index": attacker_index,
+                "pokemon_name": attacker.nickname,
+                "move_index": move_index,
+                "move_name": "Fake Out"
+            })
+            continue
+        # Flinch takes precedence over other action-blocking checks.
+        # Do not consume a sleep counter or a paralysis/thaw roll.
+        flinch_data = flinched_sides.pop(side, None)
+        if flinch_data is not None:
+            events.append(
+                {
+                    "type": "ACTION_SKIPPED",
+                    "side": side,
+                    "reason": "FLINCH",
+                    "pokemon_index": attacker_index,
+                    "pokemon_name": attacker.nickname,
+                    "move_index": move_index,
+                    "move_name": attacker.moves[move_index].name,
+                    "effect_chance": flinch_data["chance"],
+                    "effect_roll": flinch_data["roll"]
+                }
+            )
+            continue
         side_statuses = (
             simulated_statuses.get(
                 side,
@@ -2825,6 +2942,68 @@ def resolve_battle_turn(
 
                 continue
 
+        # Confusion is checked after major statuses and flinch.
+        turns = simulated_confusion[side].get(attacker_index, 0)
+        if turns > 0:
+            if turns == 1:
+                simulated_confusion[side].pop(attacker_index, None)
+                events.append({
+                    "type": "CONFUSION_SET", "side": side,
+                    "pokemon_index": attacker_index, "turns": 0
+                })
+                events.append({
+                    "type": "CONFUSION_END", "side": side,
+                    "pokemon_index": attacker_index,
+                    "pokemon_name": attacker.nickname
+                })
+            else:
+                simulated_confusion[side][attacker_index] = turns - 1
+                events.append({
+                    "type": "CONFUSION_SET", "side": side,
+                    "pokemon_index": attacker_index, "turns": turns - 1
+                })
+                events.append({
+                    "type": "CONFUSION_TEXT", "side": side,
+                    "pokemon_index": attacker_index,
+                    "pokemon_name": attacker.nickname
+                })
+                if random.randint(1, 3) == 1:
+                    stats = build_simulated_battle_pokemon(
+                        attacker, simulated_stat_modifiers[side][attacker_index]
+                    )
+                    attack = max(1, int(stats.attack))
+                    defense = max(1, int(stats.defense))
+                    level = max(1, int(stats.level))
+                    base = (((2 * level / 5 + 2) * 40 * attack / defense) / 50) + 2
+                    rolled = max(1, int(base * random.randint(85, 100) / 100))
+                    hp_before = simulated_hp[side][attacker_index]
+                    damage = min(hp_before, rolled)
+                    hp_after = hp_before - damage
+                    simulated_hp[side][attacker_index] = hp_after
+                    events.append({
+                        "type": "CONFUSION_HURT", "side": side,
+                        "pokemon_index": attacker_index,
+                        "pokemon_name": attacker.nickname
+                    })
+                    events.append({
+                        "type": "DAMAGE", "side": side, "source_side": side,
+                        "pokemon_index": attacker_index,
+                        "source_index": attacker_index,
+                        "move_index": move_index,
+                        "move_name": "CONFUSION",
+                        "amount": damage, "hp_before": hp_before,
+                        "hp_after": hp_after, "effectiveness": 1.0,
+                        "confusion_self_damage": True
+                    })
+                    if hp_after <= 0:
+                        unable_to_act_sides.add(side)
+                        events.append({
+                            "type": "FAINT", "side": side,
+                            "pokemon_index": attacker_index,
+                            "pokemon_name": attacker.nickname
+                        })
+                    continue
+
         move_events = (
             resolve_battle_move_events(
                 side=side,
@@ -2953,10 +3132,97 @@ def resolve_battle_turn(
                     sleep_index
                 ] = sleep_turns
 
+        # Volatile confusion effects are resolved by the authority.
+        # A miss or immunity must never inflict confusion.
+        selected_move = attacker.moves[move_index]
+        missed = any(e.get("type") == "MISS" for e in move_events)
+        damaging = selected_move.category != "Status"
+        connected = not missed and (
+            not damaging or any(
+                e.get("type") == "DAMAGE"
+                and e.get("side") == opposing_side
+                and e.get("amount", 0) > 0
+                for e in move_events
+            )
+        )
+        if connected and simulated_hp[opposing_side][defender_index] > 0:
+            for effect in getattr(selected_move, "effects", []):
+                if not isinstance(effect, dict) or str(effect.get("effect", "")).upper() != "CONFUSION":
+                    continue
+                target_side = side if str(effect.get("target", "")).upper() == "SELF" else opposing_side
+                target_index = attacker_index if target_side == side else defender_index
+                target = attacker if target_side == side else defender
+                if simulated_confusion[target_side].get(target_index, 0) > 0:
+                    move_events.append({
+                        "type": "CONFUSION_FAILED", "side": target_side,
+                        "pokemon_index": target_index,
+                        "pokemon_name": target.nickname
+                    })
+                    continue
+                chance = max(0, min(100, int(effect.get("chance", 100))))
+                if random.randint(1, 100) <= chance:
+                    duration = random.randint(2, 5)
+                    simulated_confusion[target_side][target_index] = duration
+                    move_events.append({
+                        "type": "CONFUSION_SET", "side": target_side,
+                        "pokemon_index": target_index, "turns": duration
+                    })
+                    move_events.append({
+                        "type": "CONFUSION_APPLIED", "side": target_side,
+                        "pokemon_index": target_index,
+                        "pokemon_name": target.nickname
+                    })
+
+        # A flinch roll is made by the battle authority only after
+        # a damaging move actually hits a conscious target.
+        # It cannot affect a Pokemon that already took its action.
+        selected_move = attacker.moves[move_index]
+        pending_opponent_move = any(
+            isinstance(later_entry, dict)
+            and later_entry.get("side") == opposing_side
+            and isinstance(later_entry.get("action"), dict)
+            and later_entry["action"].get("type") == "MOVE"
+            for later_entry in ordered_actions[ordered_index + 1:]
+        )
+        landed_damage = any(
+            isinstance(move_event, dict)
+            and move_event.get("type") == "DAMAGE"
+            and move_event.get("side") == opposing_side
+            and move_event.get("pokemon_index") == defender_index
+            and move_event.get("amount", 0) > 0
+            for move_event in move_events
+        )
+        if (
+            pending_opponent_move
+            and landed_damage
+            and simulated_hp[opposing_side][defender_index] > 0
+            and opposing_side not in flinched_sides
+        ):
+            for effect in getattr(selected_move, "effects", []):
+                if not isinstance(effect, dict):
+                    continue
+                if (
+                    str(effect.get("effect", "")).upper() != "FLINCH"
+                    or str(effect.get("target", "")).upper() != "OPPONENT"
+                ):
+                    continue
+                try:
+                    chance = int(effect.get("chance", 0))
+                except (TypeError, ValueError):
+                    chance = 0
+                chance = max(0, min(100, chance))
+                if chance == 0:
+                    continue
+                roll = random.randint(1, 100)
+                if roll <= chance:
+                    flinched_sides[opposing_side] = {
+                        "chance": chance,
+                        "roll": roll
+                    }
+                break
         events.extend(
             move_events
         )
-
     status_damage_events = (
         resolve_battle_end_of_turn_poison(
             current_leads=current_leads,
@@ -3753,6 +4019,30 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
         )
     ).upper()
 
+    if event_type == "CONFUSION_SET":
+        side = event.get("side")
+        index = event.get("pokemon_index")
+        turns = int(event.get("turns", 0))
+        state = getattr(app, "BATTLE_confusion_turns", None)
+        if not isinstance(state, dict):
+            state = {TEXT_BATTLE_SIDE_0: {}, TEXT_BATTLE_SIDE_1: {}}
+            app.BATTLE_confusion_turns = state
+        side_state = state.setdefault(side, {})
+        if turns > 0:
+            side_state[index] = turns
+        else:
+            side_state.pop(index, None)
+        advance_battle_turn_event()
+        return
+
+    if event_type in (
+        "CONFUSION_TEXT", "CONFUSION_HURT", "CONFUSION_END",
+        "CONFUSION_APPLIED", "CONFUSION_FAILED", "HEAL_FAILED"
+    ):
+        app.BATTLE_current_event = event
+        change_state(BATTLE_RESULT_TEXT)
+        return
+
     if event_type == "ACTION_SKIPPED":
 
         reason = str(
@@ -3765,7 +4055,9 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
         if reason in (
             "PARALYSIS",
             "SLEEP",
-            "FREEZE"
+            "FREEZE",
+            "FLINCH",
+            "FAKE_OUT_FAILED"
         ):
 
             if reason == "SLEEP":
@@ -3941,6 +4233,16 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
 
         return
 
+    if event_type == "HEAL":
+        app.BATTLE_current_event = event
+        change_state(BATTLE_DAMAGE)
+        return
+
+    if event_type == "HEAL_TEXT":
+        app.BATTLE_current_event = event
+        change_state(BATTLE_RESULT_TEXT)
+        return
+
     if event_type == "DAMAGE":
 
         app.BATTLE_current_event = event
@@ -3998,6 +4300,8 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
             )
         )
 
+        if event.get("forced", False):
+            app.BATTLE_fake_out_eligible[side] = True
         if side == TEXT_BATTLE_SIDE_1:
 
             reveal_battle_opponent_pokemon(
@@ -4040,7 +4344,17 @@ def update_BATTLE_PRESENT_NEXT_EVENT():
         return
 
     if event_type == "TURN_COMPLETE":
-
+        # Apply identically on host and joiner using mirrored local events.
+        switched_sides = {
+            item.get("side")
+            for item in (app.BATTLE_turn_events or [])
+            if isinstance(item, dict)
+            and item.get("type") == "SWITCH"
+        }
+        app.BATTLE_fake_out_eligible = {
+            TEXT_BATTLE_SIDE_0: TEXT_BATTLE_SIDE_0 in switched_sides,
+            TEXT_BATTLE_SIDE_1: TEXT_BATTLE_SIDE_1 in switched_sides
+        }
         resolution = (
             app.BATTLE_turn_resolution
         )
@@ -6327,9 +6641,8 @@ def update_BATTLE_DAMAGE():
     )
 
     app.BATTLE_damage_blink_visible = (
-        blink_index
-        % 2
-        == 0
+        event.get("type") == "HEAL"
+        or blink_index % 2 == 0
     )
 
     drain_progress = min(
@@ -6357,11 +6670,8 @@ def update_BATTLE_DAMAGE():
     )
 
     displayed_hp = max(
-        hp_after,
-        min(
-            hp_before,
-            displayed_hp
-        )
+        min(hp_before, hp_after),
+        min(max(hp_before, hp_after), displayed_hp)
     )
 
     if (
