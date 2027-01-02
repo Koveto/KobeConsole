@@ -1,0 +1,158 @@
+{
+ "pokemon": 392,
+ "move_assignments": 2005,
+ "temporary_moves_with_unknown_level": [
+  {
+   "pokemon": "Abra",
+   "move": "Tackle"
+  },
+  {
+   "pokemon": "Ditto",
+   "move": "Tackle"
+  },
+  {
+   "pokemon": "Unown",
+   "move": "Tackle"
+  },
+  {
+   "pokemon": "Smeargle",
+   "move": "Tackle"
+  }
+ ],
+ "canonical_level_zero_entries": [
+  {
+   "pokemon": "Metapod",
+   "move": "Harden"
+  },
+  {
+   "pokemon": "Kakuna",
+   "move": "Harden"
+  },
+  {
+   "pokemon": "Raticate",
+   "move": "Scary Face"
+  },
+  {
+   "pokemon": "Raichu",
+   "move": "Thunder Punch"
+  },
+  {
+   "pokemon": "Nidoking",
+   "move": "Megahorn"
+  },
+  {
+   "pokemon": "Arcanine",
+   "move": "Extreme Speed"
+  },
+  {
+   "pokemon": "Haunter",
+   "move": "Shadow Punch"
+  },
+  {
+   "pokemon": "Vaporeon",
+   "move": "Water Gun"
+  },
+  {
+   "pokemon": "Jolteon",
+   "move": "Thunder Shock"
+  },
+  {
+   "pokemon": "Flareon",
+   "move": "Ember"
+  },
+  {
+   "pokemon": "Kabutops",
+   "move": "Slash"
+  },
+  {
+   "pokemon": "Furret",
+   "move": "Agility"
+  },
+  {
+   "pokemon": "Ariados",
+   "move": "Swords Dance"
+  },
+  {
+   "pokemon": "Ampharos",
+   "move": "Thunder Punch"
+  },
+  {
+   "pokemon": "Sudowoodo",
+   "move": "Slam"
+  },
+  {
+   "pokemon": "Pupitar",
+   "move": "Iron Defense"
+  },
+  {
+   "pokemon": "Sceptile",
+   "move": "Leaf Blade"
+  },
+  {
+   "pokemon": "Linoone",
+   "move": "Slash"
+  },
+  {
+   "pokemon": "Silcoon",
+   "move": "Harden"
+  },
+  {
+   "pokemon": "Cascoon",
+   "move": "Harden"
+  },
+  {
+   "pokemon": "Nuzleaf",
+   "move": "Razor Leaf"
+  },
+  {
+   "pokemon": "Shiftry",
+   "move": "Leaf Blade"
+  },
+  {
+   "pokemon": "Breloom",
+   "move": "Mach Punch"
+  },
+  {
+   "pokemon": "Ninjask",
+   "move": "Double Team"
+  },
+  {
+   "pokemon": "Ninjask",
+   "move": "Screech"
+  },
+  {
+   "pokemon": "Roselia",
+   "move": "Poison Sting"
+  },
+  {
+   "pokemon": "Swalot",
+   "move": "Body Slam"
+  },
+  {
+   "pokemon": "Sharpedo",
+   "move": "Slash"
+  },
+  {
+   "pokemon": "Vibrava",
+   "move": "Dragon Breath"
+  },
+  {
+   "pokemon": "Flygon",
+   "move": "Dragon Claw"
+  },
+  {
+   "pokemon": "Crawdaunt",
+   "move": "Swift"
+  },
+  {
+   "pokemon": "Dusclops",
+   "move": "Shadow Punch"
+  }
+ ],
+ "version_groups": {
+  "scarlet-violet": 271,
+  "sword-shield": 88,
+  "ultra-sun-ultra-moon": 33
+ },
+ "active_stats_unchanged": true
+}
