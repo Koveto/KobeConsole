@@ -5037,10 +5037,10 @@ def handle_event_SINGLE_MENU_TRAINER(event):
                 for pokemon_data in selected_team["pokemon"]
             ]
 
-
 def generate_test_teams():
 
     load_species()
+    load_moves()
 
     save_data = load_save()
 
@@ -5057,16 +5057,87 @@ def generate_test_teams():
         return
 
     #
-    # Calculate BST for every available species.
+    # Determine which species are final evolutions
+    # within the currently implemented roster.
     #
+
+    species_names = {
+        species.name.upper()
+        for species in SPECIES.values()
+    }
 
     ranked_pokemon = []
 
-    for species_number in SPECIES.keys():
+    for species_number, species in SPECIES.items():
+
+        evolution = species.evolution or {}
+
+        has_evolution = any(
+            str(entry.get("species", "")).upper()
+            in species_names
+            for entry in evolution.get("to", [])
+        )
+
+        if has_evolution:
+            continue
+
+        #
+        # Include inherited moves from pre-evolutions.
+        #
+
+        available_moves = getattr(
+            species,
+            "available_moves",
+            species.moves
+        )
+
+        attacking_moves = []
+
+        for move_name in available_moves:
+
+            move = get_move(move_name)
+
+            if move is None:
+                continue
+
+            if (
+                move.category in ("Physical", "Special")
+                and move.power > 0
+            ):
+                attacking_moves.append(move)
+
+        if not attacking_moves:
+            continue
 
         pokemon = Pokemon.from_species_number(
             species_number
         )
+
+        #
+        # Guarantee at least one actual equipped attack.
+        # Preserve the existing moveset whenever possible.
+        #
+
+        equipped_moves = list(
+            pokemon.moves
+        )
+
+        has_equipped_attack = any(
+            move.category in ("Physical", "Special")
+            and move.power > 0
+            for move in equipped_moves
+        )
+
+        if not has_equipped_attack:
+
+            if equipped_moves:
+                equipped_moves[0] = attacking_moves[0]
+            else:
+                equipped_moves = [
+                    attacking_moves[0]
+                ]
+
+            pokemon.moves = equipped_moves[:4]
 
         bst = (
             pokemon.hp_base
@@ -5097,6 +5168,11 @@ def generate_test_teams():
         )
     )
 
+    if len(ranked_pokemon) < 6:
+        raise ValueError(
+            "Not enough usable final evolutions"
+        )
+
     teams = []
 
     #
@@ -5105,14 +5181,12 @@ def generate_test_teams():
 
     strongest_team = {
         "name": "Strongest Team",
-        "pokemon": []
-    }
-
-    for bst, species_number, pokemon in ranked_pokemon[:6]:
-
-        strongest_team["pokemon"].append(
+        "pokemon": [
             pokemon.to_dict()
-        )
+            for bst, species_number, pokemon
+            in ranked_pokemon[:6]
+        ]
+    }
 
     teams.append(
         strongest_team
@@ -5120,7 +5194,7 @@ def generate_test_teams():
 
     #
     # Strongest six Pokémon of each type.
-    # Dual-type Pokémon qualify for both types.
+    # Dual types qualify for both teams.
     #
 
     types = [
@@ -5146,31 +5220,45 @@ def generate_test_teams():
 
     for pokemon_type in types:
 
+        eligible = [
+            pokemon
+            for bst, species_number, pokemon
+            in ranked_pokemon
+            if pokemon_type in pokemon.species.types
+        ]
+
+        if not eligible:
+            raise ValueError(
+                f"No usable Pokémon for {pokemon_type} Team"
+            )
+
         team = {
             "name": f"{pokemon_type} Team",
             "pokemon": []
         }
 
-        for bst, species_number, pokemon in ranked_pokemon:
+        #
+        # Repeat eligible species only if there are
+        # fewer than six distinct choices.
+        #
 
-            if pokemon_type not in pokemon.species.types:
-                continue
+        for index in range(6):
+
+            pokemon = eligible[
+                index % len(eligible)
+            ]
 
             team["pokemon"].append(
                 pokemon.to_dict()
             )
 
-            if len(team["pokemon"]) == 6:
-                break
-
-        if len(team["pokemon"]) != 6:
-
-            raise ValueError(
-                f"Not enough Pokémon for {pokemon_type} Team"
-            )
-
         teams.append(
             team
+        )
+
+    if len(teams) != 19:
+        raise ValueError(
+            "Expected exactly 19 default teams"
         )
 
     save_data["teams"] = teams

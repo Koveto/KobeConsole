@@ -914,8 +914,8 @@
           "status": null
         },
         {
-          "species_no": 25,
-          "nickname": "Pikachu",
+          "species_no": 26,
+          "nickname": "Raichu",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -5701,8 +5701,8 @@
           "status": null
         },
         {
-          "species_no": 95,
-          "nickname": "Onix",
+          "species_no": 208,
+          "nickname": "Steelix",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -7592,8 +7592,8 @@
           "status": null
         },
         {
-          "species_no": 95,
-          "nickname": "Onix",
+          "species_no": 208,
+          "nickname": "Steelix",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -9280,8 +9280,8 @@
           "status": null
         },
         {
-          "species_no": 95,
-          "nickname": "Onix",
+          "species_no": 208,
+          "nickname": "Steelix",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -9760,8 +9760,8 @@
           "status": null
         },
         {
-          "species_no": 113,
-          "nickname": "Chansey",
+          "species_no": 242,
+          "nickname": "Blissey",
           "level": 100,
           "nature": "Modest",
           "gender": "♂",
@@ -13746,8 +13746,8 @@
           "status": null
         },
         {
-          "species_no": 42,
-          "nickname": "Golbat",
+          "species_no": 169,
+          "nickname": "Crobat",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -14153,8 +14153,8 @@
           "status": null
         },
         {
-          "species_no": 95,
-          "nickname": "Onix",
+          "species_no": 208,
+          "nickname": "Steelix",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -15478,8 +15478,8 @@
           "status": null
         },
         {
-          "species_no": 25,
-          "nickname": "Pikachu",
+          "species_no": 26,
+          "nickname": "Raichu",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -15948,8 +15948,8 @@
           "status": null
         },
         {
-          "species_no": 42,
-          "nickname": "Golbat",
+          "species_no": 169,
+          "nickname": "Crobat",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -18617,8 +18617,8 @@
           "status": null
         },
         {
-          "species_no": 95,
-          "nickname": "Onix",
+          "species_no": 208,
+          "nickname": "Steelix",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -20770,8 +20770,8 @@
           "status": null
         },
         {
-          "species_no": 95,
-          "nickname": "Onix",
+          "species_no": 208,
+          "nickname": "Steelix",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -26712,8 +26712,8 @@
           "status": null
         },
         {
-          "species_no": 42,
-          "nickname": "Golbat",
+          "species_no": 169,
+          "nickname": "Crobat",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -27489,8 +27489,8 @@
           "status": null
         },
         {
-          "species_no": 95,
-          "nickname": "Onix",
+          "species_no": 208,
+          "nickname": "Steelix",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -27824,8 +27824,8 @@
           "status": null
         },
         {
-          "species_no": 95,
-          "nickname": "Onix",
+          "species_no": 208,
+          "nickname": "Steelix",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
@@ -32222,8 +32222,8 @@
       "sprite": 159,
       "team": [
         {
-          "species_no": 320,
-          "nickname": "Wailmer",
+          "species_no": 321,
+          "nickname": "Wailord",
           "level": 100,
           "nature": "Adamant",
           "gender": "♂",
