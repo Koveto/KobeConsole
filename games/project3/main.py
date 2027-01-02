@@ -326,6 +326,32 @@ def main():
 
         for event in pygame.event.get():
 
+            #
+            # Controls binding capture takes priority
+            # over all normal game shortcuts.
+            #
+            # Home, Plus, Minus, stick buttons, and
+            # other inputs must be captured without
+            # triggering their usual actions.
+            #
+
+            if (
+                app.state == OPTIONS
+                and app.OPTIONS_controls_open
+                and app.OPTIONS_controls_capture
+            ):
+
+                if event.type == pygame.QUIT:
+
+                    disconnect()
+                    running = False
+
+                else:
+
+                    handle_event(event)
+
+                continue
+
             if (
                 app.state
                 == KEYBOARD

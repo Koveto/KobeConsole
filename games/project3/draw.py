@@ -3,6 +3,7 @@ from func import *
 from pkmn import *
 from font import Font
 from handle_event import *
+from controls_menu import draw_controls
 
 cursor = None
 bracket = None
@@ -1615,12 +1616,10 @@ def draw_enemy_ai_debug_popup():
     )
 
 def get_enemy_ai_debug_input_text():
-
-    if using_controller_labels():
-
-        return "X+Y CLOSE"
-
-    return "C+V CLOSE"
+    return (
+        f"{get_input_label(INPUT_BUTTON_X)}+"
+        f"{get_input_label(INPUT_BUTTON_Y)} CLOSE"
+    )
 
 def draw_BATTLE_DETAILS():
 
@@ -8054,133 +8053,38 @@ def draw_KEYBOARD():
                 148
             )
 
+
 def draw_OPTIONS():
+    if app.OPTIONS_controls_open:
+        draw_controls(app)
+        return
 
-    app.screen.fill(
-        COLOR_WHITE
-    )
-
-    app.font0.draw_text(
-        app.screen,
-        "OPTIONS",
-        10,
-        10
-    )
+    app.screen.fill(COLOR_WHITE)
+    app.font0.draw_text(app.screen, "OPTIONS", 10, 10)
 
     options = [
-        (
-            "Player Name",
-            app.player_name
-        ),
-        (
-            "Player Sprite",
-            str(
-                app.player_sprite
-            )
-        ),
-        (
-            "Music",
-            ""
-        ),
-        (
-            "Omniscient",
-            (
-                "ON"
-                if app.option_omniscient
-                else "OFF"
-            )
-        ),
-        (
-            "Pokemon Animation",
-            (
-                "ON"
-                if app.option_pkmn_animation
-                else "OFF"
-            )
-        ),
-        (
-            "Fanart",
-            (
-                "ON"
-                if app.option_fanart
-                else "OFF"
-            )
-        ),
-        (
-            "Music Shuffle",
-            (
-                "ON"
-                if app.option_music_shuffle
-                else "OFF"
-            )
-        ),
-        (
-            "Player Level Cap",
-            app.option_level
-        ),
-        (
-            "Opponent Level Cap",
-            app.option_level_npc
-        )
+        ("Controls", ""),
+        ("Player Name", app.player_name),
+        ("Player Sprite", str(app.player_sprite)),
+        ("Music", ""),
+        ("Omniscient", "ON" if app.option_omniscient else "OFF"),
+        ("Pokemon Animation", "ON" if app.option_pkmn_animation else "OFF"),
+        ("Fanart", "ON" if app.option_fanart else "OFF"),
+        ("Music Shuffle", "ON" if app.option_music_shuffle else "OFF"),
+        ("Player Level Cap", app.option_level),
+        ("Opponent Level Cap", app.option_level_npc),
     ]
 
-    visible_options = options[
-        app.OPTIONS_scroll:
-        app.OPTIONS_scroll + 6
-    ]
+    visible_options = options[app.OPTIONS_scroll:app.OPTIONS_scroll + 6]
+    for row, (label, value) in enumerate(visible_options):
+        actual_index = app.OPTIONS_scroll + row
+        y = 40 + row * 20
+        if actual_index == app.OPTIONS_index:
+            app.screen.blit(cursor, (10, y))
+        app.font0.draw_text(app.screen, f"{label}: {value}", 20, y)
 
-    for row, (
-        label,
-        value
-    ) in enumerate(
-        visible_options
-    ):
-
-        actual_index = (
-            app.OPTIONS_scroll
-            + row
-        )
-
-        y = (
-            40 + row * 20
-        )
-
-        if (
-            actual_index
-            == app.OPTIONS_index
-        ):
-
-            app.screen.blit(
-                cursor,
-                (
-                    10,
-                    y
-                )
-            )
-
-        app.font0.draw_text(
-            app.screen,
-            f"{label}: {value}",
-            20,
-            y
-        )
-
-    app.screen.blit(
-        get_trainer_sprite(
-            app.player_sprite
-        ),
-        (
-            170,
-            30
-        )
-    )
-
-    app.font0.draw_text(
-        app.screen,
-        app.player_name,
-        170,
-        100
-    )
+    app.screen.blit(get_trainer_sprite(app.player_sprite), (170, 30))
+    app.font0.draw_text(app.screen, app.player_name, 170, 100)
 
 def draw_TEAM_SELECT():
 

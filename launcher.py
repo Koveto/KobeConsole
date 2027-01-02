@@ -38,6 +38,12 @@ LETTERBOX_COLOR = (
 
 pygame.init()
 
+# The launcher is a shared menu, not a multiplayer game.
+# Always allow keyboard and the first available controller here.
+# Do not modify or save Project 3 player assignments.
+assign_player_device(0, 'AUTO')
+refresh_controllers()
+
 
 display_sizes = (
     pygame.display.get_desktop_sizes()
@@ -929,6 +935,10 @@ running = True
 while running:
 
     for event in pygame.event.get():
+        # Handle hotplug events before passing input to menu actions.
+        # Re-enumeration also clears stale stick states on removal.
+        if process_controller_device_event(event):
+            continue
 
         if (
             (

@@ -2,6 +2,7 @@ from constants import *
 from func import *
 from pkmn import *
 from save import *
+from controls_menu import initialize_controls
 
 BATTLE_MUSIC_STATES = (
     BATTLE_START,
@@ -2286,11 +2287,10 @@ def initialize_keyboard():
 
         app.KEYBOARD_text = ""
 
-
 def initialize_options():
-
     app.OPTIONS_scroll = 0
     app.OPTIONS_index = 0
+    initialize_controls(app)
 
 
 def initialize_options_music():

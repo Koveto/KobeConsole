@@ -19,18 +19,20 @@ KEYBOARD_CONFIRM = pygame.K_z
 KEYBOARD_CANCEL = pygame.K_x
 KEYBOARD_BUTTON_X = pygame.K_c
 KEYBOARD_BUTTON_Y = pygame.K_v
-KEYBOARD_WINDOW_TOGGLE = pygame.K_BACKQUOTE
+KEYBOARD_WINDOW_TOGGLE = pygame.K_1
 KEYBOARD_LEFT_SHOULDER_FRONT = pygame.K_a
 KEYBOARD_RIGHT_SHOULDER_FRONT = pygame.K_s
 KEYBOARD_LEFT_SHOULDER_BACK = pygame.K_d
 KEYBOARD_RIGHT_SHOULDER_BACK = pygame.K_f
-KEYBOARD_PLUS = KEYBOARD_SKIP_SONG = pygame.K_n
-KEYBOARD_MINUS = KEYBOARD_MUTE = pygame.K_m
-KEYBOARD_LEFT_STICK_BUTTON = pygame.K_BACKQUOTE
+KEYBOARD_PLUS = KEYBOARD_SKIP_SONG = pygame.K_e
+KEYBOARD_MINUS = KEYBOARD_MUTE = pygame.K_r
+KEYBOARD_LEFT_STICK_BUTTON = pygame.K_1
 KEYBOARD_RIGHT_STICK_BUTTON = pygame.K_2
 KEYBOARD_UP, KEYBOARD_DOWN = pygame.K_UP, pygame.K_DOWN
 KEYBOARD_LEFT, KEYBOARD_RIGHT = pygame.K_LEFT, pygame.K_RIGHT
 KEYBOARD_ENTER, KEYBOARD_ESCAPE, KEYBOARD_QUIT = pygame.K_RETURN, pygame.K_ESCAPE, pygame.K_q
+KEYBOARD_HOME = pygame.K_q
+KEYBOARD_SCREENSHOT = pygame.K_w
 
 INPUT_CONFIRM, INPUT_CANCEL = 'CONFIRM', 'CANCEL'
 INPUT_BUTTON_X, INPUT_BUTTON_Y = 'BUTTON_X', 'BUTTON_Y'
@@ -39,20 +41,21 @@ INPUT_RIGHT_SHOULDER_FRONT = 'RIGHT_SHOULDER_FRONT'
 INPUT_LEFT_SHOULDER_BACK = 'LEFT_SHOULDER_BACK'
 INPUT_RIGHT_SHOULDER_BACK = 'RIGHT_SHOULDER_BACK'
 INPUT_PLUS, INPUT_MINUS = 'PLUS', 'MINUS'
+INPUT_HOME, INPUT_SCREENSHOT = 'HOME', 'SCREENSHOT'
 INPUT_LEFT_STICK_BUTTON, INPUT_RIGHT_STICK_BUTTON = 'LEFT_STICK_BUTTON', 'RIGHT_STICK_BUTTON'
 
 KEYBOARD_INPUT_LABELS = {
     INPUT_CONFIRM: 'Z', INPUT_CANCEL: 'X', INPUT_BUTTON_X: 'C', INPUT_BUTTON_Y: 'V',
     INPUT_LEFT_SHOULDER_FRONT: 'A', INPUT_RIGHT_SHOULDER_FRONT: 'S',
     INPUT_LEFT_SHOULDER_BACK: 'D', INPUT_RIGHT_SHOULDER_BACK: 'F',
-    INPUT_PLUS: 'N', INPUT_MINUS: 'M', INPUT_LEFT_STICK_BUTTON: '`',
+    INPUT_PLUS: 'E', INPUT_MINUS: 'R', INPUT_HOME: 'Q', INPUT_SCREENSHOT: 'W', INPUT_LEFT_STICK_BUTTON: '1',
     INPUT_RIGHT_STICK_BUTTON: '2',
 }
 CONTROLLER_INPUT_LABELS = {
     INPUT_CONFIRM: 'A', INPUT_CANCEL: 'B', INPUT_BUTTON_X: 'X', INPUT_BUTTON_Y: 'Y',
     INPUT_LEFT_SHOULDER_FRONT: 'L', INPUT_RIGHT_SHOULDER_FRONT: 'R',
     INPUT_LEFT_SHOULDER_BACK: 'ZL', INPUT_RIGHT_SHOULDER_BACK: 'ZR',
-    INPUT_PLUS: '+', INPUT_MINUS: '-', INPUT_LEFT_STICK_BUTTON: 'LS',
+    INPUT_PLUS: '+', INPUT_MINUS: '-', INPUT_HOME: 'HOME', INPUT_SCREENSHOT: 'CAPTURE', INPUT_LEFT_STICK_BUTTON: 'LS',
     INPUT_RIGHT_STICK_BUTTON: 'RS',
 }
 
@@ -224,24 +227,54 @@ def get_controller_profile(controller=None):
 
 
 def get_profile(controller):
+    """Merge validated local overrides without mutating built-in profiles."""
     name = get_controller_profile(controller)
-    if name in PROFILES:
-        base = PROFILES[name]
-    else:
-        base = PROFILES['POWERA_LINUX' if IS_LINUX else 'POWERA_WINDOWS']
+    base = PROFILES.get(name, PROFILES['POWERA_LINUX' if IS_LINUX else 'POWERA_WINDOWS'])
     override = OVERRIDES.get(controller.get_guid(), {})
     if not isinstance(override, dict):
-        return base
-    merged = dict(base)
-    for key in ('buttons', 'dpad', 'triggers'):
-        if isinstance(base.get(key), dict) and isinstance(override.get(key), dict):
-            merged[key] = {**base[key], **override[key]}
-        elif key == 'dpad' and override.get(key) == 'hat':
-            merged[key] = 'hat'
+        override = {}
+    merged = {
+        'buttons': dict(base['buttons']),
+        'dpad': dict(base['dpad']) if isinstance(base['dpad'], dict) else base['dpad'],
+        'vertical': base['vertical'],
+        'triggers': dict(base['triggers']),
+        'axis_bindings': {},
+    }
+    for action, number in override.get('buttons', {}).items():
+        if isinstance(number, int) and not isinstance(number, bool) and 0 <= number < controller.get_numbuttons():
+            merged['buttons'][action] = number
+            merged['triggers'].pop(action, None)
+    for action, value in override.get('triggers', {}).items():
+        if (isinstance(value, (list, tuple)) and len(value) == 2
+                and isinstance(value[0], int) and 0 <= value[0] < controller.get_numaxes()
+                and value[1] in (-1, 1)):
+            merged['triggers'][action] = (value[0], value[1])
+            merged['buttons'].pop(action, None)
+    dpad = override.get('dpad')
+    if dpad == 'hat' and controller.get_numhats() > 0:
+        merged['dpad'] = 'hat'
+    elif isinstance(dpad, dict):
+        if not isinstance(merged['dpad'], dict):
+            merged['dpad'] = {}
+        for direction, number in dpad.items():
+            if direction in ('UP', 'DOWN', 'LEFT', 'RIGHT') and isinstance(number, int) and 0 <= number < controller.get_numbuttons():
+                merged['dpad'][direction] = number
+    for action, value in override.get('axis_bindings', {}).items():
+        if (action in STICK_DIRECTIONS and isinstance(value, (list, tuple))
+                and len(value) == 2 and isinstance(value[0], int)
+                and 0 <= value[0] < controller.get_numaxes() and value[1] in (-1, 1)):
+            merged['axis_bindings'][action] = (value[0], value[1])
     if override.get('vertical') in (-1, 1):
         merged['vertical'] = override['vertical']
     return merged
 
+
+STICK_DIRECTIONS = {
+    'LEFT_STICK_LEFT': (0, -1), 'LEFT_STICK_RIGHT': (0, 1),
+    'LEFT_STICK_UP': (1, -1), 'LEFT_STICK_DOWN': (1, 1),
+    'RIGHT_STICK_LEFT': (2, -1), 'RIGHT_STICK_RIGHT': (2, 1),
+    'RIGHT_STICK_UP': (3, -1), 'RIGHT_STICK_DOWN': (3, 1),
+}
 
 def set_active_input_device(input_device):
     global ACTIVE_INPUT_DEVICE
@@ -267,9 +300,34 @@ def get_controller_name():
 
 
 def get_input_label(action):
-    labels = CONTROLLER_INPUT_LABELS if using_controller_labels() else KEYBOARD_INPUT_LABELS
-    return labels.get(action, '?')
+    """Show the currently assigned keyboard key or logical gamepad button.
 
+    The most recent recognized input chooses the device; changing a keyboard
+    binding in Options updates the label immediately without restarting.
+    """
+    if using_controller_labels():
+        return CONTROLLER_INPUT_LABELS.get(action, '?')
+
+    keys = {
+        INPUT_CONFIRM: KEYBOARD_CONFIRM,
+        INPUT_CANCEL: KEYBOARD_CANCEL,
+        INPUT_BUTTON_X: KEYBOARD_BUTTON_X,
+        INPUT_BUTTON_Y: KEYBOARD_BUTTON_Y,
+        INPUT_LEFT_SHOULDER_FRONT: KEYBOARD_LEFT_SHOULDER_FRONT,
+        INPUT_RIGHT_SHOULDER_FRONT: KEYBOARD_RIGHT_SHOULDER_FRONT,
+        INPUT_LEFT_SHOULDER_BACK: KEYBOARD_LEFT_SHOULDER_BACK,
+        INPUT_RIGHT_SHOULDER_BACK: KEYBOARD_RIGHT_SHOULDER_BACK,
+        INPUT_PLUS: KEYBOARD_PLUS,
+        INPUT_MINUS: KEYBOARD_MINUS,
+        INPUT_HOME: KEYBOARD_HOME,
+        INPUT_SCREENSHOT: KEYBOARD_SCREENSHOT,
+        INPUT_LEFT_STICK_BUTTON: KEYBOARD_LEFT_STICK_BUTTON,
+        INPUT_RIGHT_STICK_BUTTON: KEYBOARD_RIGHT_STICK_BUTTON,
+    }
+    key = keys.get(action)
+    if key is None:
+        return '?'
+    return pygame.key.name(key).upper()
 
 def get_input_hint(action, description):
     return f'{get_input_label(action)}:{description}'
@@ -383,19 +441,18 @@ def controller_trigger(event, name, player=0):
 
 
 def controller_direction(event, name, player=0):
-    axis, direction = {
-        'LEFT_STICK_LEFT': (0, -1), 'LEFT_STICK_RIGHT': (0, 1),
-        'LEFT_STICK_UP': (1, -1), 'LEFT_STICK_DOWN': (1, 1),
-        'RIGHT_STICK_LEFT': (2, -1), 'RIGHT_STICK_RIGHT': (2, 1),
-        'RIGHT_STICK_UP': (3, -1), 'RIGHT_STICK_DOWN': (3, 1),
-    }[name]
     joy = matches_player(event, player)
-    if joy is None:
+    if joy is None or name not in STICK_DIRECTIONS:
         return False
-    if axis in (1, 3):
-        direction *= get_profile(joy)['vertical']
+    mapping = get_profile(joy)
+    custom = mapping['axis_bindings'].get(name)
+    if custom is not None:
+        axis, direction = custom
+    else:
+        axis, direction = STICK_DIRECTIONS[name]
+        if axis in (1, 3):
+            direction *= mapping['vertical']
     return controller_axis(event, axis, direction, name, player)
-
 
 def is_controller_button(event, button):
     # Legacy numeric helper: new game code should use controller_button(action).
@@ -462,7 +519,7 @@ def get_action(event, action, player=0):
         'PLUS': (KEYBOARD_PLUS,), 'MINUS': (KEYBOARD_MINUS,),
         'LS': (KEYBOARD_LEFT_STICK_BUTTON,),
         'RS': (KEYBOARD_RIGHT_STICK_BUTTON,),
-        'HOME': (KEYBOARD_QUIT,),
+        'HOME': (KEYBOARD_HOME,), 'SCREENSHOT': (KEYBOARD_SCREENSHOT,),
     }
     selection = PLAYER_DEVICES.get(player, 'AUTO' if player == 0 else None)
     if (selection == 'KEYBOARD' or (player == 0 and selection == 'AUTO')):
@@ -511,6 +568,7 @@ def is_right_stick_right(event): return is_controller_right_stick_right(event)
 def is_right_stick_up(event): return is_controller_right_stick_up(event)
 def is_right_stick_down(event): return is_controller_right_stick_down(event)
 def is_quit(event): return event.type == pygame.QUIT or get_action(event, 'HOME')
+def is_screenshot(event): return get_action(event, 'SCREENSHOT')
 def is_mute_toggle(event): return is_minus(event)
 def is_skip_song(event): return is_plus(event)
 def is_previous_pokemon(event): return is_left_shoulder_front(event) or is_left_shoulder_back(event)

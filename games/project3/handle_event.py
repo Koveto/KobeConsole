@@ -1,9 +1,19 @@
 from constants import *
 from state import *
+from controls_menu import handle_controls
 
 def handle_event(
     event
 ):
+
+    # Binding capture has priority over all normal state actions.
+    if (
+        app.state == OPTIONS
+        and getattr(app, "OPTIONS_controls_open", False)
+        and getattr(app, "OPTIONS_controls_capture", False)
+    ):
+        handle_controls(app, event)
+        return
 
     if app.state == LAUNCHER_MENU:
 
@@ -5877,69 +5887,64 @@ def handle_event_KEYBOARD(
 
     clamp_keyboard_cursor()
 
+
 def handle_event_OPTIONS(event):
+    if app.OPTIONS_controls_open:
+        handle_controls(app, event)
+        return
+
     if is_up(event):
         app.OPTIONS_index = max(0, app.OPTIONS_index - 1)
         if app.OPTIONS_index < app.OPTIONS_scroll:
             app.OPTIONS_scroll -= 1
     elif is_down(event):
-        app.OPTIONS_index = min(8, app.OPTIONS_index + 1)
+        app.OPTIONS_index = min(9, app.OPTIONS_index + 1)
         if app.OPTIONS_index >= app.OPTIONS_scroll + 6:
             app.OPTIONS_scroll += 1
     elif is_left(event):
-        if app.OPTIONS_index == 1:
+        if app.OPTIONS_index == 2:
             app.player_sprite -= 1
             if app.player_sprite < 0:
                 app.player_sprite = 161
             save_player()
-        elif app.OPTIONS_index == 7:
+        elif app.OPTIONS_index == 8:
             app.option_level = max(1, app.option_level - 1)
             save_options()
-        elif app.OPTIONS_index == 8:
+        elif app.OPTIONS_index == 9:
             app.option_level_npc = max(1, app.option_level_npc - 1)
             save_options()
     elif is_right(event):
-        if app.OPTIONS_index == 1:
+        if app.OPTIONS_index == 2:
             app.player_sprite += 1
             if app.player_sprite > 161:
                 app.player_sprite = 0
             save_player()
-        elif app.OPTIONS_index == 7:
+        elif app.OPTIONS_index == 8:
             app.option_level = min(100, app.option_level + 1)
             save_options()
-        elif app.OPTIONS_index == 8:
+        elif app.OPTIONS_index == 9:
             app.option_level_npc = min(100, app.option_level_npc + 1)
             save_options()
     elif is_confirm(event):
         if app.OPTIONS_index == 0:
-
-            app.KEYBOARD_mode = (
-                "PLAYER_NAME"
-            )
-
-            app.KEYBOARD_return_state = (
-                OPTIONS
-            )
-
+            app.OPTIONS_controls_open = True
+        elif app.OPTIONS_index == 1:
+            app.KEYBOARD_mode = "PLAYER_NAME"
+            app.KEYBOARD_return_state = OPTIONS
             app.KEYBOARD_team_index = None
-
-            change_state(
-                KEYBOARD
-            )
-        elif app.OPTIONS_index == 2:
-            change_state(OPTIONS_MUSIC)
+            change_state(KEYBOARD)
         elif app.OPTIONS_index == 3:
+            change_state(OPTIONS_MUSIC)
+        elif app.OPTIONS_index == 4:
             app.option_omniscient = not app.option_omniscient
             save_options()
-        elif app.OPTIONS_index == 4:
+        elif app.OPTIONS_index == 5:
             app.option_pkmn_animation = not app.option_pkmn_animation
             save_options()
-        elif app.OPTIONS_index == 5:
-            app.option_fanart = (
-                not app.option_fanart
-            )
-            save_options()
         elif app.OPTIONS_index == 6:
+            app.option_fanart = not app.option_fanart
+            save_options()
+        elif app.OPTIONS_index == 7:
             app.option_music_shuffle = not app.option_music_shuffle
             save_options()
     elif is_cancel(event):
